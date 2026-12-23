@@ -204,14 +204,6 @@ This section records current repository heads and the strongest CI/health eviden
 
 Counts are the 81 task/milestone/responsibility rows in sections 3–7, excluding status-definition and summary-table rows. Cross-project milestones and their decomposed local tasks overlap by design; these are inventory counts, not completion percentages.
 
-| Status | Count |
-|---|---:|
-| **выполнено** | 9 |
-| **в процессе** | 39 |
-| **в очереди** | 29 |
-| **Total register entries** | 77 |
-
-Counts include cross-project milestones and local task rows. They are inventory counts, not completion percentages; milestones and their decomposed tasks overlap by design.
 
 ## 10. Update protocol
 
