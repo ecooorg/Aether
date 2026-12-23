@@ -1,0 +1,37 @@
+name: Shared documentation synchronization
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'AETHER_DEVELOPMENT_ROADMAP.md'
+      - 'AGENTS.md'
+      - 'docs/**'
+      - '.github/scripts/verify-shared-docs.mjs'
+      - '.github/workflows/shared-docs-sync.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shared-docs-sync-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout canonical Aether
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22'
+      - name: Verify canonical documents and all four mirrors
+        run: node .github/scripts/verify-shared-docs.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ECOOORG_DATA_TOKEN: ${{ secrets.ECOOORG_DATA_TOKEN }}
