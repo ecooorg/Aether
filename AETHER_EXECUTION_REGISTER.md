@@ -2,7 +2,7 @@
 
 > Человеческий обзор пяти репозиториев. Технические детали, доказательства и правила обновления сохранены ниже в приложении.
 
-**Снимок:** 23 декабря 2026 · **Всего пунктов:** 82
+**Снимок:** 23 декабря 2026, 18:15 UTC · **Всего пунктов:** 82
 
 ## Главное за 10 секунд
 
@@ -43,7 +43,7 @@
 | 12 | ЭКО·EC-12 | Complete full verification on exact SHAs — All projects — Full unit, contract, integration, end-to-end, negative, failure-injection, regression and security acceptance follows implementation milestones. | ⚪ |
 | 13 | ЭКО·EC-13 | Independently verify final evidence and publish milestone status — Lab + Aether — Final independent acceptance and ecosystem publication follow EC-12. | ⚪ |
 | 14 | ЭКО·EC-SIIE | Implement Strategic Intelligence Injection Engine: access-event capture, asynchronous strong-model research, validated target-specific packages, dispatch receipts and outcome learning; queue-only until independently qualified. | 🟡 |
-| 15 | GEN·G1-01 | Extend Genesis EvolutionEngine to operate on complete project trees and isolated `arena_target/` copies. | 🟡 |
+| 15 | GEN·G1-01 | Extend Genesis EvolutionEngine to operate on complete project trees and isolated `twin_genesis/` and `twin_revers/` copies. | 🟡 |
 | 16 | GEN·G1-02 | Use the same substantive generation, validation, evaluation/Critic, selection, application-gate, post-check and rollback pipeline for cross-evolution and future self-target mode. | 🟡 |
 | 17 | GEN·G1-03 | Preserve the independent Genesis mechanism; do not copy or merge Reverse's algorithm. | 🟢 |
 | 18 | GEN·G1-04 | Keep trial writes confined to Owner-authorized isolated targets; never mutate live core or `main`. | 🟡 |
@@ -64,7 +64,7 @@
 | 33 | REV·A-01 | Route both private Lab ledger readers through mounted `AETHER_LAB_LEDGER_DIR`; fail closed on missing store, path escape and read errors. | 🟢 |
 | 34 | REV·A-02 | Use existing `ECOOORG_DATA_TOKEN` for sparse, read-only checkout in submission and pulse workflows. | 🟢 |
 | 35 | REV·A-03 | Cover private path resolution, permission denial, missing records, path/symlink escape and fail-closed behavior with regression tests. | 🟢 |
-| 36 | REV·A-04 | Use isolated `arena_target/` copies for Genesis/Reverse receiver sync and rollback workflows; align Lab paths. | 🟢 |
+| 36 | REV·A-04 | Maintain canonical `twin_genesis/` and `twin_revers/` experimental copies through Genesis/Reverse twin-pair sync; legacy `arena_target/` is retired. | 🟢 |
 | 37 | REV·A-05 | Bind Lab result and post-check reports to exact evaluator revision/version and avoid target-tree digest self-reference. | 🟢 |
 | 38 | REV·A-06 | Bind `APPLIED.json` to exact patch/result/baseline/result-tree digests and round/evaluator provenance; fail closed on missing provenance or unsafe patch names. | 🟢 |
 | 39 | REV·A-07 | Attach independent Lab post-check report and digest to receiver receipts; verify receipt chains and provenance. | 🟢 |
@@ -115,12 +115,11 @@
 > Обозначения проекта: ЭКО — экосистема; GEN — Genesis; REV — Reverse; LAB — Lab; INF — инфраструктура. Статус показан только значком, расшифровка — в легенде выше. На телефоне таблица стала уже за счёт короткого кода проекта, объединённого с ID, и удаления длинных текстовых подписей статуса.
 ## Что сейчас мешает закрытию
 
-1. **Aether-data / Aether:** исправить расхождение SHA в манифесте и повторно выполнить shared-doc sync.
-2. **Lab:** исправить документационный тест, повторить CI на актуальном SHA и устранить проблемы Health Check; получить свежие двусторонние post-check доказательства.
-3. **Reverse:** исправить красные Aether CI, Capabilities и Arena patch workflows; восстановить сигнал controlled test-evolution.
-4. **Genesis:** устранить ошибку Arena patches и повторить Health Check.
-5. После зелёных проверок пересмотреть приёмку соответствующих пакетов и межпроектных этапов.
-
+1. **Aether shared docs:** shared-doc verifier `51391831480` failed because `SYNC_EVIDENCE.json` contained an incorrect SHA-256 for the 7,819-byte traceability matrix. The exact expected digest from the run log has now been written back; a fresh verifier run is pending. Do not call the automated sync green until it passes.
+2. **Four-lane trial:** both agents now use `twin_genesis/` and `twin_revers/`; Genesis and Reverse component CI and twin-pair sync have passed on their recorded source SHAs. However, the latest Genesis Lab submission run produced 0 submissions (Lab task manifest unavailable), while Reverse produced 6. There is no balanced accepted four-lane round or both-direction Lab post-check evidence yet.
+3. **Lab:** main and ACE test suites are green (239 + 284 tests), but whole-agent adapters/paired 20-category runs, calibrated ECI, full receiver acceptance and evidence-chain enforcement remain incomplete.
+4. **Reverse / Genesis:** green component workflows do not close restore rehearsal, operational health, accepted-round, rollback or 72-hour qualification requirements. `qualified_72h=false` remains.
+5. **SIIE:** access-event intake and target-matrix regression checks have passed, but strategic candidate generation has not yet produced a complete accepted package/evaluation cycle. No candidate execution or production promotion is authorized.
 ## Важные ограничения
 
 - Genesis Stage B: **NO-GO**.
@@ -139,8 +138,8 @@
 # Aether Ecosystem — Consolidated Execution Register
 
 **Canonical location:** `ecooorg/Aether/AETHER_EXECUTION_REGISTER.md`  
-**Snapshot date:** 2026-12-23 (live audit updated at 16:55 UTC)  
-**Register version:** 1.2.1  
+**Snapshot date:** 2026-12-23 (live audit updated at 18:15 UTC)  
+**Register version:** 1.2.2  
 **Companion strategy:** [AETHER_DEVELOPMENT_ROADMAP.md](AETHER_DEVELOPMENT_ROADMAP.md)
 
 ## 1. Purpose and authority
@@ -354,6 +353,30 @@ The following implementation/test pairs were inspected directly in the current d
 - **Lab:** main `ec030b1a1eb921ca5ac17b4cae633005a9016d77`; Lab CI run `51378747144` passed, including 239 main tests and 284 ACE tests. L1-05 remains open: the current ECI guard rejects missing/tampered calibration, but stale-calibration and mixed-baseline rejection are not yet proven and no freshness rule is defined.
 - **Portfolio:** 12 completed, 45 in progress, 25 queued (82 entries). Genesis G1-03/G2-02/G2-03 are the only additional closures in this pass; no package-level acceptance, Stage B GO, self-evolution, candidate execution or promotion is implied.
 
+### 8.7 Latest execution update — 2026-12-23 18:15 UTC
+
+This section supersedes the operational snapshot in §8.6. Main-branch heads may include subsequent twin-snapshot, documentation or private-state-only commits; exact-SHA CI evidence is identified separately.
+
+| Repository | Current main HEAD | Latest relevant exact-SHA evidence | Current interpretation |
+|---|---|---|---|
+| Aether | `382d1ce5c87c3eaf454432043c47ad4db52e4586` | SIIE target-matrix/access-event regression run `51378904875` passed on code SHA `c5d48cb4b37534b50743277d294ed1fea5283a35`. Shared-doc run `51391831480` failed on the incorrect matrix SHA-256 in `SYNC_EVIDENCE.json`; digest corrected, rerun pending. | SIIE component regression is green; shared-doc automation is not yet green. |
+| Genesis | `e92bd6419111d8748537d85fad4851ec8e0dc194` | CI `51391442943`, payload guard `51391442955`, twin-pair sync `51391443096` passed on `23344a0a9a54d63199f7b51ee5e14710bef7d21a`; CI: 465 passed, 13 skipped, 84.03% coverage. | Genesis keeps its independent mechanism and canonical twin pair. Lab submission run `51403229037` produced 0 submissions because Lab's task manifest was not published. No accepted four-lane round. |
+| Reverse | `1a956229c430453ab6d66a02846f04290556197b` | Aether CI `51391465417`, Structure `51391465224`, Supply chain `51391465198`, Capabilities `51391465192`, payload guard `51391465185`, twin-pair sync `51391465454` passed on `61fcb0ac9e85b7d7bf26be50736db494ef42cee8`. Lab submission run `51403229784` wrote 6 submissions on current HEAD. | Submission production is not receiver acceptance. Fresh accepted round, rollback/post-check proof and 72-hour qualification remain open. |
+| Lab | `858e09e4c6bb07379a9a32d583e4d599d2e86fd2` | Lab CI `51378747144` passed on `ec030b1a1eb921ca5ac17b4cae633005a9016d77`: 239 main tests + 284 ACE tests. ACE Conductor `51378814146` passed on the same SHA. | Version-sync regression fixed. L1–L5 remain open; stale/mixed-baseline ECI rejection and whole-agent paired runs are not proven. |
+| Aether-data | `22789a773af14f4ca05e4656ac287179332b66c3` | Root manifest was refreshed through the authorized repository update; latest HEAD also contains a private Reverse memory persistence commit. No CI/workflow execution is permitted for this repository. | Private data remains private; manifest maintenance is separate from project execution and does not constitute a restore rehearsal. |
+
+### 8.7.1 Four-lane and candidate status
+
+- Canonical experimental targets are `twin_genesis/` and `twin_revers/`; `arena_target/` and its old scheduled apply/sync workflows are retired.
+- Genesis and Reverse each have twin-pair synchronization workflows. The latest relevant twin-pair sync runs passed on their recorded code SHAs.
+- Reverse's latest Lab submission run produced 6 submissions; Genesis's corresponding run produced 0 because the Lab task manifest was not available. The pair is therefore not balanced.
+- Earlier bounded strategic candidate generation encountered Gemini HTTP 429; no complete candidate snapshot → Lab independent verdict → receiver acceptance chain is established.
+- Candidate materialization remains inert/static. Candidate code has not been executed, no live production source has been modified, and no promotion authority has been granted.
+- Genesis Stage B remains NO-GO; both self-evolution flags remain disabled; Lab has no promotion authority; `qualified_72h=false`.
+
+### 8.7.2 Portfolio status
+
+The inventory remains **82 entries: 12 completed, 45 in progress, 25 queued**. This documentation refresh adds verification evidence and corrects stale target-path language; it does not close any additional package-level task or acceptance milestone.
 ## 9. Current portfolio summary
 
 | Status | Count |
@@ -381,8 +404,8 @@ Counts are the 81 task/milestone/responsibility rows in sections 3–7, excludin
 | Source | Commit / blob SHA |
 |---|---|
 | Aether Roadmap | `20922c4524fd94d5bf2dac6d1d7d1d4ceafff597` (blob SHA) |
-| Aether Genesis NEXT.md | `fd42ba88075a61a80ecc982b65835343f2727c9d` (blob SHA) |
-| Aether Reverse NEXT.md | `376be39fbe59b735b0036401d3a9f6138459fc5c` (blob SHA) |
-| Aether Lab NEXT.md | `79962dc73765eab8f9f39b9ca13ebfe5614a9135` (blob SHA) |
+| Aether Genesis NEXT.md | `25e06c2f4c082ee915650710ee2fe414c95465de` (blob SHA) |
+| Aether Reverse NEXT.md | `381d0bab044b4dc9aec7548a0c53ebd3bdb46529` (blob SHA) |
+| Aether Lab NEXT.md | `96fda69373ad328ea3244f280cdf27631b41b7f1` (blob SHA) |
 
-**Freshness warning:** this register is a dated snapshot, refreshed on 2026-12-23 against current repository heads, project queues and available workflow/health evidence. Re-run the audit after subsequent commits. Before acting on any task, inspect the owning repository's current `main`, local queue, implementation and exact-SHA checks. A snapshot is not a substitute for live verification.
+**Freshness warning:** this register is a dated snapshot, refreshed on 2026-12-23 18:15 UTC against the repository heads, local queues and available workflow evidence listed above. Re-run the audit after subsequent commits. Before acting on any task, inspect the owning repository's current `main`, local queue, implementation and exact-SHA checks. A snapshot is not a substitute for live verification.
