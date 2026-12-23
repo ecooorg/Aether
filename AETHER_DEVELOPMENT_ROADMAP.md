@@ -10,7 +10,7 @@ This document defines the ordered development milestones and cross-project depen
 
 It does not redefine ecosystem goals, project missions, architecture, safety rules or authority. Those are normative in the relevant project `AGENTS.md` files and the shared specifications published from this repository.
 
-It is not an operational task queue. Project-specific tasks, package IDs, blockers, checkboxes and exact-SHA completion evidence belong in the corresponding project `NEXT.md` files. Genesis may also retain its local capability/status ledger in `docs/ROADMAP.md`; that file is not this cross-project roadmap.
+It is not an operational task queue or a project-local capability/status ledger. Project-specific tasks, package IDs, blockers, checkboxes and exact-SHA completion evidence belong only in the corresponding project-root `NEXT.md` files. No other project-local document may define, mirror or maintain a roadmap, milestone sequence, task queue or implementation-status ledger.
 
 A milestone is complete only when its acceptance criteria are satisfied by implementation, tests, exact-SHA CI and independently verifiable evidence. A copied checkbox, document, interface or queued workflow is not completion.
 
@@ -320,7 +320,7 @@ Selecting a stronger result for a particular task or evaluation does not termina
 
 Each project maintains its own `NEXT.md` using the shared structure defined by its project rules. It contains only that project's current state, active packages, execution tasks, dependencies, blockers, acceptance evidence and next transition.
 
-- Genesis retains its P0–P6 execution discipline and local capability/status ledger.
+- Genesis retains its P0–P6 execution discipline in its root `NEXT.md`; no local roadmap or capability/status ledger is maintained.
 - Reverse retains its package IDs, operational work and local engineering queue.
 - Lab retains its evaluator, benchmark, evidence and continuity work.
 - Each local queue references the milestone IDs in this roadmap; it does not copy the common milestone plan.
