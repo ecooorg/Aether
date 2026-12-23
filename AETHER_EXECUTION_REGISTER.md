@@ -177,8 +177,8 @@ Counts include cross-project milestones and local task rows. They are inventory 
 | Source | Commit / blob SHA |
 |---|---|
 | Aether Roadmap | `4dd2915e31cb70d4c9bdff0b8e267239fc25c757` |
-| Aether Genesis NEXT.md | `1f0fffc1255bff53103b3024ff3a1ea67506bf6a` (blob SHA) |
-| Aether Reverse NEXT.md | `fc0809e28b29511e91e0aa804869e2893c353c92` (blob SHA) |
+| Aether Genesis NEXT.md | `fd42ba88075a61a80ecc982b65835343f2727c9d` (blob SHA) |
+| Aether Reverse NEXT.md | `376be39fbe59b735b0036401d3a9f6138459fc5c` (blob SHA) |
 | Aether Lab NEXT.md | `79962dc73765eab8f9f39b9ca13ebfe5614a9135` (blob SHA) |
 
 **Freshness warning:** this register is a dated snapshot, refreshed on 2026-12-23 against the current Genesis, Reverse and Lab root queues. Before acting on any task, inspect the owning repository's current `main`, local queue, implementation and exact-SHA checks. A snapshot is not a substitute for live verification.
