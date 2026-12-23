@@ -10,6 +10,12 @@ on:
       - '.github/scripts/verify-shared-docs.mjs'
       - '.github/workflows/shared-docs-sync.yml'
   workflow_dispatch:
+    inputs:
+      public_only:
+        description: 'Verify only public mirrors; this does not verify private Aether-data.'
+        required: false
+        default: false
+        type: boolean
   schedule:
     - cron: '17 4 * * *'
 
@@ -31,7 +37,13 @@ jobs:
         with:
           node-version: '22'
       - name: Verify canonical documents and all four mirrors
-        run: node .github/scripts/verify-shared-docs.mjs
+        run: |
+          if [ "$VERIFY_PUBLIC_ONLY" = "true" ]; then
+            node .github/scripts/verify-shared-docs.mjs --public-only
+          else
+            node .github/scripts/verify-shared-docs.mjs
+          fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ECOOORG_DATA_TOKEN: ${{ secrets.ECOOORG_DATA_TOKEN }}
+          VERIFY_PUBLIC_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.public_only || false }}

@@ -7,7 +7,6 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
-const OWNER = 'ecooorg';
 const CANONICAL_REPO = 'ecooorg/Aether';
 const MIRRORS = [
   'ecooorg/Aether_Genesis',
@@ -15,7 +14,7 @@ const MIRRORS = [
   'ecooorg/Aether_Lab',
   'ecooorg/Aether-data',
 ];
-const PUBLIC_MIRRORS = new Set(MIRRORS.filter((repo) => repo !== 'ecooorg/Aether-data'));
+const PUBLIC_MIRRORS = MIRRORS.filter((repo) => repo !== 'ecooorg/Aether-data');
 const SHARED_FILES = [
   'docs/SELF_IMPROVEMENT_SYSTEM_SPECIFICATION.md',
   'docs/AI_MODEL_ORCHESTRATION.md',
@@ -155,7 +154,7 @@ async function main() {
     if (!evidenceEntry || evidenceEntry.sha256 !== expectedHash || evidenceEntry.bytes !== canonical.length) {
       fail(`Aether/${path}: canonical bytes differ from SYNC_EVIDENCE.json`);
     }
-    for (const repo of MIRRORS) {
+    for (const repo of mirrorsToVerify) {
       const mirror = await remoteFile(repo, path);
       const mirrorHash = sha256(mirror);
       if (mirrorHash !== expectedHash || mirror.length !== canonical.length) {
@@ -167,7 +166,7 @@ async function main() {
   let checkerHash = null;
   let coreHash = null;
   let aiOnlyHash = null;
-  for (const repo of MIRRORS) {
+  for (const repo of mirrorsToVerify) {
     const [agentBytes, checkerBytes] = await Promise.all([
       remoteFile(repo, 'AGENTS.md'),
       remoteFile(repo, '.github/scripts/agents-core-check.mjs'),
@@ -201,8 +200,12 @@ async function main() {
   if (!roadmap.startsWith('# Aether Development Roadmap')) fail('Canonical Aether Development Roadmap is missing or malformed');
   if (/^- \[[ x]\]/m.test(roadmap)) fail('AETHER_DEVELOPMENT_ROADMAP.md must not contain local execution checkboxes');
 
-  console.log(`Verified ${SHARED_FILES.length} shared files across Aether and all four mirrors.`);
-  console.log(`Shared Core ${CORE_VERSION}, AI-only contract, checker copies and three NEXT structures are consistent.`);
+  if (publicOnly) {
+    console.warn('PUBLIC-ONLY verification: private Aether-data was not checked. This is not a complete synchronization pass.');
+  } else {
+    console.log(`Verified ${SHARED_FILES.length} shared files across Aether and all four mirrors.`);
+  }
+  console.log(`Shared Core ${CORE_VERSION}, AI-only contract, checker copies and three NEXT structures are consistent for the mirrors included in this run.`);
 }
 
 main().catch((error) => {
