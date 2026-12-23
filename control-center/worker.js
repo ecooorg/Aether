@@ -24,16 +24,16 @@ async function inspectSession(request,env){
  if(!value||typeof value!=="object")return {status:"invalid_session_payload"};
  if(value.exp!==undefined&&value.exp<=Date.now())return {status:"expired"};
  if(typeof value.login!=="string"||typeof value.token!=="string")return {status:"missing_session_claims"};
- return {status:"valid",login:value.login};
+ return {status:"valid",login:value.login,session:value};
 }
-async function getSession(request,env){const check=await inspectSession(request,env);if(check.status!=="valid")return null;return unseal(cookie(request,COOKIE),env.SESSION_ENCRYPTION_KEY)}
+async function getSession(request,env){const check=await inspectSession(request,env);return check.status==="valid"?check.session:null}
 async function recordAuthEvent(env,event,details={}){try{if(!env.AETHER_CC)return;const key="auth:events",current=JSON.parse(await env.AETHER_CC.get(key)||"[]");current.unshift({at:new Date().toISOString(),event,...details});await env.AETHER_CC.put(key,JSON.stringify(current.slice(0,20)),{expirationTtl:604800})}catch(error){console.error(JSON.stringify({event:"auth_diagnostics_write_failed",message:String(error?.message||error)}))}}
 async function route(request,env){
  const url=new URL(request.url);
  if(url.pathname==="/health")return json({ok:true,service:"aether-control-center",commit:env.GIT_SHA||null});
  if(url.pathname==="/api/public-diagnostics"&&request.method==="GET"){
   let events=[];try{events=JSON.parse(await env.AETHER_CC?.get("auth:events")||"[]")}catch{}
-  return json({ok:true,service:"aether-control-center",host:url.host,path:url.pathname,commit:env.GIT_SHA||null,checks:{oauth_client_id_configured:!!env.GITHUB_APP_CLIENT_ID,oauth_client_secret_configured:!!env.GITHUB_APP_CLIENT_SECRET,session_encryption_key_configured:!!env.SESSION_ENCRYPTION_KEY,kv_binding_configured:!!env.AETHER_CC,assets_binding_configured:!!env.ASSETS},expected_callback:"https://cc.ecooorg.workers.dev/auth/callback",session_cookie_present:!!cookie(request,COOKIE),session_validation:await inspectSession(request,env),state_cookie_present:!!cookie(request,STATE_COOKIE),recent_auth_events:events.slice(0,12)});
+  return json({ok:true,service:"aether-control-center",host:url.host,path:url.pathname,commit:env.GIT_SHA||null,checks:{oauth_client_id_configured:!!env.GITHUB_APP_CLIENT_ID,oauth_client_secret_configured:!!env.GITHUB_APP_CLIENT_SECRET,session_encryption_key_configured:!!env.SESSION_ENCRYPTION_KEY,kv_binding_configured:!!env.AETHER_CC,assets_binding_configured:!!env.ASSETS},expected_callback:"https://cc.ecooorg.workers.dev/auth/callback",session_cookie_present:!!cookie(request,COOKIE),session_validation:(()=>{const s=inspectSession(request,env);return s.then(({status,login,length})=>({status,...(login?{login}:{}),...(length?{length}:{})}))})(),state_cookie_present:!!cookie(request,STATE_COOKIE),recent_auth_events:events.slice(0,12)});
  }
  if(url.pathname==="/config.js")return new Response("window.AETHER_API_URL = location.origin;\n",{headers:{"Content-Type":"application/javascript; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
  if(url.pathname==="/"||url.pathname==="/diagnostics")url.pathname="/index.html";
@@ -63,7 +63,7 @@ async function route(request,env){
  if(env.ASSETS&&["GET","HEAD"].includes(request.method)&&!url.pathname.startsWith("/api/")&&!url.pathname.startsWith("/auth/"))return env.ASSETS.fetch(new Request(url,request));
  if(!sameOrigin(request)||(request.method==="POST"&&!sameOriginMutation(request)))return json({error:"origin_forbidden"},403);
  const current=await getSession(request,env);
- if(url.pathname==="/api/me"&&request.method==="GET")return json({authenticated:!!current,login:current?.login||null});
+ if(url.pathname==="/api/me"&&request.method==="GET"){const validation=await inspectSession(request,env);return json({authenticated:!!current,login:current?.login||null,session_validation:validation.status})}
  if(url.pathname==="/api/logout"&&request.method==="POST")return json({ok:true},200,{"Set-Cookie":secureCookie(COOKIE,"",0)});
  if(!current||current.login.toLowerCase()!==OWNER)return json({error:"authentication_required"},401);
  if(url.pathname==="/api/diagnostics"&&request.method==="GET"){const cached=await env.AETHER_CC.get("diagnostics:latest");if(!cached)return json({snapshot:null});const snapshot=await unseal(cached,env.SESSION_ENCRYPTION_KEY);if(!snapshot||snapshot.schema!=="aether-diagnostics@1")return json({error:"diagnostics_cache_unreadable"},503);return json({snapshot})}
