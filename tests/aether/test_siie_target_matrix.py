@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import unittest
 
-from scripts.siie.target_matrix import MatrixError, expand_package, matrix_digest
+from scripts.siie.target_matrix import (
+    MatrixError, expand_package, materialize_lane_package, matrix_digest,
+)
 
 
 class FourLaneMatrixTests(unittest.TestCase):
@@ -28,6 +30,20 @@ class FourLaneMatrixTests(unittest.TestCase):
         )
         both = [r for r in rows if r["task_id"] == "SI-001"]
         self.assertEqual(len(both), 4)
+
+    def test_lane_package_is_one_task_with_explicit_executor_and_twin(self):
+        package = self.package()
+        row = next(
+            r for r in expand_package(package)
+            if r["task_id"] == "SI-001" and r["executor"] == "genesis"
+            and r["twin"] == "twin_revers"
+        )
+        lane_package = materialize_lane_package(package, row)
+        self.assertEqual(len(lane_package["items"]), 1)
+        self.assertEqual(lane_package["items"][0]["id"], row["execution_id"])
+        self.assertEqual(lane_package["items"][0]["source_task_id"], "SI-001")
+        self.assertEqual(lane_package["items"][0]["target"], "reverse")
+        self.assertEqual(lane_package["lane"]["executor"], "genesis")
 
     def test_execution_ids_are_unique_and_deterministic(self):
         first = expand_package(self.package())
