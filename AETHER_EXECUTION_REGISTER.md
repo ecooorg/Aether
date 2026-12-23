@@ -8,12 +8,12 @@
 
 | 🟢 Выполнено | 🟡 В работе | ⚪ В очереди | **Не закрыто** |
 |---:|---:|---:|---:|
-| **9** | **48** | **25** | **73** |
+| **12** | **45** | **25** | **70** |
 
-**Готово: 9 из 82 (11.0%).**  
-**Осталось закрыть: 73 пунктов (89.0%).**
+**Готово: 12 из 82 (14.6%).**  
+**Осталось закрыть: 70 пунктов (85.4%).**
 
-Прогресс: `🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜`
+Прогресс: `🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜`
 
 ## Как читать отметки
 
@@ -45,12 +45,12 @@
 | 14 | ЭКО·EC-SIIE | Implement Strategic Intelligence Injection Engine: access-event capture, asynchronous strong-model research, validated target-specific packages, dispatch receipts and outcome learning; queue-only until independently qualified. | 🟡 |
 | 15 | GEN·G1-01 | Extend Genesis EvolutionEngine to operate on complete project trees and isolated `arena_target/` copies. | 🟡 |
 | 16 | GEN·G1-02 | Use the same substantive generation, validation, evaluation/Critic, selection, application-gate, post-check and rollback pipeline for cross-evolution and future self-target mode. | 🟡 |
-| 17 | GEN·G1-03 | Preserve the independent Genesis mechanism; do not copy or merge Reverse's algorithm. | 🟡 |
+| 17 | GEN·G1-03 | Preserve the independent Genesis mechanism; do not copy or merge Reverse's algorithm. | 🟢 |
 | 18 | GEN·G1-04 | Keep trial writes confined to Owner-authorized isolated targets; never mutate live core or `main`. | 🟡 |
 | 19 | GEN·G1-05 | Prove failure handling, digest binding, rollback and receiver-side evidence with focused tests. | 🟡 |
 | 20 | GEN·G2-01 | Complete receiver-validation states and receipt-backed rollback behavior missing from `transfer_validation.py`. | 🟡 |
-| 21 | GEN·G2-02 | Keep model profiles provenance-bound; do not claim provider routing or MR2 optimization before independent measurements and live adapter tests. | 🟡 |
-| 22 | GEN·G2-03 | Keep experiment-queue semantics, replay and evidence integrity aligned with implementation and tests. | 🟡 |
+| 21 | GEN·G2-02 | Keep model profiles provenance-bound; do not claim provider routing or MR2 optimization before independent measurements and live adapter tests. | 🟢 |
+| 22 | GEN·G2-03 | Keep experiment-queue semantics, replay and evidence integrity aligned with implementation and tests. | 🟢 |
 | 23 | GEN·G2-04 | Add signed checkpoints anchored in independently controlled storage. | 🟡 |
 | 24 | GEN·G2-05 | Provide a separately operated evaluator and independently controlled confidential benchmark corpus. | 🟡 |
 | 25 | GEN·G2-06 | Run adversarial container-escape tests against the hostile-candidate threat model. | 🟡 |
@@ -139,7 +139,7 @@
 # Aether Ecosystem — Consolidated Execution Register
 
 **Canonical location:** `ecooorg/Aether/AETHER_EXECUTION_REGISTER.md`  
-**Snapshot date:** 2026-12-23 (live audit at 09:20 UTC)  
+**Snapshot date:** 2026-12-23 (live audit updated at 16:37 UTC)  
 **Register version:** 1.2.0  
 **Companion strategy:** [AETHER_DEVELOPMENT_ROADMAP.md](AETHER_DEVELOPMENT_ROADMAP.md)
 
@@ -188,18 +188,18 @@ The sequence and acceptance criteria are defined in the [canonical Roadmap](AETH
 ## 4. Genesis — local execution tasks
 
 **Source queue:** [Aether_Genesis/NEXT.md](https://github.com/ecooorg/Aether_Genesis/blob/main/NEXT.md)  
-**Source snapshot SHA:** `fd42ba88075a61a80ecc982b65835343f2727c9d`
+**Source snapshot SHA:** `34205d632ee08bc108e4edead8d2b2fde9667415`
 
 | ID | Task | Status |
 |---|---|---|
 | G1-01 | Extend Genesis EvolutionEngine to operate on complete project trees and isolated `arena_target/` copies. | **в процессе** |
 | G1-02 | Use the same substantive generation, validation, evaluation/Critic, selection, application-gate, post-check and rollback pipeline for cross-evolution and future self-target mode. | **в процессе** |
-| G1-03 | Preserve the independent Genesis mechanism; do not copy or merge Reverse's algorithm. | **в процессе** |
+| G1-03 | Preserve the independent Genesis mechanism; do not copy or merge Reverse's algorithm. | **выполнено** |
 | G1-04 | Keep trial writes confined to Owner-authorized isolated targets; never mutate live core or `main`. | **в процессе** |
 | G1-05 | Prove failure handling, digest binding, rollback and receiver-side evidence with focused tests. | **в процессе** |
 | G2-01 | Complete receiver-validation states and receipt-backed rollback behavior missing from `transfer_validation.py`. | **в процессе** |
-| G2-02 | Keep model profiles provenance-bound; do not claim provider routing or MR2 optimization before independent measurements and live adapter tests. | **в процессе** |
-| G2-03 | Keep experiment-queue semantics, replay and evidence integrity aligned with implementation and tests. | **в процессе** |
+| G2-02 | Keep model profiles provenance-bound; do not claim provider routing or MR2 optimization before independent measurements and live adapter tests. | **выполнено** |
+| G2-03 | Keep experiment-queue semantics, replay and evidence integrity aligned with implementation and tests. | **выполнено** |
 | G2-04 | Add signed checkpoints anchored in independently controlled storage. | **в процессе** |
 | G2-05 | Provide a separately operated evaluator and independently controlled confidential benchmark corpus. | **в процессе** |
 | G2-06 | Run adversarial container-escape tests against the hostile-candidate threat model. | **в процессе** |
@@ -211,12 +211,14 @@ The sequence and acceptance criteria are defined in the [canonical Roadmap](AETH
 | G3-03 | Obtain independent AI security audit and second-model critique before any Stage B authorization request. | **в очереди** |
 | G3-04 | Keep the automated Stage B gate fail-closed; require exact-commit/worker-image GO evidence and separate Owner authorization. | **в процессе** |
 
+**Verified Genesis subtasks:** G1-03 architecture review and G2-02/G2-03 implementation/test checks were completed against Genesis code SHA `a5a83b6ae870a3240b11013fd7403fc34403184b`. Exact-SHA CI run `51382598532` passed: Ruff, mypy, English-language/security-policy checks, 465 pytest passed / 13 skipped, 84.03% coverage. Source-payload guard `51382598616` and twin-pair sync `51382598520` also passed. G3-02 remains in progress because final verification follows full G1/G2 package acceptance.
+
 **Package-level interpretation:** G1 is active; G2 is partial with external assurance prerequisites open; G3 verification is partial. Stage B remains NO-GO. No entry authorizes candidate execution, canary integration or self-evolution.
 
 ## 5. Reverse — local execution tasks
 
 **Source queue:** [Aether_Reverse/NEXT.md](https://github.com/ecooorg/Aether_Reverse/blob/main/NEXT.md)  
-**Source snapshot SHA:** `376be39fbe59b735b0036401d3a9f6138459fc5c`
+**Source snapshot SHA:** `b89bc936894554c646dbfc1aa6bf52179ac76388`
 
 | ID | Task | Status |
 |---|---|---|
@@ -232,7 +234,7 @@ The sequence and acceptance criteria are defined in the [canonical Roadmap](AETH
 | A-10 | Resolve the 13/32 Health Check problems, including workflow freshness and ledger/ACE continuity. | **в очереди** |
 | A-11 | Repair Arena/continuity monitor failures and complete a continuous 72-hour observation window. | **в очереди** |
 | CG-09 | Implement deterministic E4 evidence producer in shadow-only mode, without publication or execution authority. | **выполнено** |
-| CG-13 | Enforce host-side TypeScript `tsc --noEmit` before sandbox execution with bounded diagnostics repair; exact CI verification remains pending. | **в процессе** |
+| CG-13 | Enforce host-side TypeScript `tsc --noEmit` before sandbox execution with bounded diagnostics repair; targeted tests are being added to exact-SHA CI; package-order acceptance remains open. | **в процессе** |
 | EV-02 | Verify admission-prefilter forecast integration with implementation and test evidence. | **в очереди** |
 | EV-03 | Verify E4-measurable target filtering with implementation and test evidence. | **в очереди** |
 | EV-06 | Verify candidate process/quality evidence attribution. | **в очереди** |
@@ -348,10 +350,10 @@ The following implementation/test pairs were inspected directly in the current d
 
 | Status | Count |
 |---|---:|
-| **выполнено** | 9 |
-| **в процессе** | 47 |
+| **выполнено** | 12 |
+| **в процессе** | 45 |
 | **в очереди** | 25 |
-| **Total register entries** | 81 |
+| **Total register entries** | 82 |
 
 Counts are the 81 task/milestone/responsibility rows in sections 3–7, excluding status-definition and summary-table rows. Cross-project milestones and their decomposed local tasks overlap by design; these are inventory counts, not completion percentages.
 
