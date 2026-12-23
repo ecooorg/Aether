@@ -33,18 +33,21 @@ Duplicate task IDs or unknown target values fail closed. A target-specific
 item may be run only against its named twin; a `both` item is run against both.
 
 The four-lane descriptor generator is `scripts/siie/target_matrix.py`; its
-policy mirror is `config/siie-four-lane-matrix.json`. This creates work
-descriptors only; it does not claim that the four execution/apply pipelines are
-already wired end-to-end.
+policy mirror is `config/siie-four-lane-matrix.json`. This creates deterministic work descriptors. Both agent intake workflows now
+consume the same 200-item package, generate multi-file candidate proposals for
+the target twin, materialize each proposal into a separate inert candidate
+snapshot under `artifacts/siie-candidates/`, and upload that snapshot as an
+artifact. The canonical twin baseline is not mutated by proposal preparation.
 
 ## Experiment freedom and hard safety boundary
 
 Within either pinned twin, experiments may propose broad changes, including
-multi-file and architectural changes. The receiver should support full-tree
-candidate snapshots, additions, modifications, deletions and renames, subject
-to path containment, symlink rejection, exact parent-manifest validation,
-resource ceilings, immutable snapshots, atomic apply, full rollback and
-independent testing in disposable sandboxes.
+multi-file and architectural changes. The proposal generator supports full-tree multi-file updates, file creation
+and deletion. Candidate materialization validates parent hashes and the full
+tree digest, then writes an isolated artifact snapshot without modifying the
+pinned twin. Rename is represented as delete plus create. Candidate execution,
+Lab evaluation, and any promotion back into the twin baseline remain separate
+future gates.
 
 No candidate may write outside its selected twin. No candidate may access
 secrets, alter external infrastructure, permissions, CI authority, evaluation
