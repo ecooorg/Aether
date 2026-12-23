@@ -69,11 +69,26 @@ async function route(request,env){
   const value=await seal({token:auth.access_token,login:user.login,exp:Date.now()+8*60*60*1000},env.SESSION_ENCRYPTION_KEY),h=new Headers({Location:url.origin+"/diagnostics.html"});
   h.append("Set-Cookie",secureCookie(COOKIE,value,8*60*60));h.append("Set-Cookie",secureCookie(STATE_COOKIE,"",0));await recordAuthEvent(env,"login_succeeded");return new Response(null,{status:302,headers:h});
  }
+ if(url.pathname==="/api/diagnostics/verify"&&request.method==="POST"){
+  if(!env.AETHER_WORKFLOW_SECRET||!constantTimeEqual(request.headers.get("Authorization")||"","Bearer "+env.AETHER_WORKFLOW_SECRET))return json({error:"unauthorized"},401);
+  let last={cache_present:false,cache_readable:false};
+  for(let attempt=1;attempt<=25;attempt++){
+   const cached=await env.AETHER_CC.get("diagnostics:latest");
+   let meta=null;try{meta=JSON.parse(await env.AETHER_CC.get("diagnostics:last-publish")||"null")}catch{}
+   const snapshot=cached?await unseal(cached,env.SESSION_ENCRYPTION_KEY):null;
+   const fingerprint=meta?.key_fingerprint?await keyFingerprint(env.SESSION_ENCRYPTION_KEY):null;
+   last={cache_present:!!cached,cache_readable:!!snapshot,schema:snapshot?.schema||null,generated_at:snapshot?.generated_at||null,
+    key_fingerprint_matches:meta?.key_fingerprint?meta.key_fingerprint===fingerprint:null,attempt};
+   if(snapshot?.schema==="aether-diagnostics@1"&&last.key_fingerprint_matches!==false)return json({ok:true,...last});
+   await new Promise(resolve=>setTimeout(resolve,2000));
+  }
+  return json({ok:false,...last},503);
+ }
  if(url.pathname==="/api/diagnostics/publish"&&request.method==="POST"){
   if(!env.AETHER_WORKFLOW_SECRET||!constantTimeEqual(request.headers.get("Authorization")||"","Bearer "+env.AETHER_WORKFLOW_SECRET))return json({error:"unauthorized"},401);
   let body;try{body=await boundedJson(request)}catch(e){return json({error:e.message==="payload_too_large"?"payload_too_large":"invalid_payload"},e.message==="payload_too_large"?413:400)}
   if(body?.schema!=="aether-diagnostics@1"||typeof body.generated_at!=="string"||!body.agents||typeof body.agents!=="object"||!Number.isFinite(Date.parse(body.generated_at)))return json({error:"invalid_diagnostics_snapshot"},400);
-  const sealed=await seal(body,env.SESSION_ENCRYPTION_KEY);await env.AETHER_CC.put("diagnostics:latest",sealed,{expirationTtl:900});await env.AETHER_CC.put("diagnostics:last-publish",JSON.stringify({generated_at:body.generated_at,written_at:new Date().toISOString(),sealed_bytes:sealed.length,key_fingerprint:await keyFingerprint(env.SESSION_ENCRYPTION_KEY)}),{expirationTtl:900});const readback=await env.AETHER_CC.get("diagnostics:latest");const verified=readback?await unseal(readback,env.SESSION_ENCRYPTION_KEY):null;return json({ok:true,generated_at:body.generated_at,sealed_bytes:sealed.length,cache_readable:!!verified,schema:verified?.schema||null,key_fingerprint_matches:true});
+  const sealed=await seal(body,env.SESSION_ENCRYPTION_KEY);await env.AETHER_CC.put("diagnostics:latest",sealed,{expirationTtl:900});await env.AETHER_CC.put("diagnostics:last-publish",JSON.stringify({generated_at:body.generated_at,written_at:new Date().toISOString(),sealed_bytes:sealed.length,key_fingerprint:await keyFingerprint(env.SESSION_ENCRYPTION_KEY)}),{expirationTtl:900});return json({ok:true,generated_at:body.generated_at,sealed_bytes:sealed.length});
  }
  if(env.ASSETS&&["GET","HEAD"].includes(request.method)&&!url.pathname.startsWith("/api/")&&!url.pathname.startsWith("/auth/"))return env.ASSETS.fetch(new Request(url,request));
  if(!sameOrigin(request)||(request.method==="POST"&&!sameOriginMutation(request)))return json({error:"origin_forbidden"},403);
