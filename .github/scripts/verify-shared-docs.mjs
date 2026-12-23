@@ -266,6 +266,9 @@ async function verifyPrivateArchive(snapshots) {
   const uniqueArchivePaths = new Set();
   if (archiveBySource.size !== archiveEntries.length) fail('Aether-data archive manifest contains duplicate source paths');
   for (const entry of archiveEntries) {
+    if (!entry.source || !entry.source_blob_sha || !entry.archive || !entry.reason || !Number.isInteger(entry.bytes)) {
+      fail('Aether-data archive manifest contains an incomplete provenance entry');
+    }
     if (uniqueArchivePaths.has(entry.archive)) fail(`Aether-data archive manifest contains duplicate archive path ${entry.archive}`);
     uniqueArchivePaths.add(entry.archive);
     const archived = snapshot.entries.get(entry.archive);
@@ -330,6 +333,7 @@ async function verifyPrivateArchive(snapshots) {
     fail(`Aether-data/MANIFEST.json: total mismatch; actual ${JSON.stringify(total)}, recorded ${JSON.stringify(manifest.total)}`);
   }
   checkManifestGroups(groups, manifest.groups, repo);
+  console.log(`Verified all ${archiveEntries.length} archive provenance entries and the branches/ non-authoritative boundary.`);
   console.log(`Verified Aether-data: ${total.files} files, ${total.bytes} bytes, ${total.jsonl_rows} JSONL rows, archive manifest ${archiveManifest.entries.length} entries.`);
 }
 
