@@ -144,7 +144,7 @@ async function remoteTree(repo) {
       if (!record) continue;
       const tab = record.indexOf('\t');
       if (tab < 0) fail('ecooorg/Aether-data: malformed git ls-tree record');
-      const [mode, type, sha, sizeText] = record.slice(0, tab).trim().split(/\\s+/);
+      const [mode, type, sha, sizeText] = record.slice(0, tab).trim().split(/\s+/);
       const path = record.slice(tab + 1);
       if (type !== 'blob') continue;
       if (entries.has(path)) fail(`ecooorg/Aether-data: duplicate tree path ${path}`);
