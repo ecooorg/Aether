@@ -54,6 +54,11 @@ function sha256(bytes) {
   return createHash('sha256').update(bytes).digest('hex');
 }
 
+function gitBlobSha(bytes) {
+  const header = Buffer.from(`blob ${bytes.length}\\0`, 'utf8');
+  return createHash('sha1').update(Buffer.concat([header, bytes])).digest('hex');
+}
+
 function apiHeaders(token) {
   return {
     Accept: 'application/vnd.github+json',
@@ -146,6 +151,9 @@ async function main() {
     fail('Sync manifest Shared Core version/hash does not match the verifier');
   }
   if (evidence.status !== 'verified') fail('SYNC_EVIDENCE.json is not marked verified');
+  if (evidence.shared_core?.version !== CORE_VERSION || evidence.shared_core?.sha256 !== CORE_SHA256) fail('SYNC_EVIDENCE.json Shared Core version/hash mismatch');
+  if (evidence.ai_only_contract?.sha256 !== AI_ONLY_SHA256) fail('SYNC_EVIDENCE.json AI-only contract hash mismatch');
+  if (evidence.shared_core?.checker_blob_sha !== evidence.automation?.mirror_checker_blob_sha) fail('SYNC_EVIDENCE.json checker blob references disagree');
   if (evidence.shared_files?.length !== SHARED_FILES.length) fail('SYNC_EVIDENCE.json does not contain all 11 shared file digests');
 
   const evidenceByPath = new Map(evidence.shared_files.map((entry) => [entry.path, entry]));
@@ -166,6 +174,7 @@ async function main() {
   }
 
   let checkerHash = null;
+  let checkerGitBlobHash = null;
   let coreHash = null;
   let aiOnlyHash = null;
   for (const repo of mirrorsToVerify) {
@@ -177,6 +186,7 @@ async function main() {
     const thisCoreHash = sha256(extractCore(agentText));
     const thisAiHash = sha256(extractAiOnly(agentText));
     const thisCheckerHash = sha256(checkerBytes);
+    const thisCheckerGitBlobHash = gitBlobSha(checkerBytes);
     if (thisCoreHash !== CORE_SHA256) fail(`${repo}/AGENTS.md: Shared Core ${CORE_VERSION} SHA-256 mismatch`);
     if (thisAiHash !== AI_ONLY_SHA256) fail(`${repo}/AGENTS.md: AI-only contract SHA-256 mismatch`);
     const checkerText = checkerBytes.toString('utf8');
@@ -188,10 +198,13 @@ async function main() {
     if (coreHash !== null && coreHash !== thisCoreHash) fail('Shared Core block differs between mirror repositories');
     if (aiOnlyHash !== null && aiOnlyHash !== thisAiHash) fail('AI-only contract differs between mirror repositories');
     if (checkerHash !== null && checkerHash !== thisCheckerHash) fail('agents-core-check.mjs differs between mirror repositories');
+    if (checkerGitBlobHash !== null && checkerGitBlobHash !== thisCheckerGitBlobHash) fail('agents-core-check.mjs Git blob differs between mirror repositories');
     coreHash = thisCoreHash;
     aiOnlyHash = thisAiHash;
     checkerHash = thisCheckerHash;
+    checkerGitBlobHash = thisCheckerGitBlobHash;
   }
+  if (checkerGitBlobHash !== evidence.shared_core.checker_blob_sha) fail('agents-core-check.mjs Git blob SHA differs from SYNC_EVIDENCE.json');
 
   for (const repo of ['ecooorg/Aether_Genesis', 'ecooorg/Aether_Reverse', 'ecooorg/Aether_Lab']) {
     const next = (await remoteFile(repo, 'NEXT.md')).toString('utf8');
