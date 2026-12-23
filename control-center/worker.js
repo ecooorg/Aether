@@ -17,7 +17,7 @@ async function getSession(request,env){const raw=cookie(request,COOKIE);return r
 async function route(request,env){
  const url=new URL(request.url);
  if(url.pathname==="/health")return json({ok:true,service:"aether-control-center",commit:env.GIT_SHA||null});
- if(url.pathname==="/config.js")return new Response("window.AETHER_API_URL = location.origin;\\n",{headers:{"Content-Type":"application/javascript; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+ if(url.pathname==="/config.js")return new Response("window.AETHER_API_URL = location.origin;\n",{headers:{"Content-Type":"application/javascript; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
  if(url.pathname==="/"||url.pathname==="/diagnostics")url.pathname="/index.html";
  if(url.pathname==="/auth/login"&&request.method==="GET"){
   const state=b64url(crypto.getRandomValues(new Uint8Array(24))),verifier=b64url(crypto.getRandomValues(new Uint8Array(32))),challenge=b64url(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(verifier)));
