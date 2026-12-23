@@ -2,7 +2,10 @@
   "schema": "siie-four-lane-matrix@1",
   "version": 1,
   "description": "Each strategic package is evaluated independently by both agents against both pinned project twins.",
-  "executors": ["genesis", "reverse"],
+  "executors": [
+    "genesis",
+    "reverse"
+  ],
   "targets": {
     "twin_genesis": {
       "repository": "ecooorg/Aether_Genesis",
@@ -14,10 +17,30 @@
     }
   },
   "lanes": [
-    {"executor": "genesis", "twin": "twin_genesis"},
-    {"executor": "genesis", "twin": "twin_revers"},
-    {"executor": "reverse", "twin": "twin_genesis"},
-    {"executor": "reverse", "twin": "twin_revers"}
+    {
+      "executor": "genesis",
+      "executor_repository": "ecooorg/Aether_Genesis",
+      "twin": "twin_genesis",
+      "target_source_repository": "ecooorg/Aether_Genesis"
+    },
+    {
+      "executor": "genesis",
+      "executor_repository": "ecooorg/Aether_Genesis",
+      "twin": "twin_revers",
+      "target_source_repository": "ecooorg/Aether_Reverse"
+    },
+    {
+      "executor": "reverse",
+      "executor_repository": "ecooorg/Aether_Reverse",
+      "twin": "twin_genesis",
+      "target_source_repository": "ecooorg/Aether_Genesis"
+    },
+    {
+      "executor": "reverse",
+      "executor_repository": "ecooorg/Aether_Reverse",
+      "twin": "twin_revers",
+      "target_source_repository": "ecooorg/Aether_Reverse"
+    }
   ],
   "authority": {
     "live_source_write": false,
