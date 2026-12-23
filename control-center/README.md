@@ -21,7 +21,7 @@ Configure these GitHub Actions repository secrets in `ecooorg/Aether`:
 
 - `CLOUDFLARE_API_TOKEN` — Cloudflare token with Workers Scripts and Workers KV permissions.
 - `CLOUDFLARE_ACCOUNT_ID` — Cloudflare account ID.
-- `APP_CLIENT_ID` and `APP_CLIENT_SECRET` — GitHub OAuth App credentials. Add `https://cc.ecooorg.workers.dev/auth/callback` as an authorized callback URL and install/authorize the app for `ecooorg/Aether` with Actions read/write access.
+- `APP_CLIENT_ID` and `APP_CLIENT_SECRET` — credentials for a dedicated GitHub App named Aether Control Center. Set `https://cc.ecooorg.workers.dev/auth/callback` as its callback URL, enable user authorization, grant Actions read/write access, and install it for `ecooorg/Aether`. Use a separate app from the existing Aether Chat app so its callback configuration does not disrupt chat sign-in.
 - `SESSION_ENCRYPTION_KEY` — strong random secret used for encrypted sessions and cache.
 - `AETHER_WORKFLOW_SECRET` — random webhook secret shared with the diagnostics collector workflow.
 
