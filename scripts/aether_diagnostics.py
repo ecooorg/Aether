@@ -199,8 +199,12 @@ def summarize_actions(repo: str, token: str | None) -> dict[str, Any]:
 def build_snapshot(root: Path = ROOT, lab_root: Path | None = None, private_root: Path | None = None,
                    include_actions: bool = True) -> dict[str, Any]:
     lab_root, private_root = lab_root or root / ".lab", private_root or root / ".private-data"
-    trial = read_json(root / "aether" / "state" / "test_evolution_trial.json")
-    try: settings = (root / "aether" / "config" / "settings.yaml").read_text(encoding="utf-8")
+    # Reverse now lives in its own repository; the collector checks it out to .reverse.
+    reverse_root = root / ".reverse"
+    if not (reverse_root / "aether" / "state" / "test_evolution_trial.json").exists():
+        reverse_root = root  # Backward-compatible fallback for legacy monorepo layouts.
+    trial = read_json(reverse_root / "aether" / "state" / "test_evolution_trial.json")
+    try: settings = (reverse_root / "aether" / "config" / "settings.yaml").read_text(encoding="utf-8")
     except OSError: settings = ""
     genesis_rows = read_jsonl(lab_root / "data" / "evolution" / "genesis" / "generations.jsonl")
     reverse, genesis, lab = summarize_reverse(trial, settings), summarize_genesis(genesis_rows), summarize_lab(private_root)
