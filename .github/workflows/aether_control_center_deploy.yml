@@ -84,9 +84,11 @@ jobs:
           test -n "$AETHER_WORKFLOW_SECRET"
           wrangler deploy --config wrangler.toml
           printf '%s' "$GITHUB_APP_CLIENT_ID" | wrangler secret put GITHUB_APP_CLIENT_ID --config wrangler.toml
-          printf '%s' "$GITHUB_APP_CLIENT_ID" | wrangler secret put GITHUB_APP_CLIENT_ID --config wrangler.toml
           printf '%s' "$GITHUB_APP_CLIENT_SECRET" | wrangler secret put GITHUB_APP_CLIENT_SECRET --config wrangler.toml
           printf '%s' "$SESSION_ENCRYPTION_KEY" | wrangler secret put SESSION_ENCRYPTION_KEY --config wrangler.toml
           printf '%s' "$AETHER_WORKFLOW_SECRET" | wrangler secret put AETHER_WORKFLOW_SECRET --config wrangler.toml
           curl --fail --silent --show-error https://cc.ecooorg.workers.dev/health
-          curl --fail --silent --show-error https://cc.ecooorg.workers.dev/diagnostics.html | grep -F '<title>Aether — Control Center</title>'
+          curl --fail --silent --show-error --retry 5 --retry-all-errors https://cc.ecooorg.workers.dev/diagnostics.html -o /tmp/cc-diagnostics.html
+          grep -Fq '<title>Aether — Control Center</title>' /tmp/cc-diagnostics.html || { echo "::error::Diagnostics page did not contain the expected title"; head -c 1200 /tmp/cc-diagnostics.html; exit 1; }
+          curl --fail --silent --show-error --retry 5 --retry-all-errors https://cc.ecooorg.workers.dev/ -o /tmp/cc-index.html
+          grep -Fq 'Control Center' /tmp/cc-index.html
