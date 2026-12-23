@@ -113,7 +113,7 @@ async function remoteBlob(repo, sha) {
   if (payload.encoding !== 'base64' || typeof payload.content !== 'string') {
     fail(`${repo}: blob ${sha} was not returned as base64`);
   }
-  return Buffer.from(payload.content.replace(/\\s/g, ''), 'base64');
+  return Buffer.from(payload.content.replace(/\s/g, ''), 'base64');
 }
 
 function checkManifestGroups(actual, expected, repo) {
@@ -201,13 +201,13 @@ async function verifyProjectHierarchy() {
     const index = indexBytes.toString('utf8');
     const next = nextBytes.toString('utf8');
     checkNext(project.repo, next);
-    if (!/NEXT\\.md[^\\n]{0,120}(?:sole|only|authoritative)[^\\n]{0,80}(?:queue|task)|(?:sole|only) local (?:execution )?queue/i.test(agents)) {
+    if (!/NEXT\.md[^\n]{0,120}(?:sole|only|authoritative)[^\n]{0,80}(?:queue|task)|(?:sole|only) local (?:execution )?queue/i.test(agents)) {
       fail(`${project.repo}/AGENTS.md: does not declare root NEXT.md as the sole local execution queue`);
     }
-    if (!/central Aether Roadmap|AETHER_DEVELOPMENT_ROADMAP\\.md/i.test(agents)) {
+    if (!/central Aether Roadmap|AETHER_DEVELOPMENT_ROADMAP\.md/i.test(agents)) {
       fail(`${project.repo}/AGENTS.md: does not defer cross-project milestones to the canonical Aether Roadmap`);
     }
-    if (!/code[\\s\\S]{0,180}exact-SHA|exact-SHA[\\s\\S]{0,180}code/i.test(agents)) {
+    if (!/code[\s\S]{0,180}exact-SHA|exact-SHA[\\s\\S]{0,180}code/i.test(agents)) {
       fail(`${project.repo}/AGENTS.md: does not identify code and exact-SHA evidence as implementation truth`);
     }
     for (const retired of project.forbiddenPaths) {
@@ -289,7 +289,7 @@ async function verifyPrivateArchive(snapshots) {
   const files = [...snapshot.entries.values()]
     .filter((entry) => entry.path !== 'MANIFEST.json')
     .sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
-  const listing = files.map((entry) => `${entry.path} ${entry.size || 0}\\n`).join('');
+  const listing = files.map((entry) => `${entry.path} ${entry.size || 0}\n`).join('');
   const listingHash = sha256(Buffer.from(listing, 'utf8'));
   const groups = {};
   for (const entry of files) {
@@ -302,7 +302,7 @@ async function verifyPrivateArchive(snapshots) {
   const jsonlFiles = files.filter((entry) => entry.path.endsWith('.jsonl'));
   for (const entry of jsonlFiles) {
     const bytes = await remoteBlob(repo, entry.sha);
-    const rows = bytes.toString('utf8').split(/\\r?\\n/).filter((line) => line.trim()).length;
+    const rows = bytes.toString('utf8').split(/\r?\n/).filter((line) => line.trim()).length;
     const key = entry.path.includes('/') ? entry.path.split('/')[0] : '.';
     groups[key].jsonl_rows += rows;
   }
