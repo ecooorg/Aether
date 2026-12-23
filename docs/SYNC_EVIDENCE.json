@@ -2,12 +2,12 @@
   "schema_version": "1.0.0",
   "status": "verified",
   "verified_at": "2026-12-23",
-  "verification_method": "Canonical specification and sync manifest were updated on 2026-12-23, then propagated to all four mirrors. The specification and sync-manifest Git blob IDs were independently checked across all five repositories. The automated full-suite verifier is being rerun to validate all 11 paths and private mirror access.",
+  "verification_method": "Automated Shared documentation synchronization workflow run 51256513560 passed on Aether commit 39ed8fedc585b22a28559c9c5924e961b810f1ea. It verified all 11 shared files across Aether, Genesis, Reverse, Lab and private Aether-data, including Shared Core v8, AI-only contract and private mirror access. Specification and sync-manifest digests are recorded below.",
   "canonical_source": {
     "repository": "ecooorg/Aether",
     "branch": "main",
     "publication_commit": "5e6a78991fd8535f28c53a99b8155fa07fb206ea",
-    "observed_main_head_at_verification": "34e9bd7aca0ae4ce2af5a7a599c46656df4e4f83"
+    "observed_main_head_at_verification": "39ed8fedc585b22a28559c9c5924e961b810f1ea"
   },
   "mirror_repositories": {
     "ecooorg/Aether_Genesis": {
@@ -137,6 +137,13 @@
       "workflow": "Lab CI",
       "run_id": 51248427630,
       "conclusion": "success"
+    },
+    {
+      "repository": "ecooorg/Aether",
+      "workflow": "Shared documentation synchronization",
+      "run_id": 51256513560,
+      "conclusion": "success",
+      "note": "Verified all 11 shared files across Aether and all four mirrors, including private Aether-data."
     }
   ],
   "repositories_without_docs_ci": {
@@ -154,16 +161,15 @@
     "mirror_checker_blob_sha": "255273d5e92f64783ba3b8d78638ab3bb1e6303a",
     "public_mirror_verification": {
       "workflow": "Shared documentation synchronization",
-      "run_id": 51251069486,
+      "run_id": 51256513560,
       "conclusion": "success",
-      "scope": "Aether, Genesis, Reverse and Lab; shared files, Shared Core v8, AI-only contract, checker copies and NEXT structure"
+      "scope": "Aether, Genesis, Reverse and Lab; all 11 shared files, Shared Core v8, AI-only contract and checker copies"
     },
     "full_mirror_verification": {
       "workflow": "Shared documentation synchronization",
-      "run_id": 51251069486,
-      "conclusion": "blocked",
-      "scope": "Aether and all four mirrors",
-      "blocker": "ECOOORG_DATA_TOKEN is not configured as an Actions secret in Aether; the workflow fails closed rather than skipping the private Aether-data mirror."
+      "run_id": 51256513560,
+      "conclusion": "success",
+      "scope": "Aether and all four mirrors including private Aether-data"
     },
     "private_mirror_manual_verification": {
       "status": "passed",
@@ -171,9 +177,10 @@
     }
   },
   "publication_verification": {
-    "status": "pending",
+    "status": "passed",
+    "run_id": 51256513560,
     "scope": "All 11 shared files across Aether and four mirrors; Shared Core v8 and AI-only contract",
-    "note": "Specification and sync-manifest parity verified by Git blob SHA across all five repositories; full automated verifier rerun pending."
+    "note": "Automated full-mirror workflow passed, including private Aether-data."
   },
   "project_local_document_updates": [
     {
