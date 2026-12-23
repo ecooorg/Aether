@@ -123,8 +123,10 @@ function checkNext(repo, text) {
 }
 
 async function main() {
+  const publicOnly = process.argv.includes('--public-only');
+  const mirrorsToVerify = publicOnly ? PUBLIC_MIRRORS : MIRRORS;
   if (!GITHUB_TOKEN) fail('GITHUB_TOKEN is missing from the workflow environment.');
-  if (!DATA_TOKEN) fail('ECOOORG_DATA_TOKEN secret is required; private Aether-data cannot be silently skipped.');
+  if (!DATA_TOKEN && !publicOnly) fail('ECOOORG_DATA_TOKEN secret is required to verify the private Aether-data mirror. Configure a read-only Contents token for this repository.');
 
   const manifestBytes = canonicalFile('docs/SELF_IMPROVEMENT_SYNC.json');
   const manifest = JSON.parse(manifestBytes.toString('utf8'));
