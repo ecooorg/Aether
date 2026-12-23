@@ -13,14 +13,27 @@ const sameOriginMutation=request=>!!request.headers.get("Origin")&&sameOrigin(re
 const constantTimeEqual=(a,b)=>{if(typeof a!=="string"||typeof b!=="string"||!a||!b)return false;const x=new TextEncoder().encode(a),y=new TextEncoder().encode(b);let d=x.length^y.length;for(let i=0;i<Math.max(x.length,y.length);i++)d|=(x[i%x.length]||0)^(y[i%y.length]||0);return d===0};
 async function boundedJson(request,max=120000){const declared=request.headers.get("Content-Length");if(declared&&/^\\d+$/.test(declared)&&Number(declared)>max)throw Error("payload_too_large");const reader=request.body?.getReader(),chunks=[];let total=0;if(reader)for(;;){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>max){await reader.cancel();throw Error("payload_too_large")}chunks.push(value)}const bytes=new Uint8Array(total);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length}return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes))}
 async function githubUser(token){const r=await fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"Aether-Control-Center"}});if(!r.ok)throw Error("github_user_"+r.status);return r.json()}
-async function getSession(request,env){const raw=cookie(request,COOKIE);return raw?unseal(raw,env.SESSION_ENCRYPTION_KEY):null}
+async function inspectSession(request,env){
+ const raw=cookie(request,COOKIE);
+ if(!raw)return {status:"missing"};
+ let bytes;try{bytes=fromB64url(raw)}catch{return {status:"malformed_cookie"}}
+ if(bytes.length<29)return {status:"cookie_too_short",length:bytes.length};
+ if(!env.SESSION_ENCRYPTION_KEY)return {status:"encryption_key_missing"};
+ let clear;try{const iv=bytes.slice(0,12),data=bytes.slice(12),key=await cryptoKey(env.SESSION_ENCRYPTION_KEY);clear=await crypto.subtle.decrypt({name:"AES-GCM",iv},key,data)}catch{return {status:"decrypt_failed",length:bytes.length}}
+ let value;try{value=JSON.parse(new TextDecoder().decode(clear))}catch{return {status:"invalid_payload"}}
+ if(!value||typeof value!=="object")return {status:"invalid_session_payload"};
+ if(value.exp!==undefined&&value.exp<=Date.now())return {status:"expired"};
+ if(typeof value.login!=="string"||typeof value.token!=="string")return {status:"missing_session_claims"};
+ return {status:"valid",login:value.login};
+}
+async function getSession(request,env){const check=await inspectSession(request,env);if(check.status!=="valid")return null;return unseal(cookie(request,COOKIE),env.SESSION_ENCRYPTION_KEY)}
 async function recordAuthEvent(env,event,details={}){try{if(!env.AETHER_CC)return;const key="auth:events",current=JSON.parse(await env.AETHER_CC.get(key)||"[]");current.unshift({at:new Date().toISOString(),event,...details});await env.AETHER_CC.put(key,JSON.stringify(current.slice(0,20)),{expirationTtl:604800})}catch(error){console.error(JSON.stringify({event:"auth_diagnostics_write_failed",message:String(error?.message||error)}))}}
 async function route(request,env){
  const url=new URL(request.url);
  if(url.pathname==="/health")return json({ok:true,service:"aether-control-center",commit:env.GIT_SHA||null});
  if(url.pathname==="/api/public-diagnostics"&&request.method==="GET"){
   let events=[];try{events=JSON.parse(await env.AETHER_CC?.get("auth:events")||"[]")}catch{}
-  return json({ok:true,service:"aether-control-center",host:url.host,path:url.pathname,commit:env.GIT_SHA||null,checks:{oauth_client_id_configured:!!env.GITHUB_APP_CLIENT_ID,oauth_client_secret_configured:!!env.GITHUB_APP_CLIENT_SECRET,session_encryption_key_configured:!!env.SESSION_ENCRYPTION_KEY,kv_binding_configured:!!env.AETHER_CC,assets_binding_configured:!!env.ASSETS},expected_callback:"https://cc.ecooorg.workers.dev/auth/callback",session_cookie_present:!!cookie(request,COOKIE),state_cookie_present:!!cookie(request,STATE_COOKIE),recent_auth_events:events.slice(0,12)});
+  return json({ok:true,service:"aether-control-center",host:url.host,path:url.pathname,commit:env.GIT_SHA||null,checks:{oauth_client_id_configured:!!env.GITHUB_APP_CLIENT_ID,oauth_client_secret_configured:!!env.GITHUB_APP_CLIENT_SECRET,session_encryption_key_configured:!!env.SESSION_ENCRYPTION_KEY,kv_binding_configured:!!env.AETHER_CC,assets_binding_configured:!!env.ASSETS},expected_callback:"https://cc.ecooorg.workers.dev/auth/callback",session_cookie_present:!!cookie(request,COOKIE),session_validation:await inspectSession(request,env),state_cookie_present:!!cookie(request,STATE_COOKIE),recent_auth_events:events.slice(0,12)});
  }
  if(url.pathname==="/config.js")return new Response("window.AETHER_API_URL = location.origin;\n",{headers:{"Content-Type":"application/javascript; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
  if(url.pathname==="/"||url.pathname==="/diagnostics")url.pathname="/index.html";
