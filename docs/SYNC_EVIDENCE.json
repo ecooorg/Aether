@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "status": "verified",
   "verified_at": "2026-12-23",
-  "verification_method": "Manual GitHub tree/blob SHA comparison verified all 11 shared files byte-identically across Aether, Genesis, Reverse, Lab and Aether-data after matrix v1.3.1 publication. Aether-data root MANIFEST.json was recomputed and refreshed (45,693 files; 268,902,472 bytes; 1,973 JSONL rows). Automated full verification run 51287849478 is historical evidence for matrix v1.3.0; automated v1.3.1 re-verification is pending.",
+  "verification_method": "Automated v1.3.1 digest verification is being rerun after correcting the traceability-matrix SHA-256 from the verifier's exact mismatch output. Manual GitHub blob-SHA comparison had already confirmed the 11 shared files were byte-identical across the five repositories.",
   "canonical_source": {
     "repository": "ecooorg/Aether",
     "branch": "main",
@@ -80,7 +80,7 @@
     },
     {
       "path": "docs/SELF_IMPROVEMENT_TRACEABILITY_MATRIX.md",
-      "sha256": "d0ec26e2d28f28651a2468f7d5cb5bda3dd7aafceee2cc5a60d35bbceff2a01e",
+      "sha256": "d0ec26dbe9fcd8dd8a4801a60b5e8cc2dfd65352b9c9c7f314c75cd0e9080f24",
       "bytes": 7819
     },
     {
@@ -242,6 +242,13 @@
         "docs_bytes": 62960
       },
       "observed_at": "2026-12-23"
+    },
+    "latest_v1_3_1_reverification": {
+      "status": "pending",
+      "prior_run": 51391831480,
+      "reason": "The verifier identified a stale matrix SHA-256 in this evidence file; corrected to the exact expected digest from the run log.",
+      "corrected_matrix_sha256": "d0ec26dbe9fcd8dd8a4801a60b5e8cc2dfd65352b9c9c7f314c75cd0e9080f24",
+      "updated_at": "2026-12-23T18:15:00Z"
     }
   },
   "publication_verification": {
