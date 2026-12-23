@@ -27,7 +27,7 @@ class CoordinatorTests(unittest.TestCase):
             "schema": "siie-access-event@1",
             "event_id": "evt-test-00000001",
             "session_id": "session-test-0001",
-            "occurred_at": "2026-12-23T10:00:00+00:00",
+            "occurred_at": "2025-01-01T10:00:00+00:00",
             "actor": "integration-test",
             "model": {"provider": "example", "id": "strong-model"},
             "capability_tier": "strong",
