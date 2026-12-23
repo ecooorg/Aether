@@ -285,9 +285,8 @@ def publish_public_json(snapshot: dict[str, Any]) -> dict[str, Any]:
         "available", "totals", "head_matches_last_record", "record_count_matches",
         "lab_version", "records", "generated_at", "recent_window", "recent_verdicts"
     ) if key in lab}
-    # Private Lab ledger events are intentionally excluded from the public timeline.
-    payload["timeline"] = [event for event in snapshot.get("timeline", [])
-                           if event.get("agent") != "LAB"]
+    # Event timeline is intentionally omitted; the dashboard displays current state only.
+    payload.pop("timeline", None)
     encoded = base64.b64encode(json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).decode("ascii")
     body: dict[str, Any] = {"message": "Publish public Aether agent state", "content": encoded, "branch": branch}
     if existing.get("sha"): body["sha"] = existing["sha"]
