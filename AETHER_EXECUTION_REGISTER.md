@@ -2,7 +2,7 @@
 
 > Человеческий обзор пяти репозиториев. Технические детали, доказательства и правила обновления сохранены ниже в приложении.
 
-**Снимок:** 23 декабря 2026, 18:15 UTC · **Всего пунктов:** 82
+**Снимок:** 23 декабря 2026, 18:22 UTC · **Всего пунктов:** 82
 
 ## Главное за 10 секунд
 
@@ -138,7 +138,7 @@
 # Aether Ecosystem — Consolidated Execution Register
 
 **Canonical location:** `ecooorg/Aether/AETHER_EXECUTION_REGISTER.md`  
-**Snapshot date:** 2026-12-23 (live audit updated at 18:15 UTC)  
+**Snapshot date:** 2026-12-23 (live audit updated at 18:22 UTC)  
 **Register version:** 1.2.2  
 **Companion strategy:** [AETHER_DEVELOPMENT_ROADMAP.md](AETHER_DEVELOPMENT_ROADMAP.md)
 
@@ -359,10 +359,10 @@ This section supersedes the operational snapshot in §8.6. Main-branch heads may
 
 | Repository | Current main HEAD | Latest relevant exact-SHA evidence | Current interpretation |
 |---|---|---|---|
-| Aether | `5833caddb1d9965067c13fd895e2acef47634809` | SIIE target-matrix/access-event regression run `51378904875` passed on code SHA `c5d48cb4b37534b50743277d294ed1fea5283a35`. Shared-doc run `51404412421`: public mirrors passed; all-four-mirror verification failed because the workflow token received `403 Forbidden` reading the private Aether-data Git tree. | Public mirror parity is green; automated private-mirror verification is blocked by token access, not by a reported content mismatch. Manual read-only comparison remains the available private-repo evidence. |
+| Aether | `5833caddb1d9965067c13fd895e2acef47634809` (before this register refresh) | SIIE target-matrix/access-event regression run `51378904875` passed on code SHA `c5d48cb4b37534b50743277d294ed1fea5283a35`. Shared-doc run `51404412421`: public mirrors passed; all-four-mirror verification failed because the workflow token received `403 Forbidden` reading the private Aether-data Git tree. | Public mirror parity is green; automated private-mirror verification is blocked by token access, not by a reported content mismatch. Manual read-only comparison remains the available private-repo evidence. |
 | Genesis | `5ac3f1c179bc62ef5fd71ac1e7b4e1d9942ea777` | Last fully green code CI `51391442943` passed on source SHA `23344a0a9a54d63199f7b51ee5e14710bef7d21a` (465 passed, 13 skipped, 84.03% coverage). Twin sync `51405158105` passed; CI `51405158114` was cancelled during subsequent docs/twin refresh. Health Check `51405292741` is red: 3 problems of 17 checks (independent AI review, API-rate-limited payload guard, old Twin apply failure). Payload guard `51405158131` failed because GitHub API rate limiting blocked Aether-data tree access, not because payload exceeded its limit. Three research runs (`51404089453`, `51404742863`, `51404995500`) generated 14 novel proposals; independent reviews (`51404271645`, `51404813385`, `51405179633`) all failed closed on the same model-policy validation. | Genesis keeps its independent mechanism and canonical twin pair. Lab submission run `51403229037` produced 0 submissions because the Lab task manifest was not published. All 14 proposals remain unreviewed/unapproved; no accepted four-lane round. |
 | Reverse | `eb587c05256906cd7505bdece7f87d400eaca46e` | Aether CI `51391465417`, Structure `51391465224`, Supply chain `51391465198`, Capabilities `51391465192`, payload guard `51391465185`, twin-pair sync `51391465454` passed on `61fcb0ac9e85b7d7bf26be50736db494ef42cee8`. Lab submission run `51403229784` wrote 6 submissions; latest pulse `51404271009` passed. | Submission production is not receiver acceptance. Fresh accepted round, rollback/post-check proof and 72-hour qualification remain open. |
-| Lab | `ffb2f899c7c69517be45f8b6042c8ea774830892` | Lab CI `51404110868` passed on queue SHA `26e8eab025d9616bc5cb4e6c7c35b8499c2816e9`; ACE Conductor `51405045311` passed on the same SHA. Lab CI `51405278952` is in progress on current HEAD. Health Check `51405292815` is red with 9 problems of 29 checks. | Test suites green on preceding queue SHA; operational health remains red. L1–L5 remain open. |
+| Lab | `46352c0c7866ec3608686d5664f86920f622ba4d` | Lab CI `51404110868` passed on queue SHA `26e8eab025d9616bc5cb4e6c7c35b8499c2816e9`; ACE Conductor `51405045311` passed on the same SHA. Lab CI `51405278952` is in progress on current HEAD. Health Check `51405292815` is red with 9 problems of 29 checks. | Test suites green on preceding queue SHA; operational health remains red. L1–L5 remain open. |
 | Aether-data | `f8bc72b52326a3604f4fa64c3acb857885b297f9` | Root manifest was refreshed through the authorized repository update; latest HEAD also contains a private Reverse memory persistence commit. No CI/workflow execution is permitted for this repository. | Private data remains private; manifest maintenance is separate from project execution and does not constitute a restore rehearsal. |
 
 ### 8.7.1 Four-lane and candidate status
@@ -407,6 +407,6 @@ Counts are the 81 task/milestone/responsibility rows in sections 3–7, excludin
 | Aether Roadmap | `20922c4524fd94d5bf2dac6d1d7d1d4ceafff597` (blob SHA) |
 | Aether Genesis NEXT.md | `dfb656401ce0abb72adf17abc3b8e24a651bcf42` (blob SHA) |
 | Aether Reverse NEXT.md | `381d0bab044b4dc9aec7548a0c53ebd3bdb46529` (blob SHA) |
-| Aether Lab NEXT.md | `53dc76dde99f7685d94649b7d414f92e3ca73906` (blob SHA) |
+| Aether Lab NEXT.md | `47561b0bbe7db6706e018dcff144f1ae3b42ba0e` (blob SHA) |
 
-**Freshness warning:** this register is a dated snapshot, refreshed on 2026-12-23 18:15 UTC against the repository heads, local queues and available workflow evidence listed above. Re-run the audit after subsequent commits. Before acting on any task, inspect the owning repository's current `main`, local queue, implementation and exact-SHA checks. A snapshot is not a substitute for live verification.
+**Freshness warning:** this register is a dated snapshot, refreshed on 2026-12-23 18:22 UTC against the repository heads, local queues and available workflow evidence listed above. Re-run the audit after subsequent commits. Before acting on any task, inspect the owning repository's current `main`, local queue, implementation and exact-SHA checks. A snapshot is not a substitute for live verification.
