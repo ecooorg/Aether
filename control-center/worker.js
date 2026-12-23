@@ -67,7 +67,7 @@ async function route(request,env){
  if(url.pathname==="/api/me"&&request.method==="GET"){const validation=await inspectSession(request,env);return json({authenticated:!!current,login:current?.login||null,session_validation:validation.status})}
  if(url.pathname==="/api/logout"&&request.method==="POST")return json({ok:true},200,{"Set-Cookie":secureCookie(COOKIE,"",0)});
  if(!current||current.login.toLowerCase()!==OWNER)return json({error:"authentication_required"},401);
- if(url.pathname==="/api/diagnostics"&&request.method==="GET"){const cached=await env.AETHER_CC.get("diagnostics:latest");if(!cached)return json({snapshot:null});const snapshot=await unseal(cached,env.SESSION_ENCRYPTION_KEY);if(!snapshot||snapshot.schema!=="aether-diagnostics@1")return json({error:"diagnostics_cache_unreadable"},503);return json({snapshot})}
+ if(url.pathname==="/api/diagnostics"&&request.method==="GET"){const cached=await env.AETHER_CC.get("diagnostics:latest");if(!cached)return json({snapshot:null});const snapshot=await unseal(cached,env.SESSION_ENCRYPTION_KEY);if(!snapshot||snapshot.schema!=="aether-diagnostics@1"){await env.AETHER_CC.delete("diagnostics:latest");console.error(JSON.stringify({event:"diagnostics_cache_recovered",reason:"unreadable_or_unsupported_snapshot"}));return json({snapshot:null,cache_recovered:true})}return json({snapshot})}
  if(url.pathname==="/api/diagnostics/refresh"&&request.method==="POST"){
   if(!sameOriginMutation(request))return json({error:"origin_forbidden"},403);
   const now=Date.now(),cached=await env.AETHER_CC.get("diagnostics:latest"),snapshot=cached?await unseal(cached,env.SESSION_ENCRYPTION_KEY):null;
