@@ -2,32 +2,32 @@
   "schema_version": "1.0.0",
   "status": "verified",
   "verified_at": "2026-12-23",
-  "verification_method": "Automated Shared documentation synchronization workflow run 51256513560 passed on Aether commit 39ed8fedc585b22a28559c9c5924e961b810f1ea. It verified all 11 shared files across Aether, Genesis, Reverse, Lab and private Aether-data, including Shared Core v8, AI-only contract and private mirror access. Specification and sync-manifest digests are recorded below.",
+  "verification_method": "Manual post-publication verification on 2026-12-23: both updated shared documents were fetched from Aether, Genesis, Reverse, Lab and private Aether-data and confirmed byte-identical. Per-file SHA-256, byte counts and Git blob SHAs are recorded below. The previously recorded automated synchronization run predates this publication; no post-publication workflow run is claimed.",
   "canonical_source": {
     "repository": "ecooorg/Aether",
     "branch": "main",
-    "publication_commit": "5e6a78991fd8535f28c53a99b8155fa07fb206ea",
+    "publication_commit": "1a862ea95a2d65706345d4d13d319a8ce743146b",
     "observed_main_head_at_verification": "39ed8fedc585b22a28559c9c5924e961b810f1ea"
   },
   "mirror_repositories": {
     "ecooorg/Aether_Genesis": {
       "branch": "main",
-      "publication_commit": "d7e72dc6e74590aed85c591248bc2069d717e587",
+      "publication_commit": "9cb690342974fc7c52a69454c606578d44804243",
       "observed_main_head_at_verification": "bd39f466aa5e240b222e9fd3b7266c296c1c0b60"
     },
     "ecooorg/Aether_Reverse": {
       "branch": "main",
-      "publication_commit": "8bb9314b40a73dd55994f86cbfd5cfb4f50c6d52",
+      "publication_commit": "2aff0b763dd5f3c73f24ecbe1791e1b6cc670d4f",
       "observed_main_head_at_verification": "28e9a78852215ad533c9075ea72051b881c78d57"
     },
     "ecooorg/Aether_Lab": {
       "branch": "main",
-      "publication_commit": "ead486d231e7edccef2fa254528ddc1655cce515",
+      "publication_commit": "a6f1b04a552fcd8f8762b3ccb0ba4a82dc5bf56d",
       "observed_main_head_at_verification": "ddaf2401d1ad4706a709e9978d820063e0d493b3"
     },
     "ecooorg/Aether-data": {
       "branch": "main",
-      "publication_commit": "014298c8040eb684644f4e4fb9f6d1402b4387ad",
+      "publication_commit": "c1d68de0e79fc1193f0ecfe7e094644fc456c934",
       "observed_main_head_at_verification": "3f241a85a0b00aa50112ffcb640033a645287ee2",
       "note": "Shared documentation mirror synchronized on 2026-12-23; private repository checked directly."
     }
@@ -40,8 +40,8 @@
   "shared_files": [
     {
       "path": "docs/SELF_IMPROVEMENT_SYSTEM_SPECIFICATION.md",
-      "sha256": "05741ac6d3526ce851d8887f61fcb7b1f119d574e28fdd72ce71f2bd25bfdc22",
-      "bytes": 9616
+      "sha256": "ff28b7539b5eb5b0800cb5fbfbcf911278d437fba9bbaf2b2e659d72e67c13c5",
+      "bytes": 10635
     },
     {
       "path": "docs/AI_MODEL_ORCHESTRATION.md",
@@ -55,8 +55,8 @@
     },
     {
       "path": "docs/SELF_IMPROVEMENT_LIFECYCLE.md",
-      "sha256": "7e1fc2889d5ead1c16fbe295f58eab329ae0f7cd2a1b2feb015fe498ddb82f65",
-      "bytes": 6031
+      "sha256": "3779c1b645f89c9ce96b4a6e39952905cb5e0e22175bc9f2f92c4da146585462",
+      "bytes": 6186
     },
     {
       "path": "docs/CAPABILITY_EVALUATION.md",
@@ -194,6 +194,30 @@
       "path": "NEXT.md",
       "commit": "fb5e0e00437badd3152cab585397991bef3af269",
       "change": "Label the 0.14.3 Lab report as historical and point A-12 to Lab 0.14.31."
+    },
+    {
+      "repository": "ecooorg/Aether_Genesis",
+      "path": "NEXT.md",
+      "commit": "6b9d96c49b6bf11904cb5883f8ebeca46c0472fc",
+      "change": "Clarify that code/configuration/workflows/tests and exact-SHA evidence determine implementation status; docs/ROADMAP.md is a subordinate capability/status index."
+    },
+    {
+      "repository": "ecooorg/Aether_Reverse",
+      "path": "docs/STRATEGIC_EVOLUTION_INJECTIONS.md",
+      "commit": "14e1c0d2ee8872c9ec0b7cd34826ebff192f2a59",
+      "change": "Align research inputs with AGENTS.md, NEXT.md, the canonical Aether roadmap and exact-SHA implementation evidence."
     }
-  ]
+  ],
+  "latest_publication": {
+    "date": "2026-12-23",
+    "shared_document_commits": {
+      "ecooorg/Aether": "1a862ea95a2d65706345d4d13d319a8ce743146b",
+      "ecooorg/Aether_Genesis": "9cb690342974fc7c52a69454c606578d44804243",
+      "ecooorg/Aether_Reverse": "2aff0b763dd5f3c73f24ecbe1791e1b6cc670d4f",
+      "ecooorg/Aether_Lab": "a6f1b04a552fcd8f8762b3ccb0ba4a82dc5bf56d",
+      "ecooorg/Aether-data": "c1d68de0e79fc1193f0ecfe7e094644fc456c934"
+    },
+    "manual_parity": "passed",
+    "post_publication_ci": "not_run"
+  }
 }
