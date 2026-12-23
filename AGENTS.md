@@ -11,7 +11,7 @@
 - Shared normative documents published here are mirrored into the repositories that require local copies. A mirror is a distribution copy, never an independent source of authority.
 - Changes to canonical shared documents originate here. A release is complete only after every required mirror is updated and verified against the canonical content.
 - Local `AGENTS.md` and `NEXT.md` files remain project-specific. This repository does not own the local execution queues of Genesis, Reverse or Lab.
-- Do not create parallel roadmaps, alternate task queues, capability/status ledgers or competing canonical copies in any repository. The only strategic roadmap is `ecooorg/Aether/AETHER_DEVELOPMENT_ROADMAP.md`; the only local execution queue in each project is its root `NEXT.md`.
+- Do not create parallel roadmaps, alternate task queues, capability/status ledgers or competing canonical copies. The only strategic roadmap is `ecooorg/Aether/AETHER_DEVELOPMENT_ROADMAP.md`. The only consolidated cross-project task/status register is `ecooorg/Aether/AETHER_EXECUTION_REGISTER.md`, maintained here. Project-root `NEXT.md` files remain the detailed local execution queues and source records for task decomposition and evidence; the central register is the single cross-project status view, not a replacement for implementation evidence.
 
 ## Ecosystem architecture
 

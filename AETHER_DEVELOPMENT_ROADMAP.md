@@ -6,11 +6,11 @@
 
 ## 1. Document contract
 
-This document defines the ordered development milestones and cross-project dependencies for the Aether self-improvement system.
+This document defines the ordered development milestones and cross-project dependencies for the Aether self-improvement system. The consolidated task inventory and three-state status view is maintained separately in [`AETHER_EXECUTION_REGISTER.md`](AETHER_EXECUTION_REGISTER.md).
 
 It does not redefine ecosystem goals, project missions, architecture, safety rules or authority. Those are normative in the relevant project `AGENTS.md` files and the shared specifications published from this repository.
 
-It is not an operational task queue or a project-local capability/status ledger. Project-specific tasks, package IDs, blockers, checkboxes and exact-SHA completion evidence belong only in the corresponding project-root `NEXT.md` files. No other project-local document may define, mirror or maintain a roadmap, milestone sequence, task queue or implementation-status ledger.
+It is not itself an operational task queue. The central `AETHER_EXECUTION_REGISTER.md` aggregates the cross-project milestones and all current project task entries into one status view. Project-specific task decomposition, package IDs, blockers, checkboxes and exact-SHA evidence remain detailed in the owning project-root `NEXT.md`; these files are execution records, not competing cross-project status registers. No other project may create a second consolidated register, roadmap or independent capability/status ledger.
 
 A milestone is complete only when its acceptance criteria are satisfied by implementation, tests, exact-SHA CI and independently verifiable evidence. A copied checkbox, document, interface or queued workflow is not completion.
 
@@ -48,7 +48,7 @@ Status language in this roadmap is deliberately conservative:
 - **Not verified** — no current exact-SHA evidence proves the required behavior.
 - **Blocked** — a named external or upstream prerequisite prevents safe completion.
 
-Project `NEXT.md` files must contain the current actionable tasks and exact evidence. Update this roadmap only when cross-project milestone scope, order, dependency or acceptance criteria change, or when a milestone's overall status changes on verified evidence.
+Project `NEXT.md` files contain actionable task detail and exact evidence; `AETHER_EXECUTION_REGISTER.md` provides the consolidated three-state status view and is refreshed whenever a task is added, removed, completed, reopened or materially re-scoped. Update this roadmap only when cross-project milestone scope, order, dependency or acceptance criteria change, or when a milestone's overall status changes on verified evidence.
 
 ## 4. Shared model orchestration milestones
 
@@ -318,11 +318,11 @@ Selecting a stronger result for a particular task or evaluation does not termina
 
 ## 14. Project-local execution
 
-Each project maintains its own `NEXT.md` using the shared structure defined by its project rules. It contains only that project's current state, active packages, execution tasks, dependencies, blockers, acceptance evidence and next transition.
+Each project maintains its own `NEXT.md` using the shared structure defined by its project rules. It contains that project's current state, active packages, execution task detail, dependencies, blockers, acceptance evidence and next transition. The consolidated status view is maintained only in `AETHER_EXECUTION_REGISTER.md`.
 
 - Genesis retains its P0–P6 execution discipline in its root `NEXT.md`; no local roadmap or capability/status ledger is maintained.
 - Reverse retains its package IDs, operational work and local engineering queue.
 - Lab retains its evaluator, benchmark, evidence and continuity work.
-- Each local queue references the milestone IDs in this roadmap; it does not copy the common milestone plan.
+- Each local queue references the milestone IDs in this roadmap and the consolidated register; it does not create a competing cross-project milestone/status list.
 
 Changes to this roadmap originate in `ecooorg/Aether`. Project-local task changes originate in the owning project and do not create a competing copy of the cross-project roadmap.
