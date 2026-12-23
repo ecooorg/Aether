@@ -98,8 +98,29 @@ async function remoteTree(repo) {
   const rootTreeSha = branch.commit?.commit?.tree?.sha;
   if (!rootTreeSha) fail(`${repo}: main branch response has no tree SHA`);
 
-  // Recursive Git Trees responses are truncated for large repositories. Walk
-  // non-recursive tree objects with bounded concurrency and fail closed per subtree.
+  // Prefer one recursive request. It is complete for normal-sized trees and
+  // avoids exhausting the shared GitHub API quota with one request per folder.
+  const recursiveResponse = await fetch(
+    `https://api.github.com/repos/${repo}/git/trees/${rootTreeSha}?recursive=1`,
+    { headers },
+  );
+  if (!recursiveResponse.ok) {
+    fail(`${repo}: cannot read recursive tree ${rootTreeSha} (${recursiveResponse.status} ${recursiveResponse.statusText})`);
+  }
+  const recursivePayload = await recursiveResponse.json();
+  if (!recursivePayload.truncated) {
+    const entries = new Map();
+    for (const entry of recursivePayload.tree || []) {
+      if (entry.type === 'blob') {
+        if (entries.has(entry.path)) fail(`${repo}: duplicate tree path ${entry.path}`);
+        entries.set(entry.path, { ...entry, path: entry.path });
+      }
+    }
+    return { sha: branch.commit.sha, entries };
+  }
+
+  // Recursive Git Trees responses are capped at 100,000 entries. Only then
+  // fall back to bounded non-recursive traversal, preserving full verification.
   const pending = [{ sha: rootTreeSha, prefix: '' }];
   const entries = new Map();
   const visited = new Set();
@@ -108,7 +129,7 @@ async function remoteTree(repo) {
     let settled = false;
     const pump = () => {
       if (settled) return;
-      while (active < 6 && pending.length) {
+      while (active < 2 && pending.length) {
         const current = pending.shift();
         if (!current || visited.has(current.sha)) continue;
         visited.add(current.sha);
