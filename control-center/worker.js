@@ -73,13 +73,29 @@ async function route(request,env){
   if(!env.AETHER_WORKFLOW_SECRET||!constantTimeEqual(request.headers.get("Authorization")||"","Bearer "+env.AETHER_WORKFLOW_SECRET))return json({error:"unauthorized"},401);
   let body;try{body=await boundedJson(request,2048)}catch{return json({error:"invalid_verification_payload"},400)}
   if(typeof body?.generated_at!=="string"||!Number.isFinite(Date.parse(body.generated_at)))return json({error:"invalid_generated_at"},400);
-  const snapshotKey="diagnostics:snapshot:"+body.generated_at;
+  const snapshotKey="diagnostics:snapshot:"+body.generated_at,metaKey="diagnostics:publish-meta:"+body.generated_at;
   let last={cache_present:false,cache_readable:false,generated_at:body.generated_at};
   for(let attempt=1;attempt<=10;attempt++){
    const cached=await env.AETHER_CC.get(snapshotKey);
-   const snapshot=cached?await unseal(cached,env.SESSION_ENCRYPTION_KEY):null;
-   last={cache_present:!!cached,cache_readable:!!snapshot,schema:snapshot?.schema||null,generated_at:snapshot?.generated_at||body.generated_at,key_fingerprint_matches:!!snapshot,attempt};
-   if(snapshot?.schema==="aether-diagnostics@1"&&snapshot.generated_at===body.generated_at)return json({ok:true,...last});
+   let meta=null;try{meta=JSON.parse(await env.AETHER_CC.get(metaKey)||"null")}catch{}
+   let decodeStatus="not_present",snapshot=null,byteLength=0;
+   if(cached){
+    try{
+     const bytes=fromB64url(cached);byteLength=bytes.length;
+     if(bytes.length<29)decodeStatus="ciphertext_too_short";
+     else{
+      try{
+       const clear=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes.slice(0,12)},await cryptoKey(env.SESSION_ENCRYPTION_KEY),bytes.slice(12));
+       try{snapshot=JSON.parse(new TextDecoder().decode(clear));decodeStatus="decoded"}catch{decodeStatus="invalid_json"}
+      }catch{decodeStatus="aes_gcm_decrypt_failed"}
+     }
+    }catch{decodeStatus="base64url_decode_failed"}
+   }
+   const fingerprint=meta?.key_fingerprint?await keyFingerprint(env.SESSION_ENCRYPTION_KEY):null;
+   last={cache_present:!!cached,cache_readable:!!snapshot,schema:snapshot?.schema||null,generated_at:snapshot?.generated_at||body.generated_at,
+    key_fingerprint_matches:meta?.key_fingerprint?meta.key_fingerprint===fingerprint:null,decode_status:decodeStatus,sealed_bytes:byteLength,
+    expected_sealed_bytes:meta?.sealed_bytes??null,attempt};
+   if(snapshot?.schema==="aether-diagnostics@1"&&snapshot.generated_at===body.generated_at&&last.key_fingerprint_matches!==false)return json({ok:true,...last});
    await new Promise(resolve=>setTimeout(resolve,1000));
   }
   return json({ok:false,...last},503);
@@ -88,7 +104,7 @@ async function route(request,env){
   if(!env.AETHER_WORKFLOW_SECRET||!constantTimeEqual(request.headers.get("Authorization")||"","Bearer "+env.AETHER_WORKFLOW_SECRET))return json({error:"unauthorized"},401);
   let body;try{body=await boundedJson(request)}catch(e){return json({error:e.message==="payload_too_large"?"payload_too_large":"invalid_payload"},e.message==="payload_too_large"?413:400)}
   if(body?.schema!=="aether-diagnostics@1"||typeof body.generated_at!=="string"||!body.agents||typeof body.agents!=="object"||!Number.isFinite(Date.parse(body.generated_at)))return json({error:"invalid_diagnostics_snapshot"},400);
-  const sealed=await seal(body,env.SESSION_ENCRYPTION_KEY);const snapshotKey="diagnostics:snapshot:"+body.generated_at;await env.AETHER_CC.put(snapshotKey,sealed,{expirationTtl:900});await env.AETHER_CC.put("diagnostics:latest",sealed,{expirationTtl:900});await env.AETHER_CC.put("diagnostics:last-publish",JSON.stringify({generated_at:body.generated_at,snapshot_key:snapshotKey,written_at:new Date().toISOString(),sealed_bytes:sealed.length,key_fingerprint:await keyFingerprint(env.SESSION_ENCRYPTION_KEY)}),{expirationTtl:900});return json({ok:true,generated_at:body.generated_at,sealed_bytes:sealed.length,snapshot_key:snapshotKey});
+  const sealed=await seal(body,env.SESSION_ENCRYPTION_KEY);const snapshotKey="diagnostics:snapshot:"+body.generated_at;const meta={generated_at:body.generated_at,snapshot_key:snapshotKey,written_at:new Date().toISOString(),sealed_bytes:sealed.length,key_fingerprint:await keyFingerprint(env.SESSION_ENCRYPTION_KEY)};await env.AETHER_CC.put(snapshotKey,sealed,{expirationTtl:900});await env.AETHER_CC.put("diagnostics:publish-meta:"+body.generated_at,JSON.stringify(meta),{expirationTtl:900});await env.AETHER_CC.put("diagnostics:latest",sealed,{expirationTtl:900});await env.AETHER_CC.put("diagnostics:last-publish",JSON.stringify(meta),{expirationTtl:900});return json({ok:true,generated_at:body.generated_at,sealed_bytes:sealed.length,snapshot_key:snapshotKey});
  }
  if(env.ASSETS&&["GET","HEAD"].includes(request.method)&&!url.pathname.startsWith("/api/")&&!url.pathname.startsWith("/auth/"))return env.ASSETS.fetch(new Request(url,request));
  if(!sameOrigin(request)||(request.method==="POST"&&!sameOriginMutation(request)))return json({error:"origin_forbidden"},403);
