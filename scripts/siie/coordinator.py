@@ -91,7 +91,7 @@ def validate_event(event: Any) -> dict[str, Any]:
     # Reject timestamps more than 15 minutes in the future; old events remain
     # admissible for replay recovery and are deduplicated by event_id.
     now = datetime.now(timezone.utc)
-    if timestamp.astimezone(timezone.utc) > now.timestamp() + 900:
+    if timestamp.astimezone(timezone.utc).timestamp() > now.timestamp() + 900:
         raise EventError("event_timestamp_in_future")
     return event
 
