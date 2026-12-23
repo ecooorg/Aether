@@ -1,0 +1,27 @@
+{
+  "schema": "siie-policy@1",
+  "version": 1,
+  "research_enabled": false,
+  "qualified_models": [],
+  "limits": {
+    "max_concurrent_research_runs": 1,
+    "event_cooldown_seconds": 21600,
+    "max_research_runs_per_day": 2,
+    "max_package_items_per_target": 100
+  },
+  "targets": {
+    "genesis": {
+      "repository": "ecooorg/Aether_Genesis",
+      "experimental_tree": "twin_genesis"
+    },
+    "reverse": {
+      "repository": "ecooorg/Aether_Reverse",
+      "experimental_tree": "twin_revers"
+    }
+  },
+  "notes": [
+    "Research remains disabled until a model profile is independently measured and explicitly qualified.",
+    "Access-event claims are authenticated by SIIE_EVENT_HMAC_SECRET; model identity in the payload is not itself proof of capability.",
+    "Packages are proposal queues. No live-source writes, candidate execution, promotion, or self-evolution authority is granted."
+  ]
+}
