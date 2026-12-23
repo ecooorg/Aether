@@ -251,7 +251,7 @@ def build_snapshot(root: Path = ROOT, lab_root: Path | None = None, private_root
             "overall": "attention" if warnings else "healthy", "agents": {"reverse": reverse, "genesis": genesis},
             "lab": lab, "actions": actions, "sources": sources, "warnings": warnings[:30], "timeline": events[:80]}
 
-def publish(snapshot: dict[str, Any]) -> None:
+def publish(snapshot: dict[str, Any]) -> dict[str, Any]:
     secret = os.environ.get("AETHER_API_WEBHOOK_SECRET", "")
     if not secret: raise RuntimeError("AETHER_API_WEBHOOK_SECRET is not configured")
     origin = os.environ.get("AETHER_API_URL", DEFAULT_API).rstrip("/")
@@ -262,14 +262,18 @@ def publish(snapshot: dict[str, Any]) -> None:
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
             if response.status not in {200, 201, 202}: raise RuntimeError(f"diagnostics_publish_http_{response.status}")
+            result = json.load(response)
+            if not result.get("ok") or not result.get("cache_readable") or result.get("schema") != SCHEMA:
+                raise RuntimeError("diagnostics_publish_readback_verification_failed")
+            return result
     except urllib.error.HTTPError as error: raise RuntimeError(f"diagnostics_publish_http_{error.code}") from None
 
 def main() -> int:
     parser = argparse.ArgumentParser(); parser.add_argument("--publish", action="store_true"); args = parser.parse_args()
     snapshot = build_snapshot()
     if args.publish:
-        publish(snapshot)
-        print(json.dumps({"published": True, "generated_at": snapshot["generated_at"], "overall": snapshot["overall"],
+        verification = publish(snapshot)
+        print(json.dumps({"published": True, "cache_readable": verification["cache_readable"], "schema": verification["schema"], "key_fingerprint_matches": verification.get("key_fingerprint_matches"), "generated_at": snapshot["generated_at"], "overall": snapshot["overall"],
                           "reverse_attempts": snapshot["agents"]["reverse"].get("attempts"),
                           "genesis_generation": snapshot["agents"]["genesis"].get("generation"),
                           "lab_records": snapshot["lab"].get("records"), "warnings": len(snapshot["warnings"])}))
