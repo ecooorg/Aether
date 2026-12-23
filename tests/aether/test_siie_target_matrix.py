@@ -31,6 +31,15 @@ class FourLaneMatrixTests(unittest.TestCase):
         both = [r for r in rows if r["task_id"] == "SI-001"]
         self.assertEqual(len(both), 4)
 
+    def test_target_specific_tasks_reach_the_matching_twin_for_both_executors(self):
+        rows = expand_package(self.package())
+        genesis = [r for r in rows if r["task_id"] == "SI-002"]
+        reverse = [r for r in rows if r["task_id"] == "SI-003"]
+        self.assertEqual({r["twin"] for r in genesis}, {"twin_genesis"})
+        self.assertEqual({r["twin"] for r in reverse}, {"twin_revers"})
+        self.assertEqual({r["executor"] for r in genesis}, {"genesis", "reverse"})
+        self.assertEqual({r["executor"] for r in reverse}, {"genesis", "reverse"})
+
     def test_lane_package_is_one_task_with_explicit_executor_and_twin(self):
         package = self.package()
         row = next(

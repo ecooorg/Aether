@@ -49,7 +49,7 @@ def expand_package(package: dict[str, Any]) -> list[dict[str, Any]]:
         # Both target classes are deliberately run for each executor. A
         # target-specific task may be adapted, but not silently omitted.
         for executor, executor_repository, twin, target_repository in LANES:
-            if declared_target not in {"both", twin.removeprefix("twin_")}:
+            if declared_target not in {"both", {"twin_genesis": "genesis", "twin_revers": "reverse"}[twin]}:
                 continue
             execution_id = f"{package_id}:{executor}:{twin}:{task_id}"
             rows.append({
