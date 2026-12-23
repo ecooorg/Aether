@@ -59,3 +59,21 @@ jobs:
           AETHER_API_URL: ${{ vars.AETHER_API_URL || 'https://cc.ecooorg.workers.dev' }}
           AETHER_API_WEBHOOK_SECRET: ${{ secrets.AETHER_WORKFLOW_SECRET }}
         run: python3 scripts/aether_diagnostics.py --publish
+      - name: Verify the published snapshot through the live Worker
+        env:
+          AETHER_API_URL: ${{ vars.AETHER_API_URL || 'https://cc.ecooorg.workers.dev' }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          url = os.environ["AETHER_API_URL"].rstrip("/") + "/api/public-pipeline-health"
+          with urllib.request.urlopen(url, timeout=20) as response:
+              report = json.load(response)
+          print(json.dumps(report, indent=2, sort_keys=True))
+          cache = report.get("cache", {})
+          if not cache.get("readable"):
+              raise SystemExit("live_worker_snapshot_unreadable")
+          if cache.get("key_fingerprint_matches") is False:
+              raise SystemExit("live_worker_encryption_key_mismatch")
+          if cache.get("schema") != "aether-diagnostics@1":
+              raise SystemExit("live_worker_snapshot_schema_mismatch")
+          PY
