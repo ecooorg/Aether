@@ -7,7 +7,7 @@
     "repository": "ecooorg/Aether",
     "branch": "main",
     "publication_commit": "fc717437591df6b6ec62e1db8029f2733e4638a4",
-    "observed_main_head": "3069bcf77c1bd6280f54bf5bde083792a5531e7d"
+    "observed_main_head": "e8ba2ba6121d6c7e484f46a8ccad5322a6eaa9cb"
   },
   "mirror_repositories": {
     "ecooorg/Aether_Genesis": {
@@ -151,6 +151,23 @@
     "verifier_script": ".github/scripts/verify-shared-docs.mjs",
     "workflow": ".github/workflows/shared-docs-sync.yml",
     "private_mirror_auth_secret": "ECOOORG_DATA_TOKEN",
-    "mirror_checker_blob_sha": "255273d5e92f64783ba3b8d78638ab3bb1e6303a"
+    "mirror_checker_blob_sha": "255273d5e92f64783ba3b8d78638ab3bb1e6303a",
+    "public_mirror_verification": {
+      "workflow": "Shared documentation synchronization",
+      "run_id": 51250451607,
+      "conclusion": "success",
+      "scope": "Aether, Genesis, Reverse and Lab; shared files, Shared Core v8, AI-only contract, checker copies and NEXT structure"
+    },
+    "full_mirror_verification": {
+      "workflow": "Shared documentation synchronization",
+      "run_id": 51250451607,
+      "conclusion": "blocked",
+      "scope": "Aether and all four mirrors",
+      "blocker": "ECOOORG_DATA_TOKEN is not configured as an Actions secret in Aether; the workflow fails closed rather than skipping the private Aether-data mirror."
+    },
+    "private_mirror_manual_verification": {
+      "status": "passed",
+      "method": "GitHub connector read-only inspection of Aether-data main; all 11 shared file Git blob IDs, Shared Core v8 and checker script matched the canonical publication."
+    }
   }
 }
