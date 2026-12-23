@@ -122,3 +122,5 @@ export default {async fetch(request,env){try{return await route(request,env)}cat
 // Deployment refresh: re-apply the current GitHub App OAuth credentials.
 
 // The diagnostics collector verifies the encrypted KV snapshot through /api/public-pipeline-health after every publish.
+
+// Keep the public health route intentionally read-only and limited to cache integrity metadata.
