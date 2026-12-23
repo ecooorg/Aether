@@ -68,7 +68,7 @@ function privateDataCheckout() {
   const directory = mkdtempSync(join(tmpdir(), 'aether-data-'));
   try {
     privateGit([
-      'clone', '--quiet', '--depth=1', '--filter=blob:none', '--no-checkout',
+      'clone', '--quiet', '--depth=1', '--no-checkout',
       'https://github.com/ecooorg/Aether-data.git', directory,
     ], { stdio: 'pipe' });
     dataCheckoutPath = directory;
