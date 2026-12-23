@@ -255,25 +255,33 @@ def publish(snapshot: dict[str, Any]) -> dict[str, Any]:
     secret = os.environ.get("AETHER_API_WEBHOOK_SECRET", "")
     if not secret: raise RuntimeError("AETHER_API_WEBHOOK_SECRET is not configured")
     origin = os.environ.get("AETHER_API_URL", DEFAULT_API).rstrip("/")
+    headers = {"Authorization": "Bearer " + secret, "Content-Type": "application/json", "User-Agent": "Aether-Control-Center"}
     request = urllib.request.Request(origin + "/api/diagnostics/publish",
         data=json.dumps(snapshot, separators=(",", ":")).encode("utf-8"),
-        headers={"Authorization": "Bearer " + secret, "Content-Type": "application/json", "User-Agent": "Aether-Control-Center"},
-        method="POST")
+        headers=headers, method="POST")
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
-            if response.status not in {200, 201, 202}: raise RuntimeError(f"diagnostics_publish_http_{response.status}")
-            result = json.load(response)
-            if not result.get("ok") or not result.get("cache_readable") or result.get("schema") != SCHEMA:
-                raise RuntimeError("diagnostics_publish_readback_verification_failed")
-            return result
-    except urllib.error.HTTPError as error: raise RuntimeError(f"diagnostics_publish_http_{error.code}") from None
+            published = json.load(response)
+        if not published.get("ok"):
+            raise RuntimeError("diagnostics_publish_rejected")
+        verify_request = urllib.request.Request(origin + "/api/diagnostics/verify",
+            data=b"{}", headers=headers, method="POST")
+        with urllib.request.urlopen(verify_request, timeout=65) as response:
+            verification = json.load(response)
+        if not verification.get("ok") or not verification.get("cache_readable") or verification.get("schema") != SCHEMA:
+            raise RuntimeError("diagnostics_publish_readback_verification_failed: " + json.dumps(verification, sort_keys=True))
+        return verification
+    except urllib.error.HTTPError as error:
+        detail = error.read().decode("utf-8", "replace")[:1000]
+        raise RuntimeError(f"diagnostics_publish_http_{error.code}: {detail}") from None
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(); parser.add_argument("--publish", action="store_true"); args = parser.parse_args()
     snapshot = build_snapshot()
     if args.publish:
         verification = publish(snapshot)
-        print(json.dumps({"published": True, "cache_readable": verification["cache_readable"], "schema": verification["schema"], "key_fingerprint_matches": verification.get("key_fingerprint_matches"), "generated_at": snapshot["generated_at"], "overall": snapshot["overall"],
+        print(json.dumps({"published": True, "cache_readable": verification["cache_readable"], "schema": verification["schema"], "key_fingerprint_matches": verification.get("key_fingerprint_matches"), "verification_attempt": verification.get("attempt"), "generated_at": snapshot["generated_at"], "overall": snapshot["overall"],
                           "reverse_attempts": snapshot["agents"]["reverse"].get("attempts"),
                           "genesis_generation": snapshot["agents"]["genesis"].get("generation"),
                           "lab_records": snapshot["lab"].get("records"), "warnings": len(snapshot["warnings"])}))
