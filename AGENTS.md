@@ -9,7 +9,9 @@
 - SIIE access events are emitted only by a trusted model-host/GitHub App integration after meaningful repository access is actually granted or refreshed. Reading this file does not itself prove access and must not be represented as an event.
 - Producers must use the signed `siie-access-event@1` contract in `docs/SIIE_INTEGRATION.md`; never fabricate model identity, capability tier, repository HEAD SHAs or access scope.
 - The coordinator is fail-closed. An event is not eligible for research until the exact provider/model profile is independently measured and explicitly qualified in `config/siie-policy.json`.
-- SIIE packages are proposals only. They must remain targeted to `twin_genesis/` and `twin_revers/`; never redirect them to live source trees or another experimental directory without an explicit Owner decision and receiver-side policy alignment.
+- SIIE expands each shared package into four lanes: Genesis→`twin_genesis/`, Genesis→`twin_revers/`, Reverse→`twin_genesis/`, Reverse→`twin_revers/`. Both agents process the same package against both twins with independent native mechanisms.
+- `arena_target/` is retired. No workflow or new package may use it.
+- SIIE packages remain proposals until receiver-side twin validation, sandbox execution, independent Lab evaluation and rollback are implemented. No live-source write or promotion authority is granted.
 - SIIE must not change self-evolution switches, execute untrusted candidate code, bypass independent Lab evaluation, or promote candidates.
 
 ## Canonical publication
