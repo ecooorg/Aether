@@ -74,18 +74,15 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           GITHUB_APP_CLIENT_ID: ${{ secrets.APP_CLIENT_ID }}
           GITHUB_APP_CLIENT_SECRET: ${{ secrets.APP_CLIENT_SECRET }}
-          SESSION_ENCRYPTION_KEY: ${{ secrets.SESSION_ENCRYPTION_KEY }}
           AETHER_WORKFLOW_SECRET: ${{ secrets.AETHER_WORKFLOW_SECRET }}
         run: |
           set -euo pipefail
           test -n "$GITHUB_APP_CLIENT_ID"
           test -n "$GITHUB_APP_CLIENT_SECRET"
-          test -n "$SESSION_ENCRYPTION_KEY"
           test -n "$AETHER_WORKFLOW_SECRET"
           wrangler deploy --config wrangler.toml
           printf '%s' "$GITHUB_APP_CLIENT_ID" | wrangler secret put GITHUB_APP_CLIENT_ID --config wrangler.toml
           printf '%s' "$GITHUB_APP_CLIENT_SECRET" | wrangler secret put GITHUB_APP_CLIENT_SECRET --config wrangler.toml
-          printf '%s' "$SESSION_ENCRYPTION_KEY" | wrangler secret put SESSION_ENCRYPTION_KEY --config wrangler.toml
           printf '%s' "$AETHER_WORKFLOW_SECRET" | wrangler secret put AETHER_WORKFLOW_SECRET --config wrangler.toml
           curl --fail --silent --show-error https://cc.ecooorg.workers.dev/health
           curl --location --fail --silent --show-error --retry 5 --retry-all-errors https://cc.ecooorg.workers.dev/diagnostics.html -o /tmp/cc-diagnostics.html
