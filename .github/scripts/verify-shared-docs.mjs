@@ -207,7 +207,7 @@ async function verifyProjectHierarchy() {
     if (!/central Aether Roadmap|AETHER_DEVELOPMENT_ROADMAP\.md/i.test(agents)) {
       fail(`${project.repo}/AGENTS.md: does not defer cross-project milestones to the canonical Aether Roadmap`);
     }
-    if (!/code[\s\S]{0,180}exact-SHA|exact-SHA[\\s\\S]{0,180}code/i.test(agents)) {
+    if (!/code[\s\S]{0,180}exact-SHA|exact-SHA[\s\S]{0,180}code/i.test(agents)) {
       fail(`${project.repo}/AGENTS.md: does not identify code and exact-SHA evidence as implementation truth`);
     }
     for (const retired of project.forbiddenPaths) {
