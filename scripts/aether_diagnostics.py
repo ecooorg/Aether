@@ -270,6 +270,32 @@ def publish(snapshot: dict[str, Any]) -> dict[str, Any]:
             verification = json.load(response)
         if not verification.get("ok") or not verification.get("cache_readable") or verification.get("schema") != SCHEMA:
             raise RuntimeError("diagnostics_publish_readback_verification_failed: " + json.dumps(verification, sort_keys=True))
+
+        # Verify the exact read path used by the dashboard. The direct-key verify
+        # above proves the write; this endpoint exercises readLatestSnapshot(),
+        # including KV listing and latest-snapshot resolution.
+        health_request = urllib.request.Request(origin + "/api/public-pipeline-health",
+            headers={"Accept": "application/json", "User-Agent": "Aether-Control-Center"})
+        with urllib.request.urlopen(health_request, timeout=20) as response:
+            health = json.load(response)
+        cache = health.get("cache") or {}
+        expected = {
+            "generated_at": snapshot["generated_at"],
+            "reverse_attempts": snapshot["agents"]["reverse"].get("attempts"),
+            "genesis_generation": snapshot["agents"]["genesis"].get("generation"),
+            "lab_records": snapshot["lab"].get("records"),
+        }
+        actual = {
+            "generated_at": cache.get("generated_at"),
+            "reverse_attempts": (cache.get("agents") or {}).get("reverse_attempts"),
+            "genesis_generation": (cache.get("agents") or {}).get("genesis_generation"),
+            "lab_records": (cache.get("lab") or {}).get("records"),
+        }
+        if not health.get("ok") or not cache.get("readable") or cache.get("schema") != SCHEMA or actual != expected:
+            raise RuntimeError("diagnostics_dashboard_read_path_failed: " + json.dumps(
+                {"expected": expected, "actual": actual, "cache": cache}, sort_keys=True))
+        verification["dashboard_read_path"] = "verified"
+        verification["dashboard_readback"] = actual
         return verification
     except urllib.error.HTTPError as error:
         detail = error.read().decode("utf-8", "replace")[:1000]
