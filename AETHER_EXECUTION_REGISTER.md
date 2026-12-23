@@ -2,16 +2,16 @@
 
 > Человеческий обзор пяти репозиториев. Технические детали, доказательства и правила обновления сохранены ниже в приложении.
 
-**Снимок:** 23 декабря 2026 · **Всего пунктов:** 81
+**Снимок:** 23 декабря 2026 · **Всего пунктов:** 82
 
 ## Главное за 10 секунд
 
 | 🟢 Выполнено | 🟡 В работе | ⚪ В очереди | **Не закрыто** |
 |---:|---:|---:|---:|
-| **9** | **47** | **25** | **72** |
+| **9** | **47** | **26** | **73** |
 
-**Готово: 9 из 81 (11.1%).**  
-**Осталось закрыть: 72 пунктов (88.9%).**
+**Готово: 9 из 82 (11.0%).**  
+**Осталось закрыть: 73 пунктов (89.0%).**
 
 Прогресс: `🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜`
 
@@ -25,7 +25,7 @@
 
 ## Полный нумерованный список
 
-**Все 81 пункта в одном месте.** Номер — сквозной номер строки этого снимка, ID — идентификатор исходного плана.
+**Все 82 пункта в одном месте.** Номер — сквозной номер строки этого снимка, ID — идентификатор исходного плана.
 
 | № | Проект·ID | Задача | Статус |
 |---:|---|---|:---:|
@@ -42,74 +42,75 @@
 | 11 | ЭКО·EC-11 | Complete cross-project integration and bidirectional qualification — All projects — Target/receipt protocols and workflows exist; fresh accepted rounds, both-direction post-checks and 72-hour qualification remain outstanding. | 🟡 |
 | 12 | ЭКО·EC-12 | Complete full verification on exact SHAs — All projects — Full unit, contract, integration, end-to-end, negative, failure-injection, regression and security acceptance follows implementation milestones. | ⚪ |
 | 13 | ЭКО·EC-13 | Independently verify final evidence and publish milestone status — Lab + Aether — Final independent acceptance and ecosystem publication follow EC-12. | ⚪ |
-| 14 | GEN·G1-01 | Extend Genesis EvolutionEngine to operate on complete project trees and isolated `arena_target/` copies. | 🟡 |
-| 15 | GEN·G1-02 | Use the same substantive generation, validation, evaluation/Critic, selection, application-gate, post-check and rollback pipeline for cross-evolution and future self-target mode. | 🟡 |
-| 16 | GEN·G1-03 | Preserve the independent Genesis mechanism; do not copy or merge Reverse's algorithm. | 🟡 |
-| 17 | GEN·G1-04 | Keep trial writes confined to Owner-authorized isolated targets; never mutate live core or `main`. | 🟡 |
-| 18 | GEN·G1-05 | Prove failure handling, digest binding, rollback and receiver-side evidence with focused tests. | 🟡 |
-| 19 | GEN·G2-01 | Complete receiver-validation states and receipt-backed rollback behavior missing from `transfer_validation.py`. | 🟡 |
-| 20 | GEN·G2-02 | Keep model profiles provenance-bound; do not claim provider routing or MR2 optimization before independent measurements and live adapter tests. | 🟡 |
-| 21 | GEN·G2-03 | Keep experiment-queue semantics, replay and evidence integrity aligned with implementation and tests. | 🟡 |
-| 22 | GEN·G2-04 | Add signed checkpoints anchored in independently controlled storage. | 🟡 |
-| 23 | GEN·G2-05 | Provide a separately operated evaluator and independently controlled confidential benchmark corpus. | 🟡 |
-| 24 | GEN·G2-06 | Run adversarial container-escape tests against the hostile-candidate threat model. | 🟡 |
-| 25 | GEN·G2-07 | Run physical host power-loss and daemon-loss drills and restore onto a separate clean machine. | 🟡 |
-| 26 | GEN·G2-08 | Complete an independent AI security audit and a separate second-model critique with exact commit, worker image and evidence. | 🟡 |
-| 27 | GEN·G2-09 | Keep optional canary integration blocked until exact-SHA assurance gates pass and separate Owner authorization is granted. | 🟡 |
-| 28 | GEN·G3-01 | Complete applicable unit, integration, negative, failure-injection and regression tests for G1/G2 increments. | 🟡 |
-| 29 | GEN·G3-02 | Complete Ruff, mypy, pytest coverage, English-artifact checks and required CI on the final SHA. | 🟡 |
-| 30 | GEN·G3-03 | Obtain independent AI security audit and second-model critique before any Stage B authorization request. | ⚪ |
-| 31 | GEN·G3-04 | Keep the automated Stage B gate fail-closed; require exact-commit/worker-image GO evidence and separate Owner authorization. | 🟡 |
-| 32 | REV·A-01 | Route both private Lab ledger readers through mounted `AETHER_LAB_LEDGER_DIR`; fail closed on missing store, path escape and read errors. | 🟢 |
-| 33 | REV·A-02 | Use existing `ECOOORG_DATA_TOKEN` for sparse, read-only checkout in submission and pulse workflows. | 🟢 |
-| 34 | REV·A-03 | Cover private path resolution, permission denial, missing records, path/symlink escape and fail-closed behavior with regression tests. | 🟢 |
-| 35 | REV·A-04 | Use isolated `arena_target/` copies for Genesis/Reverse receiver sync and rollback workflows; align Lab paths. | 🟢 |
-| 36 | REV·A-05 | Bind Lab result and post-check reports to exact evaluator revision/version and avoid target-tree digest self-reference. | 🟢 |
-| 37 | REV·A-06 | Bind `APPLIED.json` to exact patch/result/baseline/result-tree digests and round/evaluator provenance; fail closed on missing provenance or unsafe patch names. | 🟢 |
-| 38 | REV·A-07 | Attach independent Lab post-check report and digest to receiver receipts; verify receipt chains and provenance. | 🟢 |
-| 39 | REV·A-08 | Enforce the authorized 500 MiB Aether-data source-payload ceiling in writers, source-tree guards and configs. | 🟢 |
-| 40 | REV·A-09 | Run and record full restore rehearsal for Lab/ACE ledgers, Reverse memory, manifests and evidence-chain checkpoints. | 🟡 |
-| 41 | REV·A-10 | Resolve the 13/32 Health Check problems, including workflow freshness and ledger/ACE continuity. | ⚪ |
-| 42 | REV·A-11 | Repair Arena/continuity monitor failures and complete a continuous 72-hour observation window. | ⚪ |
-| 43 | REV·CG-09 | Implement deterministic E4 evidence producer in shadow-only mode, without publication or execution authority. | 🟢 |
-| 44 | REV·CG-13 | Enforce host-side TypeScript `tsc --noEmit` before sandbox execution with bounded diagnostics repair; exact CI verification remains pending. | 🟡 |
-| 45 | REV·EV-02 | Verify admission-prefilter forecast integration with implementation and test evidence. | ⚪ |
-| 46 | REV·EV-03 | Verify E4-measurable target filtering with implementation and test evidence. | ⚪ |
-| 47 | REV·EV-06 | Verify candidate process/quality evidence attribution. | ⚪ |
-| 48 | REV·EV-07 | Verify deterministic operation-count evidence. | ⚪ |
-| 49 | REV·EV-08 | Verify E4 baseline operation attribution and candidate filtering. | ⚪ |
-| 50 | REV·A-12 | Regenerate the Lab evaluation report against current Lab code and current evidence; do not reuse stale reports. | ⚪ |
-| 51 | REV·A-13 | Add agent-level capability evaluation, routing coverage, no-silent-downgrade checks and calibrated ECI. | ⚪ |
-| 52 | REV·A-14 | Add cross-agent knowledge-transfer validation with provenance-bound inputs, destination verification and rollback evidence. | ⚪ |
-| 53 | REV·A-15 | Complete lifecycle integration and fair capability comparison, updating requirements only on code and exact-SHA test evidence. | ⚪ |
-| 54 | LAB·L1-01 | Implement whole-agent runtime adapters for both complete agents. | 🟡 |
-| 55 | LAB·L1-02 | Execute reproducible paired benchmarks across all 20 capability categories with identical inputs, budgets, tools, evaluator and baselines. | 🟡 |
-| 56 | LAB·L1-03 | Calibrate ECI only after minimum independent sample and validation requirements are met. | 🟡 |
-| 57 | LAB·L1-04 | Publish category/aggregate scores, process/result scoring, sample sizes, baselines, methodology, confidence intervals and limitations. | 🟡 |
-| 58 | LAB·L1-05 | Keep ECI unavailable when calibration evidence is missing, stale, mixed-baseline or invalid. | 🟡 |
-| 59 | LAB·L2-01 | Independently validate MR0–MR3 registry, routing, adaptive optimization and no-silent-downgrade in both platforms. | ⚪ |
-| 60 | LAB·L2-02 | Verify seven role contracts, permissions and distinct runtime responsibilities in Genesis and Reverse. | ⚪ |
-| 61 | LAB·L2-03 | Exercise the real eight-stage lifecycle across the two platforms. | ⚪ |
-| 62 | LAB·L2-04 | Verify receiver-validated handoffs, rejection/rework, timeouts, retries and fail-closed behavior through real interfaces. | ⚪ |
-| 63 | LAB·L3-01 | Independently validate patches, knowledge, hypotheses, artifacts and research results at the receiving platform. | 🟡 |
-| 64 | LAB·L3-02 | Verify source identity/revision, digest, schema, compatibility, dependencies, baseline/environment, semantics, security, tests, evaluator evidence and rollback. | 🟡 |
-| 65 | LAB·L3-03 | Verify ACCEPTED, ACCEPTED_WITH_LIMITATIONS, REJECTED, NEEDS_REVIEW and receipt-backed ROLLED_BACK decisions. | 🟡 |
-| 66 | LAB·L3-04 | Add negative tests for corruption, stale baseline, source substitution, incompatible schema, malicious artifacts, false claims, conflicts, failed tests and rollback. | 🟡 |
-| 67 | LAB·L4-01 | Enforce the full Requirement → Design → Implementation → Test → CI → exact SHA → Artifact → Independent Validation → Final Status chain. | 🟡 |
-| 68 | LAB·L4-02 | Detect missing, stale, mismatched, corrupted and fabricated evidence. | 🟡 |
-| 69 | LAB·L4-03 | Bind evidence to repository, exact SHA, requirement/component IDs, artifact digest, test/CI IDs, provenance, timestamp, result and independent validation. | 🟡 |
-| 70 | LAB·L4-04 | Prevent DONE without implementation, passing exact-SHA checks and required independent evidence. | 🟡 |
-| 71 | LAB·L5-01 | Complete fresh exact-SHA verification for both Arena directions. | 🟡 |
-| 72 | LAB·L5-02 | Require accepted results, receiver post-check receipts and matching target/result digests in both directions. | 🟡 |
-| 73 | LAB·L5-03 | Run uninterrupted 72-hour GREEN monitor interval. | 🟡 |
-| 74 | LAB·L5-04 | Keep `qualified_72h=false` until the full evidence window is independently verified. | 🟡 |
-| 75 | LAB·L6-01 | Improve predictive planning on a held-out task family with separate-seed calibration and evaluation. | ⚪ |
-| 76 | LAB·L6-02 | Measure cumulative improvement from prior experience across consecutive real-ledger runs on a new held-out task family. | ⚪ |
-| 77 | LAB·L6-03 | Run and retain ACE failure-recovery drills, including interrupted experiment/finalization and ledger recovery. | ⚪ |
-| 78 | LAB·L6-04 | Complete read-only Reverse reuse-boundary comparison for prediction, planning and evidence interfaces. | ⚪ |
-| 79 | LAB·L6-05 | Only after independently demonstrated cumulative held-out improvement, define a read-only export format and risk assessment; production integration requires separate Owner decision. | ⚪ |
-| 80 | INF·ecooorg/Aether | Maintain the canonical Roadmap, this consolidated register, shared normative specifications, mirror integrity and publication evidence. — **в процессе** | 🟡 |
-| 81 | INF·ecooorg/Aether-data | Retain private operational data and historical archives; maintain manifests, access boundaries and provenance. It is not an execution host and has no independent project task queue. — **в процессе** | 🟡 |
+| 14 | ЭКО·EC-SIIE | Implement Strategic Intelligence Injection Engine: access-event capture, asynchronous strong-model research, validated target-specific packages, dispatch receipts and outcome learning; queue-only until independently qualified. | ⚪ |
+| 15 | GEN·G1-01 | Extend Genesis EvolutionEngine to operate on complete project trees and isolated `arena_target/` copies. | 🟡 |
+| 16 | GEN·G1-02 | Use the same substantive generation, validation, evaluation/Critic, selection, application-gate, post-check and rollback pipeline for cross-evolution and future self-target mode. | 🟡 |
+| 17 | GEN·G1-03 | Preserve the independent Genesis mechanism; do not copy or merge Reverse's algorithm. | 🟡 |
+| 18 | GEN·G1-04 | Keep trial writes confined to Owner-authorized isolated targets; never mutate live core or `main`. | 🟡 |
+| 19 | GEN·G1-05 | Prove failure handling, digest binding, rollback and receiver-side evidence with focused tests. | 🟡 |
+| 20 | GEN·G2-01 | Complete receiver-validation states and receipt-backed rollback behavior missing from `transfer_validation.py`. | 🟡 |
+| 21 | GEN·G2-02 | Keep model profiles provenance-bound; do not claim provider routing or MR2 optimization before independent measurements and live adapter tests. | 🟡 |
+| 22 | GEN·G2-03 | Keep experiment-queue semantics, replay and evidence integrity aligned with implementation and tests. | 🟡 |
+| 23 | GEN·G2-04 | Add signed checkpoints anchored in independently controlled storage. | 🟡 |
+| 24 | GEN·G2-05 | Provide a separately operated evaluator and independently controlled confidential benchmark corpus. | 🟡 |
+| 25 | GEN·G2-06 | Run adversarial container-escape tests against the hostile-candidate threat model. | 🟡 |
+| 26 | GEN·G2-07 | Run physical host power-loss and daemon-loss drills and restore onto a separate clean machine. | 🟡 |
+| 27 | GEN·G2-08 | Complete an independent AI security audit and a separate second-model critique with exact commit, worker image and evidence. | 🟡 |
+| 28 | GEN·G2-09 | Keep optional canary integration blocked until exact-SHA assurance gates pass and separate Owner authorization is granted. | 🟡 |
+| 29 | GEN·G3-01 | Complete applicable unit, integration, negative, failure-injection and regression tests for G1/G2 increments. | 🟡 |
+| 30 | GEN·G3-02 | Complete Ruff, mypy, pytest coverage, English-artifact checks and required CI on the final SHA. | 🟡 |
+| 31 | GEN·G3-03 | Obtain independent AI security audit and second-model critique before any Stage B authorization request. | ⚪ |
+| 32 | GEN·G3-04 | Keep the automated Stage B gate fail-closed; require exact-commit/worker-image GO evidence and separate Owner authorization. | 🟡 |
+| 33 | REV·A-01 | Route both private Lab ledger readers through mounted `AETHER_LAB_LEDGER_DIR`; fail closed on missing store, path escape and read errors. | 🟢 |
+| 34 | REV·A-02 | Use existing `ECOOORG_DATA_TOKEN` for sparse, read-only checkout in submission and pulse workflows. | 🟢 |
+| 35 | REV·A-03 | Cover private path resolution, permission denial, missing records, path/symlink escape and fail-closed behavior with regression tests. | 🟢 |
+| 36 | REV·A-04 | Use isolated `arena_target/` copies for Genesis/Reverse receiver sync and rollback workflows; align Lab paths. | 🟢 |
+| 37 | REV·A-05 | Bind Lab result and post-check reports to exact evaluator revision/version and avoid target-tree digest self-reference. | 🟢 |
+| 38 | REV·A-06 | Bind `APPLIED.json` to exact patch/result/baseline/result-tree digests and round/evaluator provenance; fail closed on missing provenance or unsafe patch names. | 🟢 |
+| 39 | REV·A-07 | Attach independent Lab post-check report and digest to receiver receipts; verify receipt chains and provenance. | 🟢 |
+| 40 | REV·A-08 | Enforce the authorized 500 MiB Aether-data source-payload ceiling in writers, source-tree guards and configs. | 🟢 |
+| 41 | REV·A-09 | Run and record full restore rehearsal for Lab/ACE ledgers, Reverse memory, manifests and evidence-chain checkpoints. | 🟡 |
+| 42 | REV·A-10 | Resolve the 13/32 Health Check problems, including workflow freshness and ledger/ACE continuity. | ⚪ |
+| 43 | REV·A-11 | Repair Arena/continuity monitor failures and complete a continuous 72-hour observation window. | ⚪ |
+| 44 | REV·CG-09 | Implement deterministic E4 evidence producer in shadow-only mode, without publication or execution authority. | 🟢 |
+| 45 | REV·CG-13 | Enforce host-side TypeScript `tsc --noEmit` before sandbox execution with bounded diagnostics repair; exact CI verification remains pending. | 🟡 |
+| 46 | REV·EV-02 | Verify admission-prefilter forecast integration with implementation and test evidence. | ⚪ |
+| 47 | REV·EV-03 | Verify E4-measurable target filtering with implementation and test evidence. | ⚪ |
+| 48 | REV·EV-06 | Verify candidate process/quality evidence attribution. | ⚪ |
+| 49 | REV·EV-07 | Verify deterministic operation-count evidence. | ⚪ |
+| 50 | REV·EV-08 | Verify E4 baseline operation attribution and candidate filtering. | ⚪ |
+| 51 | REV·A-12 | Regenerate the Lab evaluation report against current Lab code and current evidence; do not reuse stale reports. | ⚪ |
+| 52 | REV·A-13 | Add agent-level capability evaluation, routing coverage, no-silent-downgrade checks and calibrated ECI. | ⚪ |
+| 53 | REV·A-14 | Add cross-agent knowledge-transfer validation with provenance-bound inputs, destination verification and rollback evidence. | ⚪ |
+| 54 | REV·A-15 | Complete lifecycle integration and fair capability comparison, updating requirements only on code and exact-SHA test evidence. | ⚪ |
+| 55 | LAB·L1-01 | Implement whole-agent runtime adapters for both complete agents. | 🟡 |
+| 56 | LAB·L1-02 | Execute reproducible paired benchmarks across all 20 capability categories with identical inputs, budgets, tools, evaluator and baselines. | 🟡 |
+| 57 | LAB·L1-03 | Calibrate ECI only after minimum independent sample and validation requirements are met. | 🟡 |
+| 58 | LAB·L1-04 | Publish category/aggregate scores, process/result scoring, sample sizes, baselines, methodology, confidence intervals and limitations. | 🟡 |
+| 59 | LAB·L1-05 | Keep ECI unavailable when calibration evidence is missing, stale, mixed-baseline or invalid. | 🟡 |
+| 60 | LAB·L2-01 | Independently validate MR0–MR3 registry, routing, adaptive optimization and no-silent-downgrade in both platforms. | ⚪ |
+| 61 | LAB·L2-02 | Verify seven role contracts, permissions and distinct runtime responsibilities in Genesis and Reverse. | ⚪ |
+| 62 | LAB·L2-03 | Exercise the real eight-stage lifecycle across the two platforms. | ⚪ |
+| 63 | LAB·L2-04 | Verify receiver-validated handoffs, rejection/rework, timeouts, retries and fail-closed behavior through real interfaces. | ⚪ |
+| 64 | LAB·L3-01 | Independently validate patches, knowledge, hypotheses, artifacts and research results at the receiving platform. | 🟡 |
+| 65 | LAB·L3-02 | Verify source identity/revision, digest, schema, compatibility, dependencies, baseline/environment, semantics, security, tests, evaluator evidence and rollback. | 🟡 |
+| 66 | LAB·L3-03 | Verify ACCEPTED, ACCEPTED_WITH_LIMITATIONS, REJECTED, NEEDS_REVIEW and receipt-backed ROLLED_BACK decisions. | 🟡 |
+| 67 | LAB·L3-04 | Add negative tests for corruption, stale baseline, source substitution, incompatible schema, malicious artifacts, false claims, conflicts, failed tests and rollback. | 🟡 |
+| 68 | LAB·L4-01 | Enforce the full Requirement → Design → Implementation → Test → CI → exact SHA → Artifact → Independent Validation → Final Status chain. | 🟡 |
+| 69 | LAB·L4-02 | Detect missing, stale, mismatched, corrupted and fabricated evidence. | 🟡 |
+| 70 | LAB·L4-03 | Bind evidence to repository, exact SHA, requirement/component IDs, artifact digest, test/CI IDs, provenance, timestamp, result and independent validation. | 🟡 |
+| 71 | LAB·L4-04 | Prevent DONE without implementation, passing exact-SHA checks and required independent evidence. | 🟡 |
+| 72 | LAB·L5-01 | Complete fresh exact-SHA verification for both Arena directions. | 🟡 |
+| 73 | LAB·L5-02 | Require accepted results, receiver post-check receipts and matching target/result digests in both directions. | 🟡 |
+| 74 | LAB·L5-03 | Run uninterrupted 72-hour GREEN monitor interval. | 🟡 |
+| 75 | LAB·L5-04 | Keep `qualified_72h=false` until the full evidence window is independently verified. | 🟡 |
+| 76 | LAB·L6-01 | Improve predictive planning on a held-out task family with separate-seed calibration and evaluation. | ⚪ |
+| 77 | LAB·L6-02 | Measure cumulative improvement from prior experience across consecutive real-ledger runs on a new held-out task family. | ⚪ |
+| 78 | LAB·L6-03 | Run and retain ACE failure-recovery drills, including interrupted experiment/finalization and ledger recovery. | ⚪ |
+| 79 | LAB·L6-04 | Complete read-only Reverse reuse-boundary comparison for prediction, planning and evidence interfaces. | ⚪ |
+| 80 | LAB·L6-05 | Only after independently demonstrated cumulative held-out improvement, define a read-only export format and risk assessment; production integration requires separate Owner decision. | ⚪ |
+| 81 | INF·ecooorg/Aether | Maintain the canonical Roadmap, this consolidated register, shared normative specifications, mirror integrity and publication evidence. — **в процессе** | 🟡 |
+| 82 | INF·ecooorg/Aether-data | Retain private operational data and historical archives; maintain manifests, access boundaries and provenance. It is not an execution host and has no independent project task queue. — **в процессе** | 🟡 |
 
 > Обозначения проекта: ЭКО — экосистема; GEN — Genesis; REV — Reverse; LAB — Lab; INF — инфраструктура. Статус показан только значком, расшифровка — в легенде выше. На телефоне таблица стала уже за счёт короткого кода проекта, объединённого с ID, и удаления длинных текстовых подписей статуса.
 ## Что сейчас мешает закрытию
@@ -139,7 +140,7 @@
 
 **Canonical location:** `ecooorg/Aether/AETHER_EXECUTION_REGISTER.md`  
 **Snapshot date:** 2026-12-23 (live audit at 09:20 UTC)  
-**Register version:** 1.1.0  
+**Register version:** 1.2.0  
 **Companion strategy:** [AETHER_DEVELOPMENT_ROADMAP.md](AETHER_DEVELOPMENT_ROADMAP.md)
 
 ## 1. Purpose and authority
@@ -182,6 +183,7 @@ The sequence and acceptance criteria are defined in the [canonical Roadmap](AETH
 | EC-11 | Complete cross-project integration and bidirectional qualification | All projects | **в процессе** | Target/receipt protocols and workflows exist; fresh accepted rounds, both-direction post-checks and 72-hour qualification remain outstanding. |
 | EC-12 | Complete full verification on exact SHAs | All projects | **в очереди** | Full unit, contract, integration, end-to-end, negative, failure-injection, regression and security acceptance follows implementation milestones. |
 | EC-13 | Independently verify final evidence and publish milestone status | Lab + Aether | **в очереди** | Final independent acceptance and ecosystem publication follow EC-12. |
+| EC-SIIE | Implement Strategic Intelligence Injection Engine | Aether; Genesis + Reverse expose independent intake adapters; Lab validates | **в очереди** | Target architecture, triggers and acceptance criteria are defined in Roadmap §10A; automatic event capture, background strong-model generation, safe dispatch and independently measured effectiveness are not implemented/verified. |
 
 ## 4. Genesis — local execution tasks
 
