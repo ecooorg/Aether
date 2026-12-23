@@ -10,12 +10,6 @@ on:
       - '.github/scripts/verify-shared-docs.mjs'
       - '.github/workflows/shared-docs-sync.yml'
   workflow_dispatch:
-    inputs:
-      public_only:
-        description: 'Verify only public mirrors; this does not verify private Aether-data.'
-        required: false
-        default: false
-        type: boolean
   schedule:
     - cron: '17 4 * * *'
 
@@ -27,7 +21,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
+  verify-public:
+    name: Verify canonical docs and public mirrors
     runs-on: ubuntu-latest
     steps:
       - name: Checkout canonical Aether
@@ -36,14 +31,23 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '22'
-      - name: Verify canonical documents and all four mirrors
-        run: |
-          if [ "$VERIFY_PUBLIC_ONLY" = "true" ]; then
-            node .github/scripts/verify-shared-docs.mjs --public-only
-          else
-            node .github/scripts/verify-shared-docs.mjs
-          fi
+      - name: Verify Aether, Genesis, Reverse and Lab
+        run: node .github/scripts/verify-shared-docs.mjs --public-only
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  verify-all:
+    name: Verify canonical docs and all four mirrors
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout canonical Aether
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22'
+      - name: Verify Aether and all four mirrors including private Aether-data
+        run: node .github/scripts/verify-shared-docs.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ECOOORG_DATA_TOKEN: ${{ secrets.ECOOORG_DATA_TOKEN }}
-          VERIFY_PUBLIC_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.public_only || false }}
