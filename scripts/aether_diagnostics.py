@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build a compact, owner-only diagnostics snapshot from canonical Aether evidence sources."""
+"""Build a compact public dashboard snapshot from canonical Aether evidence sources."""
 from __future__ import annotations
-import argparse, json, os, re, sys, urllib.error, urllib.request
+import argparse, base64, json, os, re, sys, urllib.error, urllib.request
 from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
@@ -251,63 +251,52 @@ def build_snapshot(root: Path = ROOT, lab_root: Path | None = None, private_root
             "overall": "attention" if warnings else "healthy", "agents": {"reverse": reverse, "genesis": genesis},
             "lab": lab, "actions": actions, "sources": sources, "warnings": warnings[:30], "timeline": events[:80]}
 
-def publish(snapshot: dict[str, Any]) -> dict[str, Any]:
-    secret = os.environ.get("AETHER_API_WEBHOOK_SECRET", "")
-    if not secret: raise RuntimeError("AETHER_API_WEBHOOK_SECRET is not configured")
-    origin = os.environ.get("AETHER_API_URL", DEFAULT_API).rstrip("/")
-    headers = {"Authorization": "Bearer " + secret, "Content-Type": "application/json", "User-Agent": "Aether-Control-Center"}
-    request = urllib.request.Request(origin + "/api/diagnostics/publish",
-        data=json.dumps(snapshot, separators=(",", ":")).encode("utf-8"),
-        headers=headers, method="POST")
-    try:
-        with urllib.request.urlopen(request, timeout=20) as response:
-            published = json.load(response)
-        if not published.get("ok"):
-            raise RuntimeError("diagnostics_publish_rejected")
-        verify_request = urllib.request.Request(origin + "/api/diagnostics/verify",
-            data=json.dumps({"generated_at": snapshot["generated_at"]}).encode("utf-8"), headers=headers, method="POST")
-        with urllib.request.urlopen(verify_request, timeout=65) as response:
-            verification = json.load(response)
-        if not verification.get("ok") or not verification.get("cache_readable") or verification.get("schema") != SCHEMA:
-            raise RuntimeError("diagnostics_publish_readback_verification_failed: " + json.dumps(verification, sort_keys=True))
+def publish_public_json(snapshot: dict[str, Any]) -> dict[str, Any]:
+    """Publish a plain, public dashboard snapshot to a dedicated data branch."""
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if not token: raise RuntimeError("GITHUB_TOKEN is not available")
+    api = "https://api.github.com/repos/ecooorg/Aether"
+    headers = {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json",
+               "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "Aether-Control-Center",
+               "Content-Type": "application/json"}
+    def request(path: str, method: str = "GET", payload: dict[str, Any] | None = None) -> dict[str, Any]:
+        data = json.dumps(payload).encode("utf-8") if payload is not None else None
+        req = urllib.request.Request(api + path, data=data, headers=headers, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=20) as response:
+                return json.load(response) if response.status != 204 else {"ok": True}
+        except urllib.error.HTTPError as error:
+            if error.code == 404: return {"_not_found": True}
+            detail = error.read().decode("utf-8", "replace")[:500]
+            raise RuntimeError(f"public_dashboard_publish_http_{error.code}: {detail}") from None
 
-        # Verify the exact read path used by the dashboard. The direct-key verify
-        # above proves the write; this endpoint exercises readLatestSnapshot(),
-        # including KV listing and latest-snapshot resolution.
-        health_request = urllib.request.Request(origin + "/api/public-pipeline-health",
-            headers={"Accept": "application/json", "User-Agent": "Aether-Control-Center"})
-        with urllib.request.urlopen(health_request, timeout=20) as response:
-            health = json.load(response)
-        cache = health.get("cache") or {}
-        expected = {
-            "generated_at": snapshot["generated_at"],
-            "reverse_attempts": snapshot["agents"]["reverse"].get("attempts"),
-            "genesis_generation": snapshot["agents"]["genesis"].get("generation"),
-            "lab_records": snapshot["lab"].get("records"),
-        }
-        actual = {
-            "generated_at": cache.get("generated_at"),
-            "reverse_attempts": (cache.get("agents") or {}).get("reverse_attempts"),
-            "genesis_generation": (cache.get("agents") or {}).get("genesis_generation"),
-            "lab_records": (cache.get("lab") or {}).get("records"),
-        }
-        if not health.get("ok") or not cache.get("readable") or cache.get("schema") != SCHEMA or actual != expected:
-            raise RuntimeError("diagnostics_dashboard_read_path_failed: " + json.dumps(
-                {"expected": expected, "actual": actual, "cache": cache}, sort_keys=True))
-        verification["dashboard_read_path"] = "verified"
-        verification["dashboard_readback"] = actual
-        return verification
-    except urllib.error.HTTPError as error:
-        detail = error.read().decode("utf-8", "replace")[:1000]
-        raise RuntimeError(f"diagnostics_publish_http_{error.code}: {detail}") from None
+    branch = "dashboard-data"
+    ref = request("/git/ref/heads/" + branch)
+    if ref.get("_not_found"):
+        main_ref = request("/git/ref/heads/main")
+        if not main_ref.get("object", {}).get("sha"): raise RuntimeError("dashboard_data_branch_base_unavailable")
+        ref = request("/git/refs", "POST", {"ref": "refs/heads/" + branch,
+                                             "sha": main_ref["object"]["sha"]})
+    existing = request("/contents/agents-state.json?ref=" + branch)
+    payload = dict(snapshot)
+    # The public dashboard needs aggregate evidence, not private ledger event details.
+    payload["lab"] = {key: value for key, value in (snapshot.get("lab") or {}).items()
+                      if key not in {"recent_events", "raw", "records_data", "entries"}}
+    encoded = base64.b64encode(json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).decode("ascii")
+    body: dict[str, Any] = {"message": "Publish public Aether agent state", "content": encoded, "branch": branch}
+    if existing.get("sha"): body["sha"] = existing["sha"]
+    result = request("/contents/agents-state.json", "PUT", body)
+    if not result.get("content", {}).get("sha"): raise RuntimeError("public_dashboard_publish_not_confirmed")
+    return {"ok": True, "branch": branch, "path": "agents-state.json",
+            "commit": result.get("commit", {}).get("sha"), "generated_at": snapshot.get("generated_at")}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(); parser.add_argument("--publish", action="store_true"); args = parser.parse_args()
     snapshot = build_snapshot()
     if args.publish:
-        verification = publish(snapshot)
-        print(json.dumps({"published": True, "cache_readable": verification["cache_readable"], "schema": verification["schema"], "key_fingerprint_matches": verification.get("key_fingerprint_matches"), "verification_attempt": verification.get("attempt"), "generated_at": snapshot["generated_at"], "overall": snapshot["overall"],
+        verification = publish_public_json(snapshot)
+        print(json.dumps({"published": True, "destination": verification["branch"] + "/" + verification["path"], "commit": verification.get("commit"), "generated_at": snapshot["generated_at"], "overall": snapshot["overall"],
                           "reverse_attempts": snapshot["agents"]["reverse"].get("attempts"),
                           "genesis_generation": snapshot["agents"]["genesis"].get("generation"),
                           "lab_records": snapshot["lab"].get("records"), "warnings": len(snapshot["warnings"])}))
