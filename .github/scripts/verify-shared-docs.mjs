@@ -55,7 +55,7 @@ function sha256(bytes) {
 }
 
 function gitBlobSha(bytes) {
-  const header = Buffer.from(`blob ${bytes.length}\\0`, 'utf8');
+  const header = Buffer.from(`blob ${bytes.length}\0`, 'utf8');
   return createHash('sha1').update(Buffer.concat([header, bytes])).digest('hex');
 }
 
