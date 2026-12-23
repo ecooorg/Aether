@@ -172,10 +172,10 @@ function checkNext(repo, text) {
 
 
 function checkMarkdownLinks(repo, fromPath, markdown, entries) {
-  const links = [...markdown.matchAll(/!?\\[[^\\]]*\\]\\(([^)]+)\\)/g)];
+  const links = [...markdown.matchAll(/!?\[[^\]]*\]\(([^)]+)\)/g)];
   for (const match of links) {
     const href = match[1].trim().replace(/^<|>$/g, '');
-    if (!href || href.startsWith('#') || /^(?:[a-z][a-z0-9+.-]*:|\\/\\/)/i.test(href)) continue;
+    if (!href || href.startsWith('#') || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(href)) continue;
     const target = href.split(/[?#]/, 1)[0];
     if (!target) continue;
     let segments = target.startsWith('/') ? [] : fromPath.split('/').slice(0, -1);
