@@ -153,9 +153,9 @@ async function main() {
     const canonical = canonicalFile(path);
     const expectedHash = sha256(canonical);
     const evidenceEntry = evidenceByPath.get(path);
-    if (!evidenceEntry || evidenceEntry.sha256 !== expectedHash || evidenceEntry.bytes !== canonical.length) {
-      fail(`Aether/${path}: canonical bytes differ from SYNC_EVIDENCE.json`);
-    }
+    if (!evidenceEntry) fail(`Aether/${path}: missing SHA-256 evidence entry`);
+    if (evidenceEntry.sha256 !== expectedHash) fail(`Aether/${path}: evidence SHA-256 mismatch; expected ${expectedHash}, recorded ${evidenceEntry.sha256}`);
+    if (evidenceEntry.bytes !== canonical.length) fail(`Aether/${path}: evidence byte length mismatch; expected ${canonical.length}, recorded ${evidenceEntry.bytes}`);
     for (const repo of mirrorsToVerify) {
       const mirror = await remoteFile(repo, path);
       const mirrorHash = sha256(mirror);
