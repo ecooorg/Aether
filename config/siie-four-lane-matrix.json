@@ -1,0 +1,29 @@
+{
+  "schema": "siie-four-lane-matrix@1",
+  "version": 1,
+  "description": "Each strategic package is evaluated independently by both agents against both pinned project twins.",
+  "executors": ["genesis", "reverse"],
+  "targets": {
+    "twin_genesis": {
+      "repository": "ecooorg/Aether_Genesis",
+      "source_repository": "ecooorg/Aether_Genesis"
+    },
+    "twin_revers": {
+      "repository": "ecooorg/Aether_Reverse",
+      "source_repository": "ecooorg/Aether_Reverse"
+    }
+  },
+  "lanes": [
+    {"executor": "genesis", "twin": "twin_genesis"},
+    {"executor": "genesis", "twin": "twin_revers"},
+    {"executor": "reverse", "twin": "twin_genesis"},
+    {"executor": "reverse", "twin": "twin_revers"}
+  ],
+  "authority": {
+    "live_source_write": false,
+    "candidate_execution": false,
+    "promotion": false,
+    "self_evolution": false,
+    "independent_lab_evaluation_required": true
+  }
+}
