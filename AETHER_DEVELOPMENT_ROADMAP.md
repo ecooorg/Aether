@@ -1,6 +1,6 @@
 # Aether Development Roadmap
 
-**Document version:** 1.0.0  
+**Document version:** 1.1.0  
 **Baseline date:** 2026-12-23  
 **Status:** Initial cross-project execution baseline
 
@@ -261,11 +261,75 @@ Acceptance:
 
 **Baseline assessment:** Shared manifests, Arena target/receipt protocols and some bidirectional workflows exist. Fresh accepted rounds, both-direction post-check evidence and sustained continuity qualification remain outstanding.
 
+## 10A. Strategic Intelligence Injection Engine (SIIE)
+
+**Outcome:** Whenever a capable external assistant/model is granted a meaningful repository context for Aether work, an independent background process can use that stronger reasoning capability to discover high-leverage improvements and deliver evidence-grounded, agent-specific strategic injection packages to Genesis and Reverse. This closes the gap between manually authored strategic packages and the existing automated intake/execution lanes.
+
+**Status:** The strategic-injection protocol and parts of package intake/execution exist in project repositories. Automatic strong-model invocation, event-driven background research, cross-project orchestration and end-to-end effectiveness qualification are **not verified**. This milestone defines the target contract; it does not claim the mechanism is operational.
+
+### Architecture and authority boundaries
+
+SIIE is a cross-project orchestration capability with five separable components:
+
+1. **Repository-access event adapter (Aether / integration host).** Emits a signed, auditable event when a capable assistant session is granted or refreshes meaningful read access to one or more Aether repositories. A normal file fetch is not a separate trigger. Events include session/event ID, actor/model identity and capability tier, repository set, access scope, timestamp, and the exact observed repository HEAD SHAs. If the host cannot expose a trustworthy access event, that integration is explicitly marked unsupported; it must not infer access from unrelated activity.
+2. **Background research coordinator (Aether).** Claims events asynchronously, independently of the user's foreground task. It coalesces duplicate events for the same session/repository snapshot, enforces cooldowns, concurrency and budget limits, and never blocks or changes the foreground task. It schedules a research run only when a new or materially changed snapshot merits analysis.
+3. **Strong-model strategy researcher (external provider adapter).** Uses an explicitly configured, qualified strong model to inspect permitted repository state and recent Lab evidence. It identifies verified problems separately from hypotheses, compares prior injection outcomes, deduplicates proposals, and generates concrete, testable engineering tasks. Model identity, revision where available, prompt/policy version, tools, budget and source SHAs are recorded. Provider unavailability, insufficient capability, budget exhaustion or policy denial produces a visible deferred/failed state; it does not silently substitute a weaker model.
+4. **Package validator and distributor (Aether).** Validates schema, provenance, source freshness, target assignment, dependency graph, content safety, novelty/overlap and quality thresholds. It preserves the original package, creates separately traceable Genesis and Reverse adaptations where appropriate, and submits only validated packages to each project's existing intake interface. No shared internal evolution algorithm is imposed.
+5. **Outcome and learning collector (Genesis / Reverse / Lab; coordinated by Aether).** Collects each agent's interpretation, execution state, candidate/test/evaluator references, measured deltas, rejection/failure reasons and rollback receipts. Lab independently evaluates outcomes. Verified lessons feed subsequent strategy selection; unverified claims never become positive learning signals.
+
+Aether owns cross-project event orchestration, shared package contracts, dispatch receipts and the canonical roadmap. Genesis and Reverse own their independent package adapters, prioritization, implementation and execution mechanisms. Lab owns independent measurement and verdicts, not proposal generation, implementation, promotion or deployment. Aether-data may retain private operational evidence only under its existing access, retention and manifest rules; public packages must contain safe references/aggregates, never secrets or private payloads.
+
+### Triggers and scheduling semantics
+
+- **Primary access trigger:** a capable assistant session is granted repository access or loads/refreshes a meaningful repository snapshot for an Aether task. The event starts an asynchronous research request after the foreground interaction has been safely handed off; it does not wait for the user's task to finish.
+- **Material-change trigger:** a repository HEAD, relevant project queue, CI/health state, Lab evaluation result or prior injection outcome changes materially since the last completed analysis. The coordinator may use this to refresh an already-open session's research context.
+- **Manual trigger:** an explicit Owner request for a new package or targeted strategic analysis. This path remains available even when automatic event integration is unavailable.
+- **Optional periodic safety-net trigger:** a configurable scheduled scan may detect missed access events or newly accumulated evidence. Its cadence and provider budget must be configured and recorded; no fixed interval is assumed by this roadmap.
+
+Events are idempotent. Repeated file reads and duplicate webhook deliveries must not create duplicate research runs or duplicate packages. Coalesce by session + repository snapshot + analysis-policy version; apply a configurable cooldown and maximum concurrent runs. A new run is warranted when the snapshot/policy materially changes, the cooldown expires, or the Owner explicitly requests it. The coordinator must expose queued, running, completed, deferred, failed and cancelled states with reasons. Foreground work continues if SIIE is unavailable.
+
+### Research and injection package contract
+
+Before generating proposals, the researcher reads each target's current `AGENTS.md`, `NEXT.md`, relevant architecture/protocol documents, code, tests, workflows and exact-SHA CI/evaluation evidence. It also reviews previous injection packages and outcomes, including failed, rejected, regressive and inconclusive results. The Aether Roadmap supplies cross-project sequencing, not implementation-status evidence.
+
+Each injection must preserve the existing strategic-injection schema: stable ID; target; observed problem; source-backed evidence with exact repository revisions; hypothesis; preferred technical design; credible alternative; bounded implementation steps; measurable acceptance/rejection criteria; tests/experiments; risks/constraints; dependencies; rollback; novelty/overlap; and model/source provenance. The manifest records event/session ID, package ID, preparation time, model/provider/revision, policy/prompt/tool versions, source repository HEAD SHAs, requested/delivered counts, target assignments, dependency graph, deduplication/quality review and evidence gaps.
+
+The historical default of 100 proposals is a planning default only, not a mandatory quota or execution batch size. Quality takes precedence: emit fewer proposals when fewer meet the evidence and distinctness bar; never pad. For concepts relevant to both agents, provide independent target-specific designs or explain why adaptation is not appropriate. Shared package semantics do not imply shared algorithms or code.
+
+### Intake, execution and state transitions
+
+The lifecycle is:
+
+`ACCESS_EVENT → RESEARCH_QUEUED → RESEARCHING → PACKAGE_VALIDATION → TARGET_ADAPTATION → DISPATCHED → AGENT_INTAKE → AGENT_PROCESSING → INDEPENDENT_EVALUATION → OUTCOME_RECORDED → LEARNING_INPUT`
+
+Any stage may transition to `DEFERRED`, `FAILED_CLOSED`, `REJECTED` or `CANCELLED` with a durable reason and provenance. Package acceptance is not task acceptance; task intake is not implementation; candidate generation is not execution; a green workflow is not a capability gain. Genesis and Reverse process their own adapted tasks independently under their own gates. Lab evaluates exact candidates against pinned baselines. No proposal grants write access, candidate execution permission, live-source modification, deployment, release or self-evolution authority.
+
+The mechanism must reuse and extend existing strategic-injection intake lanes rather than create parallel execution engines. Existing trial-only/twin-only boundaries, P0–P6/Stage gates, protected paths, resource ceilings, independent Critic/Evaluator requirements, rollback and explicit Owner authorization remain controlling. Self-evolution flags remain unchanged unless the Owner separately authorizes a future phase.
+
+### Operational and effectiveness acceptance criteria
+
+SIIE is operational only when all applicable criteria are demonstrated on exact source SHAs:
+
+- **Trigger integrity:** access events are emitted for supported repository-access sessions, authenticated, deduplicated and bound to exact observed repository SHAs; duplicate reads/deliveries do not multiply jobs.
+- **Background isolation:** the research job runs asynchronously; foreground tasks are neither blocked nor mutated by the worker; worker failure cannot corrupt or cancel foreground work.
+- **Strong-model provenance:** every generated package identifies the actual provider/model/revision where available, policy version, source SHAs, budget and run ID. No silent fallback to a weaker model is permitted.
+- **Freshness and grounding:** every factual problem claim links to current source/test/CI/Lab evidence or is explicitly labelled a hypothesis/unverified claim. Stale snapshots are rejected or re-researched.
+- **Package quality:** schema validation, stable IDs, target correctness, meaningful distinctness, deduplication, evidence coverage, dependency validity and measurable acceptance/rejection criteria pass. Under-quota output is allowed; fabricated quota completion is not.
+- **Safe distribution:** Genesis and Reverse receive only their independently adapted, validated packages through existing intake interfaces. Invalid, unsafe, stale or malformed packages are quarantined with reasons. No direct source-tree mutation occurs.
+- **End-to-end traceability:** event → research run → package → item → target receipt → agent task/candidate → tests/CI → Lab verdict → final outcome is reproducible from immutable IDs, digests and exact SHAs.
+- **Failure handling:** provider outage, rate limit, budget exhaustion, stale SHA, schema failure, duplicate event, partial dispatch, worker interruption and receiver rejection are covered by negative/failure-injection tests; retries are bounded and idempotent.
+- **Privacy and least privilege:** the worker reads only authorized paths; secrets, credentials, private user data and protected evaluation assets are excluded from model prompts and public artifacts; Aether-data boundaries remain enforced.
+- **Independent effectiveness:** Lab compares injection-derived candidates with pinned baselines and reports accepted improvements, regressions, failures, sample sizes, costs and uncertainty. A capability-gain claim requires reproducible positive results without breaching regression or safety floors; proposal count, workflow-green status or candidate-generation rate alone never demonstrates success.
+- **No authority escalation:** tests prove SIIE cannot execute candidate code, write live agent source, change gates, promote/deploy, or enable self-evolution.
+
+**Baseline assessment:** Protocol and manual package preparation are documented. Reverse has a serialized intake workflow that processes already-created package tasks and records append-only outcomes; its protocol explicitly says strong-model package preparation is manual and has no schedule or automatic model call. Genesis documents strategic injection handling and independent evolution boundaries, but current automatic strong-model research dispatch was not verified in this audit. Cross-project event capture, background orchestration, automatic package generation, reliable bidirectional dispatch and Lab-measured effectiveness remain **not verified**.
+
 ## 11. Ordered implementation sequence and dependencies
 
 | Order | Milestone | Primary workstream | Depends on |
 |---:|---|---|---|
 | 1 | Confirm shared interfaces, schemas and traceability identifiers | Aether + all projects | Current shared specifications |
+| 1a | Implement SIIE access-event adapter, background coordinator, strong-model research adapter, package validation/distribution and outcome collector (shadow/queue-only first) | Aether; Genesis + Reverse expose independent intake adapters; Lab validates | 1; existing strategic-injection contracts and project safety gates |
 | 2 | Complete MR0 measured model registry | Genesis + Reverse; Lab validates | 1 |
 | 3 | Complete MR1 capability-aware routing | Genesis + Reverse; Lab validates | 2 |
 | 4 | Complete MR2 adaptive routing | Genesis + Reverse; Lab validates | 2, 3 |
