@@ -1,3 +1,139 @@
+# AETHER — ПАНЕЛЬ ЗАДАЧ И ПРОГРЕССА
+
+> Человеческий обзор пяти репозиториев. Технические детали, доказательства и правила обновления сохранены ниже в приложении.
+
+**Снимок:** 23 декабря 2026 · **Всего пунктов:** 81
+
+## Главное за 10 секунд
+
+| 🟢 Выполнено | 🟡 В работе | ⚪ В очереди | **Не закрыто** |
+|---:|---:|---:|---:|
+| **9** | **47** | **25** | **72** |
+
+**Готово: 9 из 81 (11.1%).**  
+**Осталось закрыть: 72 пунктов (88.9%).**
+
+Прогресс: `🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜`
+
+## Как читать отметки
+
+- 🟢 **Выполнено** — конкретная задача завершена; это не означает автоматическую приёмку всего проекта.
+- 🟡 **В работе** — реализация начата или остаются проверки/доказательства.
+- ⚪ **В очереди** — ещё не начато либо ожидает зависимостей.
+
+> «Не закрыто» = «в работе» + «в очереди». Этапы экосистемы и локальные задачи могут пересекаться по объёму, поэтому счётчик показывает количество строк реестра, а не процент готовности продукта.
+
+## Полный нумерованный список
+
+**Все 81 пункта в одном месте.** Номер — сквозной номер строки этого снимка, ID — идентификатор исходного плана.
+
+| № | Направление | ID | Что требуется сделать | Статус |
+|---:|---|---|---|---|
+| 1 | Экосистема | `EC-01` | Confirm shared interfaces, schemas and traceability identifiers — Aether + all projects — Shared specifications and mirrors exist; end-to-end traceability enforcement is not complete. | 🟡 в процессе |
+| 2 | Экосистема | `MR0` | Complete measured model registry — Genesis + Reverse; Lab validates — Registry contracts exist; independently measured, provenance-qualified profiles and cross-platform qualification remain outstanding. | 🟡 в процессе |
+| 3 | Экосистема | `MR1` | Complete capability-aware routing — Genesis + Reverse; Lab validates — Routing contracts and partial adapters exist; live qualification against measured profiles is not established. | 🟡 в процессе |
+| 4 | Экосистема | `MR2` | Complete adaptive routing optimization — Genesis + Reverse; Lab validates — Fully calibrated adaptive optimization is not verified; depends on MR0/MR1. | ⚪ в очереди |
+| 5 | Экосистема | `MR3` | Complete fail-closed fallback and no-silent-downgrade — Genesis + Reverse; Lab validates — Fail-closed contracts exist; full negative and independent cross-platform acceptance evidence remains open. | 🟡 в процессе |
+| 6 | Экосистема | `EC-06` | Implement and independently verify seven roles — Genesis + Reverse; Lab validates — Role contracts and partial adapters exist; distinct runtime responsibilities and independent verification remain open. | 🟡 в процессе |
+| 7 | Экосистема | `EC-07` | Complete real lifecycle and receiver-validated handoffs — Genesis + Reverse; Lab validates — Partial lifecycle and digest-bound handoffs exist; full provider-backed cross-platform execution is unverified. | 🟡 в процессе |
+| 8 | Экосистема | `EC-08` | Complete paired whole-agent benchmark and ECI calibration — Lab — Candidate-level evaluation exists; whole-agent adapters, paired runs and independent ECI calibration are not verified. | ⚪ в очереди |
+| 9 | Экосистема | `EC-09` | Complete receiver-side validation and rollback proof — Genesis + Reverse; Lab verifies — Reverse records broader implementation; Genesis has remaining decision/rollback transitions; end-to-end acceptance remains open. | 🟡 в процессе |
+| 10 | Экосистема | `EC-10` | Complete evidence traceability enforcement — All projects; Lab audits — Specifications and matrices exist; automated stale/missing/mismatched evidence enforcement is incomplete. | 🟡 в процессе |
+| 11 | Экосистема | `EC-11` | Complete cross-project integration and bidirectional qualification — All projects — Target/receipt protocols and workflows exist; fresh accepted rounds, both-direction post-checks and 72-hour qualification remain outstanding. | 🟡 в процессе |
+| 12 | Экосистема | `EC-12` | Complete full verification on exact SHAs — All projects — Full unit, contract, integration, end-to-end, negative, failure-injection, regression and security acceptance follows implementation milestones. | ⚪ в очереди |
+| 13 | Экосистема | `EC-13` | Independently verify final evidence and publish milestone status — Lab + Aether — Final independent acceptance and ecosystem publication follow EC-12. | ⚪ в очереди |
+| 14 | Genesis | `G1-01` | Extend Genesis EvolutionEngine to operate on complete project trees and isolated `arena_target/` copies. | 🟡 в процессе |
+| 15 | Genesis | `G1-02` | Use the same substantive generation, validation, evaluation/Critic, selection, application-gate, post-check and rollback pipeline for cross-evolution and future self-target mode. | 🟡 в процессе |
+| 16 | Genesis | `G1-03` | Preserve the independent Genesis mechanism; do not copy or merge Reverse's algorithm. | 🟡 в процессе |
+| 17 | Genesis | `G1-04` | Keep trial writes confined to Owner-authorized isolated targets; never mutate live core or `main`. | 🟡 в процессе |
+| 18 | Genesis | `G1-05` | Prove failure handling, digest binding, rollback and receiver-side evidence with focused tests. | 🟡 в процессе |
+| 19 | Genesis | `G2-01` | Complete receiver-validation states and receipt-backed rollback behavior missing from `transfer_validation.py`. | 🟡 в процессе |
+| 20 | Genesis | `G2-02` | Keep model profiles provenance-bound; do not claim provider routing or MR2 optimization before independent measurements and live adapter tests. | 🟡 в процессе |
+| 21 | Genesis | `G2-03` | Keep experiment-queue semantics, replay and evidence integrity aligned with implementation and tests. | 🟡 в процессе |
+| 22 | Genesis | `G2-04` | Add signed checkpoints anchored in independently controlled storage. | 🟡 в процессе |
+| 23 | Genesis | `G2-05` | Provide a separately operated evaluator and independently controlled confidential benchmark corpus. | 🟡 в процессе |
+| 24 | Genesis | `G2-06` | Run adversarial container-escape tests against the hostile-candidate threat model. | 🟡 в процессе |
+| 25 | Genesis | `G2-07` | Run physical host power-loss and daemon-loss drills and restore onto a separate clean machine. | 🟡 в процессе |
+| 26 | Genesis | `G2-08` | Complete an independent AI security audit and a separate second-model critique with exact commit, worker image and evidence. | 🟡 в процессе |
+| 27 | Genesis | `G2-09` | Keep optional canary integration blocked until exact-SHA assurance gates pass and separate Owner authorization is granted. | 🟡 в процессе |
+| 28 | Genesis | `G3-01` | Complete applicable unit, integration, negative, failure-injection and regression tests for G1/G2 increments. | 🟡 в процессе |
+| 29 | Genesis | `G3-02` | Complete Ruff, mypy, pytest coverage, English-artifact checks and required CI on the final SHA. | 🟡 в процессе |
+| 30 | Genesis | `G3-03` | Obtain independent AI security audit and second-model critique before any Stage B authorization request. | ⚪ в очереди |
+| 31 | Genesis | `G3-04` | Keep the automated Stage B gate fail-closed; require exact-commit/worker-image GO evidence and separate Owner authorization. | 🟡 в процессе |
+| 32 | Reverse | `A-01` | Route both private Lab ledger readers through mounted `AETHER_LAB_LEDGER_DIR`; fail closed on missing store, path escape and read errors. | 🟢 выполнено |
+| 33 | Reverse | `A-02` | Use existing `ECOOORG_DATA_TOKEN` for sparse, read-only checkout in submission and pulse workflows. | 🟢 выполнено |
+| 34 | Reverse | `A-03` | Cover private path resolution, permission denial, missing records, path/symlink escape and fail-closed behavior with regression tests. | 🟢 выполнено |
+| 35 | Reverse | `A-04` | Use isolated `arena_target/` copies for Genesis/Reverse receiver sync and rollback workflows; align Lab paths. | 🟢 выполнено |
+| 36 | Reverse | `A-05` | Bind Lab result and post-check reports to exact evaluator revision/version and avoid target-tree digest self-reference. | 🟢 выполнено |
+| 37 | Reverse | `A-06` | Bind `APPLIED.json` to exact patch/result/baseline/result-tree digests and round/evaluator provenance; fail closed on missing provenance or unsafe patch names. | 🟢 выполнено |
+| 38 | Reverse | `A-07` | Attach independent Lab post-check report and digest to receiver receipts; verify receipt chains and provenance. | 🟢 выполнено |
+| 39 | Reverse | `A-08` | Enforce the authorized 500 MiB Aether-data source-payload ceiling in writers, source-tree guards and configs. | 🟢 выполнено |
+| 40 | Reverse | `A-09` | Run and record full restore rehearsal for Lab/ACE ledgers, Reverse memory, manifests and evidence-chain checkpoints. | 🟡 в процессе |
+| 41 | Reverse | `A-10` | Resolve the 13/32 Health Check problems, including workflow freshness and ledger/ACE continuity. | ⚪ в очереди |
+| 42 | Reverse | `A-11` | Repair Arena/continuity monitor failures and complete a continuous 72-hour observation window. | ⚪ в очереди |
+| 43 | Reverse | `CG-09` | Implement deterministic E4 evidence producer in shadow-only mode, without publication or execution authority. | 🟢 выполнено |
+| 44 | Reverse | `CG-13` | Enforce host-side TypeScript `tsc --noEmit` before sandbox execution with bounded diagnostics repair; exact CI verification remains pending. | 🟡 в процессе |
+| 45 | Reverse | `EV-02` | Verify admission-prefilter forecast integration with implementation and test evidence. | ⚪ в очереди |
+| 46 | Reverse | `EV-03` | Verify E4-measurable target filtering with implementation and test evidence. | ⚪ в очереди |
+| 47 | Reverse | `EV-06` | Verify candidate process/quality evidence attribution. | ⚪ в очереди |
+| 48 | Reverse | `EV-07` | Verify deterministic operation-count evidence. | ⚪ в очереди |
+| 49 | Reverse | `EV-08` | Verify E4 baseline operation attribution and candidate filtering. | ⚪ в очереди |
+| 50 | Reverse | `A-12` | Regenerate the Lab evaluation report against current Lab code and current evidence; do not reuse stale reports. | ⚪ в очереди |
+| 51 | Reverse | `A-13` | Add agent-level capability evaluation, routing coverage, no-silent-downgrade checks and calibrated ECI. | ⚪ в очереди |
+| 52 | Reverse | `A-14` | Add cross-agent knowledge-transfer validation with provenance-bound inputs, destination verification and rollback evidence. | ⚪ в очереди |
+| 53 | Reverse | `A-15` | Complete lifecycle integration and fair capability comparison, updating requirements only on code and exact-SHA test evidence. | ⚪ в очереди |
+| 54 | Lab | `L1-01` | Implement whole-agent runtime adapters for both complete agents. | 🟡 в процессе |
+| 55 | Lab | `L1-02` | Execute reproducible paired benchmarks across all 20 capability categories with identical inputs, budgets, tools, evaluator and baselines. | 🟡 в процессе |
+| 56 | Lab | `L1-03` | Calibrate ECI only after minimum independent sample and validation requirements are met. | 🟡 в процессе |
+| 57 | Lab | `L1-04` | Publish category/aggregate scores, process/result scoring, sample sizes, baselines, methodology, confidence intervals and limitations. | 🟡 в процессе |
+| 58 | Lab | `L1-05` | Keep ECI unavailable when calibration evidence is missing, stale, mixed-baseline or invalid. | 🟡 в процессе |
+| 59 | Lab | `L2-01` | Independently validate MR0–MR3 registry, routing, adaptive optimization and no-silent-downgrade in both platforms. | ⚪ в очереди |
+| 60 | Lab | `L2-02` | Verify seven role contracts, permissions and distinct runtime responsibilities in Genesis and Reverse. | ⚪ в очереди |
+| 61 | Lab | `L2-03` | Exercise the real eight-stage lifecycle across the two platforms. | ⚪ в очереди |
+| 62 | Lab | `L2-04` | Verify receiver-validated handoffs, rejection/rework, timeouts, retries and fail-closed behavior through real interfaces. | ⚪ в очереди |
+| 63 | Lab | `L3-01` | Independently validate patches, knowledge, hypotheses, artifacts and research results at the receiving platform. | 🟡 в процессе |
+| 64 | Lab | `L3-02` | Verify source identity/revision, digest, schema, compatibility, dependencies, baseline/environment, semantics, security, tests, evaluator evidence and rollback. | 🟡 в процессе |
+| 65 | Lab | `L3-03` | Verify ACCEPTED, ACCEPTED_WITH_LIMITATIONS, REJECTED, NEEDS_REVIEW and receipt-backed ROLLED_BACK decisions. | 🟡 в процессе |
+| 66 | Lab | `L3-04` | Add negative tests for corruption, stale baseline, source substitution, incompatible schema, malicious artifacts, false claims, conflicts, failed tests and rollback. | 🟡 в процессе |
+| 67 | Lab | `L4-01` | Enforce the full Requirement → Design → Implementation → Test → CI → exact SHA → Artifact → Independent Validation → Final Status chain. | 🟡 в процессе |
+| 68 | Lab | `L4-02` | Detect missing, stale, mismatched, corrupted and fabricated evidence. | 🟡 в процессе |
+| 69 | Lab | `L4-03` | Bind evidence to repository, exact SHA, requirement/component IDs, artifact digest, test/CI IDs, provenance, timestamp, result and independent validation. | 🟡 в процессе |
+| 70 | Lab | `L4-04` | Prevent DONE without implementation, passing exact-SHA checks and required independent evidence. | 🟡 в процессе |
+| 71 | Lab | `L5-01` | Complete fresh exact-SHA verification for both Arena directions. | 🟡 в процессе |
+| 72 | Lab | `L5-02` | Require accepted results, receiver post-check receipts and matching target/result digests in both directions. | 🟡 в процессе |
+| 73 | Lab | `L5-03` | Run uninterrupted 72-hour GREEN monitor interval. | 🟡 в процессе |
+| 74 | Lab | `L5-04` | Keep `qualified_72h=false` until the full evidence window is independently verified. | 🟡 в процессе |
+| 75 | Lab | `L6-01` | Improve predictive planning on a held-out task family with separate-seed calibration and evaluation. | ⚪ в очереди |
+| 76 | Lab | `L6-02` | Measure cumulative improvement from prior experience across consecutive real-ledger runs on a new held-out task family. | ⚪ в очереди |
+| 77 | Lab | `L6-03` | Run and retain ACE failure-recovery drills, including interrupted experiment/finalization and ledger recovery. | ⚪ в очереди |
+| 78 | Lab | `L6-04` | Complete read-only Reverse reuse-boundary comparison for prediction, planning and evidence interfaces. | ⚪ в очереди |
+| 79 | Lab | `L6-05` | Only after independently demonstrated cumulative held-out improvement, define a read-only export format and risk assessment; production integration requires separate Owner decision. | ⚪ в очереди |
+| 80 | Инфраструктура | ``ecooorg/Aether`` | Maintain the canonical Roadmap, this consolidated register, shared normative specifications, mirror integrity and publication evidence. — **в процессе** | 🟡 в процессе |
+| 81 | Инфраструктура | ``ecooorg/Aether-data`` | Retain private operational data and historical archives; maintain manifests, access boundaries and provenance. It is not an execution host and has no independent project task queue. — **в процессе** | 🟡 в процессе |
+
+## Что сейчас мешает закрытию
+
+1. **Aether-data / Aether:** исправить расхождение SHA в манифесте и повторно выполнить shared-doc sync.
+2. **Lab:** исправить документационный тест, повторить CI на актуальном SHA и устранить проблемы Health Check; получить свежие двусторонние post-check доказательства.
+3. **Reverse:** исправить красные Aether CI, Capabilities и Arena patch workflows; восстановить сигнал controlled test-evolution.
+4. **Genesis:** устранить ошибку Arena patches и повторить Health Check.
+5. После зелёных проверок пересмотреть приёмку соответствующих пакетов и межпроектных этапов.
+
+## Важные ограничения
+
+- Genesis Stage B: **NO-GO**.
+- Genesis и Reverse self-evolution: **выключены**.
+- Lab не имеет полномочий на promotion.
+- `qualified_72h=false`: 72-часовая квалификация не подтверждена.
+
+---
+
+# Техническое приложение для ИИ и аудиторов
+
+Ниже сохранён подробный исходный реестр: очереди, статусы по направлениям, SHA ревизий, CI/Health Check, spot-check исходного кода и тестов, критерии закрытия и протокол обновления.
+
+---
+
 # Aether Ecosystem — Consolidated Execution Register
 
 **Canonical location:** `ecooorg/Aether/AETHER_EXECUTION_REGISTER.md`  
