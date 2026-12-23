@@ -88,7 +88,8 @@ jobs:
           printf '%s' "$SESSION_ENCRYPTION_KEY" | wrangler secret put SESSION_ENCRYPTION_KEY --config wrangler.toml
           printf '%s' "$AETHER_WORKFLOW_SECRET" | wrangler secret put AETHER_WORKFLOW_SECRET --config wrangler.toml
           curl --fail --silent --show-error https://cc.ecooorg.workers.dev/health
-          curl --fail --silent --show-error --retry 5 --retry-all-errors https://cc.ecooorg.workers.dev/diagnostics.html -o /tmp/cc-diagnostics.html
-          grep -Fq '<title>Aether — Control Center</title>' /tmp/cc-diagnostics.html || { echo "::error::Diagnostics page did not contain the expected title"; head -c 1200 /tmp/cc-diagnostics.html; exit 1; }
-          curl --fail --silent --show-error --retry 5 --retry-all-errors https://cc.ecooorg.workers.dev/ -o /tmp/cc-index.html
+          curl --location --fail --silent --show-error --retry 5 --retry-all-errors https://cc.ecooorg.workers.dev/diagnostics.html -o /tmp/cc-diagnostics.html
+          test -s /tmp/cc-diagnostics.html
+          grep -Fq '<title>Aether — Control Center</title>' /tmp/cc-diagnostics.html
+          curl --location --fail --silent --show-error --retry 5 --retry-all-errors https://cc.ecooorg.workers.dev/ -o /tmp/cc-index.html
           grep -Fq 'Control Center' /tmp/cc-index.html
