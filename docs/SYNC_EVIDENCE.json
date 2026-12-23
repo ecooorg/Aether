@@ -7,35 +7,35 @@
     "repository": "ecooorg/Aether",
     "branch": "main",
     "publication_commit": "fc717437591df6b6ec62e1db8029f2733e4638a4",
-    "observed_main_head": "fc717437591df6b6ec62e1db8029f2733e4638a4"
+    "observed_main_head": "3069bcf77c1bd6280f54bf5bde083792a5531e7d"
   },
   "mirror_repositories": {
     "ecooorg/Aether_Genesis": {
       "branch": "main",
       "publication_commit": "9972b418c1cb939cef03c249022dc45cff0471b7",
-      "observed_main_head": "9972b418c1cb939cef03c249022dc45cff0471b7"
+      "observed_main_head": "64d4b2a4b6f27158aa48b65ec84e97089e101c3b"
     },
     "ecooorg/Aether_Reverse": {
       "branch": "main",
       "publication_commit": "fef08a728af4c9ec36e175013d6db2e809f4778d",
-      "observed_main_head": "fef08a728af4c9ec36e175013d6db2e809f4778d"
+      "observed_main_head": "dbc922be63e54be5abd390914d033e6969c2bf44"
     },
     "ecooorg/Aether_Lab": {
       "branch": "main",
       "publication_commit": "0a12f221864622daa073368213c4b7126b132e2d",
-      "observed_main_head": "0a12f221864622daa073368213c4b7126b132e2d"
+      "observed_main_head": "f319f7d181ebf39761e7f5286cd50ee045f160ad"
     },
     "ecooorg/Aether-data": {
       "branch": "main",
       "publication_commit": "2223e3719198924ffea0f2aff4d3a9468a6bd5e6",
-      "observed_main_head": "195ef7ec4a2853d543c683d6732da1253aa56cbb",
+      "observed_main_head": "5f53777d92503e9dd1ddb566be6017c2c272394f",
       "note": "The later main commit only updated private archive-export files; all 11 shared paths were rechecked unchanged."
     }
   },
   "shared_core": {
     "version": "v8",
     "sha256": "2a26cd3db0203d626d01411fb70c38fec1587cde5fc4af7deb93ed9e0fd2be36",
-    "checker_blob_sha": "78f963cb29c79aa819705a7f9653106868947d04"
+    "checker_blob_sha": "255273d5e92f64783ba3b8d78638ab3bb1e6303a"
   },
   "shared_files": [
     {
@@ -142,5 +142,15 @@
   "repositories_without_docs_ci": {
     "ecooorg/Aether": "No docs-specific CI workflow is configured; static structure and five-repository content equality were checked.",
     "ecooorg/Aether-data": "No CI/workflow execution is permitted by Shared Core; repository tree, manifest, Shared Core and all shared file digests were checked directly."
+  },
+  "ai_only_contract": {
+    "sha256": "c0e9e00d08744df478a743ad8b00c38b90d779240decc31e253b5bb9ebcd5172",
+    "extraction": "AGENTS.md section from '## AI-only development and documentation contract' through the content before '## Project rules', trimmed to one trailing LF"
+  },
+  "automation": {
+    "verifier_script": ".github/scripts/verify-shared-docs.mjs",
+    "workflow": ".github/workflows/shared-docs-sync.yml",
+    "private_mirror_auth_secret": "ECOOORG_DATA_TOKEN",
+    "mirror_checker_blob_sha": "255273d5e92f64783ba3b8d78638ab3bb1e6303a"
   }
 }
