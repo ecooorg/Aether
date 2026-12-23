@@ -67,7 +67,24 @@ async function route(request,env){
  if(url.pathname==="/api/me"&&request.method==="GET"){const validation=await inspectSession(request,env);return json({authenticated:!!current,login:current?.login||null,session_validation:validation.status})}
  if(url.pathname==="/api/logout"&&request.method==="POST")return json({ok:true},200,{"Set-Cookie":secureCookie(COOKIE,"",0)});
  if(!current||current.login.toLowerCase()!==OWNER)return json({error:"authentication_required"},401);
- if(url.pathname==="/api/diagnostics"&&request.method==="GET"){const cached=await env.AETHER_CC.get("diagnostics:latest");if(!cached)return json({snapshot:null});const snapshot=await unseal(cached,env.SESSION_ENCRYPTION_KEY);if(!snapshot||snapshot.schema!=="aether-diagnostics@1"){await env.AETHER_CC.delete("diagnostics:latest");console.error(JSON.stringify({event:"diagnostics_cache_recovered",reason:"unreadable_or_unsupported_snapshot"}));return json({snapshot:null,cache_recovered:true})}return json({snapshot})}
+ if(url.pathname==="/api/diagnostics/health"&&request.method==="GET"){
+   const cached=await env.AETHER_CC.get("diagnostics:latest");
+   const snapshot=cached?await unseal(cached,env.SESSION_ENCRYPTION_KEY):null;
+   let collector=null;
+   try{
+    const headers={Authorization:"Bearer "+current.token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"Aether-Control-Center"};
+    const response=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/actions/workflows/"+DIAGNOSTICS_WORKFLOW+"/runs?branch=main&per_page=1",{headers});
+    if(response.ok){const run=(await response.json()).workflow_runs?.[0];if(run)collector={status:run.status,conclusion:run.conclusion,created_at:run.created_at,html_url:run.html_url};}
+    else collector={lookup_error:"github_api_"+response.status};
+   }catch(error){collector={lookup_error:String(error?.message||error)}}
+   const generatedAt=snapshot?.generated_at||null;
+   return json({ok:true,checked_at:new Date().toISOString(),worker_commit:env.GIT_SHA||null,kv_binding:!!env.AETHER_CC,
+    cache:{present:!!cached,readable:!!snapshot,schema:snapshot?.schema||null,generated_at:generatedAt,age_seconds:generatedAt?Math.max(0,Math.round((Date.now()-Date.parse(generatedAt))/1000)):null,
+     agents:snapshot?.agents?{reverse_available:!!snapshot.agents.reverse?.available,reverse_attempts:snapshot.agents.reverse?.attempts??null,genesis_available:!!snapshot.agents.genesis?.available,genesis_generation:snapshot.agents.genesis?.generation??null}:null,
+     lab:{available:!!snapshot?.lab?.available,records:snapshot?.lab?.records??null}},
+    last_dispatch_ms:Number(await env.AETHER_CC.get("diagnostics:last-dispatch")||0)||null,collector});
+  }
+  if(url.pathname==="/api/diagnostics"&&request.method==="GET"){const cached=await env.AETHER_CC.get("diagnostics:latest");if(!cached)return json({snapshot:null});const snapshot=await unseal(cached,env.SESSION_ENCRYPTION_KEY);if(!snapshot||snapshot.schema!=="aether-diagnostics@1"){await env.AETHER_CC.delete("diagnostics:latest");console.error(JSON.stringify({event:"diagnostics_cache_recovered",reason:"unreadable_or_unsupported_snapshot"}));return json({snapshot:null,cache_recovered:true})}return json({snapshot})}
  if(url.pathname==="/api/diagnostics/refresh"&&request.method==="POST"){
   if(!sameOriginMutation(request))return json({error:"origin_forbidden"},403);
   const now=Date.now(),cached=await env.AETHER_CC.get("diagnostics:latest"),snapshot=cached?await unseal(cached,env.SESSION_ENCRYPTION_KEY):null;
