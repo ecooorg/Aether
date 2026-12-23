@@ -224,7 +224,64 @@
       "ecooorg/Aether-data": "c1d68de0e79fc1193f0ecfe7e094644fc456c934"
     },
     "manual_parity": "passed",
-    "post_publication_ci": "not_run",
+    "post_publication_ci": {
+      "observation": "2026-12-23Tcurrent-observation",
+      "ecooorg/Aether": {
+        "workflow": "Shared documentation synchronization",
+        "run_id": 51257501869,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "ecooorg/Aether_Genesis": {
+        "workflow": "CI",
+        "run_id": 51257354220,
+        "status": "in_progress",
+        "conclusion": null,
+        "additional_workflow": {
+          "name": "Source payload size guard",
+          "run_id": 51257354290,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      "ecooorg/Aether_Reverse": {
+        "workflow": "Capabilities",
+        "run_id": 51257486154,
+        "status": "in_progress",
+        "conclusion": null,
+        "additional_workflows": [
+          {
+            "name": "Structure",
+            "run_id": 51257486163,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Supply chain",
+            "run_id": 51257486205,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Source payload size guard",
+            "run_id": 51257486306,
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "ecooorg/Aether_Lab": {
+        "workflow": "Lab CI",
+        "run_id": 51257333686,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      "ecooorg/Aether-data": {
+        "workflow": "none",
+        "status": "not_applicable",
+        "note": "Private data repository runs no CI by Shared Core C3."
+      }
+    },
     "local_document_commits": {
       "ecooorg/Aether_Genesis/NEXT.md": "6b9d96c49b6bf11904cb5883f8ebeca46c0472fc",
       "ecooorg/Aether_Reverse/docs/STRATEGIC_EVOLUTION_INJECTIONS.md": "14e1c0d2ee8872c9ec0b7cd34826ebff192f2a59",
