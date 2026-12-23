@@ -47,6 +47,20 @@ class CoordinatorTests(unittest.TestCase):
         record = json.loads(self.ledger.read_text().strip())
         self.assertEqual(record["reason"], "no_matching_qualified_strong_model_profile")
 
+    def test_qualified_model_stays_deferred_without_research_adapter(self) -> None:
+        self.policy.write_text(json.dumps({
+            "schema": "siie-policy@1",
+            "research_enabled": True,
+            "research_adapter_ready": False,
+            "qualified_models": [{
+                "provider": "example", "id": "strong-model",
+                "capability_tier": "strong", "enabled": True,
+            }],
+        }), encoding="utf-8")
+        result = register(self.event, secret=self.secret, policy_path=self.policy, ledger_path=self.ledger)
+        self.assertEqual(result["status"], "deferred")
+        self.assertEqual(result["reason"], "strong_model_research_adapter_not_implemented")
+
     def test_duplicate_event_is_idempotent(self) -> None:
         first = register(self.event, secret=self.secret, policy_path=self.policy, ledger_path=self.ledger)
         second = register(self.event, secret=self.secret, policy_path=self.policy, ledger_path=self.ledger)
