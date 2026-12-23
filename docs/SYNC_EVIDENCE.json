@@ -2,11 +2,11 @@
   "schema_version": "1.0.0",
   "status": "verified",
   "verified_at": "2026-12-23",
-  "verification_method": "Manual post-publication verification on 2026-12-23: both updated shared documents were fetched from Aether, Genesis, Reverse, Lab and private Aether-data and confirmed byte-identical. Per-file SHA-256, byte counts and Git blob SHAs are recorded below. The previously recorded automated synchronization run predates this publication; no post-publication workflow run is claimed.",
+  "verification_method": "Canonical content and all four mirrors manually fetched and confirmed byte-identical after publication; automated verification is being rerun for the updated publication.",
   "canonical_source": {
     "repository": "ecooorg/Aether",
     "branch": "main",
-    "publication_commit": "1a862ea95a2d65706345d4d13d319a8ce743146b",
+    "publication_commit": "fcc765bfd537d3c3ba0fb704e55f3da04a6983d9",
     "observed_main_head_at_verification": "39ed8fedc585b22a28559c9c5924e961b810f1ea"
   },
   "mirror_repositories": {
@@ -40,8 +40,8 @@
   "shared_files": [
     {
       "path": "docs/SELF_IMPROVEMENT_SYSTEM_SPECIFICATION.md",
-      "sha256": "ff28b7539b5eb5b0800cb5fbfbcf911278d437fba9bbaf2b2e659d72e67c13c5",
-      "bytes": 10635
+      "sha256": "267694a6a7f8b7d33136ce205b64693d224692790c42352bb018ee9d694699f5",
+      "bytes": 8780
     },
     {
       "path": "docs/AI_MODEL_ORCHESTRATION.md",
@@ -80,8 +80,8 @@
     },
     {
       "path": "docs/SELF_IMPROVEMENT_TRACEABILITY_MATRIX.md",
-      "sha256": "d1a8a902b5a871f85315088863629343d670f6f04330f93736bfd9106fa1f593",
-      "bytes": 5778
+      "sha256": "8a6f6ba34c8e9f06049c6c2fb1a09bd7e30861382353e1e4d29999bde5cfb3d0",
+      "bytes": 6055
     },
     {
       "path": "docs/SELF_IMPROVEMENT_SYNC.md",
