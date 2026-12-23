@@ -176,7 +176,19 @@ This section records current repository heads and the strongest CI/health eviden
 | Private manifest out of sync | Shared-doc sync 51295288853 computed listing SHA `65f5ab38b0c97984e6ce697d284d88020e4b83fe3ccbf4a65652b26cc6a75bf3`, while MANIFEST.json records `459c73b2fc26c1507e580cdb68317b446a0f67ce2dc8fba7cff207d9b2aa0dda` | Aether-data manifest integrity/publication remains **в процессе**. Regenerate/verify via authorized workflow; do not hand-edit digest or expose private data. |
 | Reverse component checks are not current-HEAD acceptance | Structure, Supply chain and payload guard passed on `fcf571e...`; current HEAD is `dbf86d...` | Treat as component evidence only, not current-HEAD acceptance. |
 
-### 8.3 Status rules applied
+### 8.3 Source-code and test spot-checks
+
+The following implementation/test pairs were inspected directly in the current default branches. These checks validate the documented scope but do not replace running the test suites locally; CI conclusions above are taken from GitHub Actions.
+
+| Workstream | Source inspected | Test inspected | Result / status |
+|---|---|---|---|
+| Genesis project-tree evolution | `src/aether_genesis/evolution.py`, blob `58056998123d9af3d6ab9581635be4e93a7b02b8` | `tests/test_evolution.py`, blob `95bb125f5875088a3ca06e90d5ef57bfd9866a7f` | `EvolutionEngine.evolve_project_tree()` exists and has a substantial evolution test suite. The method's presence does not establish the complete isolated `arena_target/` sync → application gate → receiver post-check → rollback workflow. G1 stays **в процессе**. |
+| Genesis receiver validation | `src/aether_genesis/transfer_validation.py`, blob `e4373c9a58ae90428be9ea492b5ca8c7e2ca3e4b` | `tests/test_transfer_validation.py`, blob `2046f50ac045c6145389e09e2e13cee640459e33` | Decision vocabulary lists all five states, but the inspected implementation is decision validation/persistence, not the complete receiver-side apply/rollback transition lifecycle. Tests cover accept/reject and append-only persistence, not full receipt-backed rollback. G2-01 remains **в процессе**. |
+| Reverse receiver validation | `aether/core/transfer_validation.py`, blob `c2ee1aa76c1f60654fe79e23c5dfd08433a436d5` | `tests/aether/test_transfer_validation.py`, blob `9342675dd14c993970c3a1c15de47f6de8e7f721` | Code and tests include ACCEPTED_WITH_LIMITATIONS, independent rollback receipt, ROLLED_BACK transition, private ledger path and append-only/hash-chain protections. Keep the implementation task rows A-01–A-07 as **выполнено**; broader integration/health remains open. |
+| Lab whole-agent evaluation contract | `polygon/agent_capability.py`, blob `0208a38232496d373be3b0eb4b8d320695b21861` | `tests/test_agent_capability.py`, blob `e58452ee87feaddc8b7fc3ebf51579dd9206c89a` | Twenty capability categories and evaluation/calibration contracts plus unit tests exist. This is not evidence of complete Genesis/Reverse runtime adapters, paired whole-agent runs or independently calibrated ECI. L1 stays **в процессе**. |
+| Lab Arena receipt continuity | `ops/arena/receipt_continuity.py`, blob `74755b8a587416d74c86fdb7305fb0253cad764d` | Covered by Lab workflow/CI evidence; current continuity monitor is failing | Read-only verifier exists, but current health evidence does not establish fresh accepted receipts in both directions or 72-hour qualification. L5 stays **в процессе**. |
+
+### 8.4 Status rules applied
 
 - **выполнено** means the specific implementation item is checked off/implemented in its owning queue and has task-level evidence. It does not mean its package, repository health or ecosystem milestone is accepted.
 - **в процессе** includes partial implementation, active verification, failed checks requiring repair, or outstanding acceptance evidence.
@@ -185,7 +197,7 @@ This section records current repository heads and the strongest CI/health eviden
 - Genesis Stage B remains NO-GO; Genesis and Reverse self-evolution flags remain disabled; Lab has no promotion authority; `qualified_72h=false` until independently proven.
 - Aether-data remains a private data/archive repository, not an execution host. This audit used public metadata/manifest and workflow-produced integrity signals only; it did not enumerate, copy or publish private operational payloads.
 
-### 8.4 Immediate remediation order
+### 8.5 Immediate remediation order
 
 1. Repair Aether-data manifest listing-SHA mismatch through its authorized manifest-generation process, then rerun Aether shared-document synchronization.
 2. Repair Lab documentation assertion failure, rerun Lab CI on the new exact HEAD, then resolve Health Check problems and obtain fresh bidirectional post-check evidence.
