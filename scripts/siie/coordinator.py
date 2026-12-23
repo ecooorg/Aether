@@ -124,11 +124,20 @@ def register(event: dict[str, Any], *, secret: str, policy_path: Path, ledger_pa
         and row.get("enabled") is True
         for row in policy["qualified_models"]
     )
-    status = "queued" if qualified and policy.get("research_enabled") is True else "deferred"
-    reason = "" if status == "queued" else (
-        "no_matching_qualified_strong_model_profile" if not qualified
-        else "research_disabled_by_policy"
+    adapter_ready = policy.get("research_adapter_ready") is True
+    status = (
+        "queued"
+        if qualified and policy.get("research_enabled") is True and adapter_ready
+        else "deferred"
     )
+    if status == "queued":
+        reason = ""
+    elif not qualified:
+        reason = "no_matching_qualified_strong_model_profile"
+    elif not adapter_ready:
+        reason = "strong_model_research_adapter_not_implemented"
+    else:
+        reason = "research_disabled_by_policy"
     ledger_path.parent.mkdir(parents=True, exist_ok=True)
     existing: dict[str, dict[str, Any]] = {}
     if ledger_path.exists():
