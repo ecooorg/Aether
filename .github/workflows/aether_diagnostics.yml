@@ -2,6 +2,9 @@ name: Aether diagnostics snapshot
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Deploy Aether Control Center"]
+    types: [completed]
 
 permissions:
   contents: read
@@ -15,7 +18,7 @@ concurrency:
 
 jobs:
   collect:
-    if: github.repository == 'ecooorg/Aether' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner)
+    if: github.repository == 'ecooorg/Aether' && github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner) || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
