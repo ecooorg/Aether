@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0.0",
+  "status": "verified",
+  "verified_at": "2026-12-23",
+  "verification_method": "Canonical UTF-8 file contents were SHA-256 hashed; Git blob IDs were compared across the current main branch of Aether and all four mirrors. Every listed shared path is present and identical. Shared Core v8 blocks and agents-core-check.mjs copies were compared across all four mirrors.",
+  "canonical_source": {
+    "repository": "ecooorg/Aether",
+    "branch": "main",
+    "publication_commit": "fc717437591df6b6ec62e1db8029f2733e4638a4",
+    "observed_main_head": "fc717437591df6b6ec62e1db8029f2733e4638a4"
+  },
+  "mirror_repositories": {
+    "ecooorg/Aether_Genesis": {
+      "branch": "main",
+      "publication_commit": "9972b418c1cb939cef03c249022dc45cff0471b7",
+      "observed_main_head": "9972b418c1cb939cef03c249022dc45cff0471b7"
+    },
+    "ecooorg/Aether_Reverse": {
+      "branch": "main",
+      "publication_commit": "fef08a728af4c9ec36e175013d6db2e809f4778d",
+      "observed_main_head": "fef08a728af4c9ec36e175013d6db2e809f4778d"
+    },
+    "ecooorg/Aether_Lab": {
+      "branch": "main",
+      "publication_commit": "0a12f221864622daa073368213c4b7126b132e2d",
+      "observed_main_head": "0a12f221864622daa073368213c4b7126b132e2d"
+    },
+    "ecooorg/Aether-data": {
+      "branch": "main",
+      "publication_commit": "2223e3719198924ffea0f2aff4d3a9468a6bd5e6",
+      "observed_main_head": "195ef7ec4a2853d543c683d6732da1253aa56cbb",
+      "note": "The later main commit only updated private archive-export files; all 11 shared paths were rechecked unchanged."
+    }
+  },
+  "shared_core": {
+    "version": "v8",
+    "sha256": "2a26cd3db0203d626d01411fb70c38fec1587cde5fc4af7deb93ed9e0fd2be36",
+    "checker_blob_sha": "78f963cb29c79aa819705a7f9653106868947d04"
+  },
+  "shared_files": [
+    {
+      "path": "docs/SELF_IMPROVEMENT_SYSTEM_SPECIFICATION.md",
+      "sha256": "35389b93e9d4824c0b53bfc43bca064a5ce6ccb494223b6e559803c4b2ab0ed7",
+      "bytes": 9445
+    },
+    {
+      "path": "docs/AI_MODEL_ORCHESTRATION.md",
+      "sha256": "99676e63de61fe4269402c2341d48c32fc0222dd90a3e2b8b8b742d1c7ba732f",
+      "bytes": 5413
+    },
+    {
+      "path": "docs/AI_AGENT_ROLES_AND_RESPONSIBILITIES.md",
+      "sha256": "f08c38999699e25660bc658fb3e3ca987c8616d7f3d4d4c6b3c4837cedb8c239",
+      "bytes": 4474
+    },
+    {
+      "path": "docs/SELF_IMPROVEMENT_LIFECYCLE.md",
+      "sha256": "7e1fc2889d5ead1c16fbe295f58eab329ae0f7cd2a1b2feb015fe498ddb82f65",
+      "bytes": 6029
+    },
+    {
+      "path": "docs/CAPABILITY_EVALUATION.md",
+      "sha256": "fb959a6329fc581a8fb21a782d22f66d06c8e720ac985733efe5dd383b2780c5",
+      "bytes": 5665
+    },
+    {
+      "path": "docs/EVOLUTION_MEMORY_AND_KNOWLEDGE.md",
+      "sha256": "2715a5834de921b864ba0a0bf7306e2a6057195e9e25ffb2e0882ad7a925b133",
+      "bytes": 4432
+    },
+    {
+      "path": "docs/DOCUMENTATION_COMPLIANCE.md",
+      "sha256": "acfb6faf7371cad68871d9b6ead52f57ad2b3a9cc490901cc5eef47b602fe9fa",
+      "bytes": 3244
+    },
+    {
+      "path": "docs/SELF_IMPROVEMENT_REQUIREMENTS.json",
+      "sha256": "ebfed5be953946d42b7f999a0b208fe9d8c08e67a354bf8f16aeb7dc01574cbd",
+      "bytes": 7354
+    },
+    {
+      "path": "docs/SELF_IMPROVEMENT_TRACEABILITY_MATRIX.md",
+      "sha256": "d1a8a902b5a871f85315088863629343d670f6f04330f93736bfd9106fa1f593",
+      "bytes": 5676
+    },
+    {
+      "path": "docs/SELF_IMPROVEMENT_SYNC.md",
+      "sha256": "5ea60bdb7f0037503ddb80feefc541753f6e024a8905bcecb29aaf650ceb0ea4",
+      "bytes": 4706
+    },
+    {
+      "path": "docs/SELF_IMPROVEMENT_SYNC.json",
+      "sha256": "71e90b21e207401b5fc31771fd02bbf44566c28d5f88c8499d77c2e88e17eb7d",
+      "bytes": 2437
+    }
+  ],
+  "verification_runs": [
+    {
+      "repository": "ecooorg/Aether_Genesis",
+      "workflow": "CI",
+      "run_id": 51248384513,
+      "conclusion": "success"
+    },
+    {
+      "repository": "ecooorg/Aether_Genesis",
+      "workflow": "Source payload size guard",
+      "run_id": 51248384087,
+      "conclusion": "success"
+    },
+    {
+      "repository": "ecooorg/Aether_Reverse",
+      "workflow": "Capabilities",
+      "run_id": 51248399613,
+      "conclusion": "success"
+    },
+    {
+      "repository": "ecooorg/Aether_Reverse",
+      "workflow": "Structure",
+      "run_id": 51248399532,
+      "conclusion": "success"
+    },
+    {
+      "repository": "ecooorg/Aether_Reverse",
+      "workflow": "Supply chain",
+      "run_id": 51248399570,
+      "conclusion": "success",
+      "note": "Failed-job retry passed after a transient npm EMISSINGSIGNATUREKEY error."
+    },
+    {
+      "repository": "ecooorg/Aether_Reverse",
+      "workflow": "Source payload size guard",
+      "run_id": 51248399573,
+      "conclusion": "success"
+    },
+    {
+      "repository": "ecooorg/Aether_Lab",
+      "workflow": "Lab CI",
+      "run_id": 51248427630,
+      "conclusion": "success"
+    }
+  ],
+  "repositories_without_docs_ci": {
+    "ecooorg/Aether": "No docs-specific CI workflow is configured; static structure and five-repository content equality were checked.",
+    "ecooorg/Aether-data": "No CI/workflow execution is permitted by Shared Core; repository tree, manifest, Shared Core and all shared file digests were checked directly."
+  }
+}
