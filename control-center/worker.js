@@ -131,7 +131,7 @@ async function route(request,env){
   if(url.pathname==="/api/diagnostics"&&request.method==="GET"){const latest=await readLatestSnapshot(env),snapshot=latest.snapshot;if(!snapshot||snapshot.schema!=="aether-diagnostics@1"){console.error(JSON.stringify({event:"diagnostics_cache_unavailable",reason:"unreadable_or_unsupported_snapshot",key:latest.key}));return json({snapshot:null,cache_recovered:false})}return json({snapshot})}
  if(url.pathname==="/api/diagnostics/refresh"&&request.method==="POST"){
   if(!sameOriginMutation(request))return json({error:"origin_forbidden"},403);
-  const now=Date.now(),latest=await readLatestSnapshot(env),snapshot=latest.snapshot;
+  const now=Date.now(),snapshotState=await readLatestSnapshot(env),snapshot=snapshotState.snapshot;
   if(snapshot&&now-Date.parse(snapshot.generated_at)<45000)return json({ok:true,dispatched:false,reason:"snapshot_fresh"});
   const last=Number(await env.AETHER_CC.get("diagnostics:last-dispatch")||0);if(now-last<60000)return json({ok:true,dispatched:false,reason:"dispatch_cooldown"});
   const headers={Authorization:"Bearer "+current.token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"Aether-Control-Center"};
