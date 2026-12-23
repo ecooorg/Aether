@@ -25,6 +25,7 @@ ALLOWED_REPOSITORIES = {
     "ecooorg/Aether_Genesis",
     "ecooorg/Aether_Reverse",
     "ecooorg/Aether_Lab",
+    "ecooorg/Aether-data",
 }
 TERMINAL = {"deferred", "failed_closed", "cancelled"}
 
