@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "status": "verified",
   "verified_at": "2026-12-23",
-  "verification_method": "Read-only byte-for-byte inspection confirmed all 11 shared files match across Aether and all four mirrors. Genesis CI/source-size, Reverse Capabilities/Structure/Supply-chain/source-size, and Lab CI passed on the exact mirror revisions recorded below. The full automated Aether publication verifier is being rerun against this evidence revision.",
+  "verification_method": "Read-only byte-for-byte inspection confirmed all 11 shared files match across Aether and all four mirrors. Genesis CI/source-size, Reverse Capabilities/Structure/Supply-chain/source-size, and Lab CI passed on the exact mirror revisions recorded below. The refreshed private Aether-data manifest matches its current main tree; full automated Aether verification is pending.",
   "canonical_source": {
     "repository": "ecooorg/Aether",
     "branch": "main",
@@ -28,8 +28,8 @@
     "ecooorg/Aether-data": {
       "branch": "main",
       "publication_commit": "e972f7a4d3a73180a56783709e9495c20fe61b9e",
-      "observed_main_head_at_verification": "e972f7a4d3a73180a56783709e9495c20fe61b9e",
-      "note": "All 11 shared documentation files, Shared Core v8 and the private archive/root manifest were inspected directly; no CI/workflow runs are permitted."
+      "observed_main_head_at_verification": "8eccc02bf8cf4b20a78a5bc2bb0f3720211ef384",
+      "note": "All 11 shared documentation files, Shared Core v8, checker, archive provenance and refreshed root manifest were inspected directly; the root manifest reflects 43,268 files and 248,897,255 bytes. No CI/workflow runs are permitted."
     }
   },
   "shared_core": {
@@ -167,7 +167,7 @@
     },
     "private_mirror_manual_verification": {
       "status": "passed",
-      "method": "Read-only byte-for-byte comparison of all 11 shared files on Aether-data main e972f7a4d3a73180a56783709e9495c20fe61b9e; Shared Core v8, checker and archive/root manifests also inspected."
+      "method": "Read-only byte-for-byte comparison of all 11 shared files on Aether-data main e972f7a4d3a73180a56783709e9495c20fe61b9e; Shared Core v8, checker and archive manifest verified. Root MANIFEST.json refreshed on 8eccc02bf8cf4b20a78a5bc2bb0f3720211ef384 for 43,268 files / 248,897,255 bytes."
     }
   },
   "publication_verification": {
