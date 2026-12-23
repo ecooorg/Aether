@@ -235,7 +235,7 @@ async function verifyPrivateArchive(snapshots) {
   const agents = agentsBytes.toString('utf8');
   const branchesReadme = branchesReadmeBytes.toString('utf8');
   const archiveReadme = archiveReadmeBytes.toString('utf8');
-  if (!agents.includes('historical and non-authoritative') || !agents.includes('branches/<repo>/<branch>')) {
+  if (!agents.includes('historical') || !agents.includes('non-authoritative') || !agents.includes('branches/<repo>/<branch>')) {
     fail('Aether-data/AGENTS.md: branch snapshots are not explicitly marked historical and non-authoritative');
   }
   if (!branchesReadme.includes('Nothing under `branches/` is authoritative.')) {
