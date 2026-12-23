@@ -90,7 +90,7 @@
     },
     {
       "path": "docs/SELF_IMPROVEMENT_SYNC.json",
-      "sha256": "4b6a2dc4d5c6d5c0a9f8f6a4b4c7e3f7e1c5a1f8f0d2b4a6c8e0f2a4b6c8d0e2",
+      "sha256": "9f6d225f96d77f207b5e7ef3d4d35d0dd030c2b9bb6d706c0424c666304592c2",
       "bytes": 2386
     }
   ],
@@ -231,7 +231,7 @@
         "bytes": 7819
       },
       "sync_json": {
-        "sha256": "4b6a2dc4d5c6d5c0a9f8f6a4b4c7e3f7e1c5a1f8f0d2b4a6c8e0f2a4b6c8d0e2",
+        "sha256": "9f6d225f96d77f207b5e7ef3d4d35d0dd030c2b9bb6d706c0424c666304592c2",
         "bytes": 2386
       },
       "aether_data_manifest": {
