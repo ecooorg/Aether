@@ -265,7 +265,7 @@ def publish(snapshot: dict[str, Any]) -> dict[str, Any]:
         if not published.get("ok"):
             raise RuntimeError("diagnostics_publish_rejected")
         verify_request = urllib.request.Request(origin + "/api/diagnostics/verify",
-            data=b"{}", headers=headers, method="POST")
+            data=json.dumps({"generated_at": snapshot["generated_at"]}).encode("utf-8"), headers=headers, method="POST")
         with urllib.request.urlopen(verify_request, timeout=65) as response:
             verification = json.load(response)
         if not verification.get("ok") or not verification.get("cache_readable") or verification.get("schema") != SCHEMA:
