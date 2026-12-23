@@ -280,8 +280,14 @@ def publish_public_json(snapshot: dict[str, Any]) -> dict[str, Any]:
     existing = request("/contents/agents-state.json?ref=" + branch)
     payload = dict(snapshot)
     # The public dashboard needs aggregate evidence, not private ledger event details.
-    payload["lab"] = {key: value for key, value in (snapshot.get("lab") or {}).items()
-                      if key not in {"recent_events", "raw", "records_data", "entries"}}
+    lab = snapshot.get("lab") or {}
+    payload["lab"] = {key: lab.get(key) for key in (
+        "available", "totals", "head_matches_last_record", "record_count_matches",
+        "lab_version", "records", "generated_at", "recent_window", "recent_verdicts"
+    ) if key in lab}
+    # Private Lab ledger events are intentionally excluded from the public timeline.
+    payload["timeline"] = [event for event in snapshot.get("timeline", [])
+                           if event.get("agent") != "LAB"]
     encoded = base64.b64encode(json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).decode("ascii")
     body: dict[str, Any] = {"message": "Publish public Aether agent state", "content": encoded, "branch": branch}
     if existing.get("sha"): body["sha"] = existing["sha"]
