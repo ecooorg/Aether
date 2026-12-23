@@ -64,10 +64,16 @@ jobs:
           AETHER_API_URL: ${{ vars.AETHER_API_URL || 'https://cc.ecooorg.workers.dev' }}
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request
+          import json, os, urllib.request, urllib.error
           url = os.environ["AETHER_API_URL"].rstrip("/") + "/api/public-pipeline-health"
-          with urllib.request.urlopen(url, timeout=20) as response:
-              report = json.load(response)
+          try:
+              with urllib.request.urlopen(url, timeout=20) as response:
+                  report = json.load(response)
+          except urllib.error.HTTPError as error:
+              print("pipeline_health_http_status:", error.code)
+              print("pipeline_health_http_body:", error.read().decode("utf-8", "replace")[:2000])
+              print("pipeline_health_response_headers:", dict(error.headers))
+              raise
           print(json.dumps(report, indent=2, sort_keys=True))
           cache = report.get("cache", {})
           if not cache.get("readable"):
