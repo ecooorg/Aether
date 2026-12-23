@@ -2,12 +2,12 @@
   "schema_version": "1.0.0",
   "status": "verified",
   "verified_at": "2026-12-23",
-  "verification_method": "Automated Shared documentation synchronization run 51286604597 completed successfully. It verified all 11 shared files byte-identically across Aether and all four mirrors, Shared Core v8, AI-only contract, project hierarchy, local Markdown links, archive provenance and the current private Aether-data root manifest. Exact-SHA project checks, including the latest Reverse checks on 5b74d14ed11057574c210fd6da5ecd6864543603, are recorded below.",
+  "verification_method": "Automated Shared documentation synchronization run 51287849478 completed successfully. It verified all 11 shared files byte-identically across Aether and all four mirrors, Shared Core v8, AI-only contract, project hierarchy, local Markdown links, archive provenance and the current private Aether-data root manifest. Exact-SHA project checks for Genesis, Reverse and Lab are recorded below.",
   "canonical_source": {
     "repository": "ecooorg/Aether",
     "branch": "main",
     "publication_commit": "389c9e1c9dd9e409457edc687662c5711602bc14",
-    "observed_main_head_at_verification": "0d31a395d563c168c90990e18e2d5c9077055661"
+    "observed_main_head_at_verification": "a2c15d20548484d4f511cf09d696e124a0ab8d11"
   },
   "mirror_repositories": {
     "ecooorg/Aether_Genesis": {
@@ -168,6 +168,13 @@
       "workflow": "Source payload size guard",
       "run_id": 51287104785,
       "conclusion": "success"
+    },
+    {
+      "repository": "ecooorg/Aether",
+      "workflow": "Shared documentation synchronization",
+      "run_id": 51287849478,
+      "conclusion": "success",
+      "note": "Final full-mirror verification after the refreshed archive manifest and latest Reverse documentation checks."
     }
   ],
   "repositories_without_docs_ci": {
@@ -185,13 +192,13 @@
     "mirror_checker_blob_sha": "255273d5e92f64783ba3b8d78638ab3bb1e6303a",
     "public_mirror_verification": {
       "workflow": "Shared documentation synchronization",
-      "run_id": 51286604597,
+      "run_id": 51287849478,
       "conclusion": "success",
       "scope": "Aether, Genesis, Reverse and Lab; all 11 shared files, Shared Core v8, AI-only contract, documentation hierarchy, local Markdown links and checker copies"
     },
     "full_mirror_verification": {
       "workflow": "Shared documentation synchronization",
-      "run_id": 51286604597,
+      "run_id": 51287849478,
       "conclusion": "success",
       "scope": "Aether and all four mirrors including private Aether-data; shared files, Shared Core, AI-only contract, documentation hierarchy, archive provenance and root manifest"
     },
@@ -202,9 +209,9 @@
   },
   "publication_verification": {
     "status": "passed",
-    "run_id": 51286604597,
+    "run_id": 51287849478,
     "scope": "All 11 shared files across Aether and four mirrors; Shared Core v8, AI-only contract, hierarchy, local Markdown links, private archive provenance and root manifest",
-    "note": "Automated full-mirror workflow passed on the evidence revision immediately preceding this metadata refresh."
+    "note": "Automated full-mirror workflow passed after matrix v1.3.0 publication, exact-SHA project checks and refreshed private Aether-data manifest."
   },
   "project_local_document_updates": [
     {
@@ -251,7 +258,7 @@
     "post_publication_ci": {
       "ecooorg/Aether": {
         "workflow": "Shared documentation synchronization",
-        "run_id": 51286604597,
+        "run_id": 51287849478,
         "status": "completed",
         "conclusion": "success"
       },
