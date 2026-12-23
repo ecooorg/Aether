@@ -225,7 +225,6 @@
     },
     "manual_parity": "passed",
     "post_publication_ci": {
-      "observation": "2026-12-23Tcurrent-observation",
       "ecooorg/Aether": {
         "workflow": "Shared documentation synchronization",
         "run_id": 51257501869,
@@ -280,7 +279,8 @@
         "workflow": "none",
         "status": "not_applicable",
         "note": "Private data repository runs no CI by Shared Core C3."
-      }
+      },
+      "observed_at": "2026-12-23"
     },
     "local_document_commits": {
       "ecooorg/Aether_Genesis/NEXT.md": "6b9d96c49b6bf11904cb5883f8ebeca46c0472fc",
