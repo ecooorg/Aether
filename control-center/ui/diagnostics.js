@@ -16,11 +16,36 @@ function renderLab(data){if(!data?.available){badge("lab-integrity-state","unkno
 function renderTimeline(events){const host=$("timeline-list");host.replaceChildren();const rows=(events||[]).filter(item=>filter==="ALL"||item.agent===filter);text("timeline-count",rows.length+" events");if(!rows.length){const empty=document.createElement("div");empty.className="empty-state";empty.textContent="No events in this filter.";host.append(empty);return}for(const event of rows.slice(0,80)){const row=document.createElement("article");row.className="timeline-event";const time=document.createElement("span"),agent=document.createElement("span"),copy=document.createElement("div"),title=document.createElement("b"),detail=document.createElement("small"),status=document.createElement("span");time.className="timeline-time";time.textContent=event.at?stamp(event.at):"time unavailable";agent.className="timeline-agent";agent.textContent=event.agent||"SYSTEM";copy.className="timeline-copy";title.textContent=event.title||event.kind||"Event";detail.textContent=event.detail||event.reason||"";copy.append(title,detail);status.className="timeline-status";status.textContent=event.status||"";if(["success","accepted","improved","completed"].includes(event.status))status.classList.add("good");else if(["failed","failure","rejected","error"].includes(event.status))status.classList.add("bad");else if(["no_improvement","in_progress","queued"].includes(event.status))status.classList.add("warn");if(event.url){const link=document.createElement("a");link.href=event.url;link.target="_blank";link.rel="noopener noreferrer";link.append(time,agent,copy,status);row.append(link)}else row.append(time,agent,copy,status);host.append(row)}}
 function renderWarnings(data){const host=$("warning-list");host.replaceChildren();const warnings=data.warnings||[];if(!warnings.length){const ok=document.createElement("p");ok.className="warning-item clear";ok.textContent="No diagnostic warnings were reported by the current snapshot.";host.append(ok);return}for(const warning of warnings){const item=document.createElement("p");item.className="warning-item";item.textContent=warning;host.append(item)}}
 function render(data){snapshot=data;const reverse=data.agents?.reverse||{},genesis=data.agents?.genesis||{},lab=data.lab||{};text("snapshot-time","Snapshot "+stamp(data.generated_at)+" · "+age(data.generated_at));text("overview-reverse",number(reverse.attempts));text("overview-reverse-meta",number(reverse.validated)+" test-validated · "+number(reverse.failed)+" failed");text("overview-genesis",number(genesis.generation));text("overview-genesis-meta",number(genesis.solved)+" / "+number(genesis.total_tasks)+" solved in latest generation");text("overview-lab",number(lab.records));text("overview-lab-meta","Ledger "+(lab.lab_version||"unknown")+" · "+number(lab.recent_window)+" recent records");text("overview-warnings",number((data.warnings||[]).length));text("overview-health",String(data.overall||"unknown").toUpperCase());renderReverse(reverse,data.actions?.reverse);renderGenesis(genesis,data.actions?.genesis);renderLab(lab);renderTimeline(data.timeline||[]);renderWarnings(data);const sources=Object.entries(data.sources||{}).map(([name,value])=>name.replaceAll("_"," ")+" "+(value.available?"OK":"UNAVAILABLE")).join(" · ");text("source-summary",sources||"No source metadata");$("live-dot").style.background=data.overall==="attention"?"var(--cc-yellow)":"var(--cc-green)";text("connection-state",data.overall==="attention"?"ATTENTION":"LIVE SNAPSHOT")}
-async function loadSessionStatus(){const node=$("auth-session-status");if(!node)return;node.className="state-badge state-unknown";node.textContent="CHECKING SESSION";try{const response=await fetch(API+"/api/me",{cache:"no-store",credentials:"same-origin"});const data=await response.json().catch(()=>({}));if(response.ok&&data.authenticated&&String(data.login||"").toLowerCase()==="ecooorg"){node.className="state-badge state-healthy";node.textContent="✓ GITHUB CONNECTED · @"+data.login;const link=$("sign-in");if(link)link.hidden=true;const notice=$("control-notice");if(notice&&notice.classList.contains("error")&&notice.textContent.includes("Sign in with the owner")){notice.classList.remove("error");notice.textContent="GitHub owner session verified. Private diagnostics are unlocked.";}return}node.className="state-badge state-error";node.textContent="✕ SIGN-IN REQUIRED";const link=$("sign-in");if(link){link.hidden=false;link.href=API+"/auth/login";} }catch(error){node.className="state-badge state-attention";node.textContent="SESSION CHECK UNAVAILABLE";}}
-async function loadSnapshot(){const data=await api("/api/diagnostics");if(data.snapshot){render(data.snapshot);$("control-notice").classList.remove("error");text("control-notice","Private diagnostics connected. UI polls every 15 seconds; collector runs only when the snapshot is stale.");return true}text("control-notice","No snapshot yet. Requesting the first read-only collection…");return false}
-async function requestRefresh(){const result=await api("/api/diagnostics/refresh",{method:"POST",body:"{}"});if(result.dispatched)text("control-notice","Diagnostic collection started. The first snapshot will appear when GitHub Actions finishes.")}
-async function tick(force=false){if(busy||document.hidden)return;busy=true;try{const has=await loadSnapshot();const stale=!has||!snapshot||Date.now()-Date.parse(snapshot.generated_at)>60000;if(force||stale)await requestRefresh()}catch(error){if(error.status===401){loadSessionStatus();text("connection-state","SIGN-IN REQUIRED");$("live-dot").style.background="var(--cc-yellow)";$("sign-in").href=API+"/auth/login";$("sign-in").hidden=false;text("control-notice","Sign in with the owner GitHub account to open the private diagnostics dashboard.");$("control-notice").classList.add("error")}else{text("connection-state","API UNAVAILABLE");text("control-notice","Diagnostics API unavailable: "+error.message);$("control-notice").classList.add("error")}}finally{busy=false}}
-loadSessionStatus();setInterval(()=>loadSessionStatus(),15000);$("refresh-diagnostics").addEventListener("click",()=>tick(true));$("timeline-filters").addEventListener("click",event=>{const button=event.target.closest("button[data-filter]");if(!button)return;filter=button.dataset.filter;for(const item of $("timeline-filters").querySelectorAll("button"))item.classList.toggle("selected",item===button);renderTimeline(snapshot?.timeline||[])});document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});tick(true);setInterval(()=>tick(),15000);
+const STATE_URL="https://raw.githubusercontent.com/ecooorg/Aether/dashboard-data/agents-state.json";
+async function loadSnapshot(){
+ const response=await fetch(STATE_URL+"?t="+Date.now(),{cache:"no-store",mode:"cors"});
+ if(!response.ok)throw Error("Public agent state unavailable ("+response.status+")");
+ const data=await response.json();
+ if(!data||data.schema!=="aether-diagnostics@1"||!data.agents)throw Error("Public agent state has an unsupported format");
+ render(data);
+ const notice=$("control-notice");
+ notice.classList.remove("error");
+ text("control-notice","Public agent state · updated "+stamp(data.generated_at)+" · automatically refreshed every 15 seconds.");
+ text("connection-state",data.overall==="attention"?"ATTENTION":"PUBLIC DATA");
+ $("live-dot").style.background=data.overall==="attention"?"var(--cc-yellow)":"var(--cc-green)";
+ return true;
+}
+async function tick(){
+ if(busy||document.hidden)return;
+ busy=true;
+ try{await loadSnapshot();}
+ catch(error){
+  text("connection-state","DATA UNAVAILABLE");
+  $("live-dot").style.background="var(--cc-yellow)";
+  text("control-notice","Could not load public agent state: "+error.message);
+  $("control-notice").classList.add("error");
+ }
+ finally{busy=false}
+}
+$("sign-in")?.remove();
+$("refresh-diagnostics")?.addEventListener("click",()=>tick());
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
+tick();setInterval(tick,15000);
 
 /* Canonical, read-only ecosystem execution register */
 let registerItems=[],registerStatus="ALL",registerQuery="";
