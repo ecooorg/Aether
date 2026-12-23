@@ -206,6 +206,12 @@
       "path": "docs/STRATEGIC_EVOLUTION_INJECTIONS.md",
       "commit": "14e1c0d2ee8872c9ec0b7cd34826ebff192f2a59",
       "change": "Align research inputs with AGENTS.md, NEXT.md, the canonical Aether roadmap and exact-SHA implementation evidence."
+    },
+    {
+      "repository": "ecooorg/Aether_Reverse",
+      "path": "NEXT.md",
+      "commit": "4d77068c142f5e95ba456df3d09abcefc365dfa7",
+      "change": "Mark the old retired-roadmap assertion failure as resolved by later capability verification; retain it only as historical diagnostic evidence."
     }
   ],
   "latest_publication": {
@@ -218,6 +224,11 @@
       "ecooorg/Aether-data": "c1d68de0e79fc1193f0ecfe7e094644fc456c934"
     },
     "manual_parity": "passed",
-    "post_publication_ci": "not_run"
+    "post_publication_ci": "not_run",
+    "local_document_commits": {
+      "ecooorg/Aether_Genesis/NEXT.md": "6b9d96c49b6bf11904cb5883f8ebeca46c0472fc",
+      "ecooorg/Aether_Reverse/docs/STRATEGIC_EVOLUTION_INJECTIONS.md": "14e1c0d2ee8872c9ec0b7cd34826ebff192f2a59",
+      "ecooorg/Aether_Reverse/NEXT.md": "4d77068c142f5e95ba456df3d09abcefc365dfa7"
+    }
   }
 }
