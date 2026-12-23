@@ -4,6 +4,14 @@
 
 `ecooorg/Aether` is the canonical publication and governance source for shared Aether ecosystem documentation. It is not a fourth research implementation, an evaluator, a runtime host or an operational data store. Genesis and Reverse remain independent competing research platforms; Lab remains the neutral evaluator; private Aether-data remains the operational data and archive repository.
 
+## Strategic Intelligence Injection Engine (SIIE)
+
+- SIIE access events are emitted only by a trusted model-host/GitHub App integration after meaningful repository access is actually granted or refreshed. Reading this file does not itself prove access and must not be represented as an event.
+- Producers must use the signed `siie-access-event@1` contract in `docs/SIIE_INTEGRATION.md`; never fabricate model identity, capability tier, repository HEAD SHAs or access scope.
+- The coordinator is fail-closed. An event is not eligible for research until the exact provider/model profile is independently measured and explicitly qualified in `config/siie-policy.json`.
+- SIIE packages are proposals only. They must remain targeted to `twin_genesis/` and `twin_revers/`; never redirect them to live source trees or another experimental directory without an explicit Owner decision and receiver-side policy alignment.
+- SIIE must not change self-evolution switches, execute untrusted candidate code, bypass independent Lab evaluation, or promote candidates.
+
 ## Canonical publication
 
 - This repository is the sole canonical source for shared ecosystem strategy, shared governance contracts and cross-project normative documents.
