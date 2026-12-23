@@ -5,7 +5,10 @@
  * contract hash, the common NEXT structure, project documentation hierarchy, private archive integrity and publication evidence.
  */
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const CANONICAL_REPO = 'ecooorg/Aether';
 const MIRRORS = [
@@ -45,6 +48,39 @@ const CORE_SHA256 = '2a26cd3db0203d626d01411fb70c38fec1587cde5fc4af7deb93ed9e0fd
 const AI_ONLY_SHA256 = 'c0e9e00d08744df478a743ad8b00c38b90d779240decc31e253b5bb9ebcd5172';
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
 const DATA_TOKEN = process.env.ECOOORG_DATA_TOKEN || '';
+let dataCheckoutPath;
+
+function privateGit(args, options = {}) {
+  if (!DATA_TOKEN) fail('ECOOORG_DATA_TOKEN secret is required to read private Aether-data.');
+  const basic = Buffer.from(`x-access-token:${DATA_TOKEN}`, 'utf8').toString('base64');
+  const env = {
+    ...process.env,
+    GIT_TERMINAL_PROMPT: '0',
+    GIT_CONFIG_COUNT: '1',
+    GIT_CONFIG_KEY_0: 'http.https://github.com/.extraheader',
+    GIT_CONFIG_VALUE_0: `AUTHORIZATION: basic ${basic}`,
+  };
+  return execFileSync('git', args, { env, encoding: null, maxBuffer: 64 * 1024 * 1024, ...options });
+}
+
+function privateDataCheckout() {
+  if (dataCheckoutPath) return dataCheckoutPath;
+  const directory = mkdtempSync(join(tmpdir(), 'aether-data-'));
+  try {
+    privateGit([
+      'clone', '--quiet', '--depth=1', '--filter=blob:none', '--no-checkout',
+      'https://github.com/ecooorg/Aether-data.git', directory,
+    ], { stdio: 'pipe' });
+    dataCheckoutPath = directory;
+    process.on('exit', () => {
+      try { rmSync(directory, { recursive: true, force: true }); } catch {}
+    });
+    return directory;
+  } catch (error) {
+    try { rmSync(directory, { recursive: true, force: true }); } catch {}
+    fail(`ecooorg/Aether-data: authenticated Git tree fetch failed (${String(error.message || error).slice(0, 240)})`);
+  }
+}
 
 function fail(message) {
   throw new Error(message);
@@ -68,10 +104,15 @@ function apiHeaders(token) {
 }
 
 async function remoteFile(repo, path, ref = 'main') {
-  const token = repo === 'ecooorg/Aether-data' ? DATA_TOKEN : GITHUB_TOKEN;
-  if (repo === 'ecooorg/Aether-data' && !token) {
-    fail('ECOOORG_DATA_TOKEN secret is required to verify the private Aether-data mirror. Configure a read-only Contents token for this repository.');
+  if (repo === 'ecooorg/Aether-data') {
+    const directory = privateDataCheckout();
+    try {
+      return privateGit(['-C', directory, 'show', `origin/${ref}:${path}`], { stdio: 'pipe' });
+    } catch (error) {
+      fail(`ecooorg/Aether-data/${path}: cannot read private Git object (${String(error.message || error).slice(0, 200)})`);
+    }
   }
+  const token = GITHUB_TOKEN;
   const encodedPath = path.split('/').map(encodeURIComponent).join('/');
   const url = `https://api.github.com/repos/${repo}/contents/${encodedPath}?ref=${encodeURIComponent(ref)}`;
   const response = await fetch(url, { headers: apiHeaders(token) });
@@ -87,10 +128,31 @@ async function remoteFile(repo, path, ref = 'main') {
 
 
 async function remoteTree(repo) {
-  const token = repo === 'ecooorg/Aether-data' ? DATA_TOKEN : GITHUB_TOKEN;
-  if (repo === 'ecooorg/Aether-data' && !token) {
-    fail('ECOOORG_DATA_TOKEN secret is required to verify the private Aether-data tree.');
+  if (repo === 'ecooorg/Aether-data') {
+    const directory = privateDataCheckout();
+    let revision;
+    let listing;
+    try {
+      revision = privateGit(['-C', directory, 'rev-parse', 'origin/main']).toString('utf8').trim();
+      listing = privateGit(['-C', directory, 'ls-tree', '-r', '-l', '-z', 'origin/main']);
+    } catch (error) {
+      fail(`ecooorg/Aether-data: cannot enumerate private Git tree (${String(error.message || error).slice(0, 240)})`);
+    }
+    const entries = new Map();
+    for (const record of listing.toString('utf8').split('\0')) {
+      if (!record) continue;
+      const tab = record.indexOf('\t');
+      if (tab < 0) fail('ecooorg/Aether-data: malformed git ls-tree record');
+      const [mode, type, sha, sizeText] = record.slice(0, tab).split(' ');
+      const path = record.slice(tab + 1);
+      if (type !== 'blob') continue;
+      if (entries.has(path)) fail(`ecooorg/Aether-data: duplicate tree path ${path}`);
+      entries.set(path, { mode, type, sha, size: Number(sizeText), path });
+    }
+    return { sha: revision, entries };
   }
+
+  const token = GITHUB_TOKEN;
   const headers = apiHeaders(token);
   const branchResponse = await fetch(`https://api.github.com/repos/${repo}/branches/main`, { headers });
   if (!branchResponse.ok) fail(`${repo}: cannot read main branch (${branchResponse.status} ${branchResponse.statusText})`);
@@ -119,8 +181,6 @@ async function remoteTree(repo) {
     return { sha: branch.commit.sha, entries };
   }
 
-  // Recursive Git Trees responses are capped at 100,000 entries. Only then
-  // fall back to bounded non-recursive traversal, preserving full verification.
   const pending = [{ sha: rootTreeSha, prefix: '' }];
   const entries = new Map();
   const visited = new Set();
@@ -177,7 +237,15 @@ async function remoteTree(repo) {
 }
 
 async function remoteBlob(repo, sha) {
-  const token = repo === 'ecooorg/Aether-data' ? DATA_TOKEN : GITHUB_TOKEN;
+  if (repo === 'ecooorg/Aether-data') {
+    const directory = privateDataCheckout();
+    try {
+      return privateGit(['-C', directory, 'cat-file', 'blob', sha], { stdio: 'pipe' });
+    } catch (error) {
+      fail(`ecooorg/Aether-data: cannot read blob ${sha} (${String(error.message || error).slice(0, 200)})`);
+    }
+  }
+  const token = GITHUB_TOKEN;
   const response = await fetch(`https://api.github.com/repos/${repo}/git/blobs/${sha}`, { headers: apiHeaders(token) });
   if (!response.ok) fail(`${repo}: cannot read blob ${sha} (${response.status} ${response.statusText})`);
   const payload = await response.json();
