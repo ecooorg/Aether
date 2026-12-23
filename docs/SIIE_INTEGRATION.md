@@ -7,7 +7,7 @@ Actions entry point. It records only safe event metadata and exact repository
 HEAD SHAs. It does not infer that a model has read a file, invoke a model,
 generate a package, or write to Genesis/Reverse.
 
-Research is deliberately disabled in `config/siie-policy.json`. No model is
+Research is deliberately disabled in `config/siie-policy.json`, and `research_adapter_ready` is false until a real provider-backed worker and its tests exist. No model is
 considered "strong" merely because an integration labels it that way. A profile
 must be measured, independently reviewed, and explicitly added to
 `qualified_models` before research can be enabled.
