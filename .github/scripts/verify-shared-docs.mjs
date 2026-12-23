@@ -2,7 +2,7 @@
 /**
  * Read-only verifier for the canonical Aether documentation publication.
  * Verifies all shared files against the four mirrors, Shared Core v8, the AI-only
- * contract hash, the common NEXT structure and the publication evidence.
+ * contract hash, the common NEXT structure, project documentation hierarchy, private archive integrity and publication evidence.
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -67,13 +67,13 @@ function apiHeaders(token) {
   };
 }
 
-async function remoteFile(repo, path) {
+async function remoteFile(repo, path, ref = 'main') {
   const token = repo === 'ecooorg/Aether-data' ? DATA_TOKEN : GITHUB_TOKEN;
   if (repo === 'ecooorg/Aether-data' && !token) {
     fail('ECOOORG_DATA_TOKEN secret is required to verify the private Aether-data mirror. Configure a read-only Contents token for this repository.');
   }
   const encodedPath = path.split('/').map(encodeURIComponent).join('/');
-  const url = `https://api.github.com/repos/${repo}/contents/${encodedPath}?ref=main`;
+  const url = `https://api.github.com/repos/${repo}/contents/${encodedPath}?ref=${encodeURIComponent(ref)}`;
   const response = await fetch(url, { headers: apiHeaders(token) });
   if (!response.ok) {
     fail(`${repo}/${path}: GitHub API returned ${response.status} ${response.statusText}`);
@@ -83,6 +83,48 @@ async function remoteFile(repo, path) {
     fail(`${repo}/${path}: expected a base64 file response`);
   }
   return Buffer.from(payload.content.replace(/\s/g, ''), 'base64');
+}
+
+
+async function remoteTree(repo) {
+  const token = repo === 'ecooorg/Aether-data' ? DATA_TOKEN : GITHUB_TOKEN;
+  if (repo === 'ecooorg/Aether-data' && !token) {
+    fail('ECOOORG_DATA_TOKEN secret is required to verify the private Aether-data tree.');
+  }
+  const headers = apiHeaders(token);
+  const branchResponse = await fetch(`https://api.github.com/repos/${repo}/branches/main`, { headers });
+  if (!branchResponse.ok) fail(`${repo}: cannot read main branch (${branchResponse.status} ${branchResponse.statusText})`);
+  const branch = await branchResponse.json();
+  const treeSha = branch.commit?.commit?.tree?.sha;
+  if (!treeSha) fail(`${repo}: main branch response has no tree SHA`);
+  const treeResponse = await fetch(`https://api.github.com/repos/${repo}/git/trees/${treeSha}?recursive=1`, { headers });
+  if (!treeResponse.ok) fail(`${repo}: cannot read main tree (${treeResponse.status} ${treeResponse.statusText})`);
+  const payload = await treeResponse.json();
+  if (payload.truncated) fail(`${repo}: recursive main tree is truncated; hierarchy cannot be verified completely`);
+  const entries = new Map((payload.tree || []).filter((entry) => entry.type === 'blob').map((entry) => [entry.path, entry]));
+  return { sha: branch.commit.sha, entries };
+}
+
+async function remoteBlob(repo, sha) {
+  const token = repo === 'ecooorg/Aether-data' ? DATA_TOKEN : GITHUB_TOKEN;
+  const response = await fetch(`https://api.github.com/repos/${repo}/git/blobs/${sha}`, { headers: apiHeaders(token) });
+  if (!response.ok) fail(`${repo}: cannot read blob ${sha} (${response.status} ${response.statusText})`);
+  const payload = await response.json();
+  if (payload.encoding !== 'base64' || typeof payload.content !== 'string') {
+    fail(`${repo}: blob ${sha} was not returned as base64`);
+  }
+  return Buffer.from(payload.content.replace(/\\s/g, ''), 'base64');
+}
+
+function checkManifestGroups(actual, expected, repo) {
+  const keys = new Set([...Object.keys(actual), ...Object.keys(expected || {})]);
+  for (const key of keys) {
+    const a = actual[key];
+    const e = expected?.[key];
+    if (!a || !e || a.files !== e.files || a.bytes !== e.bytes || a.jsonl_rows !== e.jsonl_rows) {
+      fail(`${repo}/MANIFEST.json: group ${key} differs; actual ${JSON.stringify(a)}, recorded ${JSON.stringify(e)}`);
+    }
+  }
 }
 
 function canonicalFile(path) {
@@ -125,6 +167,158 @@ function checkNext(repo, text) {
     const packages = [...text.matchAll(/^### Package [1-6] — /gm)].map((match) => match[0]);
     if (packages.length !== 6) fail('Aether_Reverse/NEXT.md: expected all six ordered package headings under section 4');
   }
+}
+
+
+async function verifyProjectHierarchy() {
+  const projects = [
+    {
+      repo: 'ecooorg/Aether_Genesis',
+      forbiddenPaths: ['docs/ROADMAP.md'],
+      forbiddenIndexReferences: ['docs/ROADMAP.md'],
+    },
+    {
+      repo: 'ecooorg/Aether_Reverse',
+      forbiddenPaths: ['docs/ROADMAP.md', 'docs/ITERATION_READINESS.md', 'docs/AETHER_COGNITIVE_DEVELOPMENT.md'],
+      forbiddenIndexReferences: ['docs/ROADMAP.md', 'ITERATION_READINESS.md', 'AETHER_COGNITIVE_DEVELOPMENT.md'],
+    },
+    {
+      repo: 'ecooorg/Aether_Lab',
+      forbiddenPaths: ['docs/ROADMAP.md', 'docs/PLAN.md', 'cognitive/docs/ACE_ROADMAP.md', 'cognitive/Aether_Cognitive_Engine_Project_Proposal.md'],
+      forbiddenIndexReferences: ['docs/ROADMAP.md', 'docs/PLAN.md', 'ACE_ROADMAP.md', 'Aether_Cognitive_Engine_Project_Proposal.md'],
+    },
+  ];
+  const snapshots = new Map();
+  for (const project of projects) {
+    const snapshot = await remoteTree(project.repo);
+    snapshots.set(project.repo, snapshot);
+    const [agentsBytes, nextBytes, indexBytes] = await Promise.all([
+      remoteFile(project.repo, 'AGENTS.md', snapshot.sha),
+      remoteFile(project.repo, 'NEXT.md', snapshot.sha),
+      remoteFile(project.repo, 'docs/INDEX.md', snapshot.sha),
+    ]);
+    const agents = agentsBytes.toString('utf8');
+    const index = indexBytes.toString('utf8');
+    const next = nextBytes.toString('utf8');
+    checkNext(project.repo, next);
+    if (!/NEXT\\.md[^\\n]{0,120}(?:sole|only|authoritative)[^\\n]{0,80}(?:queue|task)|(?:sole|only) local (?:execution )?queue/i.test(agents)) {
+      fail(`${project.repo}/AGENTS.md: does not declare root NEXT.md as the sole local execution queue`);
+    }
+    if (!/central Aether Roadmap|AETHER_DEVELOPMENT_ROADMAP\\.md/i.test(agents)) {
+      fail(`${project.repo}/AGENTS.md: does not defer cross-project milestones to the canonical Aether Roadmap`);
+    }
+    if (!/code[\\s\\S]{0,180}exact-SHA|exact-SHA[\\s\\S]{0,180}code/i.test(agents)) {
+      fail(`${project.repo}/AGENTS.md: does not identify code and exact-SHA evidence as implementation truth`);
+    }
+    for (const retired of project.forbiddenPaths) {
+      if (snapshot.entries.has(retired)) fail(`${project.repo}/${retired}: retired local planning document still exists`);
+    }
+    for (const retired of project.forbiddenIndexReferences) {
+      if (index.includes(retired)) fail(`${project.repo}/docs/INDEX.md: still links retired document ${retired}`);
+    }
+    if (!index.includes('NEXT.md')) fail(`${project.repo}/docs/INDEX.md: does not point to the local execution queue`);
+  }
+  return snapshots;
+}
+
+async function verifyPrivateArchive(snapshots) {
+  const repo = 'ecooorg/Aether-data';
+  const snapshot = await remoteTree(repo);
+  const [agentsBytes, branchesReadmeBytes, archiveReadmeBytes, archiveManifestBytes, manifestBytes] = await Promise.all([
+    remoteFile(repo, 'AGENTS.md', snapshot.sha),
+    remoteFile(repo, 'branches/README.md', snapshot.sha),
+    remoteFile(repo, 'archive/documentation-cleanup/README.md', snapshot.sha),
+    remoteFile(repo, 'archive/documentation-cleanup/MANIFEST.json', snapshot.sha),
+    remoteFile(repo, 'MANIFEST.json', snapshot.sha),
+  ]);
+  const agents = agentsBytes.toString('utf8');
+  const branchesReadme = branchesReadmeBytes.toString('utf8');
+  const archiveReadme = archiveReadmeBytes.toString('utf8');
+  if (!agents.includes('historical and non-authoritative') || !agents.includes('branches/<repo>/<branch>')) {
+    fail('Aether-data/AGENTS.md: branch snapshots are not explicitly marked historical and non-authoritative');
+  }
+  if (!branchesReadme.includes('Nothing under `branches/` is authoritative.')) {
+    fail('Aether-data/branches/README.md: missing explicit non-authoritative snapshot warning');
+  }
+  if (!agents.includes('AETHER_DEVELOPMENT_ROADMAP.md') || !agents.includes('MUST NOT gain a root `NEXT.md`')) {
+    fail('Aether-data/AGENTS.md: missing canonical roadmap and no-local-queue boundary');
+  }
+  if (!archiveReadme.includes('ecooorg/Aether/AETHER_DEVELOPMENT_ROADMAP.md') || !archiveReadme.includes('root `NEXT.md`')) {
+    fail('Aether-data/archive/documentation-cleanup/README.md: stale planning authority guidance');
+  }
+
+  const archiveManifest = JSON.parse(archiveManifestBytes.toString('utf8'));
+  const requiredArchivedSources = [
+    'ecooorg/Aether_Genesis/docs/ROADMAP.md',
+    'ecooorg/Aether_Lab/cognitive/docs/ACE_ROADMAP.md',
+    'ecooorg/Aether_Lab/cognitive/Aether_Cognitive_Engine_Project_Proposal.md',
+    'ecooorg/Aether_Reverse/docs/ARCHITECTURE.md',
+    'ecooorg/Aether_Reverse/docs/CAPABILITIES.md',
+    'ecooorg/Aether_Reverse/docs/MCP.md',
+    'ecooorg/Aether_Reverse/docs/AETHER_ARCHITECTURE.md',
+    'ecooorg/Aether_Reverse/docs/AETHER_EVOLUTION.md',
+    'ecooorg/Aether_Reverse/docs/ITERATION_READINESS.md',
+    'ecooorg/Aether_Reverse/docs/AETHER_COGNITIVE_DEVELOPMENT.md',
+  ];
+  const archiveBySource = new Map((archiveManifest.entries || []).map((entry) => [entry.source, entry]));
+  for (const source of requiredArchivedSources) {
+    const entry = archiveBySource.get(source);
+    if (!entry || entry.archived_at !== '2026-12-23') fail(`Aether-data archive manifest is missing the 2026-12-23 entry for ${source}`);
+    const archived = snapshot.entries.get(entry.archive);
+    if (!archived || archived.sha !== entry.source_blob_sha || archived.size !== entry.bytes) {
+      fail(`Aether-data archive copy does not match its source blob/byte count: ${entry.archive}`);
+    }
+    const parts = source.split('/');
+    const sourceRepo = parts.slice(0, 2).join('/');
+    const sourcePath = parts.slice(2).join('/');
+    const sourceSnapshot = snapshots.get(sourceRepo);
+    const current = sourceSnapshot?.entries.get(sourcePath);
+    if (current && current.sha === entry.source_blob_sha) {
+      fail(`${source}: the archived historical blob remains unchanged in the active repository`);
+    }
+  }
+
+  if (snapshot.entries.has('NEXT.md') || snapshot.entries.has('ROADMAP.md') || snapshot.entries.has('AETHER_DEVELOPMENT_ROADMAP.md')) {
+    fail('Aether-data must remain a data/archive store, not a project roadmap or execution queue owner');
+  }
+
+  const manifest = JSON.parse(manifestBytes.toString('utf8'));
+  if (manifest.schema !== 'ecooorg.data-manifest/1' || manifest.depth !== 1 || (manifest.exclude || []).length !== 0) {
+    fail('Aether-data/MANIFEST.json: unexpected schema, depth or exclusions');
+  }
+  const files = [...snapshot.entries.values()]
+    .filter((entry) => entry.path !== 'MANIFEST.json')
+    .sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+  const listing = files.map((entry) => `${entry.path} ${entry.size || 0}\\n`).join('');
+  const listingHash = sha256(Buffer.from(listing, 'utf8'));
+  const groups = {};
+  for (const entry of files) {
+    const parts = entry.path.split('/');
+    const key = parts.length > 1 ? parts[0] : '.';
+    if (!groups[key]) groups[key] = { bytes: 0, files: 0, jsonl_rows: 0 };
+    groups[key].files += 1;
+    groups[key].bytes += entry.size || 0;
+  }
+  const jsonlFiles = files.filter((entry) => entry.path.endsWith('.jsonl'));
+  for (const entry of jsonlFiles) {
+    const bytes = await remoteBlob(repo, entry.sha);
+    const rows = bytes.toString('utf8').split(/\\r?\\n/).filter((line) => line.trim()).length;
+    const key = entry.path.includes('/') ? entry.path.split('/')[0] : '.';
+    groups[key].jsonl_rows += rows;
+  }
+  const total = {
+    bytes: files.reduce((sum, entry) => sum + (entry.size || 0), 0),
+    files: files.length,
+    jsonl_rows: Object.values(groups).reduce((sum, group) => sum + group.jsonl_rows, 0),
+  };
+  if (manifest.listing_sha256 !== listingHash) {
+    fail(`Aether-data/MANIFEST.json: listing SHA-256 mismatch; actual ${listingHash}, recorded ${manifest.listing_sha256}`);
+  }
+  if (manifest.total?.bytes !== total.bytes || manifest.total?.files !== total.files || manifest.total?.jsonl_rows !== total.jsonl_rows) {
+    fail(`Aether-data/MANIFEST.json: total mismatch; actual ${JSON.stringify(total)}, recorded ${JSON.stringify(manifest.total)}`);
+  }
+  checkManifestGroups(groups, manifest.groups, repo);
+  console.log(`Verified Aether-data: ${total.files} files, ${total.bytes} bytes, ${total.jsonl_rows} JSONL rows, archive manifest ${archiveManifest.entries.length} entries.`);
 }
 
 async function main() {
@@ -206,10 +400,8 @@ async function main() {
   }
   if (checkerGitBlobHash !== evidence.shared_core.checker_blob_sha) fail('agents-core-check.mjs Git blob SHA differs from SYNC_EVIDENCE.json');
 
-  for (const repo of ['ecooorg/Aether_Genesis', 'ecooorg/Aether_Reverse', 'ecooorg/Aether_Lab']) {
-    const next = (await remoteFile(repo, 'NEXT.md')).toString('utf8');
-    checkNext(repo, next);
-  }
+  const projectSnapshots = await verifyProjectHierarchy();
+  if (!publicOnly) await verifyPrivateArchive(projectSnapshots);
 
   const roadmap = canonicalFile('AETHER_DEVELOPMENT_ROADMAP.md').toString('utf8');
   if (!roadmap.startsWith('# Aether Development Roadmap')) fail('Canonical Aether Development Roadmap is missing or malformed');
@@ -220,7 +412,7 @@ async function main() {
   } else {
     console.log(`Verified ${SHARED_FILES.length} shared files across Aether and all four mirrors.`);
   }
-  console.log(`Shared Core ${CORE_VERSION}, AI-only contract, checker copies and three NEXT structures are consistent for the mirrors included in this run.`);
+  console.log(`Shared Core ${CORE_VERSION}, AI-only contract, checker copies and documentation hierarchy are consistent for the mirrors included in this run.`);
 }
 
 main().catch((error) => {
