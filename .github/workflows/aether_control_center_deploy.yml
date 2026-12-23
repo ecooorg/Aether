@@ -1,0 +1,77 @@
+name: Deploy Aether Control Center
+on:
+  push:
+    branches: [main]
+    paths:
+      - "control-center/**"
+      - ".github/workflows/aether_control_center_deploy.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aether-control-center-deploy
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Wrangler
+        run: npm install --global wrangler@4.68.0
+      - name: Create or locate Control Center KV namespace
+        id: kv
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          output=$(wrangler kv namespace list)
+          id=$(printf '%s' "$output" | python -c 'import json,sys; a=json.load(sys.stdin); print(next((x["id"] for x in a if x["title"]=="AETHER_CONTROL_CENTER"),""))')
+          if [ -z "$id" ]; then
+            output=$(wrangler kv namespace create AETHER_CONTROL_CENTER)
+            id=$(printf '%s' "$output" | python -c 'import json,sys; print(json.load(sys.stdin)["id"])')
+          fi
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+      - name: Write Wrangler configuration
+        env:
+          KV_ID: ${{ steps.kv.outputs.id }}
+        run: |
+          cat > wrangler.toml <<EOF
+          name = "cc"
+          main = "control-center/worker.js"
+          compatibility_date = "2026-12-23"
+          workers_dev = true
+          [assets]
+          directory = "./control-center/ui"
+          binding = "ASSETS"
+          [vars]
+          APP_ORIGIN = "https://cc.ecooorg.workers.dev"
+          GIT_SHA = "${GITHUB_SHA}"
+          [[kv_namespaces]]
+          binding = "AETHER_CC"
+          id = "${KV_ID}"
+          EOF
+      - name: Deploy Worker and configure secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GITHUB_APP_CLIENT_ID: ${{ secrets.APP_CLIENT_ID }}
+          GITHUB_APP_CLIENT_SECRET: ${{ secrets.APP_CLIENT_SECRET }}
+          SESSION_ENCRYPTION_KEY: ${{ secrets.SESSION_ENCRYPTION_KEY }}
+          AETHER_WORKFLOW_SECRET: ${{ secrets.AETHER_WORKFLOW_SECRET }}
+        run: |
+          set -euo pipefail
+          test -n "$GITHUB_APP_CLIENT_ID"
+          test -n "$GITHUB_APP_CLIENT_SECRET"
+          test -n "$SESSION_ENCRYPTION_KEY"
+          test -n "$AETHER_WORKFLOW_SECRET"
+          wrangler deploy --config wrangler.toml
+          printf '%s' "$GITHUB_APP_CLIENT_ID" | wrangler secret put GITHUB_APP_CLIENT_ID --config wrangler.toml
+          printf '%s' "$GITHUB_APP_CLIENT_SECRET" | wrangler secret put GITHUB_APP_CLIENT_SECRET --config wrangler.toml
+          printf '%s' "$SESSION_ENCRYPTION_KEY" | wrangler secret put SESSION_ENCRYPTION_KEY --config wrangler.toml
+          printf '%s' "$AETHER_WORKFLOW_SECRET" | wrangler secret put AETHER_WORKFLOW_SECRET --config wrangler.toml
+          curl --fail --silent --show-error https://cc.ecooorg.workers.dev/health
+          curl --fail --silent --show-error https://cc.ecooorg.workers.dev/diagnostics.html | grep -F '<title>Aether — Control Center</title>'
