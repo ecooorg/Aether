@@ -7,7 +7,7 @@ on:
     types: [completed]
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 # The owner opens the dashboard; the Worker dispatches one bounded, read-only collection
@@ -53,9 +53,7 @@ jobs:
           path: .private-data
           sparse-checkout: lab/lab-ledger
           persist-credentials: false
-      - name: Build and publish owner-only diagnostics
+      - name: Build and publish public agent state
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          AETHER_API_URL: ${{ vars.AETHER_API_URL || 'https://cc.ecooorg.workers.dev' }}
-          AETHER_API_WEBHOOK_SECRET: ${{ secrets.AETHER_WORKFLOW_SECRET }}
         run: python3 scripts/aether_diagnostics.py --publish
