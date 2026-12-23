@@ -98,32 +98,60 @@ async function remoteTree(repo) {
   const rootTreeSha = branch.commit?.commit?.tree?.sha;
   if (!rootTreeSha) fail(`${repo}: main branch response has no tree SHA`);
 
-  // GitHub truncates recursive trees for large repositories. Walk each tree object
-  // non-recursively so every directory is checked without silently losing entries.
+  // Recursive Git Trees responses are truncated for large repositories. Walk
+  // non-recursive tree objects with bounded concurrency and fail closed per subtree.
   const pending = [{ sha: rootTreeSha, prefix: '' }];
   const entries = new Map();
   const visited = new Set();
-  const workers = Array.from({ length: 6 }, async () => {
-    while (pending.length) {
-      const current = pending.shift();
-      if (!current || visited.has(current.sha)) continue;
-      visited.add(current.sha);
-      const response = await fetch(`https://api.github.com/repos/${repo}/git/trees/${current.sha}`, { headers });
-      if (!response.ok) fail(`${repo}: cannot read tree ${current.sha} (${response.status} ${response.statusText})`);
-      const payload = await response.json();
-      if (payload.truncated) fail(`${repo}: tree ${current.sha} is truncated even without recursive traversal`);
-      for (const entry of payload.tree || []) {
-        const path = current.prefix ? `${current.prefix}/${entry.path}` : entry.path;
-        if (entry.type === 'tree') {
-          pending.push({ sha: entry.sha, prefix: path });
-        } else if (entry.type === 'blob') {
-          if (entries.has(path)) fail(`${repo}: duplicate tree path ${path}`);
-          entries.set(path, { ...entry, path });
-        }
+  await new Promise((resolve, reject) => {
+    let active = 0;
+    let settled = false;
+    const pump = () => {
+      if (settled) return;
+      while (active < 6 && pending.length) {
+        const current = pending.shift();
+        if (!current || visited.has(current.sha)) continue;
+        visited.add(current.sha);
+        active += 1;
+        fetch(`https://api.github.com/repos/${repo}/git/trees/${current.sha}`, { headers })
+          .then(async (response) => {
+            if (!response.ok) fail(`${repo}: cannot read tree ${current.sha} (${response.status} ${response.statusText})`);
+            const payload = await response.json();
+            if (payload.truncated) fail(`${repo}: tree ${current.sha} is truncated even without recursive traversal`);
+            for (const entry of payload.tree || []) {
+              const path = current.prefix ? `${current.prefix}/${entry.path}` : entry.path;
+              if (entry.type === 'tree') {
+                pending.push({ sha: entry.sha, prefix: path });
+              } else if (entry.type === 'blob') {
+                if (entries.has(path)) fail(`${repo}: duplicate tree path ${path}`);
+                entries.set(path, { ...entry, path });
+              }
+            }
+          })
+          .catch((error) => {
+            if (!settled) {
+              settled = true;
+              reject(error);
+            }
+          })
+          .finally(() => {
+            active -= 1;
+            if (settled) return;
+            if (!pending.length && active === 0) {
+              settled = true;
+              resolve();
+            } else {
+              pump();
+            }
+          });
       }
-    }
+      if (!pending.length && active === 0 && !settled) {
+        settled = true;
+        resolve();
+      }
+    };
+    pump();
   });
-  await Promise.all(workers);
   return { sha: branch.commit.sha, entries };
 }
 
