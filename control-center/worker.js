@@ -120,3 +120,5 @@ async function route(request,env){
 export default {async fetch(request,env){try{return await route(request,env)}catch(error){console.error(JSON.stringify({event:"control_center_error",message:String(error?.message||error)}));return json({error:"internal_error"},500)}}};
 
 // Deployment refresh: re-apply the current GitHub App OAuth credentials.
+
+// The diagnostics collector verifies the encrypted KV snapshot through /api/public-pipeline-health after every publish.
