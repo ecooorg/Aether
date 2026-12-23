@@ -64,3 +64,5 @@ async function route(request,env){
  return json({error:"not_found"},404);
 }
 export default {async fetch(request,env){try{return await route(request,env)}catch(error){console.error(JSON.stringify({event:"control_center_error",message:String(error?.message||error)}));return json({error:"internal_error"},500)}}};
+
+// Deployment refresh: re-apply the current GitHub App OAuth credentials.
