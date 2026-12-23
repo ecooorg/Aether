@@ -37,6 +37,19 @@ async function route(request,env){
   const sessionCheck=await inspectSession(request,env);
   return json({ok:true,service:"aether-control-center",host:url.host,path:url.pathname,commit:env.GIT_SHA||null,checks:{oauth_client_id_configured:!!env.GITHUB_APP_CLIENT_ID,oauth_client_secret_configured:!!env.GITHUB_APP_CLIENT_SECRET,session_encryption_key_configured:!!env.SESSION_ENCRYPTION_KEY,kv_binding_configured:!!env.AETHER_CC,assets_binding_configured:!!env.ASSETS},expected_callback:"https://cc.ecooorg.workers.dev/auth/callback",session_cookie_present:!!cookie(request,COOKIE),session_validation:{status:sessionCheck.status,...(sessionCheck.login?{login:sessionCheck.login}:{}),...(sessionCheck.length?{length:sessionCheck.length}:{})},state_cookie_present:!!cookie(request,STATE_COOKIE),recent_auth_events:events.slice(0,12)});
  }
+ if(url.pathname==="/api/public-pipeline-health"&&request.method==="GET"){
+  const cached=await env.AETHER_CC?.get("diagnostics:latest");
+  let meta=null;try{meta=JSON.parse(await env.AETHER_CC?.get("diagnostics:last-publish")||"null")}catch{}
+  const snapshot=cached?await unseal(cached,env.SESSION_ENCRYPTION_KEY):null;
+  const fingerprint=meta?.key_fingerprint?await keyFingerprint(env.SESSION_ENCRYPTION_KEY):null;
+  return json({ok:true,checked_at:new Date().toISOString(),worker_commit:env.GIT_SHA||null,kv_binding:!!env.AETHER_CC,
+   cache:{present:!!cached,readable:!!snapshot,read_error:!cached?"not_present":snapshot?null:(meta?.key_fingerprint&&meta.key_fingerprint!==fingerprint?"encryption_key_changed":"decrypt_or_payload_invalid"),
+    schema:snapshot?.schema||null,generated_at:snapshot?.generated_at||meta?.generated_at||null,published_at:meta?.written_at||null,
+    key_fingerprint_matches:meta?.key_fingerprint?meta.key_fingerprint===fingerprint:null,
+    agents:snapshot?.agents?{reverse_available:!!snapshot.agents.reverse?.available,reverse_attempts:snapshot.agents.reverse?.attempts??null,genesis_available:!!snapshot.agents.genesis?.available,genesis_generation:snapshot.agents.genesis?.generation??null}:null,
+    lab:{available:!!snapshot?.lab?.available,records:snapshot?.lab?.records??null}}
+  });
+ }
  if(url.pathname==="/config.js")return new Response("window.AETHER_API_URL = location.origin;\n",{headers:{"Content-Type":"application/javascript; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
  if(url.pathname==="/"||url.pathname==="/diagnostics")url.pathname="/index.html";
  if(url.pathname==="/auth/login"&&request.method==="GET"){
