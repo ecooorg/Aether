@@ -9,7 +9,29 @@ async function cryptoKey(secret){const raw=await crypto.subtle.digest("SHA-256",
 async function keyFingerprint(secret){const raw=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(secret||"")));return [...raw.slice(0,8)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 async function seal(value,secret){const iv=crypto.getRandomValues(new Uint8Array(12)),key=await cryptoKey(secret);const encrypted=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(JSON.stringify(value)));return b64url(new Uint8Array([...iv,...new Uint8Array(encrypted)]))}
 async function unseal(value,secret){try{const bytes=fromB64url(value),iv=bytes.slice(0,12),data=bytes.slice(12),key=await cryptoKey(secret);const clear=await crypto.subtle.decrypt({name:"AES-GCM",iv},key,data);const value=JSON.parse(new TextDecoder().decode(clear));return value&&(value.exp===undefined||value.exp>Date.now())?value:null}catch{return null}}
-async function readLatestSnapshot(env){let meta=null;try{meta=JSON.parse(await env.AETHER_CC.get("diagnostics:last-publish")||"null")}catch{}const key=meta?.snapshot_key||"diagnostics:latest";let cached=await env.AETHER_CC.get(key);if(!cached&&key!=="diagnostics:latest")cached=await env.AETHER_CC.get("diagnostics:latest");const snapshot=cached?await unseal(cached,env.SESSION_ENCRYPTION_KEY):null;return {cached,snapshot,meta,key}}
+async function readLatestSnapshot(env){
+ let pointer=null;try{pointer=JSON.parse(await env.AETHER_CC.get("diagnostics:last-publish")||"null")}catch{}
+ // Resolve the newest immutable snapshot key first; fixed KV pointers can be edge-cached.
+ try{
+  const listing=await env.AETHER_CC.list({prefix:"diagnostics:snapshot:",limit:100});
+  const keys=(listing.keys||[]).map(item=>item.name).sort().reverse();
+  for(const key of keys){
+   const cached=await env.AETHER_CC.get(key);if(!cached)continue;
+   const snapshot=await unseal(cached,env.SESSION_ENCRYPTION_KEY);
+   if(snapshot?.schema==="aether-diagnostics@1"){
+    let meta=null;try{meta=JSON.parse(await env.AETHER_CC.get("diagnostics:publish-meta:"+key.slice("diagnostics:snapshot:".length))||"null")}catch{}
+    if(!meta&&pointer?.snapshot_key===key)meta=pointer;
+    return {cached,snapshot,meta,key};
+   }
+  }
+ }catch(error){console.error(JSON.stringify({event:"diagnostics_snapshot_list_failed",message:String(error?.message||error)}))}
+ // Backward compatibility for snapshots written before immutable-key discovery.
+ const key=pointer?.snapshot_key||"diagnostics:latest";
+ let cached=await env.AETHER_CC.get(key),snapshot=cached?await unseal(cached,env.SESSION_ENCRYPTION_KEY):null;
+ if(snapshot?.schema!=="aether-diagnostics@1"&&key!=="diagnostics:latest"){cached=await env.AETHER_CC.get("diagnostics:latest");snapshot=cached?await unseal(cached,env.SESSION_ENCRYPTION_KEY):null}
+ if(snapshot?.schema!=="aether-diagnostics@1")snapshot=null;
+ return {cached,snapshot,meta:pointer,key};
+}
 const sameOrigin=(request)=>{const origin=request.headers.get("Origin");return !origin||origin===new URL(request.url).origin};
 const sameOriginMutation=request=>!!request.headers.get("Origin")&&sameOrigin(request);
 const constantTimeEqual=(a,b)=>{if(typeof a!=="string"||typeof b!=="string"||!a||!b)return false;const x=new TextEncoder().encode(a),y=new TextEncoder().encode(b);let d=x.length^y.length;for(let i=0;i<Math.max(x.length,y.length);i++)d|=(x[i%x.length]||0)^(y[i%y.length]||0);return d===0};
