@@ -11,26 +11,39 @@ async function seal(value,secret){const iv=crypto.getRandomValues(new Uint8Array
 async function unseal(value,secret){try{const bytes=fromB64url(value),iv=bytes.slice(0,12),data=bytes.slice(12),key=await cryptoKey(secret);const clear=await crypto.subtle.decrypt({name:"AES-GCM",iv},key,data);const value=JSON.parse(new TextDecoder().decode(clear));return value&&(value.exp===undefined||value.exp>Date.now())?value:null}catch{return null}}
 async function readLatestSnapshot(env){
  let pointer=null;try{pointer=JSON.parse(await env.AETHER_CC.get("diagnostics:last-publish")||"null")}catch{}
- // Resolve the newest immutable snapshot key first; fixed KV pointers can be edge-cached.
+ const valid=snapshot=>snapshot?.schema==="aether-diagnostics@1"&&typeof snapshot.generated_at==="string";
+ // Read the exact immutable key named by the publisher first. This is the same
+ // key that /api/diagnostics/verify checks; do not let a stale KV list hide it.
+ if(pointer?.snapshot_key){
+  try{
+   const cached=await env.AETHER_CC.get(pointer.snapshot_key);
+   const snapshot=cached?await unseal(cached,env.SESSION_ENCRYPTION_KEY):null;
+   if(valid(snapshot)&&(!pointer.generated_at||snapshot.generated_at===pointer.generated_at))
+    return {cached,snapshot,meta:pointer,key:pointer.snapshot_key,read_strategy:"publish_pointer"};
+  }catch(error){console.error(JSON.stringify({event:"diagnostics_pointer_read_failed",message:String(error?.message||error)}))}
+ }
+ // Backward-compatible mutable alias. This is secondary because KV may serve
+ // an older edge-cached value for a recently overwritten key.
+ try{
+  const cached=await env.AETHER_CC.get("diagnostics:latest");
+  const snapshot=cached?await unseal(cached,env.SESSION_ENCRYPTION_KEY):null;
+  if(valid(snapshot))return {cached,snapshot,meta:pointer,key:"diagnostics:latest",read_strategy:"latest_alias"};
+ }catch(error){console.error(JSON.stringify({event:"diagnostics_latest_read_failed",message:String(error?.message||error)}))}
+ // Last-resort recovery for older snapshots or a temporarily unavailable pointer.
  try{
   const listing=await env.AETHER_CC.list({prefix:"diagnostics:snapshot:",limit:100});
   const keys=(listing.keys||[]).map(item=>item.name).sort().reverse();
   for(const key of keys){
+   if(key===pointer?.snapshot_key)continue;
    const cached=await env.AETHER_CC.get(key);if(!cached)continue;
    const snapshot=await unseal(cached,env.SESSION_ENCRYPTION_KEY);
-   if(snapshot?.schema==="aether-diagnostics@1"){
+   if(valid(snapshot)){
     let meta=null;try{meta=JSON.parse(await env.AETHER_CC.get("diagnostics:publish-meta:"+key.slice("diagnostics:snapshot:".length))||"null")}catch{}
-    if(!meta&&pointer?.snapshot_key===key)meta=pointer;
-    return {cached,snapshot,meta,key};
+    return {cached,snapshot,meta,key,read_strategy:"kv_list_fallback"};
    }
   }
  }catch(error){console.error(JSON.stringify({event:"diagnostics_snapshot_list_failed",message:String(error?.message||error)}))}
- // Backward compatibility for snapshots written before immutable-key discovery.
- const key=pointer?.snapshot_key||"diagnostics:latest";
- let cached=await env.AETHER_CC.get(key),snapshot=cached?await unseal(cached,env.SESSION_ENCRYPTION_KEY):null;
- if(snapshot?.schema!=="aether-diagnostics@1"&&key!=="diagnostics:latest"){cached=await env.AETHER_CC.get("diagnostics:latest");snapshot=cached?await unseal(cached,env.SESSION_ENCRYPTION_KEY):null}
- if(snapshot?.schema!=="aether-diagnostics@1")snapshot=null;
- return {cached,snapshot,meta:pointer,key};
+ return {cached:null,snapshot:null,meta:pointer,key:pointer?.snapshot_key||"diagnostics:latest",read_strategy:"unavailable"};
 }
 const sameOrigin=(request)=>{const origin=request.headers.get("Origin");return !origin||origin===new URL(request.url).origin};
 const sameOriginMutation=request=>!!request.headers.get("Origin")&&sameOrigin(request);
