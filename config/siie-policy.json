@@ -9,14 +9,15 @@
     "max_research_runs_per_day": 2,
     "max_package_items_per_target": 100
   },
+  "target_matrix": "config/siie-four-lane-matrix.json",
   "targets": {
-    "genesis": {
+    "twin_genesis": {
       "repository": "ecooorg/Aether_Genesis",
-      "experimental_tree": "twin_genesis"
+      "source_repository": "ecooorg/Aether_Genesis"
     },
-    "reverse": {
+    "twin_revers": {
       "repository": "ecooorg/Aether_Reverse",
-      "experimental_tree": "twin_revers"
+      "source_repository": "ecooorg/Aether_Reverse"
     }
   },
   "notes": [
