@@ -1,6 +1,13 @@
 name: SIIE access-event intake
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/siie/**"
+      - "tests/aether/test_siie_coordinator.py"
+      - "config/siie-policy.json"
+      - ".github/workflows/siie-access-event.yml"
   repository_dispatch:
     types: [siie.access]
   workflow_dispatch:
@@ -18,7 +25,20 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  test:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Run SIIE coordinator unit tests
+        run: python -m unittest discover -s tests/aether -p "test_siie_coordinator.py" -v
+
   register:
+    if: github.event_name != 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
