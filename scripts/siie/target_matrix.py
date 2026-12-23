@@ -13,10 +13,10 @@ from typing import Any
 
 SCHEMA = "siie-four-lane-matrix@1"
 LANES = (
-    ("genesis", "twin_genesis", "ecooorg/Aether_Genesis"),
-    ("genesis", "twin_revers", "ecooorg/Aether_Reverse"),
-    ("reverse", "twin_genesis", "ecooorg/Aether_Genesis"),
-    ("reverse", "twin_revers", "ecooorg/Aether_Reverse"),
+    ("genesis", "ecooorg/Aether_Genesis", "twin_genesis", "ecooorg/Aether_Genesis"),
+    ("genesis", "ecooorg/Aether_Genesis", "twin_revers", "ecooorg/Aether_Reverse"),
+    ("reverse", "ecooorg/Aether_Reverse", "twin_genesis", "ecooorg/Aether_Genesis"),
+    ("reverse", "ecooorg/Aether_Reverse", "twin_revers", "ecooorg/Aether_Reverse"),
 )
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$")
 
@@ -48,7 +48,7 @@ def expand_package(package: dict[str, Any]) -> list[dict[str, Any]]:
             raise MatrixError(f"unsupported_target:{task_id}")
         # Both target classes are deliberately run for each executor. A
         # target-specific task may be adapted, but not silently omitted.
-        for executor, twin, target_repository in LANES:
+        for executor, executor_repository, twin, target_repository in LANES:
             if declared_target not in {"both", twin.removeprefix("twin_")}:
                 continue
             execution_id = f"{package_id}:{executor}:{twin}:{task_id}"
@@ -59,7 +59,8 @@ def expand_package(package: dict[str, Any]) -> list[dict[str, Any]]:
                 "task_id": task_id,
                 "executor": executor,
                 "twin": twin,
-                "target_repository": target_repository,
+                "executor_repository": executor_repository,
+                "target_source_repository": target_repository,
                 "target_path": twin,
                 "item": item,
                 "candidate_execution_allowed": False,
@@ -76,3 +77,35 @@ def expand_package(package: dict[str, Any]) -> list[dict[str, Any]]:
 def matrix_digest(rows: list[dict[str, Any]]) -> str:
     encoded = json.dumps(rows, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+
+
+
+def materialize_lane_package(package: dict[str, Any], row: dict[str, Any]) -> dict[str, Any]:
+    """Create a one-item package addressed to one executor/twin lane."""
+    if row.get("schema") != SCHEMA:
+        raise MatrixError("unsupported_lane_schema")
+    if row.get("executor") not in {"genesis", "reverse"}:
+        raise MatrixError("unsupported_lane_executor")
+    if row.get("twin") not in {"twin_genesis", "twin_revers"}:
+        raise MatrixError("unsupported_lane_twin")
+    if row.get("package_id") != package.get("manifest", {}).get("package_id"):
+        raise MatrixError("lane_package_identity_mismatch")
+    item = row.get("item")
+    if not isinstance(item, dict) or item.get("id") != row.get("task_id"):
+        raise MatrixError("lane_item_identity_mismatch")
+    lane_item = dict(item)
+    lane_item["source_task_id"] = item["id"]
+    lane_item["id"] = row["execution_id"]
+    lane_item["target"] = "genesis" if row["twin"] == "twin_genesis" else "reverse"
+    result = dict(package)
+    result["items"] = [lane_item]
+    result["lane"] = {
+        "execution_id": row["execution_id"],
+        "executor": row["executor"],
+        "executor_repository": row["executor_repository"],
+        "twin": row["twin"],
+        "target_source_repository": row["target_source_repository"],
+        "promotion_allowed": False,
+        "live_source_write_allowed": False,
+    }
+    return result
