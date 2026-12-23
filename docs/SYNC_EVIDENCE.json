@@ -90,7 +90,7 @@
     },
     {
       "path": "docs/SELF_IMPROVEMENT_SYNC.json",
-      "sha256": "9f6d225f96d77f207b5e7ef3d4d35d0dd030c2b9bb6d706c0424c666304592c2",
+      "sha256": "fe1ab14a9c0c289e3154b68410ccd032cf027a0969a482007998f37e584a1326",
       "bytes": 2386
     }
   ],
@@ -245,10 +245,11 @@
     },
     "latest_v1_3_1_reverification": {
       "status": "pending",
-      "prior_run": 51391831480,
-      "reason": "The verifier identified a stale matrix SHA-256 in this evidence file; corrected to the exact expected digest from the run log.",
+      "prior_run": 51404275431,
+      "reason": "The verifier confirmed the matrix digest and identified the stale SHA-256 for SELF_IMPROVEMENT_SYNC.json; corrected to the exact expected digest from the run log.",
       "corrected_matrix_sha256": "d0ec26dbe9fcd8dd8a4801a60b5e8cc2dfd65352b9c9c7f314c75cd0e9080f24",
-      "updated_at": "2026-12-23T18:15:00Z"
+      "corrected_sync_json_sha256": "fe1ab14a9c0c289e3154b68410ccd032cf027a0969a482007998f37e584a1326",
+      "updated_at": "2026-12-23T18:16:00Z"
     }
   },
   "publication_verification": {
