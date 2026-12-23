@@ -107,7 +107,8 @@ async function remoteFile(repo, path, ref = 'main') {
   if (repo === 'ecooorg/Aether-data') {
     const directory = privateDataCheckout();
     try {
-      return privateGit(['-C', directory, 'show', `origin/${ref}:${path}`], { stdio: 'pipe' });
+      const revision = ref === 'main' ? 'origin/main' : ref;
+      return privateGit(['-C', directory, 'show', `${revision}:${path}`], { stdio: 'pipe' });
     } catch (error) {
       fail(`ecooorg/Aether-data/${path}: cannot read private Git object (${String(error.message || error).slice(0, 200)})`);
     }
