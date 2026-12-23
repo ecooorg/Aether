@@ -11,7 +11,8 @@
 - The coordinator is fail-closed. An event is not eligible for research until the exact provider/model profile is independently measured and explicitly qualified in `config/siie-policy.json`.
 - SIIE expands each shared package into four lanes: Genesis→`twin_genesis/`, Genesis→`twin_revers/`, Reverse→`twin_genesis/`, Reverse→`twin_revers/`. Both agents process the same package against both twins with independent native mechanisms.
 - `arena_target/` is retired. No workflow or new package may use it.
-- SIIE packages remain proposals until receiver-side twin validation, sandbox execution, independent Lab evaluation and rollback are implemented. No live-source write or promotion authority is granted.
+- Both intake workflows now materialize proposal changes into isolated candidate snapshots under ignored `artifacts/siie-candidates/` and upload artifacts for Lab review. This does not mutate the pinned twin baseline and does not execute candidate code.
+- Candidate execution in disposable sandboxes, Lab verdict ingestion, twin-baseline promotion/rollback and outcome learning remain pending. No live-source write or promotion authority is granted.
 - SIIE must not change self-evolution switches, execute untrusted candidate code, bypass independent Lab evaluation, or promote candidates.
 
 ## Canonical publication
