@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "status": "verified",
   "verified_at": "2026-12-23",
-  "verification_method": "Automated Shared documentation synchronization run 51286604597 completed successfully. It verified all 11 shared files byte-identically across Aether and all four mirrors, Shared Core v8, AI-only contract, project hierarchy, local Markdown links, archive provenance and the current private Aether-data root manifest. Exact-SHA project checks are recorded below.",
+  "verification_method": "Automated Shared documentation synchronization run 51286604597 completed successfully. It verified all 11 shared files byte-identically across Aether and all four mirrors, Shared Core v8, AI-only contract, project hierarchy, local Markdown links, archive provenance and the current private Aether-data root manifest. Exact-SHA project checks, including the latest Reverse checks on 5b74d14ed11057574c210fd6da5ecd6864543603, are recorded below.",
   "canonical_source": {
     "repository": "ecooorg/Aether",
     "branch": "main",
@@ -18,7 +18,7 @@
     "ecooorg/Aether_Reverse": {
       "branch": "main",
       "publication_commit": "63b54b73e31801a662e89278f3b02c78465a5cb0",
-      "observed_main_head_at_verification": "1bf8f20294df59a129e1faa8d181d939f64a2816"
+      "observed_main_head_at_verification": "5b74d14ed11057574c210fd6da5ecd6864543603"
     },
     "ecooorg/Aether_Lab": {
       "branch": "main",
@@ -143,6 +143,31 @@
       "run_id": 51286604597,
       "conclusion": "success",
       "note": "Full run verified canonical docs and all four mirrors including private Aether-data."
+    },
+    {
+      "repository": "ecooorg/Aether_Reverse",
+      "workflow": "Capabilities",
+      "run_id": 51287104714,
+      "conclusion": "success"
+    },
+    {
+      "repository": "ecooorg/Aether_Reverse",
+      "workflow": "Structure",
+      "run_id": 51287104845,
+      "conclusion": "success"
+    },
+    {
+      "repository": "ecooorg/Aether_Reverse",
+      "workflow": "Supply chain",
+      "run_id": 51287104713,
+      "conclusion": "success",
+      "note": "Failed-job retry passed after transient EMISSINGSIGNATUREKEY registry-key fetch failures."
+    },
+    {
+      "repository": "ecooorg/Aether_Reverse",
+      "workflow": "Source payload size guard",
+      "run_id": 51287104785,
+      "conclusion": "success"
     }
   ],
   "repositories_without_docs_ci": {
@@ -244,25 +269,26 @@
       },
       "ecooorg/Aether_Reverse": {
         "workflow": "Capabilities",
-        "run_id": 51285683588,
+        "run_id": 51287104714,
         "status": "completed",
         "conclusion": "success",
         "additional_workflows": [
           {
             "name": "Structure",
-            "run_id": 51285683634,
+            "run_id": 51287104845,
             "status": "completed",
             "conclusion": "success"
           },
           {
             "name": "Supply chain",
-            "run_id": 51285683723,
+            "run_id": 51287104713,
             "status": "completed",
-            "conclusion": "success"
+            "conclusion": "success",
+            "note": "Attempt 2 passed after transient npm EMISSINGSIGNATUREKEY registry-key fetch errors."
           },
           {
             "name": "Source payload size guard",
-            "run_id": 51285683513,
+            "run_id": 51287104785,
             "status": "completed",
             "conclusion": "success"
           }
@@ -284,7 +310,7 @@
     "local_document_commits": {
       "ecooorg/Aether_Genesis/docs/ARCHITECTURE.md": "eb9cb52dd5086f3d5b60ebad389863443c539aa9",
       "ecooorg/Aether_Reverse/docs/AETHER_TRACE_SPEC.md": "7859f0c9057229b77f21a699bb33d4ada31aef7d",
-      "ecooorg/Aether_Reverse/NEXT.md": "1bf8f20294df59a129e1faa8d181d939f64a2816",
+      "ecooorg/Aether_Reverse/NEXT.md": "5b74d14ed11057574c210fd6da5ecd6864543603",
       "ecooorg/Aether_Lab/docs/ARENA.md": "4bda45adebdae0058c52469af113a19df383d690",
       "ecooorg/Aether_Lab/NEXT.md": "c4343042c33f2e1f8eb6a0b44739a407a85a54f2"
     },
