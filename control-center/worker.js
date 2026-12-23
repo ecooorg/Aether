@@ -9,6 +9,7 @@ async function cryptoKey(secret){const raw=await crypto.subtle.digest("SHA-256",
 async function keyFingerprint(secret){const raw=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(secret||"")));return [...raw.slice(0,8)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 async function seal(value,secret){const iv=crypto.getRandomValues(new Uint8Array(12)),key=await cryptoKey(secret);const encrypted=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(JSON.stringify(value)));return b64url(new Uint8Array([...iv,...new Uint8Array(encrypted)]))}
 async function unseal(value,secret){try{const bytes=fromB64url(value),iv=bytes.slice(0,12),data=bytes.slice(12),key=await cryptoKey(secret);const clear=await crypto.subtle.decrypt({name:"AES-GCM",iv},key,data);const value=JSON.parse(new TextDecoder().decode(clear));return value&&(value.exp===undefined||value.exp>Date.now())?value:null}catch{return null}}
+async function readLatestSnapshot(env){let meta=null;try{meta=JSON.parse(await env.AETHER_CC.get("diagnostics:last-publish")||"null")}catch{}const key=meta?.snapshot_key||"diagnostics:latest";let cached=await env.AETHER_CC.get(key);if(!cached&&key!=="diagnostics:latest")cached=await env.AETHER_CC.get("diagnostics:latest");const snapshot=cached?await unseal(cached,env.SESSION_ENCRYPTION_KEY):null;return {cached,snapshot,meta,key}}
 const sameOrigin=(request)=>{const origin=request.headers.get("Origin");return !origin||origin===new URL(request.url).origin};
 const sameOriginMutation=request=>!!request.headers.get("Origin")&&sameOrigin(request);
 const constantTimeEqual=(a,b)=>{if(typeof a!=="string"||typeof b!=="string"||!a||!b)return false;const x=new TextEncoder().encode(a),y=new TextEncoder().encode(b);let d=x.length^y.length;for(let i=0;i<Math.max(x.length,y.length);i++)d|=(x[i%x.length]||0)^(y[i%y.length]||0);return d===0};
@@ -38,9 +39,7 @@ async function route(request,env){
   return json({ok:true,service:"aether-control-center",host:url.host,path:url.pathname,commit:env.GIT_SHA||null,checks:{oauth_client_id_configured:!!env.GITHUB_APP_CLIENT_ID,oauth_client_secret_configured:!!env.GITHUB_APP_CLIENT_SECRET,session_encryption_key_configured:!!env.SESSION_ENCRYPTION_KEY,kv_binding_configured:!!env.AETHER_CC,assets_binding_configured:!!env.ASSETS},expected_callback:"https://cc.ecooorg.workers.dev/auth/callback",session_cookie_present:!!cookie(request,COOKIE),session_validation:{status:sessionCheck.status,...(sessionCheck.login?{login:sessionCheck.login}:{}),...(sessionCheck.length?{length:sessionCheck.length}:{})},state_cookie_present:!!cookie(request,STATE_COOKIE),recent_auth_events:events.slice(0,12)});
  }
  if(url.pathname==="/api/public-pipeline-health"&&request.method==="GET"){
-  const cached=await env.AETHER_CC?.get("diagnostics:latest");
-  let meta=null;try{meta=JSON.parse(await env.AETHER_CC?.get("diagnostics:last-publish")||"null")}catch{}
-  const snapshot=cached?await unseal(cached,env.SESSION_ENCRYPTION_KEY):null;
+  const latest=await readLatestSnapshot(env),cached=latest.cached,meta=latest.meta,snapshot=latest.snapshot;
   const fingerprint=meta?.key_fingerprint?await keyFingerprint(env.SESSION_ENCRYPTION_KEY):null;
   return json({ok:true,checked_at:new Date().toISOString(),worker_commit:env.GIT_SHA||null,kv_binding:!!env.AETHER_CC,
    cache:{present:!!cached,readable:!!snapshot,read_error:!cached?"not_present":snapshot?null:(meta?.key_fingerprint&&meta.key_fingerprint!==fingerprint?"encryption_key_changed":"decrypt_or_payload_invalid"),
@@ -113,10 +112,8 @@ async function route(request,env){
  if(url.pathname==="/api/logout"&&request.method==="POST")return json({ok:true},200,{"Set-Cookie":secureCookie(COOKIE,"",0)});
  if(!current||current.login.toLowerCase()!==OWNER)return json({error:"authentication_required"},401);
  if(url.pathname==="/api/diagnostics/health"&&request.method==="GET"){
-   const cached=await env.AETHER_CC.get("diagnostics:latest");
-   const publishMetaRaw=await env.AETHER_CC.get("diagnostics:last-publish");let publishMeta=null;try{publishMeta=publishMetaRaw?JSON.parse(publishMetaRaw):null}catch{}
+   const latest=await readLatestSnapshot(env),cached=latest.cached,publishMeta=latest.meta,snapshot=latest.snapshot;
    const currentKeyFingerprint=await keyFingerprint(env.SESSION_ENCRYPTION_KEY);
-   const snapshot=cached?await unseal(cached,env.SESSION_ENCRYPTION_KEY):null;
    let collector=null;
    try{
     const headers={Authorization:"Bearer "+current.token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"Aether-Control-Center"};
@@ -131,10 +128,10 @@ async function route(request,env){
      lab:{available:!!snapshot?.lab?.available,records:snapshot?.lab?.records??null}},
     last_dispatch_ms:Number(await env.AETHER_CC.get("diagnostics:last-dispatch")||0)||null,collector});
   }
-  if(url.pathname==="/api/diagnostics"&&request.method==="GET"){const cached=await env.AETHER_CC.get("diagnostics:latest");if(!cached)return json({snapshot:null});const snapshot=await unseal(cached,env.SESSION_ENCRYPTION_KEY);if(!snapshot||snapshot.schema!=="aether-diagnostics@1"){await env.AETHER_CC.delete("diagnostics:latest");console.error(JSON.stringify({event:"diagnostics_cache_recovered",reason:"unreadable_or_unsupported_snapshot"}));return json({snapshot:null,cache_recovered:true})}return json({snapshot})}
+  if(url.pathname==="/api/diagnostics"&&request.method==="GET"){const latest=await readLatestSnapshot(env),snapshot=latest.snapshot;if(!snapshot||snapshot.schema!=="aether-diagnostics@1"){console.error(JSON.stringify({event:"diagnostics_cache_unavailable",reason:"unreadable_or_unsupported_snapshot",key:latest.key}));return json({snapshot:null,cache_recovered:false})}return json({snapshot})}
  if(url.pathname==="/api/diagnostics/refresh"&&request.method==="POST"){
   if(!sameOriginMutation(request))return json({error:"origin_forbidden"},403);
-  const now=Date.now(),cached=await env.AETHER_CC.get("diagnostics:latest"),snapshot=cached?await unseal(cached,env.SESSION_ENCRYPTION_KEY):null;
+  const now=Date.now(),latest=await readLatestSnapshot(env),snapshot=latest.snapshot;
   if(snapshot&&now-Date.parse(snapshot.generated_at)<45000)return json({ok:true,dispatched:false,reason:"snapshot_fresh"});
   const last=Number(await env.AETHER_CC.get("diagnostics:last-dispatch")||0);if(now-last<60000)return json({ok:true,dispatched:false,reason:"dispatch_cooldown"});
   const headers={Authorization:"Bearer "+current.token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"Aether-Control-Center"};
