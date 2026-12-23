@@ -6,6 +6,7 @@ const fromB64url=value=>Uint8Array.from(atob(value.replace(/-/g,"+").replace(/_/
 const cookie=(request,name)=>((request.headers.get("Cookie")||"").split(";").map(x=>x.trim()).find(x=>x.startsWith(name+"="))||"").slice(name.length+1);
 const secureCookie=(name,value,maxAge)=>`${name}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
 async function cryptoKey(secret){const raw=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(secret));return crypto.subtle.importKey("raw",raw,{name:"AES-GCM"},false,["encrypt","decrypt"])}
+async function keyFingerprint(secret){const raw=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(secret||"")));return [...raw.slice(0,8)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 async function seal(value,secret){const iv=crypto.getRandomValues(new Uint8Array(12)),key=await cryptoKey(secret);const encrypted=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(JSON.stringify(value)));return b64url(new Uint8Array([...iv,...new Uint8Array(encrypted)]))}
 async function unseal(value,secret){try{const bytes=fromB64url(value),iv=bytes.slice(0,12),data=bytes.slice(12),key=await cryptoKey(secret);const clear=await crypto.subtle.decrypt({name:"AES-GCM",iv},key,data);const value=JSON.parse(new TextDecoder().decode(clear));return value&&(value.exp===undefined||value.exp>Date.now())?value:null}catch{return null}}
 const sameOrigin=(request)=>{const origin=request.headers.get("Origin");return !origin||origin===new URL(request.url).origin};
@@ -59,7 +60,7 @@ async function route(request,env){
   if(!env.AETHER_WORKFLOW_SECRET||!constantTimeEqual(request.headers.get("Authorization")||"","Bearer "+env.AETHER_WORKFLOW_SECRET))return json({error:"unauthorized"},401);
   let body;try{body=await boundedJson(request)}catch(e){return json({error:e.message==="payload_too_large"?"payload_too_large":"invalid_payload"},e.message==="payload_too_large"?413:400)}
   if(body?.schema!=="aether-diagnostics@1"||typeof body.generated_at!=="string"||!body.agents||typeof body.agents!=="object"||!Number.isFinite(Date.parse(body.generated_at)))return json({error:"invalid_diagnostics_snapshot"},400);
-  await env.AETHER_CC.put("diagnostics:latest",await seal(body,env.SESSION_ENCRYPTION_KEY),{expirationTtl:900});return json({ok:true,generated_at:body.generated_at});
+  const sealed=await seal(body,env.SESSION_ENCRYPTION_KEY);await env.AETHER_CC.put("diagnostics:latest",sealed,{expirationTtl:900});await env.AETHER_CC.put("diagnostics:last-publish",JSON.stringify({generated_at:body.generated_at,written_at:new Date().toISOString(),sealed_bytes:sealed.length,key_fingerprint:await keyFingerprint(env.SESSION_ENCRYPTION_KEY)}),{expirationTtl:900});return json({ok:true,generated_at:body.generated_at,sealed_bytes:sealed.length});
  }
  if(env.ASSETS&&["GET","HEAD"].includes(request.method)&&!url.pathname.startsWith("/api/")&&!url.pathname.startsWith("/auth/"))return env.ASSETS.fetch(new Request(url,request));
  if(!sameOrigin(request)||(request.method==="POST"&&!sameOriginMutation(request)))return json({error:"origin_forbidden"},403);
@@ -69,6 +70,8 @@ async function route(request,env){
  if(!current||current.login.toLowerCase()!==OWNER)return json({error:"authentication_required"},401);
  if(url.pathname==="/api/diagnostics/health"&&request.method==="GET"){
    const cached=await env.AETHER_CC.get("diagnostics:latest");
+   const publishMetaRaw=await env.AETHER_CC.get("diagnostics:last-publish");let publishMeta=null;try{publishMeta=publishMetaRaw?JSON.parse(publishMetaRaw):null}catch{}
+   const currentKeyFingerprint=await keyFingerprint(env.SESSION_ENCRYPTION_KEY);
    const snapshot=cached?await unseal(cached,env.SESSION_ENCRYPTION_KEY):null;
    let collector=null;
    try{
@@ -79,7 +82,7 @@ async function route(request,env){
    }catch(error){collector={lookup_error:String(error?.message||error)}}
    const generatedAt=snapshot?.generated_at||null;
    return json({ok:true,checked_at:new Date().toISOString(),worker_commit:env.GIT_SHA||null,kv_binding:!!env.AETHER_CC,
-    cache:{present:!!cached,readable:!!snapshot,schema:snapshot?.schema||null,generated_at:generatedAt,age_seconds:generatedAt?Math.max(0,Math.round((Date.now()-Date.parse(generatedAt))/1000)):null,
+    cache:{present:!!cached,readable:!!snapshot,read_error:!cached?"not_present":snapshot?null:(publishMeta?.key_fingerprint&&publishMeta.key_fingerprint!==currentKeyFingerprint?"encryption_key_changed":"decrypt_or_payload_invalid"),sealed_bytes:cached?.length||0,published_at:publishMeta?.written_at||null,publish_generated_at:publishMeta?.generated_at||null,key_fingerprint_matches:publishMeta?.key_fingerprint?publishMeta.key_fingerprint===currentKeyFingerprint:null,schema:snapshot?.schema||null,generated_at:generatedAt,age_seconds:generatedAt?Math.max(0,Math.round((Date.now()-Date.parse(generatedAt))/1000)):null,
      agents:snapshot?.agents?{reverse_available:!!snapshot.agents.reverse?.available,reverse_attempts:snapshot.agents.reverse?.attempts??null,genesis_available:!!snapshot.agents.genesis?.available,genesis_generation:snapshot.agents.genesis?.generation??null}:null,
      lab:{available:!!snapshot?.lab?.available,records:snapshot?.lab?.records??null}},
     last_dispatch_ms:Number(await env.AETHER_CC.get("diagnostics:last-dispatch")||0)||null,collector});
