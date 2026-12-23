@@ -149,6 +149,7 @@ function extractAiOnly(agentText) {
 }
 
 function checkNext(repo, text) {
+  if (text.includes('\\n')) fail(`${repo}/NEXT.md: contains a literal escaped newline; use real Markdown line breaks`);
   let previous = -1;
   for (const heading of NEXT_HEADINGS) {
     const first = text.indexOf(heading);
@@ -169,6 +170,29 @@ function checkNext(repo, text) {
   }
 }
 
+
+function checkMarkdownLinks(repo, fromPath, markdown, entries) {
+  const links = [...markdown.matchAll(/!?\\[[^\\]]*\\]\\(([^)]+)\\)/g)];
+  for (const match of links) {
+    const href = match[1].trim().replace(/^<|>$/g, '');
+    if (!href || href.startsWith('#') || /^(?:[a-z][a-z0-9+.-]*:|\\/\\/)/i.test(href)) continue;
+    const target = href.split(/[?#]/, 1)[0];
+    if (!target) continue;
+    let segments = target.startsWith('/') ? [] : fromPath.split('/').slice(0, -1);
+    for (const rawSegment of target.split('/')) {
+      let segment;
+      try { segment = decodeURIComponent(rawSegment); } catch { fail(`${repo}/${fromPath}: malformed URL encoding in link ${href}`); }
+      if (!segment || segment === '.') continue;
+      if (segment === '..') segments.pop();
+      else segments.push(segment);
+    }
+    const resolved = segments.join('/');
+    const exists = target.endsWith('/')
+      ? [...entries.keys()].some((candidate) => candidate.startsWith(`${resolved}/`))
+      : entries.has(resolved) || [...entries.keys()].some((candidate) => candidate.startsWith(`${resolved}/`));
+    if (!exists) fail(`${repo}/${fromPath}: broken local Markdown link ${href} (resolved to ${resolved})`);
+  }
+}
 
 async function verifyProjectHierarchy() {
   const projects = [
@@ -201,6 +225,9 @@ async function verifyProjectHierarchy() {
     const index = indexBytes.toString('utf8');
     const next = nextBytes.toString('utf8');
     checkNext(project.repo, next);
+    checkMarkdownLinks(project.repo, 'AGENTS.md', agents, snapshot.entries);
+    checkMarkdownLinks(project.repo, 'NEXT.md', next, snapshot.entries);
+    checkMarkdownLinks(project.repo, 'docs/INDEX.md', index, snapshot.entries);
     if (!/NEXT\.md[^\n]{0,120}(?:sole|only|authoritative)[^\n]{0,80}(?:queue|task)|(?:sole|only) local (?:execution )?queue/i.test(agents)) {
       fail(`${project.repo}/AGENTS.md: does not declare root NEXT.md as the sole local execution queue`);
     }
@@ -225,16 +252,21 @@ async function verifyProjectHierarchy() {
 async function verifyPrivateArchive(snapshots) {
   const repo = 'ecooorg/Aether-data';
   const snapshot = await remoteTree(repo);
-  const [agentsBytes, branchesReadmeBytes, archiveReadmeBytes, archiveManifestBytes, manifestBytes] = await Promise.all([
+  const [agentsBytes, branchesReadmeBytes, archiveReadmeBytes, archiveManifestBytes, manifestBytes, indexBytes] = await Promise.all([
     remoteFile(repo, 'AGENTS.md', snapshot.sha),
     remoteFile(repo, 'branches/README.md', snapshot.sha),
     remoteFile(repo, 'archive/documentation-cleanup/README.md', snapshot.sha),
     remoteFile(repo, 'archive/documentation-cleanup/MANIFEST.json', snapshot.sha),
     remoteFile(repo, 'MANIFEST.json', snapshot.sha),
+    remoteFile(repo, 'docs/INDEX.md', snapshot.sha),
   ]);
   const agents = agentsBytes.toString('utf8');
   const branchesReadme = branchesReadmeBytes.toString('utf8');
   const archiveReadme = archiveReadmeBytes.toString('utf8');
+  checkMarkdownLinks(repo, 'AGENTS.md', agents, snapshot.entries);
+  checkMarkdownLinks(repo, 'branches/README.md', branchesReadme, snapshot.entries);
+  checkMarkdownLinks(repo, 'archive/documentation-cleanup/README.md', archiveReadme, snapshot.entries);
+  checkMarkdownLinks(repo, 'docs/INDEX.md', indexBytes.toString('utf8'), snapshot.entries);
   if (!agents.includes('historical') || !agents.includes('non-authoritative') || !agents.includes('branches/<repo>/<branch>')) {
     fail('Aether-data/AGENTS.md: branch snapshots are not explicitly marked historical and non-authoritative');
   }
@@ -416,6 +448,9 @@ async function main() {
   }
   if (checkerGitBlobHash !== evidence.shared_core.checker_blob_sha) fail('agents-core-check.mjs Git blob SHA differs from SYNC_EVIDENCE.json');
 
+  const canonicalSnapshot = await remoteTree(CANONICAL_REPO);
+  const canonicalIndex = (await remoteFile(CANONICAL_REPO, 'docs/INDEX.md', canonicalSnapshot.sha)).toString('utf8');
+  checkMarkdownLinks(CANONICAL_REPO, 'docs/INDEX.md', canonicalIndex, canonicalSnapshot.entries);
   const projectSnapshots = await verifyProjectHierarchy();
   if (!publicOnly) await verifyPrivateArchive(projectSnapshots);
 
