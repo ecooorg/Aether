@@ -8,7 +8,7 @@
 
 | 🟢 Выполнено | 🟡 В работе | ⚪ В очереди | **Не закрыто** |
 |---:|---:|---:|---:|
-| **9** | **47** | **26** | **73** |
+| **9** | **48** | **25** | **73** |
 
 **Готово: 9 из 82 (11.0%).**  
 **Осталось закрыть: 73 пунктов (89.0%).**
@@ -42,7 +42,7 @@
 | 11 | ЭКО·EC-11 | Complete cross-project integration and bidirectional qualification — All projects — Target/receipt protocols and workflows exist; fresh accepted rounds, both-direction post-checks and 72-hour qualification remain outstanding. | 🟡 |
 | 12 | ЭКО·EC-12 | Complete full verification on exact SHAs — All projects — Full unit, contract, integration, end-to-end, negative, failure-injection, regression and security acceptance follows implementation milestones. | ⚪ |
 | 13 | ЭКО·EC-13 | Independently verify final evidence and publish milestone status — Lab + Aether — Final independent acceptance and ecosystem publication follow EC-12. | ⚪ |
-| 14 | ЭКО·EC-SIIE | Implement Strategic Intelligence Injection Engine: access-event capture, asynchronous strong-model research, validated target-specific packages, dispatch receipts and outcome learning; queue-only until independently qualified. | ⚪ |
+| 14 | ЭКО·EC-SIIE | Implement Strategic Intelligence Injection Engine: access-event capture, asynchronous strong-model research, validated target-specific packages, dispatch receipts and outcome learning; queue-only until independently qualified. | 🟡 |
 | 15 | GEN·G1-01 | Extend Genesis EvolutionEngine to operate on complete project trees and isolated `arena_target/` copies. | 🟡 |
 | 16 | GEN·G1-02 | Use the same substantive generation, validation, evaluation/Critic, selection, application-gate, post-check and rollback pipeline for cross-evolution and future self-target mode. | 🟡 |
 | 17 | GEN·G1-03 | Preserve the independent Genesis mechanism; do not copy or merge Reverse's algorithm. | 🟡 |
