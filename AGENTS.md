@@ -1,0 +1,43 @@
+# AGENTS.md — ecooorg/Aether
+
+## Repository role
+
+`ecooorg/Aether` is the canonical publication and governance source for shared Aether ecosystem documentation. It is not a fourth research implementation, an evaluator, a runtime host or an operational data store. Genesis and Reverse remain independent competing research platforms; Lab remains the neutral evaluator; private Aether-data remains the operational data and archive repository.
+
+## Canonical publication
+
+- This repository is the sole canonical source for shared ecosystem strategy, shared governance contracts and cross-project normative documents.
+- `AETHER_DEVELOPMENT_ROADMAP.md` is maintained here as the canonical cross-project development sequence. It MUST NOT duplicate the missions, goals, architectural invariants or authority rules defined by the projects' `AGENTS.md` files.
+- Shared normative documents published here are mirrored into the repositories that require local copies. A mirror is a distribution copy, never an independent source of authority.
+- Changes to canonical shared documents originate here. A release is complete only after every required mirror is updated and verified against the canonical content.
+- Local `AGENTS.md` and `NEXT.md` files remain project-specific. This repository does not own the local execution queues of Genesis, Reverse or Lab.
+- Do not create parallel roadmaps, alternate task queues or competing canonical copies.
+
+## Ecosystem architecture
+
+- Genesis and Reverse have the same strategic objective: independently develop and improve mechanisms for AI-system self-improvement from different architectural foundations.
+- Their competition is intentional and must preserve architectural diversity, freedom to explore alternative mechanisms and the possibility of discovering fundamentally new approaches.
+- Reverse's additional program/code-analysis capabilities do not constitute a different strategic mission.
+- Lab evaluates both competitors under neutral, comparable conditions. It does not dictate, merge, standardize, promote or terminate either internal mechanism.
+- Evidence-backed mechanisms may inform the wider ecosystem only through explicit governance and receiver-side validation. A comparative win does not end the losing platform's independent development.
+
+## Change and verification rules
+
+- Read this file and inspect the current `main` state before changing canonical documents.
+- Keep repository-authored text and commit messages in English.
+- Preserve provenance: record canonical revision, content digest, source commit and mirror commit for every publication.
+- Never claim synchronization until all required mirrors have been checked byte-for-byte.
+- Never copy private Aether-data contents, secrets, credentials, tokens or protected evaluation material into this public repository.
+- Do not weaken or bypass security, evaluation, privacy or promotion gates.
+- Keep this repository's existing GitHub Pages Control Center entry point and same-origin security boundary intact. Governance documentation must not expose diagnostics or private runtime data.
+- Use one coherent commit per logical publication. Verify all repository checks that apply to the changed paths before reporting completion.
+
+## Document boundaries
+
+| Document | Authority |
+|---|---|
+| `AGENTS.md` | Canonical-publication repository rules and ecosystem-level document boundaries |
+| `AETHER_DEVELOPMENT_ROADMAP.md` | Cross-project development sequence, milestones and dependencies |
+| `docs/` shared normative documents | Canonical shared contracts and requirements |
+| Project `AGENTS.md` | Project mission, architecture, authority, safety and local development rules |
+| Project `NEXT.md` | Project-local execution queue and evidence-backed task status |
