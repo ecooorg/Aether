@@ -218,6 +218,7 @@ async function verifyProjectHierarchy() {
     }
     if (!index.includes('NEXT.md')) fail(`${project.repo}/docs/INDEX.md: does not point to the local execution queue`);
   }
+  console.log('Verified Genesis, Reverse and Lab: one canonical strategic roadmap, one root NEXT.md queue per project, no retired local plans.');
   return snapshots;
 }
 
@@ -260,7 +261,18 @@ async function verifyPrivateArchive(snapshots) {
     'ecooorg/Aether_Reverse/docs/ITERATION_READINESS.md',
     'ecooorg/Aether_Reverse/docs/AETHER_COGNITIVE_DEVELOPMENT.md',
   ];
-  const archiveBySource = new Map((archiveManifest.entries || []).map((entry) => [entry.source, entry]));
+  const archiveEntries = archiveManifest.entries || [];
+  const archiveBySource = new Map(archiveEntries.map((entry) => [entry.source, entry]));
+  const uniqueArchivePaths = new Set();
+  if (archiveBySource.size !== archiveEntries.length) fail('Aether-data archive manifest contains duplicate source paths');
+  for (const entry of archiveEntries) {
+    if (uniqueArchivePaths.has(entry.archive)) fail(`Aether-data archive manifest contains duplicate archive path ${entry.archive}`);
+    uniqueArchivePaths.add(entry.archive);
+    const archived = snapshot.entries.get(entry.archive);
+    if (!archived || archived.sha !== entry.source_blob_sha || archived.size !== entry.bytes) {
+      fail(`Aether-data archive manifest entry does not match its preserved blob: ${entry.archive}`);
+    }
+  }
   for (const source of requiredArchivedSources) {
     const entry = archiveBySource.get(source);
     if (!entry || entry.archived_at !== '2026-12-23') fail(`Aether-data archive manifest is missing the 2026-12-23 entry for ${source}`);
