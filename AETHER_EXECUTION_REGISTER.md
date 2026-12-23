@@ -1,8 +1,8 @@
 # Aether Ecosystem — Consolidated Execution Register
 
 **Canonical location:** `ecooorg/Aether/AETHER_EXECUTION_REGISTER.md`  
-**Snapshot date:** 2026-12-23  
-**Register version:** 1.0.1  
+**Snapshot date:** 2026-12-23 (live audit at 09:20 UTC)  
+**Register version:** 1.1.0  
 **Companion strategy:** [AETHER_DEVELOPMENT_ROADMAP.md](AETHER_DEVELOPMENT_ROADMAP.md)
 
 ## 1. Purpose and authority
@@ -151,7 +151,58 @@ The sequence and acceptance criteria are defined in the [canonical Roadmap](AETH
 
 Aether publication work is governance/documentation maintenance, not a runtime research workstream. Aether-data's archive and branch snapshots are historical/non-authoritative and must not be treated as live task queues.
 
-## 8. Current portfolio summary
+## 8. Live verification audit — 2026-12-23 09:20 UTC
+
+This section records current repository heads and the strongest CI/health evidence inspected. Implementation progress is separate from package acceptance: a green component workflow does not accept a whole package, and an unrelated failed health check does not automatically invalidate a completed task.
+
+### 8.1 Repository heads and current verification
+
+| Repository | Current main HEAD | Queue / manifest blob SHA | Current verification |
+|---|---|---|---|
+| [Aether](https://github.com/ecooorg/Aether) | `b66cfc029bb40fa83ba3973ad48ae1bb4565845c` | Roadmap `20922c4524fd94d5bf2dac6d1d7d1d4ceafff597`; register `fba110c690ecb02a57cfe2dd67a29ce40705f1ec` | Shared-doc sync [51295288853](https://github.com/ecooorg/Aether/actions/runs/51295288853) failed: Aether-data manifest listing-SHA mismatch. Public mirror verification passed. |
+| [Aether_Genesis](https://github.com/ecooorg/Aether_Genesis) | `b4997a68fe0c8fe539fc20578baf2d3758d09eb0` | NEXT.md `fd42ba88075a61a80ecc982b65835343f2727c9d` | Exact-HEAD CI [51295308981](https://github.com/ecooorg/Aether_Genesis/actions/runs/51295308981) passed; payload guard [51295308983](https://github.com/ecooorg/Aether_Genesis/actions/runs/51295308983) passed; Health Check [51296514778](https://github.com/ecooorg/Aether_Genesis/actions/runs/51296514778) failed because Arena patches is red. |
+| [Aether_Reverse](https://github.com/ecooorg/Aether_Reverse) | `dbf86d642031c9bcdc385b15a9fc35ccc09f7d7f` | NEXT.md `376be39fbe59b735b0036401d3a9f6138459fc5c` | Health Check [51296514656](https://github.com/ecooorg/Aether_Reverse/actions/runs/51296514656) failed: 5/24 problem checks, including Aether CI, Capabilities, accelerated G3/G4 acceptance, Arena patch workflow and no recent controlled test-evolution success. Structure, Supply chain and payload guard passed on prior head `fcf571ea078e9b407bf22faba749091bd2f6f0e1`; Capabilities failed on that prior head. |
+| [Aether_Lab](https://github.com/ecooorg/Aether_Lab) | `a0d40c32f8e0e936731b81df89661ac20f391388` | NEXT.md `79962dc73765eab8f9f39b9ca13ebfe5614a9135` | Exact-HEAD Lab CI [51290454891](https://github.com/ecooorg/Aether_Lab/actions/runs/51290454891) failed: 232 passed, 1 documentation-boundary test failed. Health Check [51296514680](https://github.com/ecooorg/Aether_Lab/actions/runs/51296514680) reports 13/26 problems. |
+| [Aether-data](https://github.com/ecooorg/Aether-data) | `cf10882576c814f67e6188971ed7285214307f62` | MANIFEST.json `af54d0fcf40bf7eb41bc698e88ccb3ead9704f26` | Data archive workflow [51288070812](https://github.com/ecooorg/Aether_Lab/actions/runs/51288070812) passed. Shared-doc verifier found manifest listing-SHA mismatch. Private payloads were not copied or exposed. |
+
+### 8.2 Findings affecting task confidence
+
+| Finding | Evidence | Effect / next action |
+|---|---|---|
+| Genesis core CI green, health not green | Current-HEAD CI 51295308981 passed; Health Check 51296514778 reports Arena patches failure | G1/G3 remain **в процессе**; investigate Arena patches. No package acceptance or Stage B authorization. |
+| Reverse has operational failures | Health Check 51296514656: 5 problems of 24 | A-09/A-10/A-11 and package acceptance remain open. Repair red Aether CI, Capabilities and Arena patch workflows; restore controlled test-evolution health signal; rerun checks on current HEAD. |
+| Lab current-head test suite is not green | Lab CI 51290454891: 232 passed, 1 failed in `test_lab_docs_describe_private_operational_stores_and_public_data_boundary`; expected Aether-data private-store sentence is missing from `docs/INDEX.md` | L4 and Lab acceptance remain **в процессе**. Repair documentation contract and rerun full suite on a new exact SHA. |
+| Lab continuity/operations not qualified | Health Check 51296514680: 13/26 problems. Private ledger chain check passed (1,763 records verified); continuity/post-check, workflow freshness and private ledger branch freshness remain problematic. | L5 remains **в процессе**; keep `qualified_72h=false`. A valid ledger chain alone is not bidirectional acceptance or 72-hour qualification. |
+| Private manifest out of sync | Shared-doc sync 51295288853 computed listing SHA `65f5ab38b0c97984e6ce697d284d88020e4b83fe3ccbf4a65652b26cc6a75bf3`, while MANIFEST.json records `459c73b2fc26c1507e580cdb68317b446a0f67ce2dc8fba7cff207d9b2aa0dda` | Aether-data manifest integrity/publication remains **в процессе**. Regenerate/verify via authorized workflow; do not hand-edit digest or expose private data. |
+| Reverse component checks are not current-HEAD acceptance | Structure, Supply chain and payload guard passed on `fcf571e...`; current HEAD is `dbf86d...` | Treat as component evidence only, not current-HEAD acceptance. |
+
+### 8.3 Status rules applied
+
+- **выполнено** means the specific implementation item is checked off/implemented in its owning queue and has task-level evidence. It does not mean its package, repository health or ecosystem milestone is accepted.
+- **в процессе** includes partial implementation, active verification, failed checks requiring repair, or outstanding acceptance evidence.
+- **в очереди** means not started or dependency-blocked.
+- Never promote an item to **выполнено** solely because a historical workflow passed on an older SHA.
+- Genesis Stage B remains NO-GO; Genesis and Reverse self-evolution flags remain disabled; Lab has no promotion authority; `qualified_72h=false` until independently proven.
+- Aether-data remains a private data/archive repository, not an execution host. This audit used public metadata/manifest and workflow-produced integrity signals only; it did not enumerate, copy or publish private operational payloads.
+
+### 8.4 Immediate remediation order
+
+1. Repair Aether-data manifest listing-SHA mismatch through its authorized manifest-generation process, then rerun Aether shared-document synchronization.
+2. Repair Lab documentation assertion failure, rerun Lab CI on the new exact HEAD, then resolve Health Check problems and obtain fresh bidirectional post-check evidence.
+3. Repair Reverse red Aether CI, Capabilities and Arena patch workflows; restore controlled test-evolution health reporting; rerun checks on current HEAD.
+4. Resolve Genesis Arena patches failure and rerun its Health Check; retain current green exact-HEAD core CI evidence.
+5. Only after repository-level signals are green, reassess associated package and cross-project milestone acceptance criteria.
+
+## 9. Current portfolio summary
+
+| Status | Count |
+|---|---:|
+| **выполнено** | 9 |
+| **в процессе** | 47 |
+| **в очереди** | 25 |
+| **Total register entries** | 81 |
+
+Counts are the 81 task/milestone/responsibility rows in sections 3–7, excluding status-definition and summary-table rows. Cross-project milestones and their decomposed local tasks overlap by design; these are inventory counts, not completion percentages.
 
 | Status | Count |
 |---|---:|
@@ -162,7 +213,7 @@ Aether publication work is governance/documentation maintenance, not a runtime r
 
 Counts include cross-project milestones and local task rows. They are inventory counts, not completion percentages; milestones and their decomposed tasks overlap by design.
 
-## 9. Update protocol
+## 10. Update protocol
 
 1. When a project adds, removes, splits, merges or materially re-scopes a task, update its root `NEXT.md` first.
 2. Refresh this register in the same logical change or immediately after it; preserve task IDs where possible.
@@ -172,13 +223,13 @@ Counts include cross-project milestones and local task rows. They are inventory 
 6. Never weaken project-specific security, execution, privacy, evaluation or Owner-authorization gates to improve status.
 7. Aether remains the only publisher of this cross-project register. Project queues link here; they do not maintain a second ecosystem-wide roll-up.
 
-## 10. Source revisions used for this snapshot
+## 11. Source revisions used for this snapshot
 
 | Source | Commit / blob SHA |
 |---|---|
-| Aether Roadmap | `4dd2915e31cb70d4c9bdff0b8e267239fc25c757` |
+| Aether Roadmap | `20922c4524fd94d5bf2dac6d1d7d1d4ceafff597` (blob SHA) |
 | Aether Genesis NEXT.md | `fd42ba88075a61a80ecc982b65835343f2727c9d` (blob SHA) |
 | Aether Reverse NEXT.md | `376be39fbe59b735b0036401d3a9f6138459fc5c` (blob SHA) |
 | Aether Lab NEXT.md | `79962dc73765eab8f9f39b9ca13ebfe5614a9135` (blob SHA) |
 
-**Freshness warning:** this register is a dated snapshot, refreshed on 2026-12-23 against the current Genesis, Reverse and Lab root queues. Before acting on any task, inspect the owning repository's current `main`, local queue, implementation and exact-SHA checks. A snapshot is not a substitute for live verification.
+**Freshness warning:** this register is a dated snapshot, refreshed on 2026-12-23 against current repository heads, project queues and available workflow/health evidence. Re-run the audit after subsequent commits. Before acting on any task, inspect the owning repository's current `main`, local queue, implementation and exact-SHA checks. A snapshot is not a substitute for live verification.
