@@ -32,7 +32,7 @@ class CoordinatorTests(unittest.TestCase):
             "model": {"provider": "example", "id": "strong-model"},
             "capability_tier": "strong",
             "access_scope": "read",
-            "repositories": {"ecooorg/Aether": "a" * 40},
+            "repositories": {"ecooorg/Aether": "a" * 40, "ecooorg/Aether-data": "b" * 40},
         }
         self.event["signature"] = hmac.new(
             self.secret.encode(), canonical_event(self.event), hashlib.sha256
