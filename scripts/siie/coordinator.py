@@ -71,9 +71,9 @@ def validate_event(event: Any) -> dict[str, Any]:
         raise EventError("invalid_model_identity")
     if len(model["provider"]) > 100 or len(model["id"]) > 200:
         raise EventError("model_identity_too_long")
-    if event["capability_tier"] not in {"strong", "frontier"}:
+    if not isinstance(event["capability_tier"], str) or event["capability_tier"] not in {"strong", "frontier"}:
         raise EventError("unsupported_capability_tier")
-    if event["access_scope"] not in {"read", "read_write"}:
+    if not isinstance(event["access_scope"], str) or event["access_scope"] not in {"read", "read_write"}:
         raise EventError("unsupported_access_scope")
     try:
         timestamp = datetime.fromisoformat(str(event["occurred_at"]).replace("Z", "+00:00"))
