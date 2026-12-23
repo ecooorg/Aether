@@ -370,6 +370,7 @@ This section supersedes the operational snapshot in §8.6. Main-branch heads may
 - Canonical experimental targets are `twin_genesis/` and `twin_revers/`; `arena_target/` and its old scheduled apply/sync workflows are retired.
 - Genesis and Reverse each have twin-pair synchronization workflows. The latest relevant twin-pair sync runs passed on their recorded code SHAs.
 - Reverse's latest Lab submission run produced 6 submissions; Genesis's corresponding run produced 0 because the Lab task manifest was not available. The pair is therefore not balanced.
+- Genesis Gemini research run `51404089453` generated 5 novel proposals and created attestations for the proposal, evidence ledger and checkpoint. Independent review `51404271645` failed closed because its model-policy validator rejected the configured cascade. These proposals remain unreviewed/unapproved; a subsequent research/review cycle is currently running and must be assessed separately.
 - Earlier bounded strategic candidate generation encountered Gemini HTTP 429; no complete candidate snapshot → Lab independent verdict → receiver acceptance chain is established.
 - Candidate materialization remains inert/static. Candidate code has not been executed, no live production source has been modified, and no promotion authority has been granted.
 - Genesis Stage B remains NO-GO; both self-evolution flags remain disabled; Lab has no promotion authority; `qualified_72h=false`.
