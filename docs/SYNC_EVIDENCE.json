@@ -7,29 +7,29 @@
     "repository": "ecooorg/Aether",
     "branch": "main",
     "publication_commit": "fc717437591df6b6ec62e1db8029f2733e4638a4",
-    "observed_main_head": "e8ba2ba6121d6c7e484f46a8ccad5322a6eaa9cb"
+    "observed_main_head_at_verification": "658103e8d19cce2a14c597a01825aa8db4353b16"
   },
   "mirror_repositories": {
     "ecooorg/Aether_Genesis": {
       "branch": "main",
       "publication_commit": "9972b418c1cb939cef03c249022dc45cff0471b7",
-      "observed_main_head": "64d4b2a4b6f27158aa48b65ec84e97089e101c3b"
+      "observed_main_head_at_verification": "64d4b2a4b6f27158aa48b65ec84e97089e101c3b"
     },
     "ecooorg/Aether_Reverse": {
       "branch": "main",
       "publication_commit": "fef08a728af4c9ec36e175013d6db2e809f4778d",
-      "observed_main_head": "dbc922be63e54be5abd390914d033e6969c2bf44"
+      "observed_main_head_at_verification": "d7f746ab4406b4dc37155713902de2234201142b"
     },
     "ecooorg/Aether_Lab": {
       "branch": "main",
       "publication_commit": "0a12f221864622daa073368213c4b7126b132e2d",
-      "observed_main_head": "f319f7d181ebf39761e7f5286cd50ee045f160ad"
+      "observed_main_head_at_verification": "f319f7d181ebf39761e7f5286cd50ee045f160ad"
     },
     "ecooorg/Aether-data": {
       "branch": "main",
       "publication_commit": "2223e3719198924ffea0f2aff4d3a9468a6bd5e6",
-      "observed_main_head": "5f53777d92503e9dd1ddb566be6017c2c272394f",
-      "note": "The later main commit only updated private archive-export files; all 11 shared paths were rechecked unchanged."
+      "note": "The later main commit only updated private archive-export files; all 11 shared paths were rechecked unchanged.",
+      "observed_main_head_at_verification": "23ffe69e6a7ede520b23cfd50bfa0522a823ec28"
     }
   },
   "shared_core": {
@@ -154,20 +154,20 @@
     "mirror_checker_blob_sha": "255273d5e92f64783ba3b8d78638ab3bb1e6303a",
     "public_mirror_verification": {
       "workflow": "Shared documentation synchronization",
-      "run_id": 51250451607,
+      "run_id": 51251069486,
       "conclusion": "success",
       "scope": "Aether, Genesis, Reverse and Lab; shared files, Shared Core v8, AI-only contract, checker copies and NEXT structure"
     },
     "full_mirror_verification": {
       "workflow": "Shared documentation synchronization",
-      "run_id": 51250451607,
+      "run_id": 51251069486,
       "conclusion": "blocked",
       "scope": "Aether and all four mirrors",
       "blocker": "ECOOORG_DATA_TOKEN is not configured as an Actions secret in Aether; the workflow fails closed rather than skipping the private Aether-data mirror."
     },
     "private_mirror_manual_verification": {
       "status": "passed",
-      "method": "GitHub connector read-only inspection of Aether-data main; all 11 shared file Git blob IDs, Shared Core v8 and checker script matched the canonical publication."
+      "method": "GitHub connector read-only inspection of the current Aether-data main head at verification time; all 11 shared file Git blob IDs, Shared Core v8 and checker script matched the canonical publication."
     }
   }
 }
