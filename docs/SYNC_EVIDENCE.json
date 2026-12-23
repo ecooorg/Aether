@@ -2,33 +2,34 @@
   "schema_version": "1.0.0",
   "status": "verified",
   "verified_at": "2026-12-23",
-  "verification_method": "After the 2026-12-23 canonical specification correction, all 11 shared files were fetched from the current main branches of Aether and all four mirrors. Git blob IDs were compared across repositories; SHA-256 digests were recalculated for every canonical shared file. Shared Core v8 and AI-only contract remain unchanged.",
+  "verification_method": "After the 2026-12-23 canonical specification correction, all 11 shared files were fetched from the current main branches of Aether and all four mirrors. Git blob IDs were compared across repositories; SHA-256 digests were recalculated for every canonical shared file. Shared Core v8 and AI-only contract remain unchanged. The 2026-12-23 Reverse operational-state correction was verified byte-identical across Aether and all four mirrors; the canonical specification SHA-256 and publication commit SHAs were refreshed. Project-local Lab index and Reverse queue corrections are recorded separately.",
   "canonical_source": {
     "repository": "ecooorg/Aether",
     "branch": "main",
-    "publication_commit": "34e9bd7aca0ae4ce2af5a7a599c46656df4e4f83",
+    "publication_commit": "5e6a78991fd8535f28c53a99b8155fa07fb206ea",
     "observed_main_head_at_verification": "34e9bd7aca0ae4ce2af5a7a599c46656df4e4f83"
   },
   "mirror_repositories": {
     "ecooorg/Aether_Genesis": {
       "branch": "main",
-      "publication_commit": "bd39f466aa5e240b222e9fd3b7266c296c1c0b60",
+      "publication_commit": "d7e72dc6e74590aed85c591248bc2069d717e587",
       "observed_main_head_at_verification": "bd39f466aa5e240b222e9fd3b7266c296c1c0b60"
     },
     "ecooorg/Aether_Reverse": {
       "branch": "main",
-      "publication_commit": "28e9a78852215ad533c9075ea72051b881c78d57",
+      "publication_commit": "8bb9314b40a73dd55994f86cbfd5cfb4f50c6d52",
       "observed_main_head_at_verification": "28e9a78852215ad533c9075ea72051b881c78d57"
     },
     "ecooorg/Aether_Lab": {
       "branch": "main",
-      "publication_commit": "ddaf2401d1ad4706a709e9978d820063e0d493b3",
+      "publication_commit": "ead486d231e7edccef2fa254528ddc1655cce515",
       "observed_main_head_at_verification": "ddaf2401d1ad4706a709e9978d820063e0d493b3"
     },
     "ecooorg/Aether-data": {
       "branch": "main",
-      "publication_commit": "3f241a85a0b00aa50112ffcb640033a645287ee2",
-      "observed_main_head_at_verification": "3f241a85a0b00aa50112ffcb640033a645287ee2"
+      "publication_commit": "014298c8040eb684644f4e4fb9f6d1402b4387ad",
+      "observed_main_head_at_verification": "3f241a85a0b00aa50112ffcb640033a645287ee2",
+      "note": "Shared documentation mirror synchronized on 2026-12-23; private repository checked directly."
     }
   },
   "shared_core": {
@@ -39,7 +40,7 @@
   "shared_files": [
     {
       "path": "docs/SELF_IMPROVEMENT_SYSTEM_SPECIFICATION.md",
-      "sha256": "05741ac6d3526ce851d8887f61fcb7b1f119d574e28fdd72ce71f2bd25bfdc22",
+      "sha256": "5cdab43cfe521101e04a760fc765fcbd236e470983f76b26cefa092240faef1a",
       "bytes": 9616
     },
     {
@@ -173,5 +174,19 @@
     "status": "pending",
     "scope": "All 11 shared files across Aether and four mirrors; Shared Core v8 and AI-only contract",
     "note": "Content parity is being independently rechecked after this publication. CI was not run as part of the connector write."
-  }
+  },
+  "project_local_document_updates": [
+    {
+      "repository": "ecooorg/Aether_Lab",
+      "path": "docs/INDEX.md",
+      "commit": "5d087b0cedb536181c973ba124fca9a909e33cb2",
+      "change": "Correct Shared Core reference from v7 to v8."
+    },
+    {
+      "repository": "ecooorg/Aether_Reverse",
+      "path": "NEXT.md",
+      "commit": "fb5e0e00437badd3152cab585397991bef3af269",
+      "change": "Label the 0.14.3 Lab report as historical and point A-12 to Lab 0.14.31."
+    }
+  ]
 }
