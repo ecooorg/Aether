@@ -139,8 +139,8 @@
 # Aether Ecosystem — Consolidated Execution Register
 
 **Canonical location:** `ecooorg/Aether/AETHER_EXECUTION_REGISTER.md`  
-**Snapshot date:** 2026-12-23 (live audit updated at 16:37 UTC)  
-**Register version:** 1.2.0  
+**Snapshot date:** 2026-12-23 (live audit updated at 16:55 UTC)  
+**Register version:** 1.2.1  
 **Companion strategy:** [AETHER_DEVELOPMENT_ROADMAP.md](AETHER_DEVELOPMENT_ROADMAP.md)
 
 ## 1. Purpose and authority
@@ -218,7 +218,7 @@ The sequence and acceptance criteria are defined in the [canonical Roadmap](AETH
 ## 5. Reverse — local execution tasks
 
 **Source queue:** [Aether_Reverse/NEXT.md](https://github.com/ecooorg/Aether_Reverse/blob/main/NEXT.md)  
-**Source snapshot SHA:** `b89bc936894554c646dbfc1aa6bf52179ac76388`
+**Source snapshot SHA:** `1c0ccc9fbbf467bda1b2dfefcb1ee5396ea932d0`
 
 | ID | Task | Status |
 |---|---|---|
@@ -234,7 +234,7 @@ The sequence and acceptance criteria are defined in the [canonical Roadmap](AETH
 | A-10 | Resolve the 13/32 Health Check problems, including workflow freshness and ledger/ACE continuity. | **в очереди** |
 | A-11 | Repair Arena/continuity monitor failures and complete a continuous 72-hour observation window. | **в очереди** |
 | CG-09 | Implement deterministic E4 evidence producer in shadow-only mode, without publication or execution authority. | **выполнено** |
-| CG-13 | Enforce host-side TypeScript `tsc --noEmit` before sandbox execution with bounded diagnostics repair; targeted tests are being added to exact-SHA CI; package-order acceptance remains open. | **в процессе** |
+| CG-13 | Host-side `tsc --noEmit` and bounded-diagnostics repair are implemented and targeted exact-SHA tests pass; package-order acceptance remains open. | **в процессе** |
 | EV-02 | Verify admission-prefilter forecast integration with implementation and test evidence. | **в очереди** |
 | EV-03 | Verify E4-measurable target filtering with implementation and test evidence. | **в очереди** |
 | EV-06 | Verify candidate process/quality evidence attribution. | **в очереди** |
@@ -292,7 +292,7 @@ The sequence and acceptance criteria are defined in the [canonical Roadmap](AETH
 
 Aether publication work is governance/documentation maintenance, not a runtime research workstream. Aether-data's archive and branch snapshots are historical/non-authoritative and must not be treated as live task queues.
 
-## 8. Live verification audit — 2026-12-23 09:20 UTC
+## 8. Historical verification audit — 2026-12-23 09:20 UTC (superseded by §8.6)
 
 This section records current repository heads and the strongest CI/health evidence inspected. Implementation progress is separate from package acceptance: a green component workflow does not accept a whole package, and an unrelated failed health check does not automatically invalidate a completed task.
 
@@ -345,6 +345,14 @@ The following implementation/test pairs were inspected directly in the current d
 3. Repair Reverse red Aether CI, Capabilities and Arena patch workflows; restore controlled test-evolution health reporting; rerun checks on current HEAD.
 4. Resolve Genesis Arena patches failure and rerun its Health Check; retain current green exact-HEAD core CI evidence.
 5. Only after repository-level signals are green, reassess associated package and cross-project milestone acceptance criteria.
+
+### 8.6 Latest exact-SHA verification — 2026-12-23 16:55 UTC
+
+- **Aether:** main `cf3f4527bd676b537f21fa2345d0cdf4b238d85f`. SIIE access-event intake run `51378904875` passed on code SHA `c5d48cb4b37534b50743277d294ed1fea5283a35`. Shared-doc synchronization run `51379024010` failed closed with HTTP 403 while its workflow token attempted to read the private Aether-data Git tree; this is an authorization blocker, not evidence that private data is corrupt.
+- **Genesis:** current main `72d` is a twin-snapshot refresh after source/doc SHA `d0590da3f9dc4c9f6905e37a2e80b2794124a16a`. Exact-SHA CI run `51383664085` passed: 465 pytest passed, 13 skipped, 84.03% coverage, Ruff, mypy, English-artifact and security-policy checks. G1-03, G2-02 and G2-03 are now completed in both Genesis NEXT and this register. G3-02 remains open until final verification after full G1/G2 acceptance.
+- **Reverse:** current main `bf982d07c8c14429e2f7107915278d5af3d10d8f` is a twin-snapshot refresh after source SHA `5914347a59689e159e2b455cef153818a720a091`. Capabilities run `51386883015` (attempt 2) passed. Aether CI run `51386882944` (attempt 2) is still in progress; its Python/YAML, JavaScript, nested-tooling and Gemini/SIIE regression steps have passed, including `tests/aether/test_candidate_generation.py` and `tests/test_twin_pair_sync.py`. CG-13 is recorded locally as implementation/test verified but remains in progress because the local queue forbids accepting Package 5 before Packages 1–4.
+- **Lab:** main `ec030b1a1eb921ca5ac17b4cae633005a9016d77`; Lab CI run `51378747144` passed, including 239 main tests and 284 ACE tests. L1-05 remains open: the current ECI guard rejects missing/tampered calibration, but stale-calibration and mixed-baseline rejection are not yet proven and no freshness rule is defined.
+- **Portfolio:** 12 completed, 45 in progress, 25 queued (82 entries). Genesis G1-03/G2-02/G2-03 are the only additional closures in this pass; no package-level acceptance, Stage B GO, self-evolution, candidate execution or promotion is implied.
 
 ## 9. Current portfolio summary
 
