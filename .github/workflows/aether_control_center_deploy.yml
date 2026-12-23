@@ -19,6 +19,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Validate Control Center assets
+        run: |
+          node --check control-center/worker.js
+          node --check control-center/ui/diagnostics.js
+          python -m json.tool control-center/ui/execution-register.json >/dev/null
       - name: Install Wrangler
         run: npm install --global wrangler@4.68.0
       - name: Create or locate Control Center KV namespace
@@ -28,11 +33,20 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
-          output=$(wrangler kv namespace list)
-          id=$(printf '%s' "$output" | python -c 'import json,sys; a=json.load(sys.stdin); print(next((x["id"] for x in a if x["title"]=="AETHER_CONTROL_CENTER"),""))')
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          response=$(curl --fail --silent --show-error \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/storage/kv/namespaces?per_page=100")
+          id=$(printf '%s' "$response" | jq -r '.result[]? | select(.title == "AETHER_CONTROL_CENTER") | .id' | head -1)
           if [ -z "$id" ]; then
             output=$(wrangler kv namespace create AETHER_CONTROL_CENTER)
-            id=$(printf '%s' "$output" | python -c 'import json,sys; print(json.load(sys.stdin)["id"])')
+            printf '%s\n' "$output"
+            id=$(printf '%s\n' "$output" | grep -Eo '[0-9a-f]{32}' | head -1)
+          fi
+          if [ -z "$id" ]; then
+            echo "::error::Could not find or create AETHER_CONTROL_CENTER KV namespace."
+            exit 1
           fi
           echo "id=$id" >> "$GITHUB_OUTPUT"
       - name: Write Wrangler configuration
