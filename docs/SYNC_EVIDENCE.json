@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "status": "verified",
   "verified_at": "2026-12-23",
-  "verification_method": "After the 2026-12-23 canonical specification correction, all 11 shared files were fetched from the current main branches of Aether and all four mirrors. Git blob IDs were compared across repositories; SHA-256 digests were recalculated for every canonical shared file. Shared Core v8 and AI-only contract remain unchanged. The 2026-12-23 Reverse operational-state correction was verified byte-identical across Aether and all four mirrors; the canonical specification SHA-256 and publication commit SHAs were refreshed. Project-local Lab index and Reverse queue corrections are recorded separately.",
+  "verification_method": "Canonical specification and sync manifest were updated on 2026-12-23, then propagated to all four mirrors. The specification and sync-manifest Git blob IDs were independently checked across all five repositories. The automated full-suite verifier is being rerun to validate all 11 paths and private mirror access.",
   "canonical_source": {
     "repository": "ecooorg/Aether",
     "branch": "main",
@@ -40,7 +40,7 @@
   "shared_files": [
     {
       "path": "docs/SELF_IMPROVEMENT_SYSTEM_SPECIFICATION.md",
-      "sha256": "5cdab43cfe521101e04a760fc765fcbd236e470983f76b26cefa092240faef1a",
+      "sha256": "05741ac6d3526ce851d8887f61fcb7b1f119d574e28fdd72ce71f2bd25bfdc22",
       "bytes": 9616
     },
     {
@@ -173,7 +173,7 @@
   "publication_verification": {
     "status": "pending",
     "scope": "All 11 shared files across Aether and four mirrors; Shared Core v8 and AI-only contract",
-    "note": "Content parity is being independently rechecked after this publication. CI was not run as part of the connector write."
+    "note": "Specification and sync-manifest parity verified by Git blob SHA across all five repositories; full automated verifier rerun pending."
   },
   "project_local_document_updates": [
     {
