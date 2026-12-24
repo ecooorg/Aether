@@ -352,7 +352,7 @@ def reconcile_updates(register: dict[str, Any], token: str) -> bool:
     return changed
 
 
-def commit_and_push(directory: Path, paths: list[str], message: str) -> str:
+def commit_and_push(directory: Path, paths: list[str], message: str, ignored_paths: tuple[str, ...] = ()) -> str:
     status_result = subprocess.run(
         ["git", "status", "--porcelain"], cwd=directory, text=True,
         stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -365,6 +365,7 @@ def commit_and_push(directory: Path, paths: list[str], message: str) -> str:
         line for line in status
         if line[3:].strip() not in allowed
         and not any(line[3:].strip().startswith(path.rstrip("/") + "/") for path in allowed)
+        and not any(line[3:].strip() == ignored or line[3:].strip().startswith(ignored.rstrip("/") + "/") for ignored in ignored_paths)
     ]
     if unexpected:
         raise RuntimeError(f"Refusing to commit unrelated changes in {directory}: {unexpected}")
@@ -448,6 +449,7 @@ def sync() -> None:
             ROOT,
             ["AETHER_EXECUTION_REGISTER.json", "control-center/ui/execution-register.json"],
             "Reconcile canonical ecosystem execution register",
+            ignored_paths=("targets", "scripts/__pycache__"),
         )
     else:
         canonical_revision = git(ROOT, "rev-parse", "HEAD")
