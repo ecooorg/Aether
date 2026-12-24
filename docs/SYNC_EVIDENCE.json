@@ -6,30 +6,30 @@
   "canonical_source": {
     "repository": "ecooorg/Aether",
     "branch": "main",
-    "publication_commit": "5586d317efa2ae3d2f03ce83fbdf14a45deb1574",
-    "observed_main_head_at_verification": "19f4474260397de555666d3a7a9c0099f1379b79"
+    "publication_commit": "a7c709ca2693ee3b3ee14cdcb520aacb99b93e32",
+    "observed_main_head_at_verification": "a7c709ca2693ee3b3ee14cdcb520aacb99b93e32"
   },
   "mirror_repositories": {
     "ecooorg/Aether_Genesis": {
       "branch": "main",
-      "publication_commit": "9a4e945fc0647e6119489b5c2ca0a72a6c4394e5",
-      "observed_main_head_at_verification": "9a4e945fc0647e6119489b5c2ca0a72a6c4394e5"
+      "publication_commit": "39db1c0ef91d799db089df6cd41e2988de11ca71",
+      "observed_main_head_at_verification": "39db1c0ef91d799db089df6cd41e2988de11ca71"
     },
     "ecooorg/Aether_Reverse": {
       "branch": "main",
-      "publication_commit": "24de9d1ea7d2a06ac4dca9371d6dcbfebd5d98a3",
-      "observed_main_head_at_verification": "24de9d1ea7d2a06ac4dca9371d6dcbfebd5d98a3"
+      "publication_commit": "eb3d8de9970ff43ae604ab5ab496c3b1ac03be99",
+      "observed_main_head_at_verification": "eb3d8de9970ff43ae604ab5ab496c3b1ac03be99"
     },
     "ecooorg/Aether_Lab": {
       "branch": "main",
-      "publication_commit": "01bb5436c018ebcde76d8fa5dda1e81915979ebb",
-      "observed_main_head_at_verification": "01bb5436c018ebcde76d8fa5dda1e81915979ebb"
+      "publication_commit": "5d11f77c8fb4ad3a506d9ad4a707f6fbdf8fffd7",
+      "observed_main_head_at_verification": "5d11f77c8fb4ad3a506d9ad4a707f6fbdf8fffd7"
     },
     "ecooorg/Aether-data": {
       "branch": "main",
-      "publication_commit": "b8d229d4314cad29b34dbc53406c702e6a6ea010",
-      "observed_main_head_at_verification": "1ae3e7116cf861054224af1de19617012fe62bf8",
-      "note": "All 11 shared files are byte-identical to canonical Aether docs; root manifest verified at 45,267 files / 290,559,392 bytes / 2,617 JSONL rows. Archive provenance manifest has 57 entries. No CI/workflow runs are permitted."
+      "publication_commit": "e5c2efc159cfd3fcc74d072c7abc8276907653a0",
+      "observed_main_head_at_verification": "e5c2efc159cfd3fcc74d072c7abc8276907653a0",
+      "note": "All 11 shared files are byte-identical to canonical Aether docs; root manifest verified at 45,268 files / 290,600,918 bytes / 2,617 JSONL rows. Archive provenance manifest has 58 entries. No CI/workflow runs are permitted."
     }
   },
   "shared_core": {
@@ -334,7 +334,7 @@
     "workflow": "Shared documentation synchronization",
     "run_id": null,
     "conclusion": null,
-    "scope": "All 11 shared files across Aether and all four mirrors; Shared Core v8, AI-only contract, documentation hierarchy, 57 archive provenance entries and complete Aether-data root manifest."
+    "scope": "All 11 shared files across Aether and all four mirrors; Shared Core v8, AI-only contract, documentation hierarchy, 58 archive provenance entries and complete Aether-data root manifest."
   },
   "project_local_document_updates": [
     {
@@ -416,31 +416,61 @@
       "repository": "ecooorg/Aether_Lab",
       "path": ".github/scripts/archive_workflow_logs.py",
       "change": "Synchronized the operational archiver with its tested cognitive copy, bumped Lab to 0.14.34 and added a changelog entry."
+    },
+    {
+      "repository": "ecooorg/Aether",
+      "path": "AGENTS.md and docs/EXECUTION_ARCHITECTURE.md",
+      "commit": "a7c709ca2693ee3b3ee14cdcb520aacb99b93e32",
+      "change": "Defined Git commits and annotated tags as technical history; retired active CHANGELOG maintenance and restricted release notes to explicit Owner requests."
+    },
+    {
+      "repository": "ecooorg/Aether_Genesis",
+      "path": "CHANGELOG.md, scripts/release_version.py, .github/workflows/version-cycle.yml, tests/test_release_version.py",
+      "commit": "5210afd61d3fb17649953e1221d1cacd0220d7a3",
+      "change": "Archived the root changelog, removed changelog writes from version automation and changed regression tests to require no changelog; retained semantic versioning and tags."
+    },
+    {
+      "repository": "ecooorg/Aether_Reverse",
+      "path": "CHANGELOG.md, docs, tests and version carriers",
+      "commit": "b68d87bb2c9ab80ad00b2bfafd36c5f55a950bdd",
+      "change": "Archived the root changelog, removed active documentation/test dependencies and released version 4.177.0."
+    },
+    {
+      "repository": "ecooorg/Aether_Lab",
+      "path": "CHANGELOG.md and cognitive/CHANGELOG.md; cognitive/ace/versioning.py; cognitive/tests/unit/test_version_sync.py",
+      "commit": "5efdd8abc788ff3a2c5e63fc6b432434c0da0025",
+      "change": "Archived root and nested ACE changelogs, removed ACE version-check dependency on changelog and updated tests; Lab version 0.14.36."
+    },
+    {
+      "repository": "ecooorg/Aether-data",
+      "path": "archive/documentation-cleanup/CHANGELOG/",
+      "commit": "bdbea8563cedb554971ab7bf45473e44a3dc89bb",
+      "change": "Preserved the nested ACE changelog with source blob provenance; archive manifest now has 58 entries."
     }
   ],
   "latest_publication": {
     "date": "2026-12-24",
     "shared_document_commits": {
-      "ecooorg/Aether": "5586d317efa2ae3d2f03ce83fbdf14a45deb1574",
-      "ecooorg/Aether_Genesis": "9a4e945fc0647e6119489b5c2ca0a72a6c4394e5",
-      "ecooorg/Aether_Reverse": "24de9d1ea7d2a06ac4dca9371d6dcbfebd5d98a3",
-      "ecooorg/Aether_Lab": "01bb5436c018ebcde76d8fa5dda1e81915979ebb",
-      "ecooorg/Aether-data": "b529a96dce341fa18dbae9d642512a0b2700628a"
+      "ecooorg/Aether": "a7c709ca2693ee3b3ee14cdcb520aacb99b93e32",
+      "ecooorg/Aether_Genesis": "39db1c0ef91d799db089df6cd41e2988de11ca71",
+      "ecooorg/Aether_Reverse": "eb3d8de9970ff43ae604ab5ab496c3b1ac03be99",
+      "ecooorg/Aether_Lab": "5d11f77c8fb4ad3a506d9ad4a707f6fbdf8fffd7",
+      "ecooorg/Aether-data": "e5c2efc159cfd3fcc74d072c7abc8276907653a0"
     },
-    "manual_parity": "Shared Core v8 and owner-facing documentation contract synchronized; traceability matrix v1.3.2 published; 31 superseded documents/reports plus five previously archived legacy policies/metadata are recorded in Aether-data; root manifest refreshed after scheduled artifact/log collection.",
+    "manual_parity": "Shared Core v8 and manual-only release-notes policy synchronized; root CHANGELOG files and the nested ACE changelog archived in private Aether-data; archive provenance manifest contains 58 entries; Aether-data root manifest refreshed to 45,268 files / 290,600,918 bytes / 2,617 JSONL rows.",
     "observed_at": "2026-12-24"
   },
   "private_mirror_manual_verification": {
     "status": "passed",
-    "method": "Complete root plus per-directory recursive Git tree enumeration; JSONL rows preserved and archive provenance entries verified by source blob SHA and byte size.",
-    "main_head": "1ae3e7116cf861054224af1de19617012fe62bf8",
+    "method": "Complete root and per-directory recursive Git tree enumeration; archive source blobs and byte sizes verified; JSONL row counts retained and checked.",
+    "main_head": "e5c2efc159cfd3fcc74d072c7abc8276907653a0",
     "root_manifest": {
-      "listing_sha256": "3a2bd39c6bf0f9f2a92706f83fad688b175afef8d772a8b4becbb511bedbfd83",
-      "files": 45267,
-      "bytes": 290559392,
+      "listing_sha256": "6dde3b83f922723e7c28f4facefa0ce5a43d8c4af7d3eef626a764f2c5fd66eb",
+      "files": 45268,
+      "bytes": 290600918,
       "jsonl_rows": 2617
     },
-    "archive_manifest_entries": 57,
+    "archive_manifest_entries": 58,
     "note": "Aether-data remains a private data/archive store and runs no CI/workflows."
   }
 }
