@@ -2,51 +2,51 @@
 
 Status: normative. Effective transition baseline: 2026-12-24.
 
-## Canonical version source
-Each repository's root `VERSION` file is the sole source of its current repository version. It contains exactly one SemVer 2.0.0 version string and a trailing newline. Versions are independent per repository.
+## Single source of truth
 
-## Initial transition baselines
+Each of the five repositories has exactly one current product-version source: the root `VERSION` file. It contains one SemVer 2.0.0 value and a trailing newline. Versions are independent per repository.
+
+No other active file may store, declare, generate, or cache a duplicate current product version. If code, a package, a service, a report, or a workflow needs the current version, it must read the corresponding repository-root `VERSION` at runtime or build time. It must not read package manifests, lockfiles, source constants, Python module constants, release ledgers, tags, or documentation for the current version.
+
+Package manifests and lockfiles remain only where required by their package manager. They must not define the product version. Historical version material is retained only in the private archive and must never be consulted by active code or automation.
+
+## Adoption baselines
+
 - Aether: 1.0.0
 - Aether_Genesis: 1.0.0
 - Aether_Reverse: 5.0.0
 - Aether_Lab: 1.0.0
 - Aether-data: 1.0.0
 
-These are owner-authorized adoption baselines, not claims that historical versions complied with SemVer. All pre-adoption version records, commits, and tags remain historical and must not be rewritten. The adoption commit is the start of normative SemVer management.
+These owner-authorized baselines preserve continuity without rewriting historical commits or tags. Previous version records have been transferred to `ecooorg/Aether-data/archive/versioning-legacy/`.
 
 ## SemVer policy
-Use MAJOR.MINOR.PATCH:
+
+Use `MAJOR.MINOR.PATCH`:
 - MAJOR: incompatible public API, data contract, protocol, or supported behavior change.
 - MINOR: backward-compatible capability or functionality addition.
 - PATCH: backward-compatible bug fix or maintenance change that affects shipped behavior.
 - Documentation-only, test-only, CI-only, and internal changes that do not alter shipped behavior do not require a version bump.
-- Pre-release identifiers are permitted only when intentionally preparing a pre-release (for example, 1.2.0-rc.1).
-
-For 0.x historical versions, old bump behavior is not reinterpreted. New baselines above are the explicit transition point.
+- Pre-release identifiers are permitted only when intentionally preparing a pre-release (for example, `1.2.0-rc.1`).
 
 ## Change and release control
-A version bump must be deliberate and recorded in the same commit as the change it describes. Automation validates; it does not infer or increment versions from commit messages, task completion, dates, or every commit. A release/tag is a separate owner-authorized action. No workflow may create or publish releases or tags automatically. Release notes/CHANGELOG are generated only when explicitly requested by the Owner.
 
-## Derived metadata
-Files such as package.json, package-lock.json, server.json, source constants, Python package metadata, and VERSION_CYCLES.json are derived compatibility metadata or historical records. They must agree with root VERSION where they expose the current project version. They are never independent sources of truth. A project-specific validator must enumerate every such location.
+A version bump is a deliberate edit to the root `VERSION` file in the same commit as the change it describes. Automation validates; it never increments versions, infers bumps from commit messages or task completion, or rewrites secondary version carriers. A failed validation is a stop condition.
 
-## Git provenance
-The adoption commit records the baseline in VERSION. A matching `vMAJOR.MINOR.PATCH` Git tag may be created only after CI passes and only with explicit Owner authorization. Historical tags are not rewritten or fabricated.
+A matching `vMAJOR.MINOR.PATCH` Git tag or GitHub Release may be created only after CI passes and with explicit Owner authorization. No workflow creates tags/releases automatically. Release notes and CHANGELOG are generated only when explicitly requested by the Owner.
 
-## Aether-data
-Aether-data is an archive/data repository. Its owner-requested VERSION is an archive repository baseline, not a software release. Do not add release workflows or GitHub Releases there.
+## Repository-specific packaging
+
+- Aether: its ecosystem validator reads only the five root `VERSION` files.
+- Aether_Genesis: Hatchling reads package build metadata directly from root `VERSION`; Python source contains no product-version constant.
+- Aether_Reverse: `package.json` and `package-lock.json` remain npm manifests/lockfiles but omit the root product version. Runtime CLI/MCP code reads root `VERSION`. The retired `src/core-version.ts` is archived.
+- Aether_Lab: the root Python package metadata reads root `VERSION` directly. The ACE subpackage resolves its runtime/build version from the same root file. No source or README version carrier is maintained.
+- Aether-data: root `VERSION` identifies the archive repository baseline, not a software release. It has no release workflow.
+
+## Historical provenance
+
+`Aether/VERSION_HISTORY.json` is migration provenance only. It records adoption baselines and prior known versions; it is not a current-version source. Legacy Genesis `VERSION_CYCLES.json`, release scripts, Reverse package version carriers, and Lab version constants are retained in the private archive for historical inspection only.
 
 ## Validation
-Every code repository must validate VERSION syntax and all known derived version fields in CI. Validation must fail on missing, malformed, divergent, or regressed versions. A validator must not modify files. Updating derived metadata is an explicit change, followed by validation.
 
-## Historical continuity
-The canonical `VERSION_HISTORY.json` records each repository's SemVer adoption baseline and the last known legacy version where one existed. It is migration provenance only; it must never be used as a current-version source or rewritten when versions advance. Genesis also retains its complete legacy cycle history in `VERSION_CYCLES.json`.
-
-## Repository-specific workflow
-- Aether: change only root `VERSION`; the ecosystem validator checks all five repositories.
-- Aether_Genesis: update `VERSION_CYCLE` with a unique cycle ID and explicit bump. Its verified workflow updates root `VERSION`, package metadata, and `VERSION_CYCLES.json`. It never creates tags/releases.
-- Aether_Reverse: root `VERSION` is canonical; update `package.json`, `package-lock.json` (both root and root package), `server.json`, and `src/core-version.ts` in the same commit. The local validator blocks drift.
-- Aether_Lab: root `VERSION` is canonical; update `polygon.__version__` in the same commit. The Lab package metadata is dynamically read from that attribute.
-- Aether-data: root `VERSION` records the archive repository baseline only. It has no release workflow and remains excluded from code CI; the Aether cross-repository validator checks its value.
-
-A version change must be deliberate. The validator is read-only: it never repairs mismatches silently. A failed check is a stop condition, not a reason to weaken or skip validation.
+Every code repository validates root `VERSION` syntax in CI. Validators also reject reintroduction of known duplicate current-version fields and retired version mechanisms. They are read-only. The Aether ecosystem validator checks the five root `VERSION` files and the repository-specific single-source contracts. It does not synchronize or repair version values.
