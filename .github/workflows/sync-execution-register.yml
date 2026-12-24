@@ -7,8 +7,10 @@ on:
     branches: [main]
     paths:
       - AETHER_EXECUTION_REGISTER.json
+      - AETHER_EXECUTION_REGISTER.md
       - control-center/ui/execution-register.json
       - scripts/sync_execution_register.py
+      - scripts/render_execution_register.py
       - scripts/test_execution_register.py
       - schemas/execution-register.schema.json
       - schemas/execution-register-update.schema.json
