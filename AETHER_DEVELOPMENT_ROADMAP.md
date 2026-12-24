@@ -390,3 +390,26 @@ Each project maintains its own `NEXT.md` using the shared structure defined by i
 - Each local queue references the milestone IDs in this roadmap and the consolidated register; it does not create a competing cross-project milestone/status list.
 
 Changes to this roadmap originate in `ecooorg/Aether`. Project-local task changes originate in the owning project and do not create a competing copy of the cross-project roadmap.
+
+
+## 15. Stable roadmap milestone identifiers
+
+These identifiers are the canonical parent references used by the execution register. They are stable interfaces; changing their meaning requires an explicit Roadmap change and migration of affected register references.
+
+| Milestone ID | Roadmap scope |
+|---|---|
+| `RM-GOVERNANCE` | Ecosystem governance, shared interfaces and canonical publication |
+| `RM-ARCHIVE` | Private operational data, archive integrity and restore readiness |
+| `RM-TRACEABILITY` | Requirement-to-implementation traceability and evidence integrity |
+| `RM-MR0` | Measured model registry |
+| `RM-MR1` | Capability-aware routing |
+| `RM-MR2` | Adaptive routing optimization |
+| `RM-MR3` | Fail-closed fallback and no-silent-downgrade |
+| `RM-ROLES` | Seven-role execution model |
+| `RM-LIFECYCLE` | Lifecycle orchestration and receiver-validated handoffs |
+| `RM-WHOLE-AGENT` | Whole-agent evaluation and calibrated ECI |
+| `RM-RECEIVER` | Receiver-side revalidation, transfer and rollback |
+| `RM-INTEGRATION` | Cross-project integration, bidirectional qualification and continuity |
+| `RM-SIIE` | Strategic Intelligence Injection Engine |
+| `RM-VERIFICATION` | Exact-SHA verification, independent acceptance and release gates |
+| `RM-ADOPTION` | Ecosystem adoption and bounded cross-project capability expansion |
