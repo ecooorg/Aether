@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Migration-only provenance. This file is not a current-version source; each repository root VERSION file is authoritative.",
+  "semver_adoption_date": "2026-12-24",
+  "repositories": [
+    {
+      "repository": "ecooorg/Aether",
+      "adoption_version": "1.0.0",
+      "legacy_last_version": null,
+      "legacy_source": "No canonical version file existed before adoption.",
+      "note": "First explicit repository version baseline."
+    },
+    {
+      "repository": "ecooorg/Aether_Genesis",
+      "adoption_version": "1.0.0",
+      "legacy_last_version": "0.12.22",
+      "legacy_source": "VERSION_CYCLES.json, pyproject.toml and src/aether_genesis/__init__.py before migration.",
+      "legacy_last_cycle_id": "2026-12-24-release-allowlist-cleanup-r1",
+      "note": "All prior VERSION_CYCLES.json records remain preserved; the adoption baseline is appended as a separate cycle."
+    },
+    {
+      "repository": "ecooorg/Aether_Reverse",
+      "adoption_version": "5.0.0",
+      "legacy_last_version": "4.177.0",
+      "legacy_source": "package.json, package-lock.json, server.json and src/core-version.ts before migration.",
+      "note": "Legacy commits and tags are preserved; no historical tag was rewritten."
+    },
+    {
+      "repository": "ecooorg/Aether_Lab",
+      "adoption_version": "1.0.0",
+      "legacy_last_version": "0.14.36",
+      "legacy_source": "polygon/__init__.py and dynamically derived pyproject.toml metadata before migration.",
+      "note": "Legacy Git history is preserved."
+    },
+    {
+      "repository": "ecooorg/Aether-data",
+      "adoption_version": "1.0.0",
+      "legacy_last_version": null,
+      "legacy_source": "No prior repository version file existed.",
+      "note": "This is an archive/data repository baseline, not a software release."
+    }
+  ]
+}
