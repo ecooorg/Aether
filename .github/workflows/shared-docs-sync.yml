@@ -1,12 +1,11 @@
 name: Shared documentation synchronization
 
 on:
-  # Publication inputs are verified by workflow_run after the publisher; a push trigger would race it.
+  # Push runs check the hierarchy only: mirror parity is verified after the publisher, which a push run would race.
   push:
     branches: [main]
     paths:
       - 'AETHER_DEVELOPMENT_ROADMAP.md'
-      - 'docs/SYNC_EVIDENCE.json'
       - '.github/scripts/verify-shared-docs.mjs'
       - '.github/workflows/shared-docs-sync.yml'
   workflow_run:
@@ -72,6 +71,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Verify mirrors against canon and record evidence
+        if: github.event_name != 'push'
         run: python scripts/publish.py check --evidence docs/SYNC_EVIDENCE.json
       - name: Commit evidence when published content changed
         run: |
