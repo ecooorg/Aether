@@ -288,16 +288,16 @@
       "workflow": "Shared documentation synchronization",
       "run_id": 51566918648,
       "conclusion": "success",
-      "scope": "Aether and all four mirrors including private Aether-data; all shared files, Shared Core v8, AI-only contract, documentation hierarchy, 77 archive provenance records and root MANIFEST.json (45,471 files; 292,282,276 bytes; 2,617 JSONL rows)."
+      "scope": "Aether and all four mirrors including private Aether-data; all shared files, Shared Core v8, AI-only contract, documentation hierarchy, 77 archive provenance records and root MANIFEST.json (45,742 files; 294,469,368 bytes; 2,617 JSONL rows)."
     },
     "private_mirror_manual_verification": {
       "status": "passed",
       "method": "Complete root plus per-directory recursive Git tree enumeration; JSONL rows counted directly; 54 archive provenance entries verified by SHA-1 and byte size.",
-      "main_head": "dce1965c9c8ff9cc752d79c38e4afc3954e900ef",
+      "main_head": "cffe305b8a35f1fa42ecba50a982c994fb57d47e",
       "root_manifest": {
-        "listing_sha256": "e2f39759ec4f0340db0832dd4a1b4715894b2118be8cbabcf1fdf5383529f563",
-        "files": 45471,
-        "bytes": 292282276,
+        "listing_sha256": "3573ae04504d34c292ea9ad75b66640d2ffcf12a3dced28dce90756502b59e8d",
+        "files": 45742,
+        "bytes": 294469368,
         "jsonl_rows": 2617
       },
       "archive_manifest_entries": 77,
