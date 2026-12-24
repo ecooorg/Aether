@@ -101,7 +101,7 @@ def validate_register(register: dict[str, Any]) -> None:
     ids: set[str] = set()
     project_ids: set[str] = set()
     for item in register["items"]:
-        for field in ("id", "projectId", "owner", "projects", "task", "status", "evidence"):
+        for field in ("id", "projectId", "owner", "projects", "task", "status", "evidence", "depends_on", "status_provenance"):
             if field not in item:
                 raise ValueError(f"Task record is missing {field}: {item.get('id')}")
         if item["id"] in ids or item["projectId"] in project_ids:
@@ -114,6 +114,13 @@ def validate_register(register: dict[str, Any]) -> None:
             raise ValueError(f"Task projects must be a non-empty array: {item['id']}")
         if not isinstance(item["evidence"], list):
             raise ValueError(f"Task evidence must be an array: {item['id']}")
+    for item in register["items"]:
+        for dependency in item["depends_on"]:
+            if dependency not in ids or dependency == item["id"]:
+                raise ValueError(f"Invalid dependency for {item['id']}: {dependency}")
+        provenance = item["status_provenance"]
+        if provenance.get("kind") != "legacy_snapshot" or not isinstance(provenance.get("revalidated_by_current_intake_gate"), bool):
+            raise ValueError(f"Invalid status provenance for {item['id']}")
     expected = status_counts(register["items"])
     if register["counts"] != expected:
         raise ValueError(f"Register counts do not match items: expected {expected}, got {register['counts']}")
