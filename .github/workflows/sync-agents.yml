@@ -1,0 +1,70 @@
+name: Synchronize canonical AGENTS.md
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - AGENTS.md
+      - scripts/sync_agents.py
+      - .github/workflows/sync-agents.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: canonical-agents-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require cross-repository write token
+        env:
+          AGENTS_SYNC_TOKEN: ${{ secrets.AGENTS_SYNC_TOKEN }}
+        run: |
+          if [ -z "$AGENTS_SYNC_TOKEN" ]; then
+            echo "::error::Configure AGENTS_SYNC_TOKEN with Contents read/write access to Aether_Genesis, Aether_Reverse, Aether_Lab and private Aether-data."
+            exit 1
+          fi
+
+      - name: Checkout canonical Aether
+        uses: actions/checkout@v4
+        with:
+          path: canonical
+
+      - name: Checkout Aether Genesis
+        uses: actions/checkout@v4
+        with:
+          repository: ecooorg/Aether_Genesis
+          ref: main
+          token: ${{ secrets.AGENTS_SYNC_TOKEN }}
+          path: canonical/targets/Aether_Genesis
+
+      - name: Checkout Aether Reverse
+        uses: actions/checkout@v4
+        with:
+          repository: ecooorg/Aether_Reverse
+          ref: main
+          token: ${{ secrets.AGENTS_SYNC_TOKEN }}
+          path: canonical/targets/Aether_Reverse
+
+      - name: Checkout Aether Lab
+        uses: actions/checkout@v4
+        with:
+          repository: ecooorg/Aether_Lab
+          ref: main
+          token: ${{ secrets.AGENTS_SYNC_TOKEN }}
+          path: canonical/targets/Aether_Lab
+
+      - name: Checkout private Aether-data
+        uses: actions/checkout@v4
+        with:
+          repository: ecooorg/Aether-data
+          ref: main
+          token: ${{ secrets.AGENTS_SYNC_TOKEN }}
+          path: canonical/targets/Aether-data
+
+      - name: Generate and publish mirrors
+        run: python canonical/scripts/sync_agents.py
