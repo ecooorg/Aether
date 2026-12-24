@@ -5,11 +5,16 @@ on:
     branches: [main]
     paths:
       - 'AETHER_DEVELOPMENT_ROADMAP.md'
+      - 'AGENTS.md'
+      - 'agents/**'
       - 'docs/**'
+      - 'mirror-assets/**'
+      - 'aether_shared_outcomes.py'
+      - 'scripts/publish.py'
       - '.github/scripts/verify-shared-docs.mjs'
       - '.github/workflows/shared-docs-sync.yml'
   workflow_run:
-    workflows: ["Synchronize canonical AGENTS.md"]
+    workflows: ["Publish canonical mirrors"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -21,38 +26,65 @@ permissions:
 
 concurrency:
   group: shared-docs-sync-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  verify-public:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
-    name: Verify canonical docs and public mirrors
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout canonical Aether
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - name: Set up Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with:
-          node-version: '22'
-      - name: Verify Aether, Genesis, Reverse and Lab
-        run: node .github/scripts/verify-shared-docs.mjs --public-only
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-  verify-all:
+  verify:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     name: Verify canonical docs and all four mirrors
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout canonical Aether
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Checkout Genesis
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ecooorg/Aether_Genesis
+          ref: main
+          path: targets/Aether_Genesis
+      - name: Checkout Reverse
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ecooorg/Aether_Reverse
+          ref: main
+          path: targets/Aether_Reverse
+      - name: Checkout Lab
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ecooorg/Aether_Lab
+          ref: main
+          path: targets/Aether_Lab
+      - name: Checkout private Aether-data
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ecooorg/Aether-data
+          ref: main
+          token: ${{ secrets.ECOOORG_DATA_TOKEN }}
+          persist-credentials: false
+          path: targets/Aether-data
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '22'
-      - name: Verify Aether and all four mirrors including private Aether-data
+      - name: Verify documentation hierarchy
         run: node .github/scripts/verify-shared-docs.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ECOOORG_DATA_TOKEN: ${{ secrets.ECOOORG_DATA_TOKEN }}
+      - name: Verify mirrors against canon and record evidence
+        run: python scripts/publish.py check --evidence docs/SYNC_EVIDENCE.json
+      - name: Commit evidence when published content changed
+        run: |
+          git diff --quiet -- docs/SYNC_EVIDENCE.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Record verified publication evidence [skip ci]" -- docs/SYNC_EVIDENCE.json
+          for attempt in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

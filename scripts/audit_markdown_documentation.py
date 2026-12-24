@@ -63,9 +63,8 @@ def main() -> int:
         docs = list(markdown_files(root))
         total_docs += len(docs)
         for source in docs:
-            # Canonical Aether AGENTS.md contains all five project sections; relative
-            # links in non-Aether sections are resolved in their owning mirror.
-            if root.name == "canonical" and source.relative_to(root).as_posix() == "AGENTS.md":
+            # Instruction sources use mirror-relative links; they are audited in the generated AGENTS.md files.
+            if root.name == "canonical" and source.relative_to(root).parts[0] == "agents":
                 continue
             try:
                 text = source.read_text(encoding="utf-8")

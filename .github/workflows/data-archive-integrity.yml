@@ -1,0 +1,56 @@
+name: Aether-data archive integrity
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/verify_data_archive.py
+      - .github/workflows/data-archive-integrity.yml
+  schedule:
+    - cron: '47 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: data-archive-integrity-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout canonical Aether
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Checkout Lab
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ecooorg/Aether_Lab
+          ref: main
+          path: targets/Aether_Lab
+      - name: Checkout Genesis
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ecooorg/Aether_Genesis
+          ref: main
+          path: targets/Aether_Genesis
+      - name: Checkout Reverse
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ecooorg/Aether_Reverse
+          ref: main
+          path: targets/Aether_Reverse
+      - name: Checkout private Aether-data
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ecooorg/Aether-data
+          ref: main
+          fetch-depth: 100
+          token: ${{ secrets.ECOOORG_DATA_TOKEN }}
+          persist-credentials: false
+          path: targets/Aether-data
+      - name: Verify archive provenance, boundaries and manifest
+        run: >-
+          python scripts/verify_data_archive.py targets/Aether-data targets/Aether_Lab
+          targets/Aether_Genesis targets/Aether_Reverse

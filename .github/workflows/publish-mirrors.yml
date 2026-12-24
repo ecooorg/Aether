@@ -1,23 +1,30 @@
-name: Synchronize canonical AGENTS.md
+name: Publish canonical mirrors
 
 on:
   push:
     branches: [main]
     paths:
       - AGENTS.md
-      - scripts/sync_agents.py
-      - .github/workflows/sync-agents.yml
+      - 'agents/**'
+      - 'docs/**'
+      - '!docs/SYNC_EVIDENCE.json'
+      - 'mirror-assets/**'
+      - aether_shared_outcomes.py
+      - scripts/publish.py
+      - .github/workflows/publish-mirrors.yml
+  schedule:
+    - cron: '41 3 * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: canonical-publication-sync
+  group: canonical-mirror-publication
   cancel-in-progress: false
 
 jobs:
-  sync:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - name: Require cross-repository write token
@@ -33,6 +40,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: canonical
+          fetch-depth: 0
 
       - name: Checkout Aether Genesis
         uses: actions/checkout@v4
@@ -66,7 +74,7 @@ jobs:
           token: ${{ secrets.AGENTS_SYNC_TOKEN }}
           path: canonical/targets/Aether-data
 
-      - name: Generate and publish mirrors
-        run: python canonical/scripts/sync_agents.py
-
-# Uses the existing AGENTS_SYNC_TOKEN secret; no dedicated token is required.
+      - name: Test the publisher
+        run: python -m unittest discover -s canonical/scripts -p "test_publish.py"
+      - name: Publish mirrors
+        run: python canonical/scripts/publish.py publish --push

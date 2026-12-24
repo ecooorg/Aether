@@ -362,7 +362,12 @@ def reconcile_updates(register: dict[str, Any], token: str) -> bool:
     return changed
 
 
-def commit_and_push(directory: Path, paths: list[str], message: str, ignored_paths: tuple[str, ...] = ()) -> str:
+PUSH_ATTEMPTS = 5
+
+
+def commit_and_push(
+    directory: Path, paths: list[str], message: str, ignored_paths: tuple[str, ...] = (), rebase_on_reject: bool = False
+) -> str:
     status_result = subprocess.run(
         ["git", "status", "--porcelain"], cwd=directory, text=True,
         stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -392,8 +397,22 @@ def commit_and_push(directory: Path, paths: list[str], message: str, ignored_pat
     git(directory, "config", "user.name", "github-actions[bot]")
     git(directory, "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
     git(directory, "commit", "-m", message)
-    git(directory, "push", "origin", "HEAD:main")
+    for attempt in range(1, PUSH_ATTEMPTS + 1):
+        try:
+            git(directory, "push", "origin", "HEAD:main")
+            break
+        except RuntimeError:
+            if not rebase_on_reject or attempt == PUSH_ATTEMPTS:
+                raise
+            git(directory, "pull", "--rebase", "--autostash", "origin", "main")
     return git(directory, "rev-parse", "HEAD")
+
+
+def register_revision() -> str:
+    """Last commit that changed the register, so unrelated canonical commits do not churn the views."""
+    if git(ROOT, "rev-parse", "--is-shallow-repository") == "true":
+        raise RuntimeError("Canonical checkout needs full history (fetch-depth: 0)")
+    return git(ROOT, "log", "-1", "--format=%H", "--", REGISTER_PATH.relative_to(ROOT).as_posix())
 
 
 def write_json(path: Path, document: dict[str, Any]) -> None:
@@ -463,36 +482,55 @@ def sync() -> None:
         UI_PATH.parent.mkdir(parents=True, exist_ok=True)
         UI_PATH.write_text(ui_text, encoding="utf-8")
         subprocess.run([sys.executable, str(ROOT / "scripts" / "render_execution_register.py")], cwd=ROOT, check=True)
-        canonical_revision = commit_and_push(
+        commit_and_push(
             ROOT,
             ["AETHER_EXECUTION_REGISTER.json", "AETHER_EXECUTION_REGISTER.md", "control-center/ui/execution-register.json"],
             "Reconcile canonical ecosystem execution register",
             ignored_paths=("targets", "scripts/__pycache__"),
+            rebase_on_reject=True,
         )
     else:
         subprocess.run([sys.executable, str(ROOT / "scripts" / "render_execution_register.py")], cwd=ROOT, check=True)
-        canonical_revision = commit_and_push(ROOT, ["AETHER_EXECUTION_REGISTER.md"], "Refresh owner-facing Markdown execution register", ignored_paths=("targets", "scripts/__pycache__"))
+        commit_and_push(ROOT, ["AETHER_EXECUTION_REGISTER.md"], "Refresh owner-facing Markdown execution register",
+                        ignored_paths=("targets", "scripts/__pycache__"), rebase_on_reject=True)
     subprocess.run([sys.executable, str(ROOT / "scripts" / "render_execution_register.py"), "--check"], cwd=ROOT, check=True)
+    canonical_revision = register_revision()
     for repository, config in TARGETS.items():
-        directory = config["directory"]
-        view = build_view(register, repository, canonical_revision)
+        print(f"{repository}: view synchronized at {publish_view(register, repository, config, canonical_revision)}")
+    print(f"Canonical revision: {canonical_revision}")
+
+
+def publish_view(register: dict[str, Any], repository: str, config: dict[str, Any], canonical_revision: str) -> str:
+    """Regenerate the view on the newest mirror head until the push is accepted."""
+    directory = config["directory"]
+    for attempt in range(1, PUSH_ATTEMPTS + 1):
+        git(directory, "fetch", "--depth=1", "origin", "main")
+        git(directory, "reset", "--hard", "FETCH_HEAD")
+        exact = False
+        if repository == "ecooorg/Aether-data":
+            stored = json.loads((directory / "MANIFEST.json").read_text(encoding="utf-8"))
+            exact = data_manifest_for_tree(directory, stored) == stored
         view_path = directory / config["view_path"]
+        view = build_view(register, repository, canonical_revision)
         write_json(view_path, view)
         paths = [config["view_path"]]
-        if repository == "ecooorg/Aether-data":
-            refresh_data_manifest(directory)
-            paths.append("MANIFEST.json")
         if config["accepts_updates"]:
             marker = directory / ".execution-register" / "updates" / ".gitkeep"
             marker.parent.mkdir(parents=True, exist_ok=True)
             if not marker.exists():
                 marker.write_text("", encoding="utf-8")
             paths.append(".execution-register")
-        mirror_revision = commit_and_push(
-            directory, paths, "Sync project execution register view from Aether"
-        )
-        print(f"{repository}: view synchronized at {mirror_revision}")
-    print(f"Canonical revision: {canonical_revision}")
+        # A manifest already drifted by live writers stays with its own writer: refreshing it
+        # here would carry stale jsonl_rows.
+        if exact and git(directory, "status", "--porcelain"):
+            refresh_data_manifest(directory)
+            paths.append("MANIFEST.json")
+        try:
+            return commit_and_push(directory, paths, "Sync project execution register view from Aether")
+        except RuntimeError:
+            if attempt == PUSH_ATTEMPTS:
+                raise
+    raise AssertionError("unreachable")
 
 
 def verify() -> None:
@@ -501,7 +539,7 @@ def verify() -> None:
     canonical_text = json.dumps(register, ensure_ascii=False, indent=2) + "\n"
     if UI_PATH.read_text(encoding="utf-8") != canonical_text:
         raise RuntimeError("Aether Control Center register is not identical to the canonical JSON")
-    canonical_revision = git(ROOT, "rev-parse", "HEAD")
+    canonical_revision = register_revision()
     for repository, config in TARGETS.items():
         expected = build_view(register, repository, canonical_revision)
         path = config["directory"] / config["view_path"]
@@ -512,11 +550,6 @@ def verify() -> None:
             config["directory"] / ".execution-register" / "updates" / ".gitkeep"
         ).exists():
             raise RuntimeError(f"{repository} update inbox is missing")
-        if repository == "ecooorg/Aether-data":
-            manifest_path = config["directory"] / "MANIFEST.json"
-            stored_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-            if data_manifest_for_tree(config["directory"], stored_manifest) != stored_manifest:
-                raise RuntimeError("Aether-data MANIFEST.json does not match file metadata")
     print("Canonical register and all four repository projections verified.")
 
 
