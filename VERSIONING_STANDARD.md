@@ -38,3 +38,12 @@ Aether-data is an archive/data repository. Its owner-requested VERSION is an arc
 
 ## Validation
 Every code repository must validate VERSION syntax and all known derived version fields in CI. Validation must fail on missing, malformed, divergent, or regressed versions. A validator must not modify files. Updating derived metadata is an explicit change, followed by validation.
+
+## Repository-specific workflow
+- Aether: change only root `VERSION`; the ecosystem validator checks all five repositories.
+- Aether_Genesis: update `VERSION_CYCLE` with a unique cycle ID and explicit bump. Its verified workflow updates root `VERSION`, package metadata, and `VERSION_CYCLES.json`. It never creates tags/releases.
+- Aether_Reverse: root `VERSION` is canonical; update `package.json`, `package-lock.json` (both root and root package), `server.json`, and `src/core-version.ts` in the same commit. The local validator blocks drift.
+- Aether_Lab: root `VERSION` is canonical; update `polygon.__version__` in the same commit. The Lab package metadata is dynamically read from that attribute.
+- Aether-data: root `VERSION` records the archive repository baseline only. It has no release workflow and remains excluded from code CI; the Aether cross-repository validator checks its value.
+
+A version change must be deliberate. The validator is read-only: it never repairs mismatches silently. A failed check is a stop condition, not a reason to weaken or skip validation.
