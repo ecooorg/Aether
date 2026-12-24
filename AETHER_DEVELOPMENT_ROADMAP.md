@@ -2,7 +2,7 @@
 
 **Document version:** 1.1.0  
 **Baseline date:** 2026-12-23  
-**Status:** Initial cross-project execution baseline
+**Status:** Canonical cross-project strategic plan
 
 ## 1. Document contract
 
@@ -10,7 +10,7 @@ This document defines the ordered development milestones and cross-project depen
 
 It does not redefine ecosystem goals, project missions, architecture, safety rules or authority. Those are normative in the relevant project `AGENTS.md` files and the shared specifications published from this repository.
 
-It is not itself an operational task queue. The central `AETHER_EXECUTION_REGISTER.json` aggregates the cross-project milestones and all current project task entries into one status view. Project-specific task decomposition, package IDs, blockers, checkboxes and exact-SHA evidence remain detailed in the owning project-root `NEXT.md`; these files are execution records, not competing cross-project status registers. No other project may create a second consolidated register, roadmap or independent capability/status ledger.
+It is not itself an operational task queue. The central `AETHER_EXECUTION_REGISTER.json` aggregates the cross-project milestones and all current project task entries into one status view. Project-specific task decomposition, package IDs, blockers, checkboxes and exact-SHA evidence remain detailed in the owning project-root `NEXT.md`; these files are execution records, not competing cross-project status registers. No other project may create a second consolidated register, roadmap or independent capability/status ledger. The ownership, traceability, status lifecycle and validation contract is defined in [`docs/EXECUTION_ARCHITECTURE.md`](docs/EXECUTION_ARCHITECTURE.md). The legacy `AETHER_EXECUTION_REGISTER.md` is retained for audit history only; it is not a live register and must not be linked as the current status source.
 
 A milestone is complete only when its acceptance criteria are satisfied by implementation, tests, exact-SHA CI and independently verifiable evidence. A copied checkbox, document, interface or queued workflow is not completion.
 
@@ -48,7 +48,7 @@ Status language in this roadmap is deliberately conservative:
 - **Not verified** — no current exact-SHA evidence proves the required behavior.
 - **Blocked** — a named external or upstream prerequisite prevents safe completion.
 
-Project `NEXT.md` files contain actionable task detail and exact evidence; `AETHER_EXECUTION_REGISTER.json` provides the consolidated evidence-backed status register and is updated through validated project status proposals whenever a task is added, removed, completed, reopened or materially re-scoped. Update this roadmap only when cross-project milestone scope, order, dependency or acceptance criteria change, or when a milestone's overall status changes on verified evidence.
+Project `NEXT.md` files contain actionable task detail and exact evidence; `AETHER_EXECUTION_REGISTER.json` provides the consolidated coordination ledger. Project-local changes are proposed to Aether and accepted only after ID, ownership, dependency and exact-SHA evidence validation. The validation workflow checks repository links and ledger integrity; it does not auto-accept status proposals. Update this roadmap only when cross-project milestone scope, order, dependency or acceptance criteria change, or when a milestone's overall status changes on verified evidence.
 
 ## 4. Shared model orchestration milestones
 
@@ -382,7 +382,7 @@ Selecting a stronger result for a particular task or evaluation does not termina
 
 ## 14. Project-local execution
 
-Each project maintains its own `NEXT.md` using the shared structure defined by its project rules. It contains that project's current state, active packages, execution task detail, dependencies, blockers, acceptance evidence and next transition. The consolidated status view is maintained only in `AETHER_EXECUTION_REGISTER.json`.
+Each project maintains its own `NEXT.md` using the shared structure defined by its project rules. It contains that project's current state, active packages, execution task detail, dependencies, blockers, acceptance evidence and next transition. The consolidated status view is maintained only in `AETHER_EXECUTION_REGISTER.json`. `NEXT.md` files link to the canonical JSON register and this Roadmap; they are not synchronized as byte-identical mirrors.
 
 - Genesis retains its P0–P6 execution discipline in its root `NEXT.md`; no local roadmap or capability/status ledger is maintained.
 - Reverse retains its package IDs, operational work and local engineering queue.
