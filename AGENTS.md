@@ -77,7 +77,7 @@ Owner makes local backups from GitHub `main`, and a restored backup must be full
   procedure is documented and rehearsed on temporary resources, and the date of the last
   successful rehearsal is recorded.
 
-**Versioning standard.** Each repository uses its root `VERSION` file as the sole current-version source, following SemVer 2.0.0. The normative rules live in `VERSIONING_STANDARD.md`. Derived metadata (package manifests/locks, source constants, service manifests and project version histories) must match `VERSION`; it must never independently define the current version. Version bumps are deliberate and recorded with the behavior change. Do not bump for every commit or task, infer a bump solely from commit wording, or create/publish tags or releases automatically. A Git tag/release requires the Owner's explicit authorization after validation. Release notes and CHANGELOG are created only on the Owner's explicit request. Historical pre-adoption versions remain unchanged and are not retroactively reinterpreted as SemVer. The version bump and every derived metadata update must be committed together; CI must reject drift. Genesis may apply an explicitly declared VERSION_CYCLE after its verification job, but that automation must not create tags or releases.
+**Versioning standard.** Each repository's root `VERSION` is the only current product-version source, following SemVer 2.0.0. Any code, package, service, report or workflow needing the version must read that file directly at build time or runtime. No active secondary file may store a duplicate current product version. Package manifests/locks remain only for package-manager operation and must omit product-version fields. Historical records live only in the private archive. Version changes are deliberate edits to `VERSION`; automation validates but never increments or synchronizes version carriers. Tags/releases require explicit Owner authorization. Release notes and CHANGELOG are created only on the Owner's explicit request.
 
 **C3. GitHub Actions minutes.**
 1. Verification workflows on `push`/`pull_request` use `concurrency` with
@@ -330,7 +330,7 @@ The Owner authorizes AI-only development through chat instructions. Continue aut
 - Deliver one coherent commit per logical change (Core C7), with a descriptive message. Commit messages and all repository-authored text are English.
 - Never commit secrets, credentials, private keys, access tokens or protected evaluation assets. Use GitHub-managed secrets only where a workflow explicitly requires them; never print their values.
 - Update relevant tests and documentation with the implementation. Do not leave docs claiming a feature is operational when only an interface or unit-tested command exists.
-- After a coherent code-and-documentation cycle is complete, update `VERSION_CYCLE` with a unique ASCII `cycle_id` and an allowed `bump` (`patch`, `minor`, or `major`). The version workflow updates package metadata, the version-cycle ledger and annotated Git tag; it does not generate release notes. Do not manually duplicate its generated release commit or reuse a cycle ID.
+- Change Genesis's root `VERSION` deliberately when a product release is warranted. Hatchling reads package build metadata directly from that file. CI validates the SemVer value; no release-cycle marker, version ledger, generated version commit or automatic tag is used.
 - Never alter other ecooorg repositories or their release/version metadata as part of Genesis work.
 
 ### Language, locale and artifacts
@@ -519,7 +519,7 @@ Development of R&A is delivered in **packages**. The root [`NEXT.md`](NEXT.md) i
 
 #### 2.3 Package delivery and reporting
 
-- Every code, test, data and documentation change is preserved by Git commits and relevant exact-SHA evidence; delivered increments update every version carrier required by section 4 in the same package increment. Do not maintain a changelog.
+- Every code, test, data and documentation change is preserved by Git commits and relevant exact-SHA evidence. A version change edits only the root `VERSION` file; do not maintain a changelog.
 - Maintain `NEXT.md` as the live execution ledger: package status, completed task IDs, remaining tasks, verification iterations, CI run IDs and exact accepted SHA.
 - Record the result of each independent iteration, including scenario ID, run ID, exact source SHA, evidence IDs/digest, Critic and integrity result where applicable. Duplicate workflow runs do not count as distinct scenarios.
 - Report exact commit SHAs, Actions run IDs and conclusions, remaining tasks/iterations, external blockers, isolated components and evidence required for activation. Never claim a green result that was not observed.
@@ -547,12 +547,12 @@ The owner works from GitHub's website on an Android tablet and has no local term
 
 ### 4. Version number
 
-Decimal release numbering: versions advance `4.0`, `4.1`, `4.2`, …; npm/JSON carriers use three-part SemVer (`4.2.0`), never a patch digit. Owner rule (2026-12-11, quoted): "raise the version in both repos to 4.1 and from now on raise the version by one tenth with every change of documentation or product code." So every documentation or product-code change on `main` bumps the minor by one step in all carriers below, in the same change. State-only workflow commits do not bump it.
+Use SemVer 2.0.0 in the root `VERSION` file. Version changes are deliberate and are not tied to every documentation, test, or code commit. State-only workflow commits do not bump it.
 
-- Every decimal release that lands on `main` updates **all** of these in the same change: `package.json`, `package-lock.json` (root entries), `src/core-version.ts` (`VERSION`), `server.json` (`version` and nested package fields) and any hardcoded version assertion or `State as of` regex in `tests/capabilities-suite.ts`.
-- Increment only the decimal MINOR component for the next release (`4.0.0` → `4.1.0`); keep the SemVer patch component at `.0`. When a stage phase closes, align to its target only if it follows the decimal release sequence; never move backwards.
+- The root `VERSION` file is the only current product-version source. `package.json`, `package-lock.json` and `server.json` must not contain a product `version` field. Runtime CLI/MCP code reads `VERSION` through the filesystem accessor; no source constant is maintained.
+- Apply MAJOR/MINOR/PATCH according to `VERSIONING_STANDARD.md`; never infer or automatically increment a version.
 - Do not leave a stale prerelease label after later steps shipped.
-- The capability check *Package / one version everywhere* and the version consistency check must stay green. The version consistency check reads the version from `package.json`; never hardcode a third digit in the suite.
+- Capability tests read the expected product version directly from root `VERSION` and assert that package/service manifests do not define competing product versions.
 - When a product patch closes, its row in the status table says **done** with the release, never *in progress*.
 
 ### 5. Repository layout
