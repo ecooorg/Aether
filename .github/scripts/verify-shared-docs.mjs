@@ -44,7 +44,7 @@ const NEXT_HEADINGS = [
   '## 10. Next transition',
 ];
 const CORE_VERSION = 'v8';
-const CORE_SHA256 = 'ac99ef5ded57f96b8c869c79ad8ac6868283fd9d365b6d6aeadd6c28850dd899';
+const CORE_SHA256 = '8c63eabaf12f9c6eafa923f11054312d68edf72ae1a7fbcd3326d4265fb73fcc';
 const AI_ONLY_SHA256 = 'd5206067c6ad4c2db5b645faf679dd338c42c0074416492e043d7d770493364a';
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
 const DATA_TOKEN = process.env.ECOOORG_DATA_TOKEN || '';
