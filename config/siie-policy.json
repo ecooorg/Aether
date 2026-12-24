@@ -1,7 +1,8 @@
 {
   "schema": "siie-policy@1",
   "version": 1,
-  "research_enabled": false,\n  "research_adapter_ready": false,
+  "research_enabled": false,
+  "research_adapter_ready": false,
   "qualified_models": [],
   "limits": {
     "max_concurrent_research_runs": 1,
