@@ -39,6 +39,22 @@ def main() -> None:
             fail(f"missing checked-out repository: {name}")
         versions[name] = read_version(name, root)
 
+    if (ROOT / "VERSION_HISTORY.json").exists():
+        fail("Aether VERSION_HISTORY.json must remain in the private legacy archive")
+
+    data_archive = REPOS["Aether-data"] / "archive" / "versioning-legacy"
+    try:
+        archive_manifest = json.loads((data_archive / "MANIFEST.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        fail(f"private versioning archive manifest is invalid: {exc}")
+    entries = archive_manifest.get("entries", [])
+    if len(entries) != 19:
+        fail("private versioning archive must preserve exactly 19 legacy source records")
+    for entry in entries:
+        archive_path = REPOS["Aether-data"] / entry.get("archive_path", "")
+        if not archive_path.is_file():
+            fail(f"missing archived legacy version source: {entry.get('archive_path')}")
+
     genesis = REPOS["Aether_Genesis"]
     if any((genesis / path).exists() for path in (
         "VERSION_CYCLE", "VERSION_CYCLES.json", "scripts/release_version.py",
