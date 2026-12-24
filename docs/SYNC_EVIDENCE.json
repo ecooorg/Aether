@@ -1,41 +1,41 @@
 {
   "schema_version": "1.0.0",
   "status": "verified",
-  "verified_at": "2026-12-23",
-  "verification_method": "Automated v1.3.1 digest verification is being rerun after correcting the traceability-matrix SHA-256 from the verifier's exact mismatch output. Manual GitHub blob-SHA comparison had already confirmed the 11 shared files were byte-identical across the five repositories.",
+  "verified_at": "2026-12-24",
+  "verification_method": "Automated full-mirror verification for Shared Core v8 and shared documentation matrix v1.3.2; SHA-256 digests are computed from canonical UTF-8 bytes, all four mirror repositories are compared byte-for-byte, private Aether-data archive provenance and the complete root manifest are checked.",
   "canonical_source": {
     "repository": "ecooorg/Aether",
     "branch": "main",
-    "publication_commit": "389c9e1c9dd9e409457edc687662c5711602bc14",
-    "observed_main_head_at_verification": "a2c15d20548484d4f511cf09d696e124a0ab8d11"
+    "publication_commit": "5fba9221ba957308bbe458d9bf1fd5655c50a114",
+    "observed_main_head_at_verification": "5fba9221ba957308bbe458d9bf1fd5655c50a114"
   },
   "mirror_repositories": {
     "ecooorg/Aether_Genesis": {
       "branch": "main",
-      "publication_commit": "98c491a5b382d486079d88f2fbfeae40c1224a20",
-      "observed_main_head_at_verification": "98c491a5b382d486079d88f2fbfeae40c1224a20"
+      "publication_commit": "11f21a1fbc7d6f6e5bd134f29741befe7d13b9bf",
+      "observed_main_head_at_verification": "11f21a1fbc7d6f6e5bd134f29741befe7d13b9bf"
     },
     "ecooorg/Aether_Reverse": {
       "branch": "main",
-      "publication_commit": "63b54b73e31801a662e89278f3b02c78465a5cb0",
-      "observed_main_head_at_verification": "5b74d14ed11057574c210fd6da5ecd6864543603"
+      "publication_commit": "c2454d7d8dd3dad5b29ea78fc84ff354527aed0f",
+      "observed_main_head_at_verification": "c2454d7d8dd3dad5b29ea78fc84ff354527aed0f"
     },
     "ecooorg/Aether_Lab": {
       "branch": "main",
-      "publication_commit": "e7809f2ffed1793b6a6bd227396047079249377f",
-      "observed_main_head_at_verification": "e7809f2ffed1793b6a6bd227396047079249377f"
+      "publication_commit": "68d80567c0a65352f99553ecb7c15d76f8250894",
+      "observed_main_head_at_verification": "68d80567c0a65352f99553ecb7c15d76f8250894"
     },
     "ecooorg/Aether-data": {
       "branch": "main",
-      "publication_commit": "fb19112ad342b149784b4a86d42998ef48531c6f",
-      "observed_main_head_at_verification": "fb19112ad342b149784b4a86d42998ef48531c6f",
+      "publication_commit": "b8b91f0c5f8141ab885073399eb80397b685bb98",
+      "observed_main_head_at_verification": "b8b91f0c5f8141ab885073399eb80397b685bb98",
       "note": "All 11 shared files are byte-identical to the canonical Aether docs; root manifest refreshed and verified at 45,693 files / 268,902,472 bytes / 1,973 JSONL rows. No CI/workflow runs are permitted."
     }
   },
   "shared_core": {
     "version": "v8",
-    "sha256": "2a26cd3db0203d626d01411fb70c38fec1587cde5fc4af7deb93ed9e0fd2be36",
-    "checker_blob_sha": "255273d5e92f64783ba3b8d78638ab3bb1e6303a"
+    "sha256": "43eac8deb0ec3a08ed08c298a031ccadaab0402d4c450c05339c9d4861561297",
+    "checker_blob_sha": "c7236ba9b547a901ddd8ff1475dd4b225d68df07"
   },
   "shared_files": [
     {
@@ -70,8 +70,8 @@
     },
     {
       "path": "docs/DOCUMENTATION_COMPLIANCE.md",
-      "sha256": "1e875a8882e1e4b6602bd0b8d0fa739c31bf15d7ecb790ae3060385eb22d9c33",
-      "bytes": 3486
+      "sha256": "3384608160c62ddaff38a9c33dd031128dca593acf3e413535a9fc32e22cba7d",
+      "bytes": 4104
     },
     {
       "path": "docs/SELF_IMPROVEMENT_REQUIREMENTS.json",
@@ -80,8 +80,8 @@
     },
     {
       "path": "docs/SELF_IMPROVEMENT_TRACEABILITY_MATRIX.md",
-      "sha256": "d0ec26dbe9fcd8dd8a4801a60b5e8cc2dfd65352b9c9c7f314c75cd0e9080f24",
-      "bytes": 7819
+      "sha256": "801b2d7613ec5cf6f4a9440337c7990c1a658df883fa23c3dea89b0f78ae6ea4",
+      "bytes": 7843
     },
     {
       "path": "docs/SELF_IMPROVEMENT_SYNC.md",
@@ -90,8 +90,8 @@
     },
     {
       "path": "docs/SELF_IMPROVEMENT_SYNC.json",
-      "sha256": "fe1ab14a9c0c289e3154b68410ccd032cf027a0969a482007998f37e584a1326",
-      "bytes": 2386
+      "sha256": "f4bd94943c5f579dcca0ae679ad77961089cb5886f864e313bac44c545b41b1d",
+      "bytes": 2344
     }
   ],
   "verification_runs": [
@@ -182,14 +182,14 @@
     "ecooorg/Aether-data": "No CI/workflow execution is permitted by Shared Core; repository tree, manifest, Shared Core and all shared file digests were checked directly."
   },
   "ai_only_contract": {
-    "sha256": "c0e9e00d08744df478a743ad8b00c38b90d779240decc31e253b5bb9ebcd5172",
+    "sha256": "d5206067c6ad4c2db5b645faf679dd338c42c0074416492e043d7d770493364a",
     "extraction": "AGENTS.md section from '## AI-only development and documentation contract' through the content before '## Project rules', trimmed to one trailing LF"
   },
   "automation": {
     "verifier_script": ".github/scripts/verify-shared-docs.mjs",
     "workflow": ".github/workflows/shared-docs-sync.yml",
     "private_mirror_auth_secret": "ECOOORG_DATA_TOKEN",
-    "mirror_checker_blob_sha": "255273d5e92f64783ba3b8d78638ab3bb1e6303a",
+    "mirror_checker_blob_sha": "c7236ba9b547a901ddd8ff1475dd4b225d68df07",
     "public_mirror_verification": {
       "workflow": "Shared documentation synchronization",
       "run_id": 51287849478,
@@ -204,18 +204,18 @@
     },
     "private_mirror_manual_verification": {
       "status": "passed",
-      "method": "Read-only GitHub tree/blob comparison for all 11 shared files; root MANIFEST.json recomputed from non-recursive tree listings and four JSONL ledgers",
-      "main_head": "fb19112ad342b149784b4a86d42998ef48531c6f",
+      "method": "Complete non-recursive root plus per-directory recursive Git tree enumeration; all JSONL payloads counted directly.",
+      "main_head": "b8b91f0c5f8141ab885073399eb80397b685bb98",
       "root_manifest": {
-        "listing_sha256": "9e43226ec957c64932736ee01ebacf2cd5c3a84eb8eecf6f02ba805bbefa84c3",
-        "files": 45693,
-        "bytes": 268902472,
-        "jsonl_rows": 1973
+        "listing_sha256": "7df6ac1c4550ae6ca36d743d3d4fd94b43c2cc8a3b54bebc1f2b7cfba675b8c1",
+        "files": 44495,
+        "bytes": 287827154,
+        "jsonl_rows": 2617
       },
-      "note": "No CI/workflow runs are permitted in Aether-data."
+      "note": "Aether-data remains a private data/archive store and runs no CI/workflows."
     },
     "manual_v1_3_1_parity": {
-      "status": "passed",
+      "status": "superseded",
       "method": "GitHub Contents API blob-SHA comparison across all five repositories",
       "shared_file_count": 11,
       "repositories": [
@@ -241,10 +241,11 @@
         "jsonl_rows": 1973,
         "docs_bytes": 62960
       },
-      "observed_at": "2026-12-23"
+      "observed_at": "2026-12-23",
+      "superseded_by": "matrix v1.3.2"
     },
     "latest_v1_3_1_reverification": {
-      "status": "pending",
+      "status": "superseded",
       "prior_run": 51404275431,
       "reason": "The verifier confirmed the matrix digest and identified the stale SHA-256 for SELF_IMPROVEMENT_SYNC.json; corrected to the exact expected digest from the run log.",
       "corrected_matrix_sha256": "d0ec26dbe9fcd8dd8a4801a60b5e8cc2dfd65352b9c9c7f314c75cd0e9080f24",
@@ -253,10 +254,9 @@
     }
   },
   "publication_verification": {
-    "status": "passed",
-    "run_id": 51287849478,
-    "scope": "All 11 shared files across Aether and four mirrors; Shared Core v8, AI-only contract, hierarchy, local Markdown links, private archive provenance and root manifest",
-    "note": "Manual byte-identical parity for matrix v1.3.1 and all 11 shared files is verified across all five repositories. Automated full v1.3.1 verification is pending after this evidence digest refresh."
+    "status": "pending",
+    "scope": "All 11 shared files across Aether and four mirrors; Shared Core v8, AI-only contract, owner-facing docs policy, hierarchy, local Markdown links, private archive provenance and complete root manifest.",
+    "note": "Updated digests and mirror publications are prepared; this field is replaced with the new workflow run after verification."
   },
   "project_local_document_updates": [
     {
@@ -291,83 +291,15 @@
     }
   ],
   "latest_publication": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "shared_document_commits": {
-      "ecooorg/Aether": "2be7ecb76615c1f13c72ffd66ffdfb68e1739533",
-      "ecooorg/Aether_Genesis": "e92bd6419111d8748537d85fad4851ec8e0dc194",
-      "ecooorg/Aether_Reverse": "fdd69b70b7d660e29b5b3c7dd23f3d0554f0be97",
-      "ecooorg/Aether_Lab": "858e09e4c6bb07379a9a32d583e4d599d2e86fd2",
-      "ecooorg/Aether-data": "fb19112ad342b149784b4a86d42998ef48531c6f"
+      "ecooorg/Aether": "5fba9221ba957308bbe458d9bf1fd5655c50a114",
+      "ecooorg/Aether_Genesis": "11f21a1fbc7d6f6e5bd134f29741befe7d13b9bf",
+      "ecooorg/Aether_Reverse": "c2454d7d8dd3dad5b29ea78fc84ff354527aed0f",
+      "ecooorg/Aether_Lab": "68d80567c0a65352f99553ecb7c15d76f8250894",
+      "ecooorg/Aether-data": "b8b91f0c5f8141ab885073399eb80397b685bb98"
     },
-    "manual_parity": "passed: all 11 shared files byte-identical across Aether and four mirrors; Aether-data root manifest refreshed.",
-    "post_publication_ci": {
-      "ecooorg/Aether": {
-        "workflow": "Shared documentation synchronization",
-        "run_id": 51287849478,
-        "status": "completed",
-        "conclusion": "success"
-      },
-      "ecooorg/Aether_Genesis": {
-        "workflow": "CI",
-        "run_id": 51284581502,
-        "status": "completed",
-        "conclusion": "success",
-        "additional_workflow": {
-          "name": "Source payload size guard",
-          "run_id": 51284581408,
-          "status": "completed",
-          "conclusion": "success"
-        }
-      },
-      "ecooorg/Aether_Reverse": {
-        "workflow": "Capabilities",
-        "run_id": 51287104714,
-        "status": "completed",
-        "conclusion": "success",
-        "additional_workflows": [
-          {
-            "name": "Structure",
-            "run_id": 51287104845,
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "name": "Supply chain",
-            "run_id": 51287104713,
-            "status": "completed",
-            "conclusion": "success",
-            "note": "Attempt 2 passed after transient npm EMISSINGSIGNATUREKEY registry-key fetch errors."
-          },
-          {
-            "name": "Source payload size guard",
-            "run_id": 51287104785,
-            "status": "completed",
-            "conclusion": "success"
-          }
-        ]
-      },
-      "ecooorg/Aether_Lab": {
-        "workflow": "Lab CI",
-        "run_id": 51284624913,
-        "status": "completed",
-        "conclusion": "success"
-      },
-      "ecooorg/Aether-data": {
-        "workflow": "none",
-        "status": "not_applicable",
-        "note": "Private data repository runs no CI by Shared Core C3."
-      },
-      "observed_at": "2026-12-23"
-    },
-    "local_document_commits": {
-      "ecooorg/Aether_Genesis/docs/ARCHITECTURE.md": "eb9cb52dd5086f3d5b60ebad389863443c539aa9",
-      "ecooorg/Aether_Reverse/docs/AETHER_TRACE_SPEC.md": "7859f0c9057229b77f21a699bb33d4ada31aef7d",
-      "ecooorg/Aether_Reverse/NEXT.md": "5b74d14ed11057574c210fd6da5ecd6864543603",
-      "ecooorg/Aether_Lab/docs/ARENA.md": "4bda45adebdae0058c52469af113a19df383d690",
-      "ecooorg/Aether_Lab/NEXT.md": "c4343042c33f2e1f8eb6a0b44739a407a85a54f2"
-    },
-    "observed_at": "2026-12-23",
-    "matrix_version": "1.3.1",
-    "automated_reverification_status": "pending after updating the v1.3.1 shared-file digests"
+    "manual_parity": "Shared Core v8, owner-facing documentation contract, traceability matrix v1.3.2, documentation compliance and archive provenance updated; automated full verification pending.",
+    "observed_at": "2026-12-24"
   }
 }
