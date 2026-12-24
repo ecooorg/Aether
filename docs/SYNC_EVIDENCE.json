@@ -1,17 +1,17 @@
 {
   "schema_version": "2.0.0",
   "status": "verified",
-  "canonical_revision": "0e3eddf081c93e48d07072229b134c722df377a8",
+  "canonical_revision": "ec481e61d0a6b01fade59709fc88e6685c1d59e2",
   "shared_core": {
     "version": "v8",
     "sha256": "2464dfbdd8c65bb384f90728278bb1712d0a750bd7dbd77c2b45207cbd78ac82"
   },
   "mirrors": {
     "ecooorg/Aether_Genesis": {
-      "revision": "7d49ecab8f07094e61b1badce358113932729720",
+      "revision": "279bdabe4a6501d445c8c690fd83c4c97d26163f",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
-        "AGENTS.md": "fddd41934005f1586f045dd4360d0918b9b377ad209dfef11c243711d42f1413",
+        "AGENTS.md": "25ce6031e9660a0493b678fb7dd5440d52ccdd7e0c165632267672f60c4d47a0",
         "aether_shared_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
         "docs/AI_AGENT_ROLES_AND_RESPONSIBILITIES.md": "f08c38999699e25660bc658fb3e3ca987c8616d7f3d4d4c6b3c4837cedb8c239",
         "docs/AI_MODEL_ORCHESTRATION.md": "99676e63de61fe4269402c2341d48c32fc0222dd90a3e2b8b8b742d1c7ba732f",
@@ -28,7 +28,7 @@
       }
     },
     "ecooorg/Aether_Reverse": {
-      "revision": "601e0fc743628c974efad7e70cf3d43a3b5131f6",
+      "revision": "572174194556dd67bf863a044cd952344a1df958",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         "AGENTS.md": "6b167a00c6c49b9625fbe92291b6dd56ac204f4845c9a0d8c18de8c58682fe9f",
@@ -48,7 +48,7 @@
       }
     },
     "ecooorg/Aether_Lab": {
-      "revision": "20e7d4e084cf82b350ef3d8a7371915f33af5cec",
+      "revision": "f9e36ea7f0f56cf58f6948f90fa5c2f9634d7b8a",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         "AGENTS.md": "acff3fb3ae3121dedc69470ac7525e165d8057f1c912cf2c500587a4c80e3871",
@@ -68,7 +68,7 @@
       }
     },
     "ecooorg/Aether-data": {
-      "revision": "ac901de6959ec3f72a90061315f014476497b546",
+      "revision": "3ad2e8021689fec187b1c50056eea6805d78ff5e",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         "AGENTS.md": "901cc804144a51f7f4629031184f37b0798aac09116a416aeeb4ef5e33b46168",
@@ -87,5 +87,5 @@
       }
     }
   },
-  "workflow_run_id": "51607423401"
+  "workflow_run_id": "51621585032"
 }
