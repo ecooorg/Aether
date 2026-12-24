@@ -368,6 +368,51 @@ def write_json(path: Path, document: dict[str, Any]) -> None:
     path.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def data_manifest_for_tree(directory: Path, stored: dict[str, Any]) -> dict[str, Any]:
+    depth = int(stored["depth"])
+    excluded = set(stored.get("exclude", [])) | {".git"}
+    old_groups = stored.get("groups", {})
+    groups: dict[str, dict[str, int]] = {}
+    listing = hashlib.sha256()
+    total_files = 0
+    total_bytes = 0
+    for path in sorted(item for item in directory.rglob("*") if item.is_file()):
+        relative = path.relative_to(directory)
+        if path.name == "MANIFEST.json" or any(part in excluded for part in relative.parts):
+            continue
+        size = path.stat().st_size
+        key = "/".join(relative.parts[:depth]) if len(relative.parts) > depth else "/".join(relative.parts[:-1]) or "."
+        group = groups.setdefault(key, {
+            "files": 0,
+            "bytes": 0,
+            "jsonl_rows": int(old_groups.get(key, {}).get("jsonl_rows", 0)),
+        })
+        group["files"] += 1
+        group["bytes"] += size
+        listing.update(f"{relative.as_posix()} {size}\n".encode("utf-8"))
+        total_files += 1
+        total_bytes += size
+    return {
+        "schema": stored["schema"],
+        "depth": depth,
+        "exclude": sorted(stored.get("exclude", [])),
+        "total": {
+            "files": total_files,
+            "bytes": total_bytes,
+            "jsonl_rows": int(stored["total"]["jsonl_rows"]),
+        },
+        "listing_sha256": listing.hexdigest(),
+        "groups": dict(sorted(groups.items())),
+    }
+
+
+def refresh_data_manifest(directory: Path) -> None:
+    manifest_path = directory / "MANIFEST.json"
+    stored = json.loads(manifest_path.read_text(encoding="utf-8"))
+    updated = data_manifest_for_tree(directory, stored)
+    manifest_path.write_text(json.dumps(updated, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
 def sync() -> None:
     if git(ROOT, "branch", "--show-current") != "main":
         raise RuntimeError("Canonical checkout must be on main")
@@ -397,6 +442,9 @@ def sync() -> None:
         view_path = directory / config["view_path"]
         write_json(view_path, view)
         paths = [config["view_path"]]
+        if repository == "ecooorg/Aether-data":
+            refresh_data_manifest(directory)
+            paths.append("MANIFEST.json")
         if config["accepts_updates"]:
             marker = directory / ".execution-register" / "updates" / ".gitkeep"
             marker.parent.mkdir(parents=True, exist_ok=True)
@@ -427,6 +475,11 @@ def verify() -> None:
             config["directory"] / ".execution-register" / "updates" / ".gitkeep"
         ).exists():
             raise RuntimeError(f"{repository} update inbox is missing")
+        if repository == "ecooorg/Aether-data":
+            manifest_path = config["directory"] / "MANIFEST.json"
+            stored_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            if data_manifest_for_tree(config["directory"], stored_manifest) != stored_manifest:
+                raise RuntimeError("Aether-data MANIFEST.json does not match file metadata")
     print("Canonical register and all four repository projections verified.")
 
 
