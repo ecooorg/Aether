@@ -2686,7 +2686,8 @@
       "statusRequiresEvidence": true,
       "historicalStatusesRequireRevalidation": true
     },
-    "version": "1.1.0",
-    "milestoneIds": "AETHER_DEVELOPMENT_ROADMAP.md#15-stable-roadmap-milestone-identifiers"
+    "version": "1.2.0",
+    "milestoneIds": "AETHER_DEVELOPMENT_ROADMAP.md#15-stable-roadmap-milestone-identifiers",
+    "validator": "scripts/validate_execution_architecture.py"
   }
 }
