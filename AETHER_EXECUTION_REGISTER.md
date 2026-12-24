@@ -1,6 +1,6 @@
 # Aether Ecosystem Execution Register
 
- > **Live owner-facing view.** Generated from `AETHER_EXECUTION_REGISTER.json`; edit the JSON source, never this projection directly.
+> **Live owner-facing view.** Generated from `AETHER_EXECUTION_REGISTER.json`; edit the JSON source, never this projection directly.
 
 **Snapshot:** 2026-12-23  |  **Tasks:** 82  |  **Register version:** 1.0.0
 
