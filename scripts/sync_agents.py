@@ -84,7 +84,6 @@ def main() -> None:
 
         content = replace_region(content, CORE_BEGIN, CORE_END, core, include_end=True)
         content = replace_region(content, AI_BEGIN, project_heading, ai)
-        content = replace_region(content, project_heading, project_heading + "\n", project) if False else content
         # Replace the complete project-specific tail, preserving the file preamble above it.
         project_start = content.index(project_heading)
         content = content[:project_start] + project
