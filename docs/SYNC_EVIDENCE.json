@@ -1,490 +1,91 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "status": "verified",
-  "verified_at": "2026-12-24",
-  "verification_method": "Automated full-mirror verification for Shared Core v8 and shared documentation matrix v1.3.2; SHA-256 digests are computed from canonical UTF-8 bytes, all four mirror repositories are compared byte-for-byte, private Aether-data archive provenance and the complete root manifest are checked.",
-  "canonical_source": {
-    "repository": "ecooorg/Aether",
-    "branch": "main",
-    "publication_commit": "58669b3ac93cc38014d28843551f09d896c84bb2",
-    "observed_main_head_at_verification": "58669b3ac93cc38014d28843551f09d896c84bb2"
-  },
-  "mirror_repositories": {
-    "ecooorg/Aether_Genesis": {
-      "branch": "main",
-      "publication_commit": "6cd0aea8664293c729559c2cabb8561eae57889f",
-      "observed_main_head_at_verification": "6cd0aea8664293c729559c2cabb8561eae57889f"
-    },
-    "ecooorg/Aether_Reverse": {
-      "branch": "main",
-      "publication_commit": "a3c34e263fad2fd0afe288bf5b13d31f4daa70fd",
-      "observed_main_head_at_verification": "a3c34e263fad2fd0afe288bf5b13d31f4daa70fd"
-    },
-    "ecooorg/Aether_Lab": {
-      "branch": "main",
-      "publication_commit": "cbe16bef58b8678f39457f04efdbf831bb974373",
-      "observed_main_head_at_verification": "cbe16bef58b8678f39457f04efdbf831bb974373"
-    },
-    "ecooorg/Aether-data": {
-      "branch": "main",
-      "publication_commit": "57a97a8151510858d4954d24615c8d1435de580c",
-      "observed_main_head_at_verification": "57a97a8151510858d4954d24615c8d1435de580c",
-      "note": "All 11 shared files are byte-identical to canonical Aether docs; root manifest verified at 45,268 files / 290,600,918 bytes / 2,617 JSONL rows. Archive provenance manifest has 58 entries. No CI/workflow runs are permitted."
-    }
-  },
+  "canonical_revision": "852ecd150a39e63ca2fc26d7387bfa4a9485dd77",
   "shared_core": {
     "version": "v8",
-    "sha256": "2464dfbdd8c65bb384f90728278bb1712d0a750bd7dbd77c2b45207cbd78ac82",
-    "checker_blob_sha": "9708836e8cb70a0daf093bc1ef33f8d5616b9d1e"
+    "sha256": "2464dfbdd8c65bb384f90728278bb1712d0a750bd7dbd77c2b45207cbd78ac82"
   },
-  "shared_files": [
-    {
-      "path": "docs/SELF_IMPROVEMENT_SYSTEM_SPECIFICATION.md",
-      "sha256": "58790ba8d8513090faf44df06baf303001c41aec27280d21b92afe7047be4767",
-      "bytes": 9033
+  "mirrors": {
+    "ecooorg/Aether_Genesis": {
+      "revision": "11f39e6e4722c50b821ee268d111b69418d46b5a",
+      "files": {
+        ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
+        "AGENTS.md": "096c58010a5a38f61d5f383bc21c3794558566a665d63db88b34800e2f8e176a",
+        "aether_shared_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
+        "docs/AI_AGENT_ROLES_AND_RESPONSIBILITIES.md": "f08c38999699e25660bc658fb3e3ca987c8616d7f3d4d4c6b3c4837cedb8c239",
+        "docs/AI_MODEL_ORCHESTRATION.md": "99676e63de61fe4269402c2341d48c32fc0222dd90a3e2b8b8b742d1c7ba732f",
+        "docs/CAPABILITY_EVALUATION.md": "fb959a6329fc581a8fb21a782d22f66d06c8e720ac985733efe5dd383b2780c5",
+        "docs/DOCUMENTATION_COMPLIANCE.md": "3384608160c62ddaff38a9c33dd031128dca593acf3e413535a9fc32e22cba7d",
+        "docs/EVOLUTION_MEMORY_AND_KNOWLEDGE.md": "2715a5834de921b864ba0a0bf7306e2a6057195e9e25ffb2e0882ad7a925b133",
+        "docs/SELF_IMPROVEMENT_LIFECYCLE.md": "3779c1b645f89c9ce96b4a6e39952905cb5e0e22175bc9f2f92c4da146585462",
+        "docs/SELF_IMPROVEMENT_REQUIREMENTS.json": "ebfed5be953946d42b7f999a0b208fe9d8c08e67a354bf8f16aeb7dc01574cbd",
+        "docs/SELF_IMPROVEMENT_SYNC.json": "b21c41564c74e27c5c64dea1888fedeab10256ed05d85a94b74934dfc9775060",
+        "docs/SELF_IMPROVEMENT_SYNC.md": "0f626e0d59cb48a844c8d5dcf6b7e29d8e5dc6678939428bdad96fd3a0ca4f1e",
+        "docs/SELF_IMPROVEMENT_SYSTEM_SPECIFICATION.md": "58790ba8d8513090faf44df06baf303001c41aec27280d21b92afe7047be4767",
+        "docs/SELF_IMPROVEMENT_TRACEABILITY_MATRIX.md": "801b2d7613ec5cf6f4a9440337c7990c1a658df883fa23c3dea89b0f78ae6ea4",
+        "src/aether_genesis/self_improvement_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d"
+      }
     },
-    {
-      "path": "docs/AI_MODEL_ORCHESTRATION.md",
-      "sha256": "99676e63de61fe4269402c2341d48c32fc0222dd90a3e2b8b8b742d1c7ba732f",
-      "bytes": 5431
+    "ecooorg/Aether_Reverse": {
+      "revision": "4b8a7166ee01b15e2c21cda06464f3804e2f9bf7",
+      "files": {
+        ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
+        "AGENTS.md": "d2043d1b20044247974af1071196f8df242bceffbcfc3b99e210417c9b605432",
+        "aether/core/self_improvement_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
+        "aether_shared_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
+        "docs/AI_AGENT_ROLES_AND_RESPONSIBILITIES.md": "f08c38999699e25660bc658fb3e3ca987c8616d7f3d4d4c6b3c4837cedb8c239",
+        "docs/AI_MODEL_ORCHESTRATION.md": "99676e63de61fe4269402c2341d48c32fc0222dd90a3e2b8b8b742d1c7ba732f",
+        "docs/CAPABILITY_EVALUATION.md": "fb959a6329fc581a8fb21a782d22f66d06c8e720ac985733efe5dd383b2780c5",
+        "docs/DOCUMENTATION_COMPLIANCE.md": "3384608160c62ddaff38a9c33dd031128dca593acf3e413535a9fc32e22cba7d",
+        "docs/EVOLUTION_MEMORY_AND_KNOWLEDGE.md": "2715a5834de921b864ba0a0bf7306e2a6057195e9e25ffb2e0882ad7a925b133",
+        "docs/SELF_IMPROVEMENT_LIFECYCLE.md": "3779c1b645f89c9ce96b4a6e39952905cb5e0e22175bc9f2f92c4da146585462",
+        "docs/SELF_IMPROVEMENT_REQUIREMENTS.json": "ebfed5be953946d42b7f999a0b208fe9d8c08e67a354bf8f16aeb7dc01574cbd",
+        "docs/SELF_IMPROVEMENT_SYNC.json": "b21c41564c74e27c5c64dea1888fedeab10256ed05d85a94b74934dfc9775060",
+        "docs/SELF_IMPROVEMENT_SYNC.md": "0f626e0d59cb48a844c8d5dcf6b7e29d8e5dc6678939428bdad96fd3a0ca4f1e",
+        "docs/SELF_IMPROVEMENT_SYSTEM_SPECIFICATION.md": "58790ba8d8513090faf44df06baf303001c41aec27280d21b92afe7047be4767",
+        "docs/SELF_IMPROVEMENT_TRACEABILITY_MATRIX.md": "801b2d7613ec5cf6f4a9440337c7990c1a658df883fa23c3dea89b0f78ae6ea4"
+      }
     },
-    {
-      "path": "docs/AI_AGENT_ROLES_AND_RESPONSIBILITIES.md",
-      "sha256": "f08c38999699e25660bc658fb3e3ca987c8616d7f3d4d4c6b3c4837cedb8c239",
-      "bytes": 4474
+    "ecooorg/Aether_Lab": {
+      "revision": "700e674aee7a235a33dba724beaa47e1d30b7546",
+      "files": {
+        ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
+        "AGENTS.md": "fd029b49e7dd50c3b466f9446c4279eda8e2f4f793f5f1ef268213215f57a381",
+        "aether_shared_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
+        "docs/AI_AGENT_ROLES_AND_RESPONSIBILITIES.md": "f08c38999699e25660bc658fb3e3ca987c8616d7f3d4d4c6b3c4837cedb8c239",
+        "docs/AI_MODEL_ORCHESTRATION.md": "99676e63de61fe4269402c2341d48c32fc0222dd90a3e2b8b8b742d1c7ba732f",
+        "docs/CAPABILITY_EVALUATION.md": "fb959a6329fc581a8fb21a782d22f66d06c8e720ac985733efe5dd383b2780c5",
+        "docs/DOCUMENTATION_COMPLIANCE.md": "3384608160c62ddaff38a9c33dd031128dca593acf3e413535a9fc32e22cba7d",
+        "docs/EVOLUTION_MEMORY_AND_KNOWLEDGE.md": "2715a5834de921b864ba0a0bf7306e2a6057195e9e25ffb2e0882ad7a925b133",
+        "docs/SELF_IMPROVEMENT_LIFECYCLE.md": "3779c1b645f89c9ce96b4a6e39952905cb5e0e22175bc9f2f92c4da146585462",
+        "docs/SELF_IMPROVEMENT_REQUIREMENTS.json": "ebfed5be953946d42b7f999a0b208fe9d8c08e67a354bf8f16aeb7dc01574cbd",
+        "docs/SELF_IMPROVEMENT_SYNC.json": "b21c41564c74e27c5c64dea1888fedeab10256ed05d85a94b74934dfc9775060",
+        "docs/SELF_IMPROVEMENT_SYNC.md": "0f626e0d59cb48a844c8d5dcf6b7e29d8e5dc6678939428bdad96fd3a0ca4f1e",
+        "docs/SELF_IMPROVEMENT_SYSTEM_SPECIFICATION.md": "58790ba8d8513090faf44df06baf303001c41aec27280d21b92afe7047be4767",
+        "docs/SELF_IMPROVEMENT_TRACEABILITY_MATRIX.md": "801b2d7613ec5cf6f4a9440337c7990c1a658df883fa23c3dea89b0f78ae6ea4",
+        "polygon/self_improvement_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d"
+      }
     },
-    {
-      "path": "docs/SELF_IMPROVEMENT_LIFECYCLE.md",
-      "sha256": "3779c1b645f89c9ce96b4a6e39952905cb5e0e22175bc9f2f92c4da146585462",
-      "bytes": 6186
-    },
-    {
-      "path": "docs/CAPABILITY_EVALUATION.md",
-      "sha256": "fb959a6329fc581a8fb21a782d22f66d06c8e720ac985733efe5dd383b2780c5",
-      "bytes": 5665
-    },
-    {
-      "path": "docs/EVOLUTION_MEMORY_AND_KNOWLEDGE.md",
-      "sha256": "2715a5834de921b864ba0a0bf7306e2a6057195e9e25ffb2e0882ad7a925b133",
-      "bytes": 4438
-    },
-    {
-      "path": "docs/DOCUMENTATION_COMPLIANCE.md",
-      "sha256": "3384608160c62ddaff38a9c33dd031128dca593acf3e413535a9fc32e22cba7d",
-      "bytes": 4104
-    },
-    {
-      "path": "docs/SELF_IMPROVEMENT_REQUIREMENTS.json",
-      "sha256": "ebfed5be953946d42b7f999a0b208fe9d8c08e67a354bf8f16aeb7dc01574cbd",
-      "bytes": 7354
-    },
-    {
-      "path": "docs/SELF_IMPROVEMENT_TRACEABILITY_MATRIX.md",
-      "sha256": "801b2d7613ec5cf6f4a9440337c7990c1a658df883fa23c3dea89b0f78ae6ea4",
-      "bytes": 7843
-    },
-    {
-      "path": "docs/SELF_IMPROVEMENT_SYNC.md",
-      "sha256": "5ea60bdb7f0037503ddb80feefc541753f6e024a8905bcecb29aaf650ceb0ea4",
-      "bytes": 4708
-    },
-    {
-      "path": "docs/SELF_IMPROVEMENT_SYNC.json",
-      "sha256": "baeebdc77e1e2bd9e38fd59ee5d3382844224b6b95d92d10b8e8f0de4f326bf0",
-      "bytes": 2321
-    }
-  ],
-  "verification_runs": [
-    {
-      "repository": "ecooorg/Aether_Genesis",
-      "workflow": "CI",
-      "run_id": 51284581502,
-      "conclusion": "success"
-    },
-    {
-      "repository": "ecooorg/Aether_Genesis",
-      "workflow": "Source payload size guard",
-      "run_id": 51284581408,
-      "conclusion": "success"
-    },
-    {
-      "repository": "ecooorg/Aether_Reverse",
-      "workflow": "Capabilities",
-      "run_id": 51285683588,
-      "conclusion": "success"
-    },
-    {
-      "repository": "ecooorg/Aether_Reverse",
-      "workflow": "Structure",
-      "run_id": 51285683634,
-      "conclusion": "success"
-    },
-    {
-      "repository": "ecooorg/Aether_Reverse",
-      "workflow": "Supply chain",
-      "run_id": 51285683723,
-      "conclusion": "success"
-    },
-    {
-      "repository": "ecooorg/Aether_Reverse",
-      "workflow": "Source payload size guard",
-      "run_id": 51285683513,
-      "conclusion": "success"
-    },
-    {
-      "repository": "ecooorg/Aether_Lab",
-      "workflow": "Lab CI",
-      "run_id": 51284624913,
-      "conclusion": "success"
-    },
-    {
-      "repository": "ecooorg/Aether",
-      "workflow": "Shared documentation synchronization",
-      "run_id": 51286604597,
-      "conclusion": "success",
-      "note": "Full run verified canonical docs and all four mirrors including private Aether-data."
-    },
-    {
-      "repository": "ecooorg/Aether_Reverse",
-      "workflow": "Capabilities",
-      "run_id": 51287104714,
-      "conclusion": "success"
-    },
-    {
-      "repository": "ecooorg/Aether_Reverse",
-      "workflow": "Structure",
-      "run_id": 51287104845,
-      "conclusion": "success"
-    },
-    {
-      "repository": "ecooorg/Aether_Reverse",
-      "workflow": "Supply chain",
-      "run_id": 51287104713,
-      "conclusion": "success",
-      "note": "Failed-job retry passed after transient EMISSINGSIGNATUREKEY registry-key fetch failures."
-    },
-    {
-      "repository": "ecooorg/Aether_Reverse",
-      "workflow": "Source payload size guard",
-      "run_id": 51287104785,
-      "conclusion": "success"
-    },
-    {
-      "repository": "ecooorg/Aether",
-      "workflow": "Shared documentation synchronization",
-      "run_id": 51287849478,
-      "conclusion": "success",
-      "note": "Final full-mirror verification after the refreshed archive manifest and latest Reverse documentation checks."
-    },
-    {
-      "repository": "ecooorg/Aether",
-      "workflow": "Shared documentation synchronization",
-      "run_id": 51539318705,
-      "conclusion": "success",
-      "note": "All four mirrors including private Aether-data; 54 archive entries and root manifest verified."
-    },
-    {
-      "repository": "ecooorg/Aether",
-      "workflow": "Validate execution architecture",
-      "run_id": 51539318628,
-      "conclusion": "success",
-      "note": "20,759 JSON files valid; 132 active Markdown documents and 263 links checked; 82 unique task indexes."
-    },
-    {
-      "repository": "ecooorg/Aether",
-      "workflow": "Synchronize canonical AGENTS.md",
-      "run_id": 51538628580,
-      "conclusion": "success"
-    },
-    {
-      "repository": "ecooorg/Aether_Genesis",
-      "workflow": "CI",
-      "run_id": 51538683599,
-      "conclusion": "success"
-    },
-    {
-      "repository": "ecooorg/Aether_Reverse",
-      "workflow": "Aether CI",
-      "run_id": 51538585584,
-      "conclusion": "success"
-    },
-    {
-      "repository": "ecooorg/Aether_Reverse",
-      "workflow": "Capabilities",
-      "run_id": 51538585649,
-      "conclusion": "success"
-    },
-    {
-      "repository": "ecooorg/Aether_Reverse",
-      "workflow": "Structure",
-      "run_id": 51538687411,
-      "conclusion": "success"
-    },
-    {
-      "repository": "ecooorg/Aether_Reverse",
-      "workflow": "Supply chain",
-      "run_id": 51538687348,
-      "conclusion": "success"
-    },
-    {
-      "repository": "ecooorg/Aether_Lab",
-      "workflow": "Lab CI",
-      "run_id": 51538689912,
-      "conclusion": "success"
-    },
-    {
-      "repository": "ecooorg/Aether_Lab",
-      "workflow": "ACE Conductor",
-      "run_id": 51538734720,
-      "conclusion": "success"
-    },
-    {
-      "repository": "ecooorg/Aether_Lab",
-      "workflow": "Data archive",
-      "run_id": 51537268162,
-      "conclusion": "success"
-    },
-    {
-      "repository": "ecooorg/Aether_Lab",
-      "workflow": "Archive workflow logs",
-      "run_id": 51537993428,
-      "conclusion": "success"
-    },
-    {
-      "repository": "ecooorg/Aether",
-      "workflow": "Shared documentation synchronization",
-      "run_id": 51553093360,
-      "conclusion": "success",
-      "note": "Full-mirror verification after retiring root and nested CHANGELOG files; verified all 11 shared files, Shared Core v8, 58 archive entries and Aether-data root manifest."
-    },
-    {
-      "repository": "ecooorg/Aether",
-      "workflow": "Shared documentation synchronization",
-      "run_id": 51553701182,
-      "conclusion": "success",
-      "note": "Final full-mirror verification after release-notes policy and execution-architecture documentation formatting; 58 archive entries and private root manifest passed."
-    }
-  ],
-  "repositories_without_docs_ci": {
-    "ecooorg/Aether": "No docs-specific CI workflow is configured; static structure and five-repository content equality were checked.",
-    "ecooorg/Aether-data": "No CI/workflow execution is permitted by Shared Core; repository tree, manifest, Shared Core and all shared file digests were checked directly."
-  },
-  "ai_only_contract": {
-    "sha256": "d5206067c6ad4c2db5b645faf679dd338c42c0074416492e043d7d770493364a",
-    "extraction": "AGENTS.md section from '## AI-only development and documentation contract' through the content before '## Project rules', trimmed to one trailing LF"
-  },
-  "automation": {
-    "verifier_script": ".github/scripts/verify-shared-docs.mjs",
-    "workflow": ".github/workflows/shared-docs-sync.yml",
-    "private_mirror_auth_secret": "ECOOORG_DATA_TOKEN",
-    "mirror_checker_blob_sha": "9708836e8cb70a0daf093bc1ef33f8d5616b9d1e",
-    "public_mirror_verification": {
-      "workflow": "Shared documentation synchronization",
-      "run_id": 51570156574,
-      "conclusion": "success",
-      "scope": "Aether, Genesis, Reverse and Lab; all 11 shared files, Shared Core v8 digest 2464dfbdd8c65bb384f90728278bb1712d0a750bd7dbd77c2b45207cbd78ac82, AI-only contract, documentation hierarchy, local Markdown links and identical mirror checkers."
-    },
-    "full_mirror_verification": {
-      "workflow": "Shared documentation synchronization",
-      "run_id": 51570156574,
-      "conclusion": "success",
-      "scope": "Aether and all four mirrors including private Aether-data; Shared Core v8, AI-only contract, shared files, documentation hierarchy, 77 archive provenance records, and verified private root manifest: 45,742 files, 294,469,370 bytes, 2,617 JSONL rows."
-    },
-    "private_mirror_manual_verification": {
-      "status": "passed",
-      "method": "Complete root plus per-directory recursive Git tree enumeration; JSONL rows counted directly; 54 archive provenance entries verified by SHA-1 and byte size.",
-      "main_head": "0fbf63509ed17bbff78a67612d1243ddab08587b",
-      "root_manifest": {
-        "listing_sha256": "5a7a2724be03e65d32e32084cf1915f8e93a89e4dd8eabef88ac0b6884f312bc",
-        "files": 45742,
-        "bytes": 294469370,
-        "jsonl_rows": 2617
-      },
-      "archive_manifest_entries": 77,
-      "note": "Aether-data remains a private data/archive store and runs no CI/workflows. The VERSION-only migration archive (19 source files plus provenance manifest) and owner-authorized VERSION baseline are included in the refreshed root manifest."
-    },
-    "manual_v1_3_1_parity": {
-      "status": "superseded",
-      "method": "GitHub Contents API blob-SHA comparison across all five repositories",
-      "shared_file_count": 11,
-      "repositories": [
-        "ecooorg/Aether",
-        "ecooorg/Aether_Genesis",
-        "ecooorg/Aether_Reverse",
-        "ecooorg/Aether_Lab",
-        "ecooorg/Aether-data"
-      ],
-      "matrix": {
-        "version": "1.3.1",
-        "sha256": "d0ec26e2d28f28651a2468f7d5cb5bda3dd7aafceee2cc5a60d35bbceff2a01e",
-        "bytes": 7819
-      },
-      "sync_json": {
-        "sha256": "9f6d225f96d77f207b5e7ef3d4d35d0dd030c2b9bb6d706c0424c666304592c2",
-        "bytes": 2386
-      },
-      "aether_data_manifest": {
-        "listing_sha256": "9e43226ec957c64932736ee01ebacf2cd5c3a84eb8eecf6f02ba805bbefa84c3",
-        "files": 45693,
-        "bytes": 268902472,
-        "jsonl_rows": 1973,
-        "docs_bytes": 62960
-      },
-      "observed_at": "2026-12-23",
-      "superseded_by": "matrix v1.3.2"
-    },
-    "latest_v1_3_1_reverification": {
-      "status": "superseded",
-      "prior_run": 51404275431,
-      "reason": "The verifier confirmed the matrix digest and identified the stale SHA-256 for SELF_IMPROVEMENT_SYNC.json; corrected to the exact expected digest from the run log.",
-      "corrected_matrix_sha256": "d0ec26dbe9fcd8dd8a4801a60b5e8cc2dfd65352b9c9c7f314c75cd0e9080f24",
-      "corrected_sync_json_sha256": "fe1ab14a9c0c289e3154b68410ccd032cf027a0969a482007998f37e584a1326",
-      "updated_at": "2026-12-23T18:16:00Z"
+    "ecooorg/Aether-data": {
+      "revision": "6f94b50be6a96e3a66f1dee4ae1dc31d9cad2b1d",
+      "files": {
+        ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
+        "AGENTS.md": "0705d1d2c9728b325ea2c963ebddf15db375450f6a17cc14ee13f8e0a41dc653",
+        "aether_shared_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
+        "docs/AI_AGENT_ROLES_AND_RESPONSIBILITIES.md": "f08c38999699e25660bc658fb3e3ca987c8616d7f3d4d4c6b3c4837cedb8c239",
+        "docs/AI_MODEL_ORCHESTRATION.md": "99676e63de61fe4269402c2341d48c32fc0222dd90a3e2b8b8b742d1c7ba732f",
+        "docs/CAPABILITY_EVALUATION.md": "fb959a6329fc581a8fb21a782d22f66d06c8e720ac985733efe5dd383b2780c5",
+        "docs/DOCUMENTATION_COMPLIANCE.md": "3384608160c62ddaff38a9c33dd031128dca593acf3e413535a9fc32e22cba7d",
+        "docs/EVOLUTION_MEMORY_AND_KNOWLEDGE.md": "2715a5834de921b864ba0a0bf7306e2a6057195e9e25ffb2e0882ad7a925b133",
+        "docs/SELF_IMPROVEMENT_LIFECYCLE.md": "3779c1b645f89c9ce96b4a6e39952905cb5e0e22175bc9f2f92c4da146585462",
+        "docs/SELF_IMPROVEMENT_REQUIREMENTS.json": "ebfed5be953946d42b7f999a0b208fe9d8c08e67a354bf8f16aeb7dc01574cbd",
+        "docs/SELF_IMPROVEMENT_SYNC.json": "b21c41564c74e27c5c64dea1888fedeab10256ed05d85a94b74934dfc9775060",
+        "docs/SELF_IMPROVEMENT_SYNC.md": "0f626e0d59cb48a844c8d5dcf6b7e29d8e5dc6678939428bdad96fd3a0ca4f1e",
+        "docs/SELF_IMPROVEMENT_SYSTEM_SPECIFICATION.md": "58790ba8d8513090faf44df06baf303001c41aec27280d21b92afe7047be4767",
+        "docs/SELF_IMPROVEMENT_TRACEABILITY_MATRIX.md": "801b2d7613ec5cf6f4a9440337c7990c1a658df883fa23c3dea89b0f78ae6ea4"
+      }
     }
   },
-  "publication_verification": {
-    "status": "passed",
-    "verified_at": "2026-12-24",
-    "workflow": "Shared documentation synchronization",
-    "run_id": 51553701182,
-    "conclusion": "success",
-    "scope": "Aether and all four mirrors; 11 shared files, Shared Core v8, AI-only contract, checker copies, documentation hierarchy, 58 archive provenance entries and complete Aether-data root manifest (45,268 files / 290,600,918 bytes / 2,617 JSONL rows)."
-  },
-  "project_local_document_updates": [
-    {
-      "repository": "ecooorg/Aether_Lab",
-      "path": "docs/INDEX.md",
-      "commit": "5d087b0cedb536181c973ba124fca9a909e33cb2",
-      "change": "Correct Shared Core reference from v7 to v8."
-    },
-    {
-      "repository": "ecooorg/Aether_Reverse",
-      "path": "NEXT.md",
-      "commit": "fb5e0e00437badd3152cab585397991bef3af269",
-      "change": "Label the 0.14.3 Lab report as historical and point A-12 to Lab 0.14.31."
-    },
-    {
-      "repository": "ecooorg/Aether_Genesis",
-      "path": "NEXT.md",
-      "commit": "6b9d96c49b6bf11904cb5883f8ebeca46c0472fc",
-      "change": "Clarify that code/configuration/workflows/tests and exact-SHA evidence determine implementation status; docs/ROADMAP.md is a subordinate capability/status index."
-    },
-    {
-      "repository": "ecooorg/Aether_Reverse",
-      "path": "docs/STRATEGIC_EVOLUTION_INJECTIONS.md",
-      "commit": "14e1c0d2ee8872c9ec0b7cd34826ebff192f2a59",
-      "change": "Align research inputs with AGENTS.md, NEXT.md, the canonical Aether roadmap and exact-SHA implementation evidence."
-    },
-    {
-      "repository": "ecooorg/Aether_Reverse",
-      "path": "NEXT.md",
-      "commit": "4d77068c142f5e95ba456df3d09abcefc365dfa7",
-      "change": "Mark the old retired-roadmap assertion failure as resolved by later capability verification; retain it only as historical diagnostic evidence."
-    },
-    {
-      "repository": "ecooorg/Aether",
-      "path": "scripts/audit_repository_json.py",
-      "change": "Added a full five-repository JSON syntax and duplicate-key audit."
-    },
-    {
-      "repository": "ecooorg/Aether",
-      "path": "scripts/audit_markdown_documentation.py",
-      "change": "Added an active Markdown link and documentation-index audit across all five repositories."
-    },
-    {
-      "repository": "ecooorg/Aether_Genesis",
-      "path": "docs/decisions/0001-project-foundation.md",
-      "change": "Aligned the accepted decision with Owner-authorized, machine-enforced promotion rather than human engineering review."
-    },
-    {
-      "repository": "ecooorg/Aether_Reverse",
-      "path": "docs/INDEX.md",
-      "change": "Removed links to archived generated Markdown proposal renderings; active JSON intake records remain."
-    },
-    {
-      "repository": "ecooorg/Aether_Lab",
-      "path": "cognitive/README.md",
-      "change": "Indexed ACE ledger-protection contract and documented private archival of historical experiment reports."
-    },
-    {
-      "repository": "ecooorg/Aether_Lab",
-      "path": "cognitive/experiments/reports/",
-      "change": "Moved 26 historical JSON/Markdown experiment reports to private Aether-data; active configs, tests and technical contracts remain."
-    },
-    {
-      "repository": "ecooorg/Aether-data",
-      "path": "archive/documentation-cleanup/MANIFEST.json",
-      "change": "Added provenance for the previously archived Reverse AI_EXECUTION_POLICY.md; refreshed private root manifest to 50 archive entries."
-    },
-    {
-      "repository": "ecooorg/Aether_Genesis",
-      "path": "arena_target/",
-      "change": "Archived legacy APPLIED.json and MANIFEST.json metadata; replaced the misleading README with an explicit retired-snapshot notice and added regression coverage."
-    },
-    {
-      "repository": "ecooorg/Aether_Reverse",
-      "path": "arena_target/",
-      "change": "Archived legacy APPLIED.json and MANIFEST.json metadata; updated the retirement notice and regression coverage."
-    },
-    {
-      "repository": "ecooorg/Aether_Lab",
-      "path": ".github/scripts/archive_workflow_logs.py",
-      "change": "Synchronized the operational archiver with its tested cognitive copy, bumped Lab to 0.14.34 and added a changelog entry."
-    },
-    {
-      "repository": "ecooorg/Aether",
-      "path": "AGENTS.md and docs/EXECUTION_ARCHITECTURE.md",
-      "commit": "a7c709ca2693ee3b3ee14cdcb520aacb99b93e32",
-      "change": "Defined Git commits and annotated tags as technical history; retired active CHANGELOG maintenance and restricted release notes to explicit Owner requests."
-    },
-    {
-      "repository": "ecooorg/Aether_Genesis",
-      "path": "CHANGELOG.md, scripts/release_version.py, .github/workflows/version-cycle.yml, tests/test_release_version.py",
-      "commit": "5210afd61d3fb17649953e1221d1cacd0220d7a3",
-      "change": "Archived the root changelog, removed changelog writes from version automation and changed regression tests to require no changelog; retained semantic versioning and tags."
-    },
-    {
-      "repository": "ecooorg/Aether_Reverse",
-      "path": "CHANGELOG.md, docs, tests and version carriers",
-      "commit": "b68d87bb2c9ab80ad00b2bfafd36c5f55a950bdd",
-      "change": "Archived the root changelog, removed active documentation/test dependencies and released version 4.177.0."
-    },
-    {
-      "repository": "ecooorg/Aether_Lab",
-      "path": "CHANGELOG.md and cognitive/CHANGELOG.md; cognitive/ace/versioning.py; cognitive/tests/unit/test_version_sync.py",
-      "commit": "5efdd8abc788ff3a2c5e63fc6b432434c0da0025",
-      "change": "Archived root and nested ACE changelogs, removed ACE version-check dependency on changelog and updated tests; Lab version 0.14.36."
-    },
-    {
-      "repository": "ecooorg/Aether-data",
-      "path": "archive/documentation-cleanup/CHANGELOG/",
-      "commit": "bdbea8563cedb554971ab7bf45473e44a3dc89bb",
-      "change": "Preserved the nested ACE changelog with source blob provenance; archive manifest now has 58 entries."
-    }
-  ],
-  "latest_publication": {
-    "date": "2026-12-24",
-    "shared_document_commits": {
-      "ecooorg/Aether": "58669b3ac93cc38014d28843551f09d896c84bb2",
-      "ecooorg/Aether_Genesis": "6cd0aea8664293c729559c2cabb8561eae57889f",
-      "ecooorg/Aether_Reverse": "a3c34e263fad2fd0afe288bf5b13d31f4daa70fd",
-      "ecooorg/Aether_Lab": "cbe16bef58b8678f39457f04efdbf831bb974373",
-      "ecooorg/Aether-data": "57a97a8151510858d4954d24615c8d1435de580c"
-    },
-    "manual_parity": "Shared Core v8 and manual-only release-notes policy synchronized; root CHANGELOG files and nested ACE changelog archived in private Aether-data; archive provenance manifest contains 58 entries; full five-repository verification passed.",
-    "observed_at": "2026-12-24"
-  },
-  "private_mirror_manual_verification": {
-    "status": "passed",
-    "method": "Complete root and per-directory recursive Git tree enumeration; archive source blobs and byte sizes verified; JSONL row counts retained and checked.",
-    "main_head": "57a97a8151510858d4954d24615c8d1435de580c",
-    "root_manifest": {
-      "listing_sha256": "aa3e338167f7618592d3ef17ca00c5ccde679c012479bb6564a171b3793efc1f",
-      "files": 45268,
-      "bytes": 290600918,
-      "jsonl_rows": 2617
-    },
-    "archive_manifest_entries": 58,
-    "note": "Aether-data remains a private data/archive store and runs no CI/workflows."
-  }
+  "workflow_run_id": "51585622355"
 }
