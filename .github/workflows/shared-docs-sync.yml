@@ -1,16 +1,12 @@
 name: Shared documentation synchronization
 
 on:
+  # Publication inputs are verified by workflow_run after the publisher; a push trigger would race it.
   push:
     branches: [main]
     paths:
       - 'AETHER_DEVELOPMENT_ROADMAP.md'
-      - 'AGENTS.md'
-      - 'agents/**'
-      - 'docs/**'
-      - 'mirror-assets/**'
-      - 'aether_shared_outcomes.py'
-      - 'scripts/publish.py'
+      - 'docs/SYNC_EVIDENCE.json'
       - '.github/scripts/verify-shared-docs.mjs'
       - '.github/workflows/shared-docs-sync.yml'
   workflow_run:
