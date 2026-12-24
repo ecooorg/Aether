@@ -173,7 +173,7 @@ The Owner communicates requirements and decisions only through AI chat. AI agent
 - Shared normative documents published here are mirrored into the repositories that require local copies. A mirror is a distribution copy, never an independent source of authority.
 - Changes to canonical shared documents originate here. A release is complete only after every required mirror is updated and verified against the canonical content.
 - `ecooorg/Aether/AGENTS.md` is the canonical combined instruction source for all five repositories. The `AGENTS.md` files in Genesis, Reverse, Lab and Aether-data are generated projections containing the shared rules and only their own project-specific section; never edit those mirrors directly. `NEXT.md` files remain project-specific, and this repository does not own the local execution queues of Genesis, Reverse or Lab.
-- Do not create parallel roadmaps, alternate task queues, capability/status ledgers or competing canonical copies. The only strategic roadmap is `ecooorg/Aether/AETHER_DEVELOPMENT_ROADMAP.md`. The only consolidated cross-project task/status register is `ecooorg/Aether/AETHER_EXECUTION_REGISTER.md`, maintained here. Project-root `NEXT.md` files remain the detailed local execution queues and source records for task decomposition and evidence; the central register is the single cross-project status view, not a replacement for implementation evidence.
+- Do not create parallel roadmaps, alternate task queues, capability/status ledgers or competing canonical copies. The only strategic roadmap is `ecooorg/Aether/AETHER_DEVELOPMENT_ROADMAP.md`. The only canonical cross-project task/status register is `ecooorg/Aether/AETHER_EXECUTION_REGISTER.json`, maintained here. `AETHER_EXECUTION_REGISTER.md` is a retained legacy audit snapshot, not an active status source. Project-root `NEXT.md` files remain the detailed local execution queues and source records for task decomposition and evidence; generated `execution-register.json` files are read-only project-scoped projections, never independent sources of truth. Project status proposals are submitted as JSON files under `.execution-register/updates/` and reconciled centrally.
 
 ## Ecosystem architecture
 
@@ -188,7 +188,9 @@ The Owner communicates requirements and decisions only through AI chat. AI agent
 - Read this file and inspect the current `main` state before changing canonical documents.
 - `.github/workflows/sync-agents.yml` runs `scripts/sync_agents.py` to propagate the shared rules and each repository's own project section. It requires the `AGENTS_SYNC_TOKEN` Actions secret with Contents read/write access to `Aether_Genesis`, `Aether_Reverse`, `Aether_Lab` and private `Aether-data`; without it, synchronization fails closed.
 - Keep repository-authored text and commit messages in English.
-- Preserve provenance: record canonical revision, content digest, source commit and mirror commit for every publication.
+- Preserve provenance: every generated register projection records the exact canonical commit SHA; every accepted status update records source repository, source SHA, proposal digest, successful exact-SHA workflow run and independent validation report where completion is requested.
+- `.github/workflows/sync-execution-register.yml` runs `scripts/sync_execution_register.py` hourly and after canonical register changes. It reads project proposals from `.execution-register/updates/*.json`, validates source ownership and evidence, updates the canonical JSON only when checks pass, and publishes read-only local projections to Genesis, Reverse, Lab and private Aether-data. Aether-data receives only its infrastructure summary and never gains an execution queue.
+- `completed` proposals require a successful GitHub Actions run on the exact source SHA on `main`, plus a digest-verified `accepted` independent validation report from a different repository. Invalid proposals fail closed and are retained as rejected intake receipts; they never change task status.
 - Never claim synchronization until all required mirrors have been checked byte-for-byte.
 - Never copy private Aether-data contents, secrets, credentials, tokens or protected evaluation material into this public repository.
 - Do not weaken or bypass security, evaluation, privacy or promotion gates.
@@ -204,6 +206,9 @@ The Owner communicates requirements and decisions only through AI chat. AI agent
 | `docs/` shared normative documents | Canonical shared contracts and requirements |
 | Project `AGENTS.md` | Project mission, architecture, authority, safety and local development rules |
 | Project `NEXT.md` | Project-local execution queue and evidence-backed task status |
+| `AETHER_EXECUTION_REGISTER.json` | Sole canonical cross-project task/status data source |
+| Generated `execution-register.json` projections | Read-only project-scoped views with canonical revision provenance |
+| `AETHER_EXECUTION_REGISTER.md` | Legacy audit snapshot; non-authoritative |
 
 ## Binding Gemini provider contract for Genesis and Reverse
 

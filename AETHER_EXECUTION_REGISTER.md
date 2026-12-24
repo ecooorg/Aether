@@ -1,5 +1,7 @@
-# AETHER — TASK AND PROGRESS DASHBOARD
+# Historical Execution Register Snapshot — 2026-12-23
 
+> LEGACY SNAPSHOT: this file is retained for audit history only. The authoritative live register is `AETHER_EXECUTION_REGISTER.json`. Do not update task status here or use this snapshot as current implementation evidence.
+>
 > Overview of the five repositories. Technical details, evidence and update rules are retained in the appendix below.
 
 **Snapshot:** December 23, 2026, 18:22 UTC · **Total entries:** 82
