@@ -39,7 +39,7 @@ A matching `vMAJOR.MINOR.PATCH` Git tag or GitHub Release may be created only af
 
 - Aether: its ecosystem validator reads only the five root `VERSION` files.
 - Aether_Genesis: Hatchling reads package build metadata directly from root `VERSION`; Python source contains no product-version constant.
-- Aether_Reverse: `package.json` and `package-lock.json` remain npm manifests/lockfiles but omit the root product version. Runtime CLI/MCP code reads root `VERSION`. The retired `src/core-version.ts` is archived.
+- Aether_Reverse: `package.json` and `package-lock.json` remain npm manifests/lockfiles but omit the root product version. Runtime CLI/MCP code reads root `VERSION`. `npm run pack` creates a temporary staging manifest and lockfile with the value read from `VERSION`, then removes the staging directory; committed manifests remain version-free. The retired `src/core-version.ts` is archived.
 - Aether_Lab: the root Python package metadata reads root `VERSION` directly. The ACE subpackage resolves its runtime/build version from the same root file. No source or README version carrier is maintained.
 - Aether-data: root `VERSION` identifies the archive repository baseline, not a software release. It has no release workflow.
 
