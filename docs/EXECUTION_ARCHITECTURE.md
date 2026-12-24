@@ -29,7 +29,7 @@ No artifact may silently assume another artifact's authority. A roadmap mileston
 
 Every coordinated item must have a stable register ID and an owner. Project-owned work must identify its owning repository and local queue/package reference. Cross-project work must list all participating repositories and its parent roadmap milestone(s). Dependencies use register IDs, not titles or row numbers.
 
-The register's `traceability` metadata declares these rules. Each item may add:
+The register's `traceability` metadata declares these rules. Every coordinated item carries a non-empty `roadmap_milestones` array using stable `RM-*` identifiers defined in Roadmap section 15. Each project-owned item also carries a `local_queue` object; Aether governance and Aether-data archive items use `null`. Each item carries:
 - `roadmap_milestones`: stable milestone identifiers from the Roadmap;
 - `local_queue`: `{ repository, path, package }` identifying the owning local execution record;
 - `evidence`: exact-SHA, CI, test, artifact or independent-review references.
