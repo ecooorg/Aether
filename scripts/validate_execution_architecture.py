@@ -98,7 +98,7 @@ def main() -> None:
     if "AETHER_EXECUTION_REGISTER.json" not in roadmap:
         fail("Roadmap must name the canonical JSON register")
     if "AETHER_EXECUTION_REGISTER.md" not in roadmap:
-        fail("Roadmap must explicitly identify the Markdown register as historical")
+        fail("Roadmap must identify the live Markdown owner dashboard")
 
     check = subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "render_execution_register.py"), "--check"],
