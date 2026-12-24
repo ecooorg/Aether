@@ -28,14 +28,14 @@
     "ecooorg/Aether-data": {
       "branch": "main",
       "publication_commit": "b8d229d4314cad29b34dbc53406c702e6a6ea010",
-      "observed_main_head_at_verification": "b529a96dce341fa18dbae9d642512a0b2700628a",
-      "note": "All 11 shared files are byte-identical to canonical Aether docs; root manifest verified at 45,163 files / 289,703,757 bytes / 2,617 JSONL rows. Archive provenance manifest has 54 entries. No CI/workflow runs are permitted."
+      "observed_main_head_at_verification": "09dfffe2c3f57f3846eb08a572d9af64cb1bb5b0",
+      "note": "All 11 shared files are byte-identical to canonical Aether docs; root manifest verified at 45,267 files / 290,559,392 bytes / 2,617 JSONL rows. Archive provenance manifest has 57 entries. No CI/workflow runs are permitted."
     }
   },
   "shared_core": {
     "version": "v8",
-    "sha256": "43eac8deb0ec3a08ed08c298a031ccadaab0402d4c450c05339c9d4861561297",
-    "checker_blob_sha": "c7236ba9b547a901ddd8ff1475dd4b225d68df07"
+    "sha256": "ac99ef5ded57f96b8c869c79ad8ac6868283fd9d365b6d6aeadd6c28850dd899",
+    "checker_blob_sha": "11e7b7d8bf0b218c9c57a8b86f2ea210e4032d07"
   },
   "shared_files": [
     {
@@ -90,8 +90,8 @@
     },
     {
       "path": "docs/SELF_IMPROVEMENT_SYNC.json",
-      "sha256": "f4bd94943c5f579dcca0ae679ad77961089cb5886f864e313bac44c545b41b1d",
-      "bytes": 2344
+      "sha256": "483b384d63ea02b61a86df96fae0f5a3330700dc2c78721553cf456a3b9bda1b",
+      "bytes": 2321
     }
   ],
   "verification_runs": [
@@ -263,7 +263,7 @@
     "verifier_script": ".github/scripts/verify-shared-docs.mjs",
     "workflow": ".github/workflows/shared-docs-sync.yml",
     "private_mirror_auth_secret": "ECOOORG_DATA_TOKEN",
-    "mirror_checker_blob_sha": "c7236ba9b547a901ddd8ff1475dd4b225d68df07",
+    "mirror_checker_blob_sha": "11e7b7d8bf0b218c9c57a8b86f2ea210e4032d07",
     "public_mirror_verification": {
       "workflow": "Shared documentation synchronization",
       "run_id": 51539318705,
@@ -329,12 +329,12 @@
     }
   },
   "publication_verification": {
-    "status": "passed",
+    "status": "pending",
     "verified_at": "2026-12-24",
     "workflow": "Shared documentation synchronization",
-    "run_id": 51539318705,
-    "conclusion": "success",
-    "scope": "All 11 shared files across Aether and all four mirrors; Shared Core v8, AI-only contract, owner-facing documentation policy, hierarchy, local Markdown links, 54 archive provenance entries and complete Aether-data root manifest."
+    "run_id": null,
+    "conclusion": null,
+    "scope": "All 11 shared files across Aether and all four mirrors; Shared Core v8, AI-only contract, documentation hierarchy, 57 archive provenance entries and complete Aether-data root manifest."
   },
   "project_local_document_updates": [
     {
@@ -429,5 +429,18 @@
     },
     "manual_parity": "Shared Core v8 and owner-facing documentation contract synchronized; traceability matrix v1.3.2 published; 31 superseded documents/reports plus five previously archived legacy policies/metadata are recorded in Aether-data; root manifest refreshed after scheduled artifact/log collection.",
     "observed_at": "2026-12-24"
+  },
+  "private_mirror_manual_verification": {
+    "status": "passed",
+    "method": "Complete root plus per-directory recursive Git tree enumeration; JSONL rows preserved and archive provenance entries verified by source blob SHA and byte size.",
+    "main_head": "09dfffe2c3f57f3846eb08a572d9af64cb1bb5b0",
+    "root_manifest": {
+      "listing_sha256": "3a2bd39c6bf0f9f2a92706f83fad688b175afef8d772a8b4becbb511bedbfd83",
+      "files": 45267,
+      "bytes": 290559392,
+      "jsonl_rows": 2617
+    },
+    "archive_manifest_entries": 57,
+    "note": "Aether-data remains a private data/archive store and runs no CI/workflows."
   }
 }
