@@ -43,6 +43,28 @@ def main() -> None:
             fail(f"missing checked-out repository: {name}")
         versions[name] = read_version(name, path)
 
+    history_path = ROOT / "VERSION_HISTORY.json"
+    try:
+        history = json.loads(history_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        fail(f"VERSION_HISTORY.json is invalid: {exc}")
+    expected_baselines = {
+        "Aether": ("1.0.0", None),
+        "Aether_Genesis": ("1.0.0", "0.12.22"),
+        "Aether_Reverse": ("5.0.0", "4.177.0"),
+        "Aether_Lab": ("1.0.0", "0.14.36"),
+        "Aether-data": ("1.0.0", None),
+    }
+    if history.get("schema_version") != "1.0.0":
+        fail("VERSION_HISTORY.json has an unsupported schema version")
+    records = {item.get("repository", "").split("/", 1)[-1]: item for item in history.get("repositories", [])}
+    if set(records) != set(REPOS):
+        fail("VERSION_HISTORY.json must contain exactly the five ecosystem repositories")
+    for name, (baseline, legacy) in expected_baselines.items():
+        record = records[name]
+        if record.get("adoption_version") != baseline or record.get("legacy_last_version") != legacy:
+            fail(f"VERSION_HISTORY.json has incorrect adoption/legacy provenance for {name}")
+
     genesis = REPOS["Aether_Genesis"]
     cycles = json.loads((genesis / "VERSION_CYCLES.json").read_text(encoding="utf-8"))
     if not isinstance(cycles, list) or not cycles:
