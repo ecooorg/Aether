@@ -30,10 +30,10 @@
   "counts": {
     "completed": 12,
     "in_progress": 45,
-    "queued": 25,
+    "queued": 28,
     "blocked": 0,
     "review_required": 0,
-    "total": 82
+    "total": 85
   },
   "items": [
     {
@@ -2731,6 +2731,95 @@
       ],
       "local_queue": null,
       "task_index": "D-001"
+    },
+    {
+      "number": 83,
+      "id": "GEN-G4-01",
+      "projectId": "GEN·G4-01",
+      "owner": "Aether_Genesis",
+      "projects": [
+        "Aether_Genesis"
+      ],
+      "task": "Judge Genesis's idea search on Lab task families published after it was written, against a random control.",
+      "status": "queued",
+      "depends_on": [],
+      "evidence": [],
+      "updated_at": "2026-12-24T21:00:00Z",
+      "updated_by": "owner-decision-2026-12-24",
+      "roadmap_milestones": [
+        "RM-SIIE"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md",
+        "package": "G4"
+      },
+      "task_index": "G-019",
+      "initial_status_provenance": {
+        "kind": "owner_decision",
+        "decided_at": "2026-12-24",
+        "source_path": "ecooorg/Aether_Genesis/docs/IDEA_GENERATION.md"
+      }
+    },
+    {
+      "number": 84,
+      "id": "GEN-G4-02",
+      "projectId": "GEN·G4-02",
+      "owner": "Aether_Genesis",
+      "projects": [
+        "Aether_Genesis"
+      ],
+      "task": "Let Genesis notice by itself which part it is missing, from tasks where no combination passes the examples.",
+      "status": "queued",
+      "depends_on": [],
+      "evidence": [],
+      "updated_at": "2026-12-24T21:00:00Z",
+      "updated_by": "owner-decision-2026-12-24",
+      "roadmap_milestones": [
+        "RM-SIIE"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md",
+        "package": "G4"
+      },
+      "task_index": "G-020",
+      "initial_status_provenance": {
+        "kind": "owner_decision",
+        "decided_at": "2026-12-24",
+        "source_path": "ecooorg/Aether_Genesis/docs/IDEA_GENERATION.md"
+      }
+    },
+    {
+      "number": 85,
+      "id": "GEN-G4-03",
+      "projectId": "GEN·G4-03",
+      "owner": "Aether_Genesis",
+      "projects": [
+        "Aether_Genesis"
+      ],
+      "task": "Try the approved idea-generation design one step at a time (agent world model, idea population, widening options, sleep, invented task features, library learning), each only if the previous step shows something.",
+      "status": "queued",
+      "depends_on": [
+        "GEN-G4-01"
+      ],
+      "evidence": [],
+      "updated_at": "2026-12-24T21:00:00Z",
+      "updated_by": "owner-decision-2026-12-24",
+      "roadmap_milestones": [
+        "RM-SIIE"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md",
+        "package": "G4"
+      },
+      "task_index": "G-021",
+      "initial_status_provenance": {
+        "kind": "owner_decision",
+        "decided_at": "2026-12-24",
+        "source_path": "ecooorg/Aether_Genesis/docs/IDEA_GENERATION.md"
+      }
     }
   ],
   "intakeReceipts": [],
