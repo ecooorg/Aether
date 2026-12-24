@@ -6,8 +6,10 @@ on:
     paths:
       - AETHER_DEVELOPMENT_ROADMAP.md
       - AETHER_EXECUTION_REGISTER.json
+      - AETHER_EXECUTION_REGISTER.md
       - docs/EXECUTION_ARCHITECTURE.md
       - scripts/validate_execution_architecture.py
+      - scripts/render_execution_register.py
       - .github/workflows/validate-execution-architecture.yml
   workflow_dispatch:
 
@@ -55,5 +57,7 @@ jobs:
           ref: main
           token: ${{ secrets.AGENTS_SYNC_TOKEN }}
           path: canonical/targets/Aether_Lab
-      - name: Validate canonical register and local queue links
+      - name: Verify owner-facing Markdown projection
+        run: python canonical/scripts/render_execution_register.py --check
+      - name: Validate canonical register, indexes and local queue links
         run: python canonical/scripts/validate_execution_architecture.py
