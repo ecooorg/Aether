@@ -3,6 +3,8 @@
 
 Private archive trees and immutable twin snapshots are excluded from active-document checks;
 the archive manifest and snapshot boundaries are verified by the separate governance audit.
+Generated ACE reports and proposal-package Markdown renderings belong in the private archive,
+while active technical specifications and machine-readable intake state remain in project roots.
 """
 from __future__ import annotations
 
