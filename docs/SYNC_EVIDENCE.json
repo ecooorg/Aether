@@ -293,15 +293,15 @@
     "private_mirror_manual_verification": {
       "status": "passed",
       "method": "Complete root plus per-directory recursive Git tree enumeration; JSONL rows counted directly; 54 archive provenance entries verified by SHA-1 and byte size.",
-      "main_head": "4bb2e4eae9bd2f7eefdf6895c3491d1ae43583fa",
+      "main_head": "f5578edad00350190279b233e9731bb33280e140",
       "root_manifest": {
-        "listing_sha256": "002655bb5ae457b6195d1ad5975cf21cdf5d0bf296f1ccba97140806c8b95b98",
-        "files": 45451,
-        "bytes": 292040994,
+        "listing_sha256": "b966668e4fbd0fa8c7ecb7cb6a4b92f2b3228850822a538faf7d7e3725d7ba1d",
+        "files": 45470,
+        "bytes": 292280363,
         "jsonl_rows": 2617
       },
-      "archive_manifest_entries": 58,
-      "note": "Aether-data remains a private data/archive store and runs no CI/workflows. The owner-authorized VERSION baseline and Shared Core checker are included in the refreshed root manifest."
+      "archive_manifest_entries": 76,
+      "note": "Aether-data remains a private data/archive store and runs no CI/workflows. The VERSION-only migration archive (18 source files plus provenance manifest) and owner-authorized VERSION baseline are included in the refreshed root manifest."
     },
     "manual_v1_3_1_parity": {
       "status": "superseded",
