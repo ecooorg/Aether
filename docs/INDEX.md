@@ -11,6 +11,15 @@ This directory contains the canonical shared governance and self-improvement doc
 
 - [Aether Development Roadmap](../AETHER_DEVELOPMENT_ROADMAP.md) — cross-project milestones, dependencies and acceptance criteria. Project missions and authority remain in each project's `AGENTS.md`.
 
+## Execution architecture
+
+- [Execution Architecture](EXECUTION_ARCHITECTURE.md) — ownership, traceability, stable task indexes and the relationship between Roadmap, JSON register, owner-facing Markdown and local NEXT queues.
+
+## Strategic evolution and integration
+
+- [SIIE Four-Lane Evolution](SIIE_FOUR_LANE_EVOLUTION.md)
+- [SIIE Integration](SIIE_INTEGRATION.md)
+
 ## Shared normative specifications
 
 - [Self-Improvement System Specification](SELF_IMPROVEMENT_SYSTEM_SPECIFICATION.md)
