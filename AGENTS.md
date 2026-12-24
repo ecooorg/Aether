@@ -186,6 +186,7 @@ The Owner communicates requirements and decisions only through AI chat. AI agent
 ## Change and verification rules
 
 - Read this file and inspect the current `main` state before changing canonical documents.
+- `.github/workflows/sync-agents.yml` runs `scripts/sync_agents.py` to propagate the shared rules and each repository's own project section. It requires the `AGENTS_SYNC_TOKEN` Actions secret with Contents read/write access to `Aether_Genesis`, `Aether_Reverse`, `Aether_Lab` and private `Aether-data`; without it, synchronization fails closed.
 - Keep repository-authored text and commit messages in English.
 - Preserve provenance: record canonical revision, content digest, source commit and mirror commit for every publication.
 - Never claim synchronization until all required mirrors have been checked byte-for-byte.
