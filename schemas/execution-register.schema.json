@@ -130,7 +130,7 @@
           "evidence",
           "updated_at",
           "updated_by",
-          "status_provenance"
+          "initial_status_provenance"
         ],
         "properties": {
           "number": {
@@ -186,7 +186,7 @@
           "updated_by": {
             "type": "string"
           },
-          "status_provenance": {
+          "initial_status_provenance": {
             "type": "object",
             "required": [
               "kind",
