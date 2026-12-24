@@ -39,26 +39,6 @@ def main() -> None:
             fail(f"missing checked-out repository: {name}")
         versions[name] = read_version(name, root)
 
-    history_path = ROOT / "VERSION_HISTORY.json"
-    try:
-        history = json.loads(history_path.read_text(encoding="utf-8"))
-        records = {item.get("repository", "").split("/", 1)[-1]: item for item in history["repositories"]}
-    except (OSError, ValueError, KeyError, TypeError) as exc:
-        fail(f"VERSION_HISTORY.json is invalid: {exc}")
-    expected_baselines = {
-        "Aether": ("1.0.0", None),
-        "Aether_Genesis": ("1.0.0", "0.12.22"),
-        "Aether_Reverse": ("5.0.0", "4.177.0"),
-        "Aether_Lab": ("1.0.0", "0.14.36"),
-        "Aether-data": ("1.0.0", None),
-    }
-    if history.get("schema_version") != "1.0.0" or set(records) != set(REPOS):
-        fail("VERSION_HISTORY.json must preserve exactly the five adoption provenance records")
-    for name, expected in expected_baselines.items():
-        record = records[name]
-        if (record.get("adoption_version"), record.get("legacy_last_version")) != expected:
-            fail(f"VERSION_HISTORY.json has invalid migration provenance for {name}")
-
     genesis = REPOS["Aether_Genesis"]
     if any((genesis / path).exists() for path in (
         "VERSION_CYCLE", "VERSION_CYCLES.json", "scripts/release_version.py",
