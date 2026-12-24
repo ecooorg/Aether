@@ -464,7 +464,7 @@ def sync() -> None:
         )
     else:
         subprocess.run([sys.executable, str(ROOT / "scripts" / "render_execution_register.py")], cwd=ROOT, check=True)
-        canonical_revision = commit_and_push(ROOT, ["AETHER_EXECUTION_REGISTER.md"], "Refresh owner-facing Markdown execution register")
+        canonical_revision = commit_and_push(ROOT, ["AETHER_EXECUTION_REGISTER.md"], "Refresh owner-facing Markdown execution register", ignored_paths=("targets", "scripts/__pycache__"))
     subprocess.run([sys.executable, str(ROOT / "scripts" / "render_execution_register.py"), "--check"], cwd=ROOT, check=True)
     for repository, config in TARGETS.items():
         directory = config["directory"]
