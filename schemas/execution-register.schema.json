@@ -14,7 +14,8 @@
     "counts",
     "items",
     "intakeReceipts",
-    "processedUpdates"
+    "processedUpdates",
+    "taskIndexing"
   ],
   "properties": {
     "schemaVersion": {
@@ -130,7 +131,8 @@
           "evidence",
           "updated_at",
           "updated_by",
-          "initial_status_provenance"
+          "initial_status_provenance",
+          "task_index"
         ],
         "properties": {
           "number": {
@@ -220,6 +222,10 @@
               }
             },
             "additionalProperties": false
+          },
+          "task_index": {
+            "type": "string",
+            "pattern": "^[AGRLDP]-[0-9]{3}$"
           }
         },
         "additionalProperties": true
@@ -237,6 +243,38 @@
         "type": "string",
         "uniqueItems": true
       }
+    },
+    "taskIndexing": {
+      "type": "object",
+      "required": [
+        "version",
+        "field",
+        "format",
+        "prefixes",
+        "assignmentRule",
+        "relationToExistingIds"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "field": {
+          "const": "task_index"
+        },
+        "format": {
+          "type": "string"
+        },
+        "prefixes": {
+          "type": "object"
+        },
+        "assignmentRule": {
+          "type": "string"
+        },
+        "relationToExistingIds": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": true
