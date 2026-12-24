@@ -100,14 +100,24 @@ def validate_register(register: dict[str, Any]) -> None:
         raise ValueError("items must be an array")
     ids: set[str] = set()
     project_ids: set[str] = set()
+    task_indexes: set[str] = set()
     for item in register["items"]:
-        for field in ("id", "projectId", "owner", "projects", "task", "status", "evidence", "depends_on", "initial_status_provenance"):
+        for field in ("id", "task_index", "projectId", "owner", "projects", "task", "status", "evidence", "depends_on", "initial_status_provenance"):
             if field not in item:
                 raise ValueError(f"Task record is missing {field}: {item.get('id')}")
         if item["id"] in ids or item["projectId"] in project_ids:
             raise ValueError(f"Duplicate task identifier: {item['id']}")
         ids.add(item["id"])
         project_ids.add(item["projectId"])
+        task_index = item["task_index"]
+        if not isinstance(task_index, str) or len(task_index) != 5 or task_index[1] != "-":
+            raise ValueError(f"Invalid task_index for {item['id']}: {task_index}")
+        if task_index in task_indexes:
+            raise ValueError(f"Duplicate task_index: {task_index}")
+        task_indexes.add(task_index)
+        prefix = "P" if len(item["projects"]) > 1 else {"Aether": "A", "Aether_Genesis": "G", "Aether_Reverse": "R", "Aether_Lab": "L", "Aether-data": "D"}.get(item["owner"])
+        if task_index[0] != prefix or not task_index[2:].isdigit():
+            raise ValueError(f"Task index prefix/sequence mismatch for {item['id']}: {task_index}")
         if item["status"] not in STATUS_KEYS:
             raise ValueError(f"Invalid status for {item['id']}: {item['status']}")
         if not isinstance(item["projects"], list) or not item["projects"]:
