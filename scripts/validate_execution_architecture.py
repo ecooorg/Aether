@@ -35,6 +35,7 @@ def main() -> None:
         fail("register items must be an array")
 
     ids: set[str] = set()
+    roadmap_ids = set(re.findall(r"`(RM-[A-Z0-9-]+)`", roadmap))
     counts = {key: 0 for key in register.get("statuses", {})}
     for item in register["items"]:
         item_id = item.get("id")
@@ -54,6 +55,18 @@ def main() -> None:
             fail(f"{item_id}: depends_on must be an array")
         if not isinstance(item.get("evidence", []), list):
             fail(f"{item_id}: evidence must be an array")
+        parents = item.get("roadmap_milestones")
+        if not isinstance(parents, list) or not parents:
+            fail(f"{item_id}: every coordinated item needs roadmap_milestones")
+        unknown_parents = sorted(set(parents) - roadmap_ids)
+        if unknown_parents:
+            fail(f"{item_id}: unknown Roadmap milestone IDs {unknown_parents}")
+        local_queue = item.get("local_queue")
+        if owner in {"Aether_Genesis", "Aether_Reverse", "Aether_Lab"}:
+            if not isinstance(local_queue, dict) or local_queue.get("repository") != f"ecooorg/{owner}" or local_queue.get("path") != "NEXT.md" or not local_queue.get("package"):
+                fail(f"{item_id}: local_queue must identify its owning NEXT package")
+        elif local_queue is not None:
+            fail(f"{item_id}: only project-owned queue tasks may define local_queue")
         for dependency in item.get("depends_on", []):
             if dependency == item_id:
                 fail(f"{item_id}: self-dependency")
@@ -65,6 +78,8 @@ def main() -> None:
     expected = {key: counts.get(key, 0) for key in register.get("statuses", {})}
     if register.get("counts") != {**expected, "total": len(register["items"])}:
         fail("register counts do not match item statuses")
+    if not roadmap_ids:
+        fail("Roadmap must define stable RM-* milestone identifiers")
     if "AETHER_EXECUTION_REGISTER.json" not in roadmap:
         fail("Roadmap must name the canonical JSON register")
     if "AETHER_EXECUTION_REGISTER.md" not in roadmap:
@@ -84,7 +99,7 @@ def main() -> None:
 
     print(
         "Execution architecture valid: "
-        f"{len(ids)} unique register items; "
+        f"{len(ids)} unique register items; {len(roadmap_ids)} Roadmap milestones; "
         + ", ".join(f"{key}={value}" for key, value in counts.items())
         + f"; {len(PROJECTS)} local queues linked."
     )
