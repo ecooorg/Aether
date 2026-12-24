@@ -1,0 +1,90 @@
+name: Synchronize canonical execution register
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - AETHER_EXECUTION_REGISTER.json
+      - control-center/ui/execution-register.json
+      - scripts/sync_execution_register.py
+      - scripts/test_execution_register.py
+      - schemas/execution-register.schema.json
+      - schemas/execution-register-update.schema.json
+      - .github/workflows/sync-execution-register.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: canonical-execution-register-sync
+  cancel-in-progress: false
+
+jobs:
+  synchronize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require cross-repository write token
+        env:
+          AGENTS_SYNC_TOKEN: \${{ secrets.AGENTS_SYNC_TOKEN }}
+        run: |
+          if [ -z "$AGENTS_SYNC_TOKEN" ]; then
+            echo "::error::Configure AGENTS_SYNC_TOKEN with Contents read/write access to Genesis, Reverse, Lab and private Aether-data."
+            exit 1
+          fi
+
+      - name: Checkout canonical Aether
+        uses: actions/checkout@v4
+        with:
+          path: canonical
+
+      - name: Checkout Genesis
+        uses: actions/checkout@v4
+        with:
+          repository: ecooorg/Aether_Genesis
+          ref: main
+          token: \${{ secrets.AGENTS_SYNC_TOKEN }}
+          path: canonical/targets/Aether_Genesis
+
+      - name: Checkout Reverse
+        uses: actions/checkout@v4
+        with:
+          repository: ecooorg/Aether_Reverse
+          ref: main
+          token: \${{ secrets.AGENTS_SYNC_TOKEN }}
+          path: canonical/targets/Aether_Reverse
+
+      - name: Checkout Lab
+        uses: actions/checkout@v4
+        with:
+          repository: ecooorg/Aether_Lab
+          ref: main
+          token: \${{ secrets.AGENTS_SYNC_TOKEN }}
+          path: canonical/targets/Aether_Lab
+
+      - name: Checkout private Aether-data
+        uses: actions/checkout@v4
+        with:
+          repository: ecooorg/Aether-data
+          ref: main
+          token: \${{ secrets.AGENTS_SYNC_TOKEN }}
+          path: canonical/targets/Aether-data
+
+      - name: Test and validate canonical register
+        working-directory: canonical
+        run: |
+          python -m unittest discover -s scripts -p 'test_*.py' -v
+          python scripts/sync_execution_register.py --check-canonical
+
+      - name: Reconcile proposals and publish projections
+        working-directory: canonical
+        env:
+          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/sync_execution_register.py
+
+      - name: Verify all five repositories
+        working-directory: canonical
+        run: python scripts/sync_execution_register.py --verify

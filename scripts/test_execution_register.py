@@ -1,0 +1,87 @@
+import copy
+import unittest
+
+from sync_execution_register import build_view, status_counts, validate_register
+
+
+class ExecutionRegisterTests(unittest.TestCase):
+    def sample(self):
+        items = [
+            {
+                "id": "ECO-EC-01",
+                "projectId": "ECO·EC-01",
+                "owner": "Aether",
+                "projects": ["Aether", "Aether_Genesis", "Aether_Reverse", "Aether_Lab", "Aether-data"],
+                "task": "Shared task",
+                "status": "in_progress",
+                "evidence": [],
+            },
+            {
+                "id": "GEN-G1-01",
+                "projectId": "GEN·G1-01",
+                "owner": "Aether_Genesis",
+                "projects": ["Aether_Genesis"],
+                "task": "Genesis task",
+                "status": "completed",
+                "evidence": [],
+            },
+            {
+                "id": "INF-AETHER-DATA",
+                "projectId": "INF·ecooorg/Aether-data",
+                "owner": "Aether-data",
+                "projects": ["Aether-data"],
+                "task": "Private archive responsibility",
+                "status": "queued",
+                "evidence": [],
+            },
+        ]
+        return {
+            "schemaVersion": "aether-execution-register@1",
+            "registerVersion": "1.0.0",
+            "canonical": {"repository": "ecooorg/Aether", "path": "AETHER_EXECUTION_REGISTER.json"},
+            "statuses": {
+                "queued": "Queued",
+                "in_progress": "In progress",
+                "blocked": "Blocked",
+                "review_required": "Review required",
+                "completed": "Completed",
+            },
+            "projects": {},
+            "counts": status_counts(items),
+            "items": items,
+            "intakeReceipts": [],
+            "processedUpdates": [],
+            "title": "Test",
+            "snapshotDate": "2026-12-23",
+        }
+
+    def test_valid_register(self):
+        validate_register(self.sample())
+
+    def test_duplicate_task_id_rejected(self):
+        register = self.sample()
+        register["items"].append(copy.deepcopy(register["items"][0]))
+        register["counts"] = status_counts(register["items"])
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            validate_register(register)
+
+    def test_status_counts_include_zero_states(self):
+        counts = status_counts(self.sample()["items"])
+        self.assertEqual(counts, {
+            "queued": 1, "in_progress": 1, "blocked": 0,
+            "review_required": 0, "completed": 1, "total": 3,
+        })
+
+    def test_genesis_view_contains_shared_and_owned_tasks(self):
+        view = build_view(self.sample(), "ecooorg/Aether_Genesis", "a" * 40)
+        self.assertEqual([item["id"] for item in view["items"]], ["ECO-EC-01", "GEN-G1-01"])
+        self.assertEqual(view["canonicalRevision"], "a" * 40)
+
+    def test_private_data_view_contains_only_data_owned_task(self):
+        view = build_view(self.sample(), "ecooorg/Aether-data", "b" * 40)
+        self.assertEqual([item["id"] for item in view["items"]], ["INF-AETHER-DATA"])
+        self.assertEqual(view["viewScope"], "private-operational-summary")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ecooorg/Aether/blob/main/schemas/execution-register.schema.json",
+  "title": "Aether Ecosystem Execution Register",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "registerVersion",
+    "title",
+    "snapshotDate",
+    "canonical",
+    "statuses",
+    "projects",
+    "counts",
+    "items",
+    "intakeReceipts",
+    "processedUpdates"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "aether-execution-register@1"
+    },
+    "registerVersion": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "snapshotDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "canonical": {
+      "type": "object",
+      "required": [
+        "repository",
+        "path"
+      ],
+      "properties": {
+        "repository": {
+          "const": "ecooorg/Aether"
+        },
+        "path": {
+          "const": "AETHER_EXECUTION_REGISTER.json"
+        }
+      },
+      "additionalProperties": false
+    },
+    "statuses": {
+      "type": "object",
+      "required": [
+        "queued",
+        "in_progress",
+        "blocked",
+        "review_required",
+        "completed"
+      ],
+      "properties": {
+        "queued": {
+          "type": "string"
+        },
+        "in_progress": {
+          "type": "string"
+        },
+        "blocked": {
+          "type": "string"
+        },
+        "review_required": {
+          "type": "string"
+        },
+        "completed": {
+          "type": "string"
+        }
+      }
+    },
+    "projects": {
+      "type": "object"
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "queued",
+        "in_progress",
+        "blocked",
+        "review_required",
+        "completed",
+        "total"
+      ],
+      "properties": {
+        "queued": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "in_progress": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blocked": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "review_required": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "completed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "number",
+          "id",
+          "projectId",
+          "owner",
+          "projects",
+          "task",
+          "status",
+          "depends_on",
+          "evidence",
+          "updated_at",
+          "updated_by"
+        ],
+        "properties": {
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "id": {
+            "type": "string"
+          },
+          "projectId": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "task": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "in_progress",
+              "blocked",
+              "review_required",
+              "completed"
+            ]
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_by": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "intakeReceipts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "processedUpdates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "uniqueItems": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

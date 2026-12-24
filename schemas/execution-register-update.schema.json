@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ecooorg/Aether/blob/main/schemas/execution-register-update.schema.json",
+  "title": "Aether Execution Register Update Proposal",
+  "type": "object",
+  "required": [
+    "update_id",
+    "task_id",
+    "expected_previous_status",
+    "requested_status",
+    "source_repository",
+    "source_sha",
+    "created_at"
+  ],
+  "properties": {
+    "update_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_previous_status": {
+      "enum": [
+        "queued",
+        "in_progress",
+        "blocked",
+        "review_required",
+        "completed"
+      ]
+    },
+    "requested_status": {
+      "enum": [
+        "queued",
+        "in_progress",
+        "blocked",
+        "review_required",
+        "completed"
+      ]
+    },
+    "source_repository": {
+      "enum": [
+        "ecooorg/Aether_Genesis",
+        "ecooorg/Aether_Reverse",
+        "ecooorg/Aether_Lab"
+      ]
+    },
+    "source_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "workflow_run_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "independent_validation": {
+      "type": "object",
+      "required": [
+        "repository",
+        "commit_sha",
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "reopen_reason": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "requested_status": {
+            "const": "completed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "workflow_run_id",
+          "independent_validation"
+        ]
+      }
+    }
+  ],
+  "additionalProperties": false
+}
