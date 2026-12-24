@@ -221,6 +221,8 @@ The Owner communicates requirements and decisions only through AI chat. AI agent
 <!-- END PROJECT: Aether -->
 
 <!-- BEGIN PROJECT: Aether_Genesis -->
+
+- The ecosystem execution register is canonically maintained in `ecooorg/Aether/AETHER_EXECUTION_REGISTER.json`. This repository's root `execution-register.json` is a generated read-only view. Submit status proposals only as `.execution-register/updates/<unique-id>.json` records conforming to Aether's `schemas/execution-register-update.schema.json`; never edit the generated view. A `completed` proposal requires a successful workflow run on the exact source SHA on `main` and a digest-verified independent acceptance report from another repository.
 ## Project rules — Aether Genesis
 
 - Shared self-improvement documents are canonically published from `ecooorg/Aether/docs`; this repository's `docs/` copies are mirrors. Submit shared normative changes to Aether and keep Genesis implementation status local.
@@ -430,6 +432,8 @@ The migration is not yet qualified. Continue collecting cross-direction candidat
 <!-- END PROJECT: Aether_Genesis -->
 
 <!-- BEGIN PROJECT: Aether_Reverse -->
+
+- The ecosystem execution register is canonically maintained in `ecooorg/Aether/AETHER_EXECUTION_REGISTER.json`. `aether-ui/execution-register.json` is a generated read-only view. Submit status proposals only as `.execution-register/updates/<unique-id>.json` records conforming to Aether's `schemas/execution-register-update.schema.json`; never edit the generated view. A `completed` proposal requires a successful workflow run on the exact source SHA on `main` and a digest-verified independent acceptance report from another repository.
 ## Project rules — Aether_Reverse
 
 - Shared self-improvement documents are canonically published from `ecooorg/Aether/docs`; this repository's `docs/` copies are mirrors. Submit shared normative changes to Aether and keep Reverse implementation status local.
@@ -789,6 +793,8 @@ The four-lane trial remains proposal-only: candidate generation and isolated sna
 <!-- END PROJECT: Aether_Reverse -->
 
 <!-- BEGIN PROJECT: Aether_Lab -->
+
+- The ecosystem execution register is canonically maintained in `ecooorg/Aether/AETHER_EXECUTION_REGISTER.json`. Root `execution-register.json` is a generated read-only view. Submit status proposals only as `.execution-register/updates/<unique-id>.json` records conforming to Aether's `schemas/execution-register-update.schema.json`; never edit the generated view. Lab may provide independent acceptance reports for Genesis/Reverse but MUST NOT self-certify its own tasks; a completed proposal requires a successful workflow run on the exact source SHA on `main` and a digest-verified report from another repository.
 ## Project rules — Aether Lab
 
 - Shared self-improvement documents are canonically published from `ecooorg/Aether/docs`; this repository's `docs/` copies are mirrors. Submit shared normative changes to Aether and keep Lab evaluation tasks in root `NEXT.md`, the sole local execution queue. The sole cross-project strategic roadmap is the canonical Aether Roadmap; no Lab-local roadmap, ACE roadmap or secondary plan is permitted.
@@ -887,6 +893,8 @@ Connectors the AI assistant should have enabled for this project:
 <!-- END PROJECT: Aether_Lab -->
 
 <!-- BEGIN PROJECT: Aether-data -->
+
+- `EXECUTION_REGISTER_VIEW.json` is a generated, read-only private operational summary from `ecooorg/Aether/AETHER_EXECUTION_REGISTER.json`. This repository MUST NOT maintain an execution queue or submit task-status proposals; it remains a data/archive store, not an execution host.
 ## Project rules — Aether-data
 
 - Aether-data is an operational-data and archive repository, not a project execution queue. It MUST NOT gain a root `NEXT.md`, local roadmap or implementation-status ledger. Cross-project milestones live only in `ecooorg/Aether/AETHER_DEVELOPMENT_ROADMAP.md`; local execution tasks live only in root `NEXT.md` files of the owning Genesis, Reverse and Lab projects. Current implementation truth remains in those projects' code, configuration, tests, workflows and exact-SHA evidence.
