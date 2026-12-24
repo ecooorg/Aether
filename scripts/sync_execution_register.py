@@ -85,6 +85,8 @@ def status_counts(items: list[dict[str, Any]]) -> dict[str, int]:
 
 
 def validate_register(register: dict[str, Any]) -> None:
+    if not isinstance(register, dict):
+        raise ValueError("Canonical register root must be a JSON object")
     required = {
         "schemaVersion", "registerVersion", "canonical", "statuses",
         "projects", "counts", "items", "intakeReceipts", "processedUpdates",
@@ -326,7 +328,7 @@ def reconcile_updates(register: dict[str, Any], token: str) -> bool:
                 })
                 seen_update_ids.add(proposal["update_id"])
                 print(f"Accepted {repository} update {proposal['update_id']} for {proposal['task_id']}")
-            except (UnicodeDecodeError, json.JSONDecodeError, ValueError, RuntimeError) as exc:
+            except (UnicodeDecodeError, json.JSONDecodeError, ValueError, RuntimeError, TypeError, KeyError, AttributeError) as exc:
                 receipt.update({
                     "update_id": None,
                     "decision": "rejected",
