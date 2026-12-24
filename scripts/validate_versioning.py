@@ -63,6 +63,66 @@ def main() -> None:
     if not isinstance(cycles, list) or not cycles:
         fail("Genesis VERSION_CYCLES.json must be a non-empty legacy/history array")
     require_equal("Aether_Genesis", versions["Aether_Genesis"], "last VERSION_CYCLES.json record", str(cycles[-1].get("version")))
+    genesis_project = REPOS["Aether_Genesis"] / "pyproject.toml"
+    project_text = genesis_project.read_text(encoding="utf-8")
+    project_match = re.search(r'^version = "([^"]+)"
+    reverse = REPOS["Aether_Reverse"]
+    require_equal("Aether_Reverse", versions["Aether_Reverse"], "package.json", json_version(reverse / "package.json"))
+    lock = json.loads((reverse / "package-lock.json").read_text(encoding="utf-8"))
+    require_equal("Aether_Reverse", versions["Aether_Reverse"], "package-lock.json root", str(lock.get("version")))
+    require_equal("Aether_Reverse", versions["Aether_Reverse"], "package-lock.json packages['']", str(lock.get("packages", {}).get("", {}).get("version")))
+    server = json.loads((reverse / "server.json").read_text(encoding="utf-8"))
+    require_equal("Aether_Reverse", versions["Aether_Reverse"], "server.json", str(server.get("version")))
+    source = (reverse / "src" / "core-version.ts").read_text(encoding="utf-8")
+    if f"VERSION = '{versions['Aether_Reverse']}'" not in source:
+        fail("Aether_Reverse: src/core-version.ts does not match root VERSION")
+
+    lab_init = REPOS["Aether_Lab"] / "polygon" / "__init__.py"
+    lab_source = lab_init.read_text(encoding="utf-8")
+    if f'__version__ = "{versions["Aether_Lab"]}"' not in lab_source:
+        fail("Aether_Lab: polygon/__init__.py does not match root VERSION")
+
+    for name, version in versions.items():
+        print(f"{name}: {version}")
+    print("Versioning validation passed; root VERSION is canonical in all five repositories.")
+
+
+if __name__ == "__main__":
+    main()
+, project_text, re.MULTILINE)
+    if project_match is None:
+        fail("Aether_Genesis: pyproject.toml has no static project version")
+    require_equal("Aether_Genesis", versions["Aether_Genesis"], "pyproject.toml", project_match.group(1))
+    genesis_init = REPOS["Aether_Genesis"] / "src" / "aether_genesis" / "__init__.py"
+    init_text = genesis_init.read_text(encoding="utf-8")
+    init_match = re.search(r'^__version__ = "([^"]+)"
+    reverse = REPOS["Aether_Reverse"]
+    require_equal("Aether_Reverse", versions["Aether_Reverse"], "package.json", json_version(reverse / "package.json"))
+    lock = json.loads((reverse / "package-lock.json").read_text(encoding="utf-8"))
+    require_equal("Aether_Reverse", versions["Aether_Reverse"], "package-lock.json root", str(lock.get("version")))
+    require_equal("Aether_Reverse", versions["Aether_Reverse"], "package-lock.json packages['']", str(lock.get("packages", {}).get("", {}).get("version")))
+    server = json.loads((reverse / "server.json").read_text(encoding="utf-8"))
+    require_equal("Aether_Reverse", versions["Aether_Reverse"], "server.json", str(server.get("version")))
+    source = (reverse / "src" / "core-version.ts").read_text(encoding="utf-8")
+    if f"VERSION = '{versions['Aether_Reverse']}'" not in source:
+        fail("Aether_Reverse: src/core-version.ts does not match root VERSION")
+
+    lab_init = REPOS["Aether_Lab"] / "polygon" / "__init__.py"
+    lab_source = lab_init.read_text(encoding="utf-8")
+    if f'__version__ = "{versions["Aether_Lab"]}"' not in lab_source:
+        fail("Aether_Lab: polygon/__init__.py does not match root VERSION")
+
+    for name, version in versions.items():
+        print(f"{name}: {version}")
+    print("Versioning validation passed; root VERSION is canonical in all five repositories.")
+
+
+if __name__ == "__main__":
+    main()
+, init_text, re.MULTILINE)
+    if init_match is None:
+        fail("Aether_Genesis: package __version__ is missing")
+    require_equal("Aether_Genesis", versions["Aether_Genesis"], "src/aether_genesis/__init__.py", init_match.group(1))
 
     reverse = REPOS["Aether_Reverse"]
     require_equal("Aether_Reverse", versions["Aether_Reverse"], "package.json", json_version(reverse / "package.json"))
