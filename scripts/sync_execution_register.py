@@ -101,7 +101,7 @@ def validate_register(register: dict[str, Any]) -> None:
     ids: set[str] = set()
     project_ids: set[str] = set()
     for item in register["items"]:
-        for field in ("id", "projectId", "owner", "projects", "task", "status", "evidence", "depends_on", "status_provenance"):
+        for field in ("id", "projectId", "owner", "projects", "task", "status", "evidence", "depends_on", "initial_status_provenance"):
             if field not in item:
                 raise ValueError(f"Task record is missing {field}: {item.get('id')}")
         if item["id"] in ids or item["projectId"] in project_ids:
@@ -118,7 +118,7 @@ def validate_register(register: dict[str, Any]) -> None:
         for dependency in item["depends_on"]:
             if dependency not in ids or dependency == item["id"]:
                 raise ValueError(f"Invalid dependency for {item['id']}: {dependency}")
-        provenance = item["status_provenance"]
+        provenance = item["initial_status_provenance"]
         if provenance.get("kind") != "legacy_snapshot" or not isinstance(provenance.get("revalidated_by_current_intake_gate"), bool):
             raise ValueError(f"Invalid status provenance for {item['id']}")
     expected = status_counts(register["items"])
