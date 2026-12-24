@@ -12,7 +12,8 @@ class ExecutionRegisterTests(unittest.TestCase):
     def sample(self):
         items = [
             {
-                "id": "ECO-EC-01",\n                "task_index": "P-001",
+                "id": "ECO-EC-01",
+                "task_index": "P-001",
                 "projectId": "ECO·EC-01",
                 "owner": "Aether",
                 "projects": ["Aether", "Aether_Genesis", "Aether_Reverse", "Aether_Lab", "Aether-data"],
@@ -23,7 +24,8 @@ class ExecutionRegisterTests(unittest.TestCase):
                 "initial_status_provenance": {"kind": "legacy_snapshot", "revalidated_by_current_intake_gate": False},
             },
             {
-                "id": "GEN-G1-01",\n                "task_index": "G-001",
+                "id": "GEN-G1-01",
+                "task_index": "G-001",
                 "projectId": "GEN·G1-01",
                 "owner": "Aether_Genesis",
                 "projects": ["Aether_Genesis"],
@@ -34,7 +36,8 @@ class ExecutionRegisterTests(unittest.TestCase):
                 "initial_status_provenance": {"kind": "legacy_snapshot", "revalidated_by_current_intake_gate": False},
             },
             {
-                "id": "INF-AETHER-DATA",\n                "task_index": "D-001",
+                "id": "INF-AETHER-DATA",
+                "task_index": "D-001",
                 "projectId": "INF·ecooorg/Aether-data",
                 "owner": "Aether-data",
                 "projects": ["Aether-data"],
@@ -165,10 +168,13 @@ class ExecutionRegisterTests(unittest.TestCase):
             root = Path(temporary)
             (root / "EXECUTION_REGISTER_VIEW.json").write_text("{}", encoding="utf-8")
             (root / "chat").mkdir()
-            (root / "chat" / "messages.jsonl").write_text('{"private":"payload"}\n', encoding="utf-8")
+            (root / "chat" / "messages.jsonl").write_text('{"private":"payload"}
+', encoding="utf-8")
             listing = hashlib.sha256()
-            listing.update(b"EXECUTION_REGISTER_VIEW.json 2\n")
-            listing.update(f"chat/messages.jsonl {(root / 'chat' / 'messages.jsonl').stat().st_size}\n".encode())
+            listing.update(b"EXECUTION_REGISTER_VIEW.json 2
+")
+            listing.update(f"chat/messages.jsonl {(root / 'chat' / 'messages.jsonl').stat().st_size}
+".encode())
             stored = {
                 "schema": "ecooorg.data-manifest/1",
                 "depth": 1,
