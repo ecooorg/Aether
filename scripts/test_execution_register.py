@@ -1,7 +1,10 @@
 import copy
+import hashlib
+import tempfile
 import unittest
+from pathlib import Path
 
-from sync_execution_register import build_view, status_counts, validate_register
+from sync_execution_register import build_view, data_manifest_for_tree, status_counts, validate_register
 
 
 class ExecutionRegisterTests(unittest.TestCase):
@@ -81,6 +84,29 @@ class ExecutionRegisterTests(unittest.TestCase):
         view = build_view(self.sample(), "ecooorg/Aether-data", "b" * 40)
         self.assertEqual([item["id"] for item in view["items"]], ["INF-AETHER-DATA"])
         self.assertEqual(view["viewScope"], "private-operational-summary")
+
+    def test_data_manifest_refresh_counts_new_view_without_reading_jsonl(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "EXECUTION_REGISTER_VIEW.json").write_text("{}", encoding="utf-8")
+            (root / "chat").mkdir()
+            (root / "chat" / "messages.jsonl").write_text('{"private":"payload"}\n', encoding="utf-8")
+            listing = hashlib.sha256()
+            listing.update(b"EXECUTION_REGISTER_VIEW.json 2\n")
+            listing.update(f"chat/messages.jsonl {(root / 'chat' / 'messages.jsonl').stat().st_size}\n".encode())
+            stored = {
+                "schema": "ecooorg.data-manifest/1",
+                "depth": 1,
+                "exclude": [],
+                "total": {"files": 1, "bytes": 24, "jsonl_rows": 1},
+                "listing_sha256": "old",
+                "groups": {"chat": {"files": 1, "bytes": 24, "jsonl_rows": 1}},
+            }
+            actual = data_manifest_for_tree(root, stored)
+            self.assertEqual(actual["total"]["files"], 2)
+            self.assertEqual(actual["total"]["jsonl_rows"], 1)
+            self.assertEqual(actual["groups"]["chat"]["jsonl_rows"], 1)
+            self.assertEqual(actual["listing_sha256"], listing.hexdigest())
 
 
 if __name__ == "__main__":
