@@ -39,6 +39,9 @@ Aether-data is an archive/data repository. Its owner-requested VERSION is an arc
 ## Validation
 Every code repository must validate VERSION syntax and all known derived version fields in CI. Validation must fail on missing, malformed, divergent, or regressed versions. A validator must not modify files. Updating derived metadata is an explicit change, followed by validation.
 
+## Historical continuity
+The canonical `VERSION_HISTORY.json` records each repository's SemVer adoption baseline and the last known legacy version where one existed. It is migration provenance only; it must never be used as a current-version source or rewritten when versions advance. Genesis also retains its complete legacy cycle history in `VERSION_CYCLES.json`.
+
 ## Repository-specific workflow
 - Aether: change only root `VERSION`; the ecosystem validator checks all five repositories.
 - Aether_Genesis: update `VERSION_CYCLE` with a unique cycle ID and explicit bump. Its verified workflow updates root `VERSION`, package metadata, and `VERSION_CYCLES.json`. It never creates tags/releases.
