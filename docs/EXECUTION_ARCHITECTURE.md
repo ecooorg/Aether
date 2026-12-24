@@ -14,8 +14,10 @@
 | `AETHER_EXECUTION_REGISTER.md` | Generated owner dashboard | Current readable portfolio summary and complete task table; generated from JSON |
 | Project-root `NEXT.md` | Local execution plan | Project-owned packages, actionable work, local blockers and next transition |
 | CI and evidence artifacts | Verification sources | Exact-SHA proof; never replaced by copied status text |
+| Git commits and annotated tags | Technical change history | Actual committed changes and release identity |
+| Owner-requested release notes | Optional communication artifact | Created only on explicit Owner request; never generated automatically and never used as task status |
 
-No artifact may silently assume another artifact's authority. A roadmap milestone is not a task queue; a local queue is not a second ecosystem register; a register status is not proof without evidence.
+Release notes are not a source of truth: they are optional summaries derived on request from Git history, release tags and verified evidence. No workflow, commit, release event, schedule or background process may create or update them.\n\nNo artifact may silently assume another artifact's authority. A roadmap milestone is not a task queue; a local queue is not a second ecosystem register; a register status is not proof without evidence.
 
 ## 2. Ownership and publication
 
