@@ -22,7 +22,8 @@
 | `chat/last-export.json` | Time and record count of the last export | Same workflow |
 | `artifacts/` | Run artifacts of the three repositories: `artifacts/objects/<sha[:2]>/<sha>` stored once per hash, one manifest per artifact, `index.json` of copied ids | `data-archive.yml` of `ecooorg/Aether_Lab` (hourly) |
 | `slices/<repo>/<family>/<file>/<day>.xz` | Daily xz slices of cumulative run files (agent `memory.db`, trial state) | Same workflow |
-| `branches/<repo>/<branch>/` | Immutable historical snapshots of former/stray branch heads; never authoritative or current | No workflow reads these as current state |
+| `days/<YYYY-MM-DD>.tar.xz` | Everything of one finished UTC day: artifact manifests, the artifact files they name and the workflow logs, under their original paths; loose `artifacts/` and `logs/` files are today only (Owner decision 2026-12-24) | `data-archive.yml` of `ecooorg/Aether_Lab` (`ops/data-archive/bundle.py`) |
+| `branches/<repo>/<branch>.tar.xz` | Immutable historical snapshots of former/stray branch heads; never authoritative or current | No workflow reads these as current state |
 | `archive/superseded-docs/` | Frozen historical documentation moved from public Reverse, Genesis and Lab repositories; never runtime inputs | Manual archival migration only; no workflow executes or reads these documents |
 | `logs/<repo>/workflow-logs/` | Compact workflow logs of the three repositories with index and `_state.json` | `archive_workflow_logs.yml` of `ecooorg/Aether_Lab` (every 3 h) |
 | `lab/lab-ledger/` | Task contract, hash-chained Lab evidence, reports, candidates and signed checkpoints | Lab workflows through `Aether_Lab/ops/store.py` |
