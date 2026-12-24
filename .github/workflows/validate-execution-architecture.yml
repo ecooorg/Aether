@@ -9,6 +9,8 @@ on:
       - AETHER_EXECUTION_REGISTER.md
       - '**/*.json'
       - scripts/audit_repository_json.py
+      - scripts/audit_markdown_documentation.py
+      - '**/*.md'
       - docs/EXECUTION_ARCHITECTURE.md
       - scripts/validate_execution_architecture.py
       - scripts/render_execution_register.py
@@ -68,6 +70,14 @@ jobs:
           path: canonical/targets/Aether-data
       - name: Audit every JSON file in all five repositories
         run: python canonical/scripts/audit_repository_json.py canonical
+      - name: Audit active Markdown links and documentation indexes across all five repositories
+        run: >-
+          python canonical/scripts/audit_markdown_documentation.py
+          canonical
+          canonical/targets/Aether_Genesis
+          canonical/targets/Aether_Reverse
+          canonical/targets/Aether_Lab
+          canonical/targets/Aether-data
       - name: Verify owner-facing Markdown projection
         run: python canonical/scripts/render_execution_register.py --check
       - name: Validate canonical register, indexes and local queue links
