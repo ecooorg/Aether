@@ -27,7 +27,7 @@ Use `MAJOR.MINOR.PATCH`:
 - MINOR: backward-compatible capability or functionality addition.
 - PATCH: backward-compatible bug fix or maintenance change that affects shipped behavior.
 - Documentation-only, test-only, CI-only, and internal changes that do not alter shipped behavior do not require a version bump.
-- Pre-release identifiers are permitted only when intentionally preparing a pre-release (for example, `1.2.0-rc.1`).
+- The active repository standard accepts stable `MAJOR.MINOR.PATCH` values only. Pre-release identifiers and build metadata are not used in the current workflow.
 
 ## Change and release control
 
