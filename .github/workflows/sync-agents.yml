@@ -68,3 +68,5 @@ jobs:
 
       - name: Generate and publish mirrors
         run: python canonical/scripts/sync_agents.py
+
+# Uses the existing AGENTS_SYNC_TOKEN secret; no dedicated token is required.
