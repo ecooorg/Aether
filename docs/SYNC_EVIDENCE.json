@@ -293,11 +293,11 @@
     "private_mirror_manual_verification": {
       "status": "passed",
       "method": "Complete root plus per-directory recursive Git tree enumeration; JSONL rows counted directly; 54 archive provenance entries verified by SHA-1 and byte size.",
-      "main_head": "6cfc4c617d747a535f8883fdcbfd0983d79404a9",
+      "main_head": "4cce1d434cb0c14d2e13339931bb22b64951175e",
       "root_manifest": {
-        "listing_sha256": "bc58380d4d9b5f42ae9e57ae6b7ecde4b43b28d5f2cb13910466c0b12a03600c",
+        "listing_sha256": "e2f39759ec4f0340db0832dd4a1b4715894b2118be8cbabcf1fdf5383529f563",
         "files": 45471,
-        "bytes": 292282274,
+        "bytes": 292282276,
         "jsonl_rows": 2617
       },
       "archive_manifest_entries": 77,
