@@ -129,7 +129,8 @@
           "depends_on",
           "evidence",
           "updated_at",
-          "updated_by"
+          "updated_by",
+          "status_provenance"
         ],
         "properties": {
           "number": {
@@ -184,6 +185,41 @@
           },
           "updated_by": {
             "type": "string"
+          },
+          "status_provenance": {
+            "type": "object",
+            "required": [
+              "kind",
+              "source_path",
+              "source_blob_sha",
+              "source_commit",
+              "snapshot_at",
+              "revalidated_by_current_intake_gate"
+            ],
+            "properties": {
+              "kind": {
+                "const": "legacy_snapshot"
+              },
+              "source_path": {
+                "type": "string"
+              },
+              "source_blob_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "source_commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "snapshot_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "revalidated_by_current_intake_gate": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
           }
         },
         "additionalProperties": true
