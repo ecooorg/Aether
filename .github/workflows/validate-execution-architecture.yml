@@ -1,0 +1,59 @@
+name: Validate execution architecture
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - AETHER_DEVELOPMENT_ROADMAP.md
+      - AETHER_EXECUTION_REGISTER.json
+      - docs/EXECUTION_ARCHITECTURE.md
+      - scripts/validate_execution_architecture.py
+      - .github/workflows/validate-execution-architecture.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: execution-architecture-validation
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require cross-repository read token
+        env:
+          AGENTS_SYNC_TOKEN: ${{ secrets.AGENTS_SYNC_TOKEN }}
+        run: |
+          if [ -z "$AGENTS_SYNC_TOKEN" ]; then
+            echo "::error::Configure AGENTS_SYNC_TOKEN with read access to Genesis, Reverse and Lab."
+            exit 1
+          fi
+      - name: Checkout canonical Aether
+        uses: actions/checkout@v4
+        with:
+          path: canonical
+      - name: Checkout Genesis main
+        uses: actions/checkout@v4
+        with:
+          repository: ecooorg/Aether_Genesis
+          ref: main
+          token: ${{ secrets.AGENTS_SYNC_TOKEN }}
+          path: canonical/targets/Aether_Genesis
+      - name: Checkout Reverse main
+        uses: actions/checkout@v4
+        with:
+          repository: ecooorg/Aether_Reverse
+          ref: main
+          token: ${{ secrets.AGENTS_SYNC_TOKEN }}
+          path: canonical/targets/Aether_Reverse
+      - name: Checkout Lab main
+        uses: actions/checkout@v4
+        with:
+          repository: ecooorg/Aether_Lab
+          ref: main
+          token: ${{ secrets.AGENTS_SYNC_TOKEN }}
+          path: canonical/targets/Aether_Lab
+      - name: Validate canonical register and local queue links
+        run: python canonical/scripts/validate_execution_architecture.py
