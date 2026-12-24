@@ -3,8 +3,9 @@ import hashlib
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from sync_execution_register import build_view, data_manifest_for_tree, status_counts, validate_register
+from sync_execution_register import build_view, data_manifest_for_tree, status_counts, validate_proposal, validate_register
 
 
 class ExecutionRegisterTests(unittest.TestCase):
@@ -90,6 +91,74 @@ class ExecutionRegisterTests(unittest.TestCase):
         view = build_view(self.sample(), "ecooorg/Aether-data", "b" * 40)
         self.assertEqual([item["id"] for item in view["items"]], ["INF-AETHER-DATA"])
         self.assertEqual(view["viewScope"], "private-operational-summary")
+
+    @patch("sync_execution_register.verify_independent_report")
+    @patch("sync_execution_register.api_get_run")
+    @patch("sync_execution_register.verify_ancestor")
+    def test_completed_update_requires_exact_sha_ci_and_independent_acceptance(
+        self, verify_ancestor, api_get_run, verify_report
+    ):
+        register = self.sample()
+        source_sha = "a" * 40
+        api_get_run.return_value = {
+            "head_sha": source_sha,
+            "head_branch": "main",
+            "status": "completed",
+            "conclusion": "success",
+        }
+        verify_report.return_value = {
+            "repository": "ecooorg/Aether_Lab",
+            "commit_sha": "b" * 40,
+            "path": "reports/acceptance.json",
+            "sha256": "c" * 64,
+            "verdict": "accepted",
+        }
+        proposal = {
+            "update_id": "genesis-g1-01-complete",
+            "task_id": "GEN-G1-01",
+            "expected_previous_status": "completed",
+            "requested_status": "completed",
+            "source_repository": "ecooorg/Aether_Genesis",
+            "source_sha": source_sha,
+            "created_at": "2026-12-24T06:00:00Z",
+            "workflow_run_id": 123,
+            "evidence": [],
+            "independent_validation": {"repository": "ecooorg/Aether_Lab"},
+        }
+        _, accepted = validate_proposal(
+            proposal, "ecooorg/Aether_Genesis", Path("."), register, "test-token"
+        )
+        self.assertEqual(accepted["requested_status"], "completed")
+        self.assertEqual(accepted["independent_validation"]["verdict"], "accepted")
+        api_get_run.assert_called_once_with("ecooorg/Aether_Genesis", 123, "test-token")
+
+    @patch("sync_execution_register.api_get_run")
+    @patch("sync_execution_register.verify_ancestor")
+    def test_completed_update_rejects_workflow_on_different_sha(self, verify_ancestor, api_get_run):
+        register = self.sample()
+        source_sha = "a" * 40
+        api_get_run.return_value = {
+            "head_sha": "d" * 40,
+            "head_branch": "main",
+            "status": "completed",
+            "conclusion": "success",
+        }
+        proposal = {
+            "update_id": "genesis-g1-01-invalid",
+            "task_id": "GEN-G1-01",
+            "expected_previous_status": "completed",
+            "requested_status": "completed",
+            "source_repository": "ecooorg/Aether_Genesis",
+            "source_sha": source_sha,
+            "created_at": "2026-12-24T06:00:00Z",
+            "workflow_run_id": 123,
+            "evidence": [],
+            "independent_validation": {"repository": "ecooorg/Aether_Lab"},
+        }
+        with self.assertRaisesRegex(ValueError, "exact source SHA"):
+            validate_proposal(
+                proposal, "ecooorg/Aether_Genesis", Path("."), register, "test-token"
+            )
 
     def test_data_manifest_refresh_counts_new_view_without_reading_jsonl(self):
         with tempfile.TemporaryDirectory() as temporary:
