@@ -28,7 +28,7 @@
     "ecooorg/Aether-data": {
       "branch": "main",
       "publication_commit": "b8d229d4314cad29b34dbc53406c702e6a6ea010",
-      "observed_main_head_at_verification": "09dfffe2c3f57f3846eb08a572d9af64cb1bb5b0",
+      "observed_main_head_at_verification": "1ae3e7116cf861054224af1de19617012fe62bf8",
       "note": "All 11 shared files are byte-identical to canonical Aether docs; root manifest verified at 45,267 files / 290,559,392 bytes / 2,617 JSONL rows. Archive provenance manifest has 57 entries. No CI/workflow runs are permitted."
     }
   },
@@ -90,7 +90,7 @@
     },
     {
       "path": "docs/SELF_IMPROVEMENT_SYNC.json",
-      "sha256": "483b384d63ea02b61a86df96fae0f5a3330700dc2c78721553cf456a3b9bda1b",
+      "sha256": "49bd2972d0d55b4c5aec6b5653f67aa13951f5e1a20d31e218bcd680565aa609",
       "bytes": 2321
     }
   ],
@@ -433,7 +433,7 @@
   "private_mirror_manual_verification": {
     "status": "passed",
     "method": "Complete root plus per-directory recursive Git tree enumeration; JSONL rows preserved and archive provenance entries verified by source blob SHA and byte size.",
-    "main_head": "09dfffe2c3f57f3846eb08a572d9af64cb1bb5b0",
+    "main_head": "1ae3e7116cf861054224af1de19617012fe62bf8",
     "root_manifest": {
       "listing_sha256": "3a2bd39c6bf0f9f2a92706f83fad688b175afef8d772a8b4becbb511bedbfd83",
       "files": 45267,
