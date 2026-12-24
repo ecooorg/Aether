@@ -20,7 +20,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: canonical-execution-register-sync
+  group: canonical-publication-sync
   cancel-in-progress: false
 
 jobs:
