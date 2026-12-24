@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Audit active Markdown links and documentation-index coverage across repositories."""
+"""Audit active Markdown links and documentation-index coverage across repositories.
+
+Private archive trees and immutable twin snapshots are excluded from active-document checks;
+the archive manifest and snapshot boundaries are verified by the separate governance audit.
+"""
 from __future__ import annotations
 
 import re
