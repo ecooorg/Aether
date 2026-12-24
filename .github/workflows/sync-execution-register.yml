@@ -29,7 +29,7 @@ jobs:
     steps:
       - name: Require cross-repository write token
         env:
-          AGENTS_SYNC_TOKEN: \${{ secrets.AGENTS_SYNC_TOKEN }}
+          AGENTS_SYNC_TOKEN: ${{ secrets.AGENTS_SYNC_TOKEN }}
         run: |
           if [ -z "$AGENTS_SYNC_TOKEN" ]; then
             echo "::error::Configure AGENTS_SYNC_TOKEN with Contents read/write access to Genesis, Reverse, Lab and private Aether-data."
@@ -46,7 +46,7 @@ jobs:
         with:
           repository: ecooorg/Aether_Genesis
           ref: main
-          token: \${{ secrets.AGENTS_SYNC_TOKEN }}
+          token: ${{ secrets.AGENTS_SYNC_TOKEN }}
           path: canonical/targets/Aether_Genesis
 
       - name: Checkout Reverse
@@ -54,7 +54,7 @@ jobs:
         with:
           repository: ecooorg/Aether_Reverse
           ref: main
-          token: \${{ secrets.AGENTS_SYNC_TOKEN }}
+          token: ${{ secrets.AGENTS_SYNC_TOKEN }}
           path: canonical/targets/Aether_Reverse
 
       - name: Checkout Lab
@@ -62,7 +62,7 @@ jobs:
         with:
           repository: ecooorg/Aether_Lab
           ref: main
-          token: \${{ secrets.AGENTS_SYNC_TOKEN }}
+          token: ${{ secrets.AGENTS_SYNC_TOKEN }}
           path: canonical/targets/Aether_Lab
 
       - name: Checkout private Aether-data
@@ -70,7 +70,7 @@ jobs:
         with:
           repository: ecooorg/Aether-data
           ref: main
-          token: \${{ secrets.AGENTS_SYNC_TOKEN }}
+          token: ${{ secrets.AGENTS_SYNC_TOKEN }}
           path: canonical/targets/Aether-data
 
       - name: Test and validate canonical register
@@ -82,7 +82,7 @@ jobs:
       - name: Reconcile proposals and publish projections
         working-directory: canonical
         env:
-          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/sync_execution_register.py
 
       - name: Verify all five repositories
