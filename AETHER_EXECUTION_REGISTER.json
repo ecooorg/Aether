@@ -1991,5 +1991,39 @@
     }
   ],
   "intakeReceipts": [],
-  "processedUpdates": []
+  "processedUpdates": [],
+  "traceability": {
+    "architecture": "docs/EXECUTION_ARCHITECTURE.md",
+    "roadmap": {
+      "repository": "ecooorg/Aether",
+      "path": "AETHER_DEVELOPMENT_ROADMAP.md"
+    },
+    "localQueues": {
+      "Aether_Genesis": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md"
+      },
+      "Aether_Reverse": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md"
+      },
+      "Aether_Lab": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md"
+      },
+      "Aether-data": {
+        "repository": "ecooorg/Aether-data",
+        "path": null,
+        "reason": "Archive and operational-data repository; no independent execution queue."
+      }
+    },
+    "rules": {
+      "stableIdsRequired": true,
+      "dependenciesUseRegisterIds": true,
+      "localQueuesAreProjectOwned": true,
+      "localCompletionDoesNotCompleteParentMilestone": true,
+      "statusRequiresEvidence": true,
+      "historicalStatusesRequireRevalidation": true
+    }
+  }
 }
