@@ -45,7 +45,7 @@ A matching `vMAJOR.MINOR.PATCH` Git tag or GitHub Release may be created only af
 
 ## Historical provenance
 
-`Aether/VERSION_HISTORY.json` is migration provenance only. It records adoption baselines and prior known versions; it is not a current-version source. Legacy Genesis `VERSION_CYCLES.json`, release scripts, Reverse package version carriers, and Lab version constants are retained in the private archive for historical inspection only.
+All superseded version records, release-cycle files, static package/source version carriers, and their provenance are retained under `ecooorg/Aether-data/archive/versioning-legacy/`. The archive is historical evidence only; active code, CI, package builds, and documentation must never consult it for the current version.
 
 ## Validation
 
