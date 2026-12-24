@@ -6,8 +6,8 @@
   "canonical_source": {
     "repository": "ecooorg/Aether",
     "branch": "main",
-    "publication_commit": "e2b6a70522c5f75119c2e07ac698e48c279758fe",
-    "observed_main_head_at_verification": "e2b6a70522c5f75119c2e07ac698e48c279758fe"
+    "publication_commit": "58669b3ac93cc38014d28843551f09d896c84bb2",
+    "observed_main_head_at_verification": "58669b3ac93cc38014d28843551f09d896c84bb2"
   },
   "mirror_repositories": {
     "ecooorg/Aether_Genesis": {
@@ -256,6 +256,13 @@
       "run_id": 51553093360,
       "conclusion": "success",
       "note": "Full-mirror verification after retiring root and nested CHANGELOG files; verified all 11 shared files, Shared Core v8, 58 archive entries and Aether-data root manifest."
+    },
+    {
+      "repository": "ecooorg/Aether",
+      "workflow": "Shared documentation synchronization",
+      "run_id": 51553701182,
+      "conclusion": "success",
+      "note": "Final full-mirror verification after release-notes policy and execution-architecture documentation formatting; 58 archive entries and private root manifest passed."
     }
   ],
   "repositories_without_docs_ci": {
@@ -339,7 +346,7 @@
     "status": "passed",
     "verified_at": "2026-12-24",
     "workflow": "Shared documentation synchronization",
-    "run_id": 51553093360,
+    "run_id": 51553701182,
     "conclusion": "success",
     "scope": "Aether and all four mirrors; 11 shared files, Shared Core v8, AI-only contract, checker copies, documentation hierarchy, 58 archive provenance entries and complete Aether-data root manifest (45,268 files / 290,600,918 bytes / 2,617 JSONL rows)."
   },
@@ -458,7 +465,7 @@
   "latest_publication": {
     "date": "2026-12-24",
     "shared_document_commits": {
-      "ecooorg/Aether": "e2b6a70522c5f75119c2e07ac698e48c279758fe",
+      "ecooorg/Aether": "58669b3ac93cc38014d28843551f09d896c84bb2",
       "ecooorg/Aether_Genesis": "6cd0aea8664293c729559c2cabb8561eae57889f",
       "ecooorg/Aether_Reverse": "a3c34e263fad2fd0afe288bf5b13d31f4daa70fd",
       "ecooorg/Aether_Lab": "cbe16bef58b8678f39457f04efdbf831bb974373",
