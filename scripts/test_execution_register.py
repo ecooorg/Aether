@@ -12,7 +12,7 @@ class ExecutionRegisterTests(unittest.TestCase):
     def sample(self):
         items = [
             {
-                "id": "ECO-EC-01",
+                "id": "ECO-EC-01",\n                "task_index": "P-001",
                 "projectId": "ECO·EC-01",
                 "owner": "Aether",
                 "projects": ["Aether", "Aether_Genesis", "Aether_Reverse", "Aether_Lab", "Aether-data"],
@@ -23,7 +23,7 @@ class ExecutionRegisterTests(unittest.TestCase):
                 "initial_status_provenance": {"kind": "legacy_snapshot", "revalidated_by_current_intake_gate": False},
             },
             {
-                "id": "GEN-G1-01",
+                "id": "GEN-G1-01",\n                "task_index": "G-001",
                 "projectId": "GEN·G1-01",
                 "owner": "Aether_Genesis",
                 "projects": ["Aether_Genesis"],
@@ -34,7 +34,7 @@ class ExecutionRegisterTests(unittest.TestCase):
                 "initial_status_provenance": {"kind": "legacy_snapshot", "revalidated_by_current_intake_gate": False},
             },
             {
-                "id": "INF-AETHER-DATA",
+                "id": "INF-AETHER-DATA",\n                "task_index": "D-001",
                 "projectId": "INF·ecooorg/Aether-data",
                 "owner": "Aether-data",
                 "projects": ["Aether-data"],
