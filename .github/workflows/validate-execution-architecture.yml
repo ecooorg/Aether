@@ -8,6 +8,7 @@ on:
       - AETHER_EXECUTION_REGISTER.json
       - AETHER_EXECUTION_REGISTER.md
       - '**/*.json'
+      - '**/*.jsonl'
       - scripts/audit_repository_json.py
       - scripts/audit_markdown_documentation.py
       - '**/*.md'
