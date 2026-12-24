@@ -61,7 +61,12 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
-      }
+      },
+      "roadmap_milestones": [
+        "RM-GOVERNANCE",
+        "RM-TRACEABILITY"
+      ],
+      "local_queue": null
     },
     {
       "number": 2,
@@ -88,7 +93,11 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
-      }
+      },
+      "roadmap_milestones": [
+        "RM-MR0"
+      ],
+      "local_queue": null
     },
     {
       "number": 3,
@@ -115,7 +124,11 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
-      }
+      },
+      "roadmap_milestones": [
+        "RM-MR1"
+      ],
+      "local_queue": null
     },
     {
       "number": 4,
@@ -145,7 +158,11 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
-      }
+      },
+      "roadmap_milestones": [
+        "RM-MR2"
+      ],
+      "local_queue": null
     },
     {
       "number": 5,
@@ -172,7 +189,11 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
-      }
+      },
+      "roadmap_milestones": [
+        "RM-MR3"
+      ],
+      "local_queue": null
     },
     {
       "number": 6,
@@ -199,7 +220,11 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
-      }
+      },
+      "roadmap_milestones": [
+        "RM-ROLES"
+      ],
+      "local_queue": null
     },
     {
       "number": 7,
@@ -226,7 +251,11 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
-      }
+      },
+      "roadmap_milestones": [
+        "RM-LIFECYCLE"
+      ],
+      "local_queue": null
     },
     {
       "number": 8,
@@ -253,7 +282,11 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
-      }
+      },
+      "roadmap_milestones": [
+        "RM-WHOLE-AGENT"
+      ],
+      "local_queue": null
     },
     {
       "number": 9,
@@ -280,7 +313,11 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
-      }
+      },
+      "roadmap_milestones": [
+        "RM-RECEIVER"
+      ],
+      "local_queue": null
     },
     {
       "number": 10,
@@ -307,7 +344,11 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
-      }
+      },
+      "roadmap_milestones": [
+        "RM-TRACEABILITY"
+      ],
+      "local_queue": null
     },
     {
       "number": 11,
@@ -334,7 +375,11 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
-      }
+      },
+      "roadmap_milestones": [
+        "RM-INTEGRATION"
+      ],
+      "local_queue": null
     },
     {
       "number": 12,
@@ -361,7 +406,11 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
-      }
+      },
+      "roadmap_milestones": [
+        "RM-VERIFICATION"
+      ],
+      "local_queue": null
     },
     {
       "number": 13,
@@ -390,7 +439,11 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
-      }
+      },
+      "roadmap_milestones": [
+        "RM-VERIFICATION"
+      ],
+      "local_queue": null
     },
     {
       "number": 14,
@@ -417,7 +470,11 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
-      }
+      },
+      "roadmap_milestones": [
+        "RM-SIIE"
+      ],
+      "local_queue": null
     },
     {
       "number": 15,
@@ -440,6 +497,15 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-RECEIVER",
+        "RM-INTEGRATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md",
+        "package": "G1"
       }
     },
     {
@@ -463,6 +529,15 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-RECEIVER",
+        "RM-INTEGRATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md",
+        "package": "G1"
       }
     },
     {
@@ -486,6 +561,15 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-RECEIVER",
+        "RM-INTEGRATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md",
+        "package": "G1"
       }
     },
     {
@@ -509,6 +593,15 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-RECEIVER",
+        "RM-INTEGRATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md",
+        "package": "G1"
       }
     },
     {
@@ -532,6 +625,15 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-RECEIVER",
+        "RM-INTEGRATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md",
+        "package": "G1"
       }
     },
     {
@@ -555,6 +657,18 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-MR0",
+        "RM-MR1",
+        "RM-MR3",
+        "RM-TRACEABILITY",
+        "RM-VERIFICATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md",
+        "package": "G2"
       }
     },
     {
@@ -578,6 +692,18 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-MR0",
+        "RM-MR1",
+        "RM-MR3",
+        "RM-TRACEABILITY",
+        "RM-VERIFICATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md",
+        "package": "G2"
       }
     },
     {
@@ -601,6 +727,18 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-MR0",
+        "RM-MR1",
+        "RM-MR3",
+        "RM-TRACEABILITY",
+        "RM-VERIFICATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md",
+        "package": "G2"
       }
     },
     {
@@ -624,6 +762,18 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-MR0",
+        "RM-MR1",
+        "RM-MR3",
+        "RM-TRACEABILITY",
+        "RM-VERIFICATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md",
+        "package": "G2"
       }
     },
     {
@@ -647,6 +797,18 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-MR0",
+        "RM-MR1",
+        "RM-MR3",
+        "RM-TRACEABILITY",
+        "RM-VERIFICATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md",
+        "package": "G2"
       }
     },
     {
@@ -670,6 +832,18 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-MR0",
+        "RM-MR1",
+        "RM-MR3",
+        "RM-TRACEABILITY",
+        "RM-VERIFICATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md",
+        "package": "G2"
       }
     },
     {
@@ -693,6 +867,18 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-MR0",
+        "RM-MR1",
+        "RM-MR3",
+        "RM-TRACEABILITY",
+        "RM-VERIFICATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md",
+        "package": "G2"
       }
     },
     {
@@ -716,6 +902,18 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-MR0",
+        "RM-MR1",
+        "RM-MR3",
+        "RM-TRACEABILITY",
+        "RM-VERIFICATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md",
+        "package": "G2"
       }
     },
     {
@@ -739,6 +937,18 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-MR0",
+        "RM-MR1",
+        "RM-MR3",
+        "RM-TRACEABILITY",
+        "RM-VERIFICATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md",
+        "package": "G2"
       }
     },
     {
@@ -762,6 +972,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-VERIFICATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md",
+        "package": "G3"
       }
     },
     {
@@ -785,6 +1003,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-VERIFICATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md",
+        "package": "G3"
       }
     },
     {
@@ -808,6 +1034,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-VERIFICATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md",
+        "package": "G3"
       }
     },
     {
@@ -831,6 +1065,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-VERIFICATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Genesis",
+        "path": "NEXT.md",
+        "package": "G3"
       }
     },
     {
@@ -854,6 +1096,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-TRACEABILITY"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 1"
       }
     },
     {
@@ -877,6 +1127,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-TRACEABILITY"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 1"
       }
     },
     {
@@ -900,6 +1158,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-TRACEABILITY"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 1"
       }
     },
     {
@@ -923,6 +1189,15 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-RECEIVER",
+        "RM-INTEGRATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 2"
       }
     },
     {
@@ -946,6 +1221,15 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-RECEIVER",
+        "RM-INTEGRATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 2"
       }
     },
     {
@@ -969,6 +1253,15 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-RECEIVER",
+        "RM-INTEGRATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 2"
       }
     },
     {
@@ -992,6 +1285,15 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-RECEIVER",
+        "RM-INTEGRATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 2"
       }
     },
     {
@@ -1015,6 +1317,15 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-ARCHIVE",
+        "RM-VERIFICATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 3"
       }
     },
     {
@@ -1038,6 +1349,15 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-ARCHIVE",
+        "RM-VERIFICATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 3"
       }
     },
     {
@@ -1061,6 +1381,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-INTEGRATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 4"
       }
     },
     {
@@ -1084,6 +1412,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-INTEGRATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 4"
       }
     },
     {
@@ -1107,6 +1443,15 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-TRACEABILITY",
+        "RM-SIIE"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 2"
       }
     },
     {
@@ -1130,6 +1475,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-VERIFICATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 4"
       }
     },
     {
@@ -1153,6 +1506,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-WHOLE-AGENT"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 5"
       }
     },
     {
@@ -1176,6 +1537,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-WHOLE-AGENT"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 5"
       }
     },
     {
@@ -1199,6 +1568,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-WHOLE-AGENT"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 5"
       }
     },
     {
@@ -1222,6 +1599,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-WHOLE-AGENT"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 5"
       }
     },
     {
@@ -1245,6 +1630,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-WHOLE-AGENT"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 5"
       }
     },
     {
@@ -1268,6 +1661,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-WHOLE-AGENT"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 5"
       }
     },
     {
@@ -1291,6 +1692,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-WHOLE-AGENT"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 5"
       }
     },
     {
@@ -1314,6 +1723,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-RECEIVER"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 6"
       }
     },
     {
@@ -1337,6 +1754,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-RECEIVER"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Reverse",
+        "path": "NEXT.md",
+        "package": "Package 6"
       }
     },
     {
@@ -1360,6 +1785,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-WHOLE-AGENT"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L1"
       }
     },
     {
@@ -1383,6 +1816,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-WHOLE-AGENT"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L1"
       }
     },
     {
@@ -1408,6 +1849,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-WHOLE-AGENT"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L1"
       }
     },
     {
@@ -1431,6 +1880,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-WHOLE-AGENT"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L1"
       }
     },
     {
@@ -1456,6 +1913,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-WHOLE-AGENT"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L1"
       }
     },
     {
@@ -1479,6 +1944,19 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-MR0",
+        "RM-MR1",
+        "RM-MR2",
+        "RM-MR3",
+        "RM-ROLES",
+        "RM-LIFECYCLE"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L2"
       }
     },
     {
@@ -1502,6 +1980,19 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-MR0",
+        "RM-MR1",
+        "RM-MR2",
+        "RM-MR3",
+        "RM-ROLES",
+        "RM-LIFECYCLE"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L2"
       }
     },
     {
@@ -1525,6 +2016,19 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-MR0",
+        "RM-MR1",
+        "RM-MR2",
+        "RM-MR3",
+        "RM-ROLES",
+        "RM-LIFECYCLE"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L2"
       }
     },
     {
@@ -1548,6 +2052,19 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-MR0",
+        "RM-MR1",
+        "RM-MR2",
+        "RM-MR3",
+        "RM-ROLES",
+        "RM-LIFECYCLE"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L2"
       }
     },
     {
@@ -1571,6 +2088,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-RECEIVER"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L3"
       }
     },
     {
@@ -1594,6 +2119,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-RECEIVER"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L3"
       }
     },
     {
@@ -1617,6 +2150,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-RECEIVER"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L3"
       }
     },
     {
@@ -1640,6 +2181,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-RECEIVER"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L3"
       }
     },
     {
@@ -1663,6 +2212,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-TRACEABILITY"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L4"
       }
     },
     {
@@ -1686,6 +2243,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-TRACEABILITY"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L4"
       }
     },
     {
@@ -1709,6 +2274,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-TRACEABILITY"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L4"
       }
     },
     {
@@ -1732,6 +2305,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-TRACEABILITY"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L4"
       }
     },
     {
@@ -1755,6 +2336,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-INTEGRATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L5"
       }
     },
     {
@@ -1778,6 +2367,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-INTEGRATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L5"
       }
     },
     {
@@ -1801,6 +2398,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-INTEGRATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L5"
       }
     },
     {
@@ -1824,6 +2429,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-INTEGRATION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L5"
       }
     },
     {
@@ -1847,6 +2460,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-ADOPTION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L6"
       }
     },
     {
@@ -1870,6 +2491,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-ADOPTION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L6"
       }
     },
     {
@@ -1893,6 +2522,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-ADOPTION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L6"
       }
     },
     {
@@ -1916,6 +2553,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-ADOPTION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L6"
       }
     },
     {
@@ -1941,6 +2586,14 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
+      },
+      "roadmap_milestones": [
+        "RM-ADOPTION"
+      ],
+      "local_queue": {
+        "repository": "ecooorg/Aether_Lab",
+        "path": "NEXT.md",
+        "package": "L6"
       }
     },
     {
@@ -1964,7 +2617,11 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
-      }
+      },
+      "roadmap_milestones": [
+        "RM-GOVERNANCE"
+      ],
+      "local_queue": null
     },
     {
       "number": 82,
@@ -1987,7 +2644,11 @@
         "source_commit": "7010e0f6053f5a7a74459ad8c6b99549bb73f708",
         "snapshot_at": "2026-12-23T18:22:00Z",
         "revalidated_by_current_intake_gate": false
-      }
+      },
+      "roadmap_milestones": [
+        "RM-ARCHIVE"
+      ],
+      "local_queue": null
     }
   ],
   "intakeReceipts": [],
@@ -2024,6 +2685,8 @@
       "localCompletionDoesNotCompleteParentMilestone": true,
       "statusRequiresEvidence": true,
       "historicalStatusesRequireRevalidation": true
-    }
+    },
+    "version": "1.1.0",
+    "milestoneIds": "AETHER_DEVELOPMENT_ROADMAP.md#15-stable-roadmap-milestone-identifiers"
   }
 }
