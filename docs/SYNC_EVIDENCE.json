@@ -7,7 +7,7 @@
     "repository": "ecooorg/Aether",
     "branch": "main",
     "publication_commit": "5586d317efa2ae3d2f03ce83fbdf14a45deb1574",
-    "observed_main_head_at_verification": "5586d317efa2ae3d2f03ce83fbdf14a45deb1574"
+    "observed_main_head_at_verification": "77282a61e322e840d9acd6c43ab18f7528c5154e"
   },
   "mirror_repositories": {
     "ecooorg/Aether_Genesis": {
@@ -29,7 +29,7 @@
       "branch": "main",
       "publication_commit": "b8d229d4314cad29b34dbc53406c702e6a6ea010",
       "observed_main_head_at_verification": "b8d229d4314cad29b34dbc53406c702e6a6ea010",
-      "note": "All 11 shared files are byte-identical to the canonical Aether docs; root manifest refreshed and verified at 45,693 files / 268,902,472 bytes / 1,973 JSONL rows. No CI/workflow runs are permitted."
+      "note": "All 11 shared files are byte-identical to canonical Aether docs; root manifest verified at 45,163 files / 289,703,622 bytes / 2,617 JSONL rows. Archive provenance manifest has 54 entries. No CI/workflow runs are permitted."
     }
   },
   "shared_core": {
@@ -175,6 +175,80 @@
       "run_id": 51287849478,
       "conclusion": "success",
       "note": "Final full-mirror verification after the refreshed archive manifest and latest Reverse documentation checks."
+    },
+    {
+      "repository": "ecooorg/Aether",
+      "workflow": "Shared documentation synchronization",
+      "run_id": 51539318705,
+      "conclusion": "success",
+      "note": "All four mirrors including private Aether-data; 54 archive entries and root manifest verified."
+    },
+    {
+      "repository": "ecooorg/Aether",
+      "workflow": "Validate execution architecture",
+      "run_id": 51539318628,
+      "conclusion": "success",
+      "note": "20,759 JSON files valid; 132 active Markdown documents and 263 links checked; 82 unique task indexes."
+    },
+    {
+      "repository": "ecooorg/Aether",
+      "workflow": "Synchronize canonical AGENTS.md",
+      "run_id": 51538628580,
+      "conclusion": "success"
+    },
+    {
+      "repository": "ecooorg/Aether_Genesis",
+      "workflow": "CI",
+      "run_id": 51538683599,
+      "conclusion": "success"
+    },
+    {
+      "repository": "ecooorg/Aether_Reverse",
+      "workflow": "Aether CI",
+      "run_id": 51538585584,
+      "conclusion": "success"
+    },
+    {
+      "repository": "ecooorg/Aether_Reverse",
+      "workflow": "Capabilities",
+      "run_id": 51538585649,
+      "conclusion": "success"
+    },
+    {
+      "repository": "ecooorg/Aether_Reverse",
+      "workflow": "Structure",
+      "run_id": 51538687411,
+      "conclusion": "success"
+    },
+    {
+      "repository": "ecooorg/Aether_Reverse",
+      "workflow": "Supply chain",
+      "run_id": 51538687348,
+      "conclusion": "success"
+    },
+    {
+      "repository": "ecooorg/Aether_Lab",
+      "workflow": "Lab CI",
+      "run_id": 51538689912,
+      "conclusion": "success"
+    },
+    {
+      "repository": "ecooorg/Aether_Lab",
+      "workflow": "ACE Conductor",
+      "run_id": 51538734720,
+      "conclusion": "success"
+    },
+    {
+      "repository": "ecooorg/Aether_Lab",
+      "workflow": "Data archive",
+      "run_id": 51537268162,
+      "conclusion": "success"
+    },
+    {
+      "repository": "ecooorg/Aether_Lab",
+      "workflow": "Archive workflow logs",
+      "run_id": 51537993428,
+      "conclusion": "success"
     }
   ],
   "repositories_without_docs_ci": {
@@ -192,15 +266,15 @@
     "mirror_checker_blob_sha": "c7236ba9b547a901ddd8ff1475dd4b225d68df07",
     "public_mirror_verification": {
       "workflow": "Shared documentation synchronization",
-      "run_id": 51287849478,
+      "run_id": 51539318705,
       "conclusion": "success",
-      "scope": "Aether, Genesis, Reverse and Lab; all 11 shared files, Shared Core v8, AI-only contract, documentation hierarchy, local Markdown links and checker copies"
+      "scope": "Aether, Genesis, Reverse and Lab; all 11 shared files, Shared Core v8, AI-only contract, documentation hierarchy, local Markdown links and checker copies."
     },
     "full_mirror_verification": {
       "workflow": "Shared documentation synchronization",
-      "run_id": 51287849478,
+      "run_id": 51539318705,
       "conclusion": "success",
-      "scope": "Aether and all four mirrors including private Aether-data; shared files, Shared Core, AI-only contract, documentation hierarchy, archive provenance and root manifest"
+      "scope": "Aether and all four mirrors including private Aether-data; shared files, Shared Core, AI-only contract, documentation hierarchy, 54 archive provenance entries and root manifest."
     },
     "private_mirror_manual_verification": {
       "status": "passed",
@@ -255,9 +329,12 @@
     }
   },
   "publication_verification": {
-    "status": "pending",
-    "scope": "All 11 shared files across Aether and four mirrors; Shared Core v8, AI-only contract, owner-facing documentation policy, hierarchy, local Markdown links, private archive provenance and complete root manifest.",
-    "note": "Final rerun follows archival of legacy Arena metadata and the updated Aether-data root manifest."
+    "status": "passed",
+    "verified_at": "2026-12-24",
+    "workflow": "Shared documentation synchronization",
+    "run_id": 51539318705,
+    "conclusion": "success",
+    "scope": "All 11 shared files across Aether and all four mirrors; Shared Core v8, AI-only contract, owner-facing documentation policy, hierarchy, local Markdown links, 54 archive provenance entries and complete Aether-data root manifest."
   },
   "project_local_document_updates": [
     {
