@@ -445,14 +445,17 @@ def sync() -> None:
         REGISTER_PATH.write_text(canonical_text, encoding="utf-8")
         UI_PATH.parent.mkdir(parents=True, exist_ok=True)
         UI_PATH.write_text(ui_text, encoding="utf-8")
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "render_execution_register.py")], cwd=ROOT, check=True)
         canonical_revision = commit_and_push(
             ROOT,
-            ["AETHER_EXECUTION_REGISTER.json", "control-center/ui/execution-register.json"],
+            ["AETHER_EXECUTION_REGISTER.json", "AETHER_EXECUTION_REGISTER.md", "control-center/ui/execution-register.json"],
             "Reconcile canonical ecosystem execution register",
             ignored_paths=("targets", "scripts/__pycache__"),
         )
     else:
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "render_execution_register.py")], cwd=ROOT, check=True)
         canonical_revision = git(ROOT, "rev-parse", "HEAD")
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "render_execution_register.py"), "--check"], cwd=ROOT, check=True)
     for repository, config in TARGETS.items():
         directory = config["directory"]
         view = build_view(register, repository, canonical_revision)
