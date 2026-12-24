@@ -344,7 +344,13 @@ def reconcile_updates(register: dict[str, Any], token: str) -> bool:
 
 
 def commit_and_push(directory: Path, paths: list[str], message: str) -> str:
-    status = git(directory, "status", "--porcelain").splitlines()
+    status_result = subprocess.run(
+        ["git", "status", "--porcelain"], cwd=directory, text=True,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    )
+    if status_result.returncode:
+        raise RuntimeError(f"Unable to inspect git status in {directory}: {status_result.stderr.strip()}")
+    status = status_result.stdout.splitlines()
     allowed = set(paths)
     unexpected = [
         line for line in status
