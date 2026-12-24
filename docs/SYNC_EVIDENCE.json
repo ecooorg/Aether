@@ -28,7 +28,7 @@
     "ecooorg/Aether-data": {
       "branch": "main",
       "publication_commit": "e5c2efc159cfd3fcc74d072c7abc8276907653a0",
-      "observed_main_head_at_verification": "e5c2efc159cfd3fcc74d072c7abc8276907653a0",
+      "observed_main_head_at_verification": "57a97a8151510858d4954d24615c8d1435de580c",
       "note": "All 11 shared files are byte-identical to canonical Aether docs; root manifest verified at 45,268 files / 290,600,918 bytes / 2,617 JSONL rows. Archive provenance manifest has 58 entries. No CI/workflow runs are permitted."
     }
   },
@@ -455,7 +455,7 @@
       "ecooorg/Aether_Genesis": "39db1c0ef91d799db089df6cd41e2988de11ca71",
       "ecooorg/Aether_Reverse": "eb3d8de9970ff43ae604ab5ab496c3b1ac03be99",
       "ecooorg/Aether_Lab": "5d11f77c8fb4ad3a506d9ad4a707f6fbdf8fffd7",
-      "ecooorg/Aether-data": "e5c2efc159cfd3fcc74d072c7abc8276907653a0"
+      "ecooorg/Aether-data": "57a97a8151510858d4954d24615c8d1435de580c"
     },
     "manual_parity": "Shared Core v8 and manual-only release-notes policy synchronized; root CHANGELOG files and the nested ACE changelog archived in private Aether-data; archive provenance manifest contains 58 entries; Aether-data root manifest refreshed to 45,268 files / 290,600,918 bytes / 2,617 JSONL rows.",
     "observed_at": "2026-12-24"
@@ -463,9 +463,9 @@
   "private_mirror_manual_verification": {
     "status": "passed",
     "method": "Complete root and per-directory recursive Git tree enumeration; archive source blobs and byte sizes verified; JSONL row counts retained and checked.",
-    "main_head": "e5c2efc159cfd3fcc74d072c7abc8276907653a0",
+    "main_head": "57a97a8151510858d4954d24615c8d1435de580c",
     "root_manifest": {
-      "listing_sha256": "6dde3b83f922723e7c28f4facefa0ce5a43d8c4af7d3eef626a764f2c5fd66eb",
+      "listing_sha256": "aa3e338167f7618592d3ef17ca00c5ccde679c012479bb6564a171b3793efc1f",
       "files": 45268,
       "bytes": 290600918,
       "jsonl_rows": 2617
