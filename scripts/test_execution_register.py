@@ -168,13 +168,10 @@ class ExecutionRegisterTests(unittest.TestCase):
             root = Path(temporary)
             (root / "EXECUTION_REGISTER_VIEW.json").write_text("{}", encoding="utf-8")
             (root / "chat").mkdir()
-            (root / "chat" / "messages.jsonl").write_text('{"private":"payload"}
-', encoding="utf-8")
+            (root / "chat" / "messages.jsonl").write_text('{"private":"payload"}\n', encoding="utf-8")
             listing = hashlib.sha256()
-            listing.update(b"EXECUTION_REGISTER_VIEW.json 2
-")
-            listing.update(f"chat/messages.jsonl {(root / 'chat' / 'messages.jsonl').stat().st_size}
-".encode())
+            listing.update(b"EXECUTION_REGISTER_VIEW.json 2\n")
+            listing.update(f"chat/messages.jsonl {(root / 'chat' / 'messages.jsonl').stat().st_size}\n".encode())
             stored = {
                 "schema": "ecooorg.data-manifest/1",
                 "depth": 1,
