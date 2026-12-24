@@ -280,15 +280,15 @@
     "mirror_checker_blob_sha": "9708836e8cb70a0daf093bc1ef33f8d5616b9d1e",
     "public_mirror_verification": {
       "workflow": "Shared documentation synchronization",
-      "run_id": 51566918648,
+      "run_id": 51568033016,
       "conclusion": "success",
       "scope": "Aether, Genesis, Reverse and Lab; all 11 shared files, Shared Core v8 digest 2464dfbdd8c65bb384f90728278bb1712d0a750bd7dbd77c2b45207cbd78ac82, AI-only contract, documentation hierarchy, local Markdown links and identical mirror checkers."
     },
     "full_mirror_verification": {
       "workflow": "Shared documentation synchronization",
-      "run_id": 51566918648,
+      "run_id": 51568033016,
       "conclusion": "success",
-      "scope": "Aether and all four mirrors including private Aether-data; all shared files, Shared Core v8, AI-only contract, documentation hierarchy, 77 archive provenance records and root MANIFEST.json (45,742 files; 294,469,368 bytes; 2,617 JSONL rows)."
+      "scope": "Aether and all four mirrors including private Aether-data; Shared Core v8, AI-only contract, shared files, documentation hierarchy, 77 archive provenance records, and verified private root manifest: 45,742 files, 294,469,368 bytes, 2,617 JSONL rows."
     },
     "private_mirror_manual_verification": {
       "status": "passed",
