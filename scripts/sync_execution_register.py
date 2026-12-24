@@ -402,7 +402,7 @@ def sync() -> None:
             marker.parent.mkdir(parents=True, exist_ok=True)
             if not marker.exists():
                 marker.write_text("", encoding="utf-8")
-            paths.append(".execution-register/updates")
+            paths.append(".execution-register")
         mirror_revision = commit_and_push(
             directory, paths, "Sync project execution register view from Aether"
         )
