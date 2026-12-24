@@ -369,7 +369,14 @@ def commit_and_push(directory: Path, paths: list[str], message: str, ignored_pat
     )
     if status_result.returncode:
         raise RuntimeError(f"Unable to inspect git status in {directory}: {status_result.stderr.strip()}")
-    status = status_result.stdout.splitlines()
+    status = [
+        line for line in status_result.stdout.splitlines()
+        if not any(
+            line[3:].strip() == ignored.rstrip("/")
+            or line[3:].strip().startswith(ignored.rstrip("/") + "/")
+            for ignored in ignored_paths
+        )
+    ]
     allowed = set(paths)
     unexpected = [
         line for line in status
