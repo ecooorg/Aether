@@ -14,6 +14,9 @@ on:
       - '**/*.md'
       - docs/EXECUTION_ARCHITECTURE.md
       - scripts/validate_execution_architecture.py
+      - scripts/validate_versioning.py
+      - VERSION
+      - VERSIONING_STANDARD.md
       - scripts/render_execution_register.py
       - .github/workflows/validate-execution-architecture.yml
   workflow_dispatch:
