@@ -15,12 +15,7 @@ REPOS = {
     "Aether_Lab": ROOT / "targets" / "Aether_Lab",
     "Aether-data": ROOT / "targets" / "Aether-data",
 }
-SEMVER = re.compile(
-    r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
-    r"(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?"
-    r"(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$"
-)
-
+SEMVER = re.compile(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
 
 def fail(message: str) -> None:
     raise SystemExit(f"VERSIONING ERROR: {message}")
