@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,6 +36,7 @@ def main() -> None:
         fail("register items must be an array")
 
     ids: set[str] = set()
+    indexes: set[str] = set()
     roadmap_ids = set(re.findall(r"`(RM-[A-Z0-9-]+)`", roadmap))
     counts = {key: 0 for key in register.get("statuses", {})}
     for item in register["items"]:
@@ -47,6 +49,19 @@ def main() -> None:
         owner = item.get("owner")
         if owner not in register.get("projects", {}):
             fail(f"{item_id}: unknown owner {owner!r}")
+        projects = item.get("projects")
+        if not isinstance(projects, list) or not projects:
+            fail(f"{item_id}: projects must be a non-empty array")
+        prefix_by_owner = {"Aether": "A", "Aether_Genesis": "G", "Aether_Reverse": "R", "Aether_Lab": "L", "Aether-data": "D"}
+        expected_prefix = "P" if len(projects) > 1 else prefix_by_owner.get(owner)
+        task_index = item.get("task_index")
+        if not isinstance(task_index, str) or not re.fullmatch(r"[AGRLDP]-[0-9]{3}", task_index):
+            fail(f"{item_id}: task_index must match PREFIX-NNN")
+        if task_index in indexes:
+            fail(f"duplicate task_index: {task_index}")
+        indexes.add(task_index)
+        if task_index[0] != expected_prefix:
+            fail(f"{item_id}: task_index prefix must be {expected_prefix}")
         status = item.get("status")
         if status not in counts:
             fail(f"{item_id}: unsupported status {status!r}")
@@ -85,6 +100,13 @@ def main() -> None:
     if "AETHER_EXECUTION_REGISTER.md" not in roadmap:
         fail("Roadmap must explicitly identify the Markdown register as historical")
 
+    check = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "render_execution_register.py"), "--check"],
+        cwd=ROOT, text=True, capture_output=True,
+    )
+    if check.returncode:
+        fail(check.stderr.strip() or check.stdout.strip() or "Markdown register is stale")
+
     for project, relative_path in PROJECTS.items():
         path = ROOT / relative_path
         if not path.is_file():
@@ -99,7 +121,7 @@ def main() -> None:
 
     print(
         "Execution architecture valid: "
-        f"{len(ids)} unique register items; {len(roadmap_ids)} Roadmap milestones; "
+        f"{len(ids)} unique register items; {len(indexes)} unique task indexes; {len(roadmap_ids)} Roadmap milestones; "
         + ", ".join(f"{key}={value}" for key, value in counts.items())
         + f"; {len(PROJECTS)} local queues linked."
     )
