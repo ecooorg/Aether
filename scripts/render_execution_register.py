@@ -9,7 +9,7 @@ MD_PATH = ROOT / "AETHER_EXECUTION_REGISTER.md"
 GROUPS = {"A":"Aether","G":"Aether_Genesis","R":"Aether_Reverse","L":"Aether_Lab","D":"Aether-data","P":"Cross-project"}
 ORDER = ("completed","in_progress","queued","blocked","review_required")
 BT = chr(96)
-def cell(value): return str(value if value is not None else "").replace("|", r"\\|").replace("\\n", " ")
+def cell(value): return str(value if value is not None else "").replace("|", r"\|").replace("\n", " ")
 def render(data):
     items=data["items"]; labels=data["statuses"]; total=len(items)
     out=["# Aether Ecosystem Execution Register","","> **Live owner-facing view.** Generated from `AETHER_EXECUTION_REGISTER.json`; edit the JSON source, never this projection directly.","",f"**Snapshot:** {data.get('snapshotDate','unknown')}  |  **Tasks:** {total}  |  **Register version:** {data.get('registerVersion','unknown')}","","## Portfolio overview","","| Index | Scope | Total | Completed | In progress | Queued | Blocked | Review required |","|---|---|---:|---:|---:|---:|---:|---:|"]
@@ -24,7 +24,7 @@ def render(data):
         rms=", ".join(BT+cell(v)+BT for v in x.get("roadmap_milestones",[])) or "—"
         out.append(f"| **{cell(x['task_index'])}** | {BT}{cell(x['id'])}{BT} | {BT}{cell(x['owner'])}{BT} | {cell(x['task'])} | **{cell(labels[x['status']])}** | {deps} | {rms} |")
     out += ["","## Reading and maintenance","","- This Markdown document is the current human-readable owner dashboard, not an independent source of task state.","- `AETHER_EXECUTION_REGISTER.json` is the canonical source for task data, status, dependencies, evidence, ownership, scope and stable indexes.","- `NEXT.md` in Genesis, Reverse and Lab remains the detailed local execution queue.","- `RM-*` identifiers connect tasks to strategic Roadmap milestones; they are independent of task indexes.","- Status changes must follow the canonical evidence and acceptance process.","","**Generation:** `python scripts/render_execution_register.py`  |  **Consistency check:** `python scripts/render_execution_register.py --check`",""]
-    return "\\n".join(out)
+    return "\n".join(out)
 def main():
     p=argparse.ArgumentParser(); p.add_argument("--check",action="store_true"); a=p.parse_args()
     data=json.loads(JSON_PATH.read_text(encoding="utf-8")); expected=render(data)
