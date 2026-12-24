@@ -82,6 +82,8 @@ jobs:
           canonical/targets/Aether_Reverse
           canonical/targets/Aether_Lab
           canonical/targets/Aether-data
+      - name: Check that documents name files that exist
+        run: python canonical/mirror-assets/doc_paths_check.py canonical
       - name: Verify owner-facing Markdown projection
         run: python canonical/scripts/render_execution_register.py --check
       - name: Validate canonical register, indexes and local queue links

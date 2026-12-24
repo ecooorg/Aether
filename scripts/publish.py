@@ -33,6 +33,7 @@ HEALTH_CHECK = {
     "ecooorg/Aether_Reverse": ("scripts/health_check.py",),
     "ecooorg/Aether_Lab": ("scripts/health_check.py", "cognitive/scripts/health_check.py"),
 }
+DOC_PATHS = ".github/scripts/doc_paths_check.py"  # code repositories only: Aether-data runs no checks
 INPUTS = ["agents", "docs", "mirror-assets", "aether_shared_outcomes.py", "scripts/publish.py", ":!docs/SYNC_EVIDENCE.json"]
 CORE_RE = re.compile(r"<!-- BEGIN SHARED CORE (v\d+) -->.*?<!-- END SHARED CORE \1 -->\n", re.S)
 ATTEMPTS = 5
@@ -84,6 +85,8 @@ def managed_files(repository: str) -> dict[str, bytes]:
     for path in data["shared_files"]:
         files[path] = (ROOT / path).read_bytes()
     files[CHECKER] = (ROOT / "mirror-assets" / "agents-core-check.mjs").read_bytes()
+    if repository in HEALTH_CHECK:
+        files[DOC_PATHS] = (ROOT / "mirror-assets" / "doc_paths_check.py").read_bytes()
     for path in HEALTH_CHECK.get(repository, ()):
         files[path] = (ROOT / "mirror-assets" / "health_check.py").read_bytes()
     for contract in data["shared_code_contracts"]:
