@@ -1,115 +1,115 @@
-* Следить за деплоем.
+* Monitor the deployment.
 
-После его завершения обнови страницу Control Center. Блок timeline исчезнет, предупреждения останутся, но будут оформлены янтарным, а не коричневым цветом.
+After it completes, refresh the Control Center page. The timeline block will disappear; the warnings will remain, but will be displayed in amber rather than brown.
 
 ---
 
-### Вы
+### Owner
 
-хорошо. этот вопрос закончили.
+Good. This issue is closed.
 
-переходим к следующему
+Moving on to the next item.
 
-проверь отражён ли в канонической документации проекта механизм стратегических инъекций когда более сильная модель помогает слабым бесплатным моделям находить идеи и решения для самосовершенствования агентов?
+Check whether the strategic injection mechanism is reflected in the project's canonical documentation: a mechanism through which a stronger model helps weaker free models discover ideas and solutions for agent self-improvement.
 
-планировалось что это будет реально действующий механизм который периодически при каждом доступе ии-ассистента более сильной модели к репозиториям загружает (автоматически в фоне параллельно с текущей задачей после анализа состояния проекта и ошибок) новый пакет идей, задач и вариантов их решений.
+The plan was for this to be a genuinely operational mechanism that periodically loads a new package of ideas, tasks and alternative solutions whenever a stronger AI assistant gains access to the repositories. This should happen automatically in the background, in parallel with the current task, after analyzing the project's state and errors.
 
-Это должно способствовать более быстрому развитию агентов Reverse и Genesis, поскольку они имеют доступ только к слабым моделям gemini 3.1/3.5, а такой механизм позволит им использовать потенциал сильных моделей (например сейчас gpt 6 и claude 5.5).
+This should accelerate the development of the Reverse and Genesis agents because they have access only to weaker Gemini 3.1/3.5 models. Such a mechanism would let them benefit from the capabilities of stronger models (for example, GPT-6 and Claude 5.5 at the time of this discussion).
 
 ---
 
 ### ChatGPT
 
-Проверка канонического реестра уже выявила важный момент: **описанного тобой механизма стратегических инъекций в нём явно нет**.
+The canonical register review has already revealed an important point: **the mechanism you described is not explicitly present in it**.
 
-В реестре есть смежные направления — развитие Genesis и Reverse, улучшение планирования, накопление опыта, перенос знаний между агентами и оценка результатов. Но это не то же самое, что автоматический советник на базе более сильной модели, который анализирует состояние проектов и регулярно передаёт слабым агентам подготовленные пакеты идей и решений.
+The register contains related workstreams—Genesis and Reverse development, improved planning, experience accumulation, knowledge transfer between agents and outcome evaluation. However, these are not equivalent to an automated advisor powered by a stronger model that analyzes project state and regularly delivers prepared packages of ideas and solutions to weaker agents.
 
-Более того, реестр прямо фиксирует, что **самоэволюция Genesis и Reverse выключена**. Поэтому пока нельзя считать, что такой механизм уже действует.
+Moreover, the register explicitly states that **Genesis and Reverse self-evolution is disabled**. Therefore, the mechanism cannot currently be considered operational.
 
-## Что обнаружено в репозиториях
+## Findings across the repositories
 
-Здесь есть важная деталь: **часть механизма уже описана и частично автоматизирована, но не в том виде, который ты планировал**.
+There is an important distinction: **part of the mechanism is already documented and partially automated, but not in the form you originally intended**.
 
-### 1. В канонической документации Aether
+### 1. In Aether's canonical documentation
 
-В `AETHER_DEVELOPMENT_ROADMAP.md` предусмотрены:
-* реестр моделей и оценка их реальных возможностей (MR0);
-* маршрутизация задач к подходящим моделям (MR1);
-* адаптивная маршрутизация (MR2);
-* семь ролей, включая Strategic Architect, Researcher и Critic;
-* развитие способностей агентов на основе измеряемых результатов.
+`AETHER_DEVELOPMENT_ROADMAP.md` includes:
+* a model registry and measurement of actual model capabilities (MR0);
+* task routing to suitable models (MR1);
+* adaptive routing (MR2);
+* seven roles, including Strategic Architect, Researcher and Critic;
+* agent capability development based on measurable outcomes.
 
-Но там нет отдельного механизма, который при доступе сильной модели к репозиториям автоматически запускает стратегический анализ, формирует пакет новых идей и отправляет его агентам.
+However, it does not define a separate mechanism that automatically starts strategic analysis when a stronger model accesses the repositories, generates a new package of ideas and sends it to the agents.
 
-### 2. В Genesis уже есть протокол Strategic Evolution Injections
+### 2. Genesis already has a Strategic Evolution Injections protocol
 
-Файл: `Genesis — STRATEGIC_EVOLUTION_INJECTIONS.md`
+File: `Genesis — STRATEGIC_EVOLUTION_INJECTIONS.md`
 
-Он довольно подробно описывает задуманную систему:
-* сильная внешняя модель исследует архитектуру обоих агентов;
-* анализирует ошибки, неудачные эксперименты и результаты Lab;
-* находит перспективные направления развития;
-* готовит пакет конкретных инженерных задач с вариантами реализации;
-* указывает доказательства, гипотезы, критерии приёмки, тесты и откат;
-* агенты независимо адаптируют идеи к собственной архитектуре;
-* результаты и неудачи сохраняются для последующего анализа.
+It describes the intended system in considerable detail:
+* a strong external model researches both agents' architectures;
+* it analyzes errors, failed experiments and Lab results;
+* it identifies promising development directions;
+* it prepares a package of concrete engineering tasks with implementation alternatives;
+* it specifies evidence, hypotheses, acceptance criteria, tests and rollback procedures;
+* the agents independently adapt the ideas to their own architectures;
+* results and failures are retained for subsequent analysis.
 
-По умолчанию предусмотрен пакет из 100 различных предложений.
+The default package contains 100 distinct proposals.
 
-**Однако в этом же документе прямо сказано, что подготовка пакетов сейчас ручная:** владелец проекта должен попросить сильного ассистента подготовить очередную партию. Расписания, периодического запуска и автоматического вызова сильной модели нет.
+**However, the same document explicitly states that package preparation is currently manual:** the project owner must ask a strong assistant to prepare the next batch. There is no schedule, periodic trigger or automatic invocation of a strong model.
 
-### 3. Уже существует автоматический исполнитель пакетов
+### 3. An automatic package executor already exists
 
-В Genesis обнаружен workflow: `Strategic injection intake workflow`
+Genesis contains a workflow named `Strategic injection intake workflow`.
 
-Он умеет:
-* принимать уже подготовленный JSON-пакет;
-* выбирать следующую задачу;
-* передавать её Gemini;
-* формировать ограниченное предложение изменения;
-* сохранять результат и продвигать очередь;
-* автоматически запускать обработку следующей задачи.
+It can:
+* accept a prepared JSON package;
+* select the next task;
+* send it to Gemini;
+* generate a constrained change proposal;
+* save the result and advance the queue;
+* automatically start processing the next task.
 
-Но это **автоматизация исполнения** уже подготовленных инъекций, а не автоматическая генерация новых стратегических пакетов сильной моделью.
+However, this automates **execution of already prepared injections**, not automatic generation of new strategic packages by a stronger model.
 
-### 4. Ограничения самостоятельного развития
+### 4. Constraints on autonomous development
 
-Текущая документация Genesis и Reverse сохраняет ограничения на самоэволюцию. Разрешённый Cross-Evolution Trial не означает разрешения на изменение собственных рабочих исходников. Для будущего включения self-evolution нужны отдельные доказательства и решение владельца.
+Current Genesis and Reverse documentation preserves restrictions on self-evolution. An authorized Cross-Evolution Trial does not authorize changes to an agent's own live source code. Enabling self-evolution in the future requires separate evidence and an Owner decision.
 
-Это правильно с точки зрения безопасности, но не должно мешать автоматическому исследованию, подготовке предложений и передаче идей.
+This is appropriate from a security perspective, but it should not prevent automated research, proposal preparation or idea delivery.
 
 ---
 
-## Итоговая оценка
+## Overall assessment
 
-| Часть задуманного механизма | Состояние |
+| Component of the intended mechanism | State |
 | :--- | :--- |
-| Концепция стратегических инъекций | Описана |
-| Анализ ошибок и архитектуры | Предусмотрен протоколом |
-| Подготовка сильной моделью пакета идей | Описана, но запускается вручную |
-| Структурированные задачи с решениями и критериями | Описаны |
-| Передача задач агентам | Частично автоматизирована |
-| Автоматическое последовательное исполнение пакета | Реализовано в Genesis |
-| Сохранение результатов и обучение на неудачах | Предусмотрено протоколом |
-| Автоматический запуск при каждом доступе сильного ассистента к репозиториям | Не обнаружен |
-| Фоновая генерация новых пакетов после анализа текущего состояния | Не обнаружена |
-| Периодическое обновление стратегических инъекций без ручного запроса | Прямо исключено текущим протоколом |
+| Strategic injection concept | Documented |
+| Error and architecture analysis | Defined by the protocol |
+| Strong-model generation of idea packages | Documented, but manually initiated |
+| Structured tasks with solutions and criteria | Documented |
+| Task delivery to agents | Partially automated |
+| Automatic sequential package execution | Implemented in Genesis |
+| Retention of results and learning from failures | Defined by the protocol |
+| Automatic trigger whenever a strong assistant accesses the repositories | Not found |
+| Background generation of new packages after project-state analysis | Not found |
+| Periodic injection refresh without a manual request | Explicitly excluded by the current protocol |
 
-**Мой вывод:** первоначальная идея не потеряна — она сохранилась в Genesis под названием Strategic Evolution Injections. Но в каноническом Roadmap Aether она не закреплена как отдельный межпроектный механизм, а действующий протокол всё ещё предполагает ручной запуск подготовки пакетов.
+**Conclusion:** the original idea has not been lost—it survives in Genesis under the name Strategic Evolution Injections. However, it is not established as a separate cross-project mechanism in Aether's canonical Roadmap, and the active protocol still assumes that package preparation is initiated manually.
 
-Я бы рекомендовал выделить это в самостоятельный межпроектный механизм — условно **Strategic Intelligence Injection Engine**.
+I would recommend defining it as a separate cross-project mechanism, provisionally named **Strategic Intelligence Injection Engine**.
 
-Его целевая схема:
-1. При подключении сильного ИИ-ассистента к репозиториям запускается отдельный фоновый процесс.
-2. Он параллельно с основной задачей анализирует состояние Genesis, Reverse и Lab, не вмешиваясь в основную работу.
-3. Изучает свежие ошибки, неудачные эксперименты, незакрытые задачи, узкие места и результаты предыдущих инъекций.
-4. Сильная модель формирует новый пакет идей, инженерных задач и нескольких вариантов реализации.
-5. Пакет сохраняется в общей очереди с указанием источника, SHA репозиториев и доказательной базы.
-6. Genesis и Reverse независимо получают свои адаптированные задания.
-7. Lab впоследствии оценивает измеримый эффект.
+Its target design:
+1. A separate background process starts when a strong AI assistant connects to the repositories.
+2. In parallel with the primary task, it analyzes Genesis, Reverse and Lab without interfering with the primary work.
+3. It examines recent errors, failed experiments, unfinished tasks, bottlenecks and results of previous injections.
+4. A strong model generates a new package of ideas, engineering tasks and alternative implementations.
+5. The package is stored in a shared queue with source information, repository SHAs and supporting evidence.
+6. Genesis and Reverse independently receive tasks adapted to their respective architectures.
+7. Lab subsequently evaluates the measurable impact.
 
-При этом генерация и передача предложений должны быть автоматическими, а применение изменений — оставаться под действующими ограничениями и проверками.
+Generation and delivery of proposals should be automatic, while applying changes must remain subject to the existing restrictions and checks.
 
-**Главное:** слабые модели должны не просто получать готовые команды от сильной модели. Они должны получать новые исследовательские направления, алгоритмические идеи и способы преодоления собственных ограничений, которые самостоятельно могли бы не обнаружить.
+**Most importantly:** weaker models should not merely receive ready-made commands from a stronger model. They should receive new research directions, algorithmic ideas and ways to overcome limitations that they might not discover independently.
 
-Пока я ничего в репозиториях не менял — это результат аудита существующей документации и workflow. Следующий логичный шаг — внести этот механизм в канонический Roadmap и определить его архитектуру, триггеры и критерии работоспособности.
+No repository changes had been made at the time of this audit; this was a review of existing documentation and workflows. The next logical step was to add this mechanism to the canonical Roadmap and define its architecture, triggers and operational acceptance criteria.
