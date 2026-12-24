@@ -86,5 +86,5 @@ jobs:
         run: python canonical/scripts/render_execution_register.py --check
       - name: Validate canonical register, indexes and local queue links
         run: python canonical/scripts/validate_execution_architecture.py
-      - name: Validate ecosystem version baselines and derived metadata
+      - name: Validate the single canonical VERSION source in all repositories
         run: python canonical/scripts/validate_versioning.py
