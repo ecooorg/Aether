@@ -2,6 +2,11 @@
 
 This directory contains the canonical shared governance and self-improvement documentation published from `ecooorg/Aether`.
 
+## Owner controls
+
+- [Owner-facing execution register](../AETHER_EXECUTION_REGISTER.md) — readable generated portfolio status and task table. The canonical data source is [`AETHER_EXECUTION_REGISTER.json`](../AETHER_EXECUTION_REGISTER.json).
+- [Aether Control Center](AETHER_CONTROL_CENTER.md) — owner-facing interface contract.
+
 ## Strategy
 
 - [Aether Development Roadmap](../AETHER_DEVELOPMENT_ROADMAP.md) — cross-project milestones, dependencies and acceptance criteria. Project missions and authority remain in each project's `AGENTS.md`.
