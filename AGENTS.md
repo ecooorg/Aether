@@ -897,6 +897,8 @@ Connectors the AI assistant should have enabled for this project:
 - `EXECUTION_REGISTER_VIEW.json` is a generated, read-only private operational summary from `ecooorg/Aether/AETHER_EXECUTION_REGISTER.json`. This repository MUST NOT maintain an execution queue or submit task-status proposals; it remains a data/archive store, not an execution host.
 ## Project rules — Aether-data
 
+- The canonical register publisher may materialize only `EXECUTION_REGISTER_VIEW.json` and update `MANIFEST.json` metadata for that file; it must not read, copy, or modify operational payloads.
+
 - Aether-data is an operational-data and archive repository, not a project execution queue. It MUST NOT gain a root `NEXT.md`, local roadmap or implementation-status ledger. Cross-project milestones live only in `ecooorg/Aether/AETHER_DEVELOPMENT_ROADMAP.md`; local execution tasks live only in root `NEXT.md` files of the owning Genesis, Reverse and Lab projects. Current implementation truth remains in those projects' code, configuration, tests, workflows and exact-SHA evidence.
 - Every path under `branches/` is a historical snapshot, not a live branch or active checkout. Files inside those snapshots—including AGENTS.md, NEXT.md, roadmap documents, source and workflow files—are non-authoritative and MUST NOT be treated as current instructions, implementation state or task status. Use them only for explicitly requested historical comparisons against their original commit.
 
