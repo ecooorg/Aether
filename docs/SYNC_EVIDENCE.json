@@ -6,29 +6,29 @@
   "canonical_source": {
     "repository": "ecooorg/Aether",
     "branch": "main",
-    "publication_commit": "9ee1644f48e7e0d05081af397e939968dfc83f72",
-    "observed_main_head_at_verification": "9ee1644f48e7e0d05081af397e939968dfc83f72"
+    "publication_commit": "5586d317efa2ae3d2f03ce83fbdf14a45deb1574",
+    "observed_main_head_at_verification": "5586d317efa2ae3d2f03ce83fbdf14a45deb1574"
   },
   "mirror_repositories": {
     "ecooorg/Aether_Genesis": {
       "branch": "main",
-      "publication_commit": "a865b330cf19ec272eddde380ac37d1ca9df46a7",
-      "observed_main_head_at_verification": "a865b330cf19ec272eddde380ac37d1ca9df46a7"
+      "publication_commit": "9a4e945fc0647e6119489b5c2ca0a72a6c4394e5",
+      "observed_main_head_at_verification": "9a4e945fc0647e6119489b5c2ca0a72a6c4394e5"
     },
     "ecooorg/Aether_Reverse": {
       "branch": "main",
-      "publication_commit": "9e830d211446c7d9646f775bb5b882f0ac525738",
-      "observed_main_head_at_verification": "9e830d211446c7d9646f775bb5b882f0ac525738"
+      "publication_commit": "24de9d1ea7d2a06ac4dca9371d6dcbfebd5d98a3",
+      "observed_main_head_at_verification": "24de9d1ea7d2a06ac4dca9371d6dcbfebd5d98a3"
     },
     "ecooorg/Aether_Lab": {
       "branch": "main",
-      "publication_commit": "d1821f3e85beba202ee94ee60818635fd146da99",
-      "observed_main_head_at_verification": "d1821f3e85beba202ee94ee60818635fd146da99"
+      "publication_commit": "01bb5436c018ebcde76d8fa5dda1e81915979ebb",
+      "observed_main_head_at_verification": "01bb5436c018ebcde76d8fa5dda1e81915979ebb"
     },
     "ecooorg/Aether-data": {
       "branch": "main",
-      "publication_commit": "c042f418c1786ed6661be64a588e8cd9fe575d1c",
-      "observed_main_head_at_verification": "c042f418c1786ed6661be64a588e8cd9fe575d1c",
+      "publication_commit": "b8d229d4314cad29b34dbc53406c702e6a6ea010",
+      "observed_main_head_at_verification": "b8d229d4314cad29b34dbc53406c702e6a6ea010",
       "note": "All 11 shared files are byte-identical to the canonical Aether docs; root manifest refreshed and verified at 45,693 files / 268,902,472 bytes / 1,973 JSONL rows. No CI/workflow runs are permitted."
     }
   },
@@ -204,15 +204,15 @@
     },
     "private_mirror_manual_verification": {
       "status": "passed",
-      "method": "Complete non-recursive root plus per-directory recursive Git tree enumeration; all JSONL payloads counted directly; archive provenance entries verified against archived blob SHAs.",
-      "main_head": "c042f418c1786ed6661be64a588e8cd9fe575d1c",
+      "method": "Complete root plus per-directory recursive Git tree enumeration; JSONL rows counted directly; archive provenance verified by SHA-1 and byte size.",
+      "main_head": "b8d229d4314cad29b34dbc53406c702e6a6ea010",
       "root_manifest": {
-        "listing_sha256": "b3800d5245d005fc888efddba2f5f3dbee3ac8cb3c8a71744a0d5eb42c4119a3",
-        "files": 44521,
-        "bytes": 287959356,
+        "listing_sha256": "3386e7ce0e00a628e4b4f5ee0a46323fd1248204d3a0fd62dac30c1d9f4fa351",
+        "files": 45163,
+        "bytes": 289703622,
         "jsonl_rows": 2617
       },
-      "archive_manifest_entries": 50,
+      "archive_manifest_entries": 54,
       "note": "Aether-data remains a private data/archive store and runs no CI/workflows."
     },
     "manual_v1_3_1_parity": {
@@ -257,7 +257,7 @@
   "publication_verification": {
     "status": "pending",
     "scope": "All 11 shared files across Aether and four mirrors; Shared Core v8, AI-only contract, owner-facing documentation policy, hierarchy, local Markdown links, private archive provenance and complete root manifest.",
-    "note": "Rerunning the full archive verification after adding provenance for the previously archived AI execution policy."
+    "note": "Final rerun follows archival of legacy Arena metadata and the updated Aether-data root manifest."
   },
   "project_local_document_updates": [
     {
@@ -324,18 +324,33 @@
       "repository": "ecooorg/Aether-data",
       "path": "archive/documentation-cleanup/MANIFEST.json",
       "change": "Added provenance for the previously archived Reverse AI_EXECUTION_POLICY.md; refreshed private root manifest to 50 archive entries."
+    },
+    {
+      "repository": "ecooorg/Aether_Genesis",
+      "path": "arena_target/",
+      "change": "Archived legacy APPLIED.json and MANIFEST.json metadata; replaced the misleading README with an explicit retired-snapshot notice and added regression coverage."
+    },
+    {
+      "repository": "ecooorg/Aether_Reverse",
+      "path": "arena_target/",
+      "change": "Archived legacy APPLIED.json and MANIFEST.json metadata; updated the retirement notice and regression coverage."
+    },
+    {
+      "repository": "ecooorg/Aether_Lab",
+      "path": ".github/scripts/archive_workflow_logs.py",
+      "change": "Synchronized the operational archiver with its tested cognitive copy, bumped Lab to 0.14.34 and added a changelog entry."
     }
   ],
   "latest_publication": {
     "date": "2026-12-24",
     "shared_document_commits": {
-      "ecooorg/Aether": "9ee1644f48e7e0d05081af397e939968dfc83f72",
-      "ecooorg/Aether_Genesis": "a865b330cf19ec272eddde380ac37d1ca9df46a7",
-      "ecooorg/Aether_Reverse": "9e830d211446c7d9646f775bb5b882f0ac525738",
-      "ecooorg/Aether_Lab": "d1821f3e85beba202ee94ee60818635fd146da99",
-      "ecooorg/Aether-data": "c042f418c1786ed6661be64a588e8cd9fe575d1c"
+      "ecooorg/Aether": "5586d317efa2ae3d2f03ce83fbdf14a45deb1574",
+      "ecooorg/Aether_Genesis": "9a4e945fc0647e6119489b5c2ca0a72a6c4394e5",
+      "ecooorg/Aether_Reverse": "24de9d1ea7d2a06ac4dca9371d6dcbfebd5d98a3",
+      "ecooorg/Aether_Lab": "01bb5436c018ebcde76d8fa5dda1e81915979ebb",
+      "ecooorg/Aether-data": "b8d229d4314cad29b34dbc53406c702e6a6ea010"
     },
-    "manual_parity": "Shared Core v8 and owner-facing documentation contract synchronized; traceability matrix v1.3.2 published; 31 new documents/reports plus one previously archived policy file are recorded in the private archive; complete data manifest refreshed.",
+    "manual_parity": "Shared Core v8 and owner-facing documentation contract synchronized; traceability matrix v1.3.2 published; 31 superseded documents/reports plus five previously archived legacy policies/metadata are recorded in Aether-data; root manifest refreshed after scheduled artifact/log collection.",
     "observed_at": "2026-12-24"
   }
 }
