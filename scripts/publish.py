@@ -27,6 +27,12 @@ MANIFEST = "docs/SELF_IMPROVEMENT_SYNC.json"
 LOCK = "AETHER_SYNC_LOCK.json"
 CHECKER = ".github/scripts/agents-core-check.mjs"
 DATA = "ecooorg/Aether-data"
+# one tool, one source: three copies had drifted apart and every fix was made three times
+HEALTH_CHECK = {
+    "ecooorg/Aether_Genesis": ("scripts/health_check.py",),
+    "ecooorg/Aether_Reverse": ("scripts/health_check.py",),
+    "ecooorg/Aether_Lab": ("scripts/health_check.py", "cognitive/scripts/health_check.py"),
+}
 INPUTS = ["agents", "docs", "mirror-assets", "aether_shared_outcomes.py", "scripts/publish.py", ":!docs/SYNC_EVIDENCE.json"]
 CORE_RE = re.compile(r"<!-- BEGIN SHARED CORE (v\d+) -->.*?<!-- END SHARED CORE \1 -->\n", re.S)
 ATTEMPTS = 5
@@ -78,6 +84,8 @@ def managed_files(repository: str) -> dict[str, bytes]:
     for path in data["shared_files"]:
         files[path] = (ROOT / path).read_bytes()
     files[CHECKER] = (ROOT / "mirror-assets" / "agents-core-check.mjs").read_bytes()
+    for path in HEALTH_CHECK.get(repository, ()):
+        files[path] = (ROOT / "mirror-assets" / "health_check.py").read_bytes()
     for contract in data["shared_code_contracts"]:
         source = (ROOT / contract["canonical_path"]).read_bytes()
         files[contract["canonical_path"]] = source
