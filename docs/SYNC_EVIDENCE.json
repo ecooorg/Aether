@@ -34,8 +34,8 @@
   },
   "shared_core": {
     "version": "v8",
-    "sha256": "8c63eabaf12f9c6eafa923f11054312d68edf72ae1a7fbcd3326d4265fb73fcc",
-    "checker_blob_sha": "8793e3cfe2e0f160e79aaf341f93a5e7e093fd50"
+    "sha256": "2464dfbdd8c65bb384f90728278bb1712d0a750bd7dbd77c2b45207cbd78ac82",
+    "checker_blob_sha": "9708836e8cb70a0daf093bc1ef33f8d5616b9d1e"
   },
   "shared_files": [
     {
@@ -277,7 +277,7 @@
     "verifier_script": ".github/scripts/verify-shared-docs.mjs",
     "workflow": ".github/workflows/shared-docs-sync.yml",
     "private_mirror_auth_secret": "ECOOORG_DATA_TOKEN",
-    "mirror_checker_blob_sha": "8793e3cfe2e0f160e79aaf341f93a5e7e093fd50",
+    "mirror_checker_blob_sha": "9708836e8cb70a0daf093bc1ef33f8d5616b9d1e",
     "public_mirror_verification": {
       "workflow": "Shared documentation synchronization",
       "run_id": 51539318705,
