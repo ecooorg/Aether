@@ -77,6 +77,8 @@ Owner makes local backups from GitHub `main`, and a restored backup must be full
   procedure is documented and rehearsed on temporary resources, and the date of the last
   successful rehearsal is recorded.
 
+**Versioning standard.** Each repository uses its root `VERSION` file as the sole current-version source, following SemVer 2.0.0. The normative rules live in `VERSIONING_STANDARD.md`. Derived metadata (package manifests/locks, source constants, service manifests and project version histories) must match `VERSION`; it must never independently define the current version. Version bumps are deliberate and recorded with the behavior change. Do not bump for every commit or task, infer a bump solely from commit wording, or create/publish tags or releases automatically. A Git tag/release requires the Owner's explicit authorization after validation. Release notes and CHANGELOG are created only on the Owner's explicit request. Historical pre-adoption versions remain unchanged and are not retroactively reinterpreted as SemVer.
+
 **C3. GitHub Actions minutes.**
 1. Verification workflows on `push`/`pull_request` use `concurrency` with
    `cancel-in-progress: true`. Workflows that write data, commit to `main` or deploy keep their own
