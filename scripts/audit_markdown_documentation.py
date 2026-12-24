@@ -16,7 +16,8 @@ from urllib.parse import unquote
 SKIP_DIRS = {
     ".git", "node_modules", ".venv", "venv", "__pycache__", ".pytest_cache",
     "dist", "build", "coverage", "archive", "branches", "twin_genesis",
-    "twin_revers", "targets",
+    "twin_revers", "targets", "artifacts", "logs", "slices", "lab", "reverse",
+    "siie", "arena", "diagnostics", "chat",
 }
 LINK_RE = re.compile(r"!?(?:\[[^\]]*\])\(([^)]+)\)")
 
