@@ -17,7 +17,7 @@ on:
 
 permissions:
   contents: write
-  actions: read
+  actions: write
 
 concurrency:
   group: canonical-publication-sync
@@ -88,3 +88,18 @@ jobs:
       - name: Verify all five repositories
         working-directory: canonical
         run: python scripts/sync_execution_register.py --verify
+
+      - name: Redeploy Control Center when canonical UI data changed
+        working-directory: canonical
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff-tree --no-commit-id --name-only -r HEAD | grep -Fxq "control-center/ui/execution-register.json"; then
+            curl --fail --silent --show-error \
+              -X POST \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer $GITHUB_TOKEN" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              https://api.github.com/repos/ecooorg/Aether/actions/workflows/aether_control_center_deploy.yml/dispatches \
+              -d '{"ref":"main"}'
+          fi
