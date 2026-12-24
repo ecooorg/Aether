@@ -78,6 +78,11 @@ def main() -> None:
     runtime_version = (reverse / "src/version.ts").read_text(encoding="utf-8")
     if "VERSION" not in runtime_version or "readFileSync" not in runtime_version:
         fail("Reverse runtime version accessor must read root VERSION")
+    pack_script = reverse / "scripts" / "pack.mjs"
+    if not pack_script.is_file() or "VERSION" not in pack_script.read_text(encoding="utf-8"):
+        fail("Reverse npm pack wrapper must derive temporary package metadata from root VERSION")
+    if package.get("scripts", {}).get("pack") != "node scripts/pack.mjs":
+        fail("Reverse npm package artifact must use the VERSION-derived pack wrapper")
 
     lab = REPOS["Aether_Lab"]
     lab_project = (lab / "pyproject.toml").read_text(encoding="utf-8")
