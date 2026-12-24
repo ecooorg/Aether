@@ -19,7 +19,7 @@ class ExecutionRegisterTests(unittest.TestCase):
                 "status": "in_progress",
                 "evidence": [],
                 "depends_on": [],
-                "status_provenance": {"kind": "legacy_snapshot", "revalidated_by_current_intake_gate": False},
+                "initial_status_provenance": {"kind": "legacy_snapshot", "revalidated_by_current_intake_gate": False},
             },
             {
                 "id": "GEN-G1-01",
@@ -30,7 +30,7 @@ class ExecutionRegisterTests(unittest.TestCase):
                 "status": "completed",
                 "evidence": [],
                 "depends_on": [],
-                "status_provenance": {"kind": "legacy_snapshot", "revalidated_by_current_intake_gate": False},
+                "initial_status_provenance": {"kind": "legacy_snapshot", "revalidated_by_current_intake_gate": False},
             },
             {
                 "id": "INF-AETHER-DATA",
@@ -41,7 +41,7 @@ class ExecutionRegisterTests(unittest.TestCase):
                 "status": "queued",
                 "evidence": [],
                 "depends_on": [],
-                "status_provenance": {"kind": "legacy_snapshot", "revalidated_by_current_intake_gate": False},
+                "initial_status_provenance": {"kind": "legacy_snapshot", "revalidated_by_current_intake_gate": False},
             },
         ]
         return {
