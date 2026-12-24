@@ -66,7 +66,8 @@
         "RM-GOVERNANCE",
         "RM-TRACEABILITY"
       ],
-      "local_queue": null
+      "local_queue": null,
+      "task_index": "P-001"
     },
     {
       "number": 2,
@@ -97,7 +98,8 @@
       "roadmap_milestones": [
         "RM-MR0"
       ],
-      "local_queue": null
+      "local_queue": null,
+      "task_index": "P-002"
     },
     {
       "number": 3,
@@ -128,7 +130,8 @@
       "roadmap_milestones": [
         "RM-MR1"
       ],
-      "local_queue": null
+      "local_queue": null,
+      "task_index": "P-003"
     },
     {
       "number": 4,
@@ -162,7 +165,8 @@
       "roadmap_milestones": [
         "RM-MR2"
       ],
-      "local_queue": null
+      "local_queue": null,
+      "task_index": "P-004"
     },
     {
       "number": 5,
@@ -193,7 +197,8 @@
       "roadmap_milestones": [
         "RM-MR3"
       ],
-      "local_queue": null
+      "local_queue": null,
+      "task_index": "P-005"
     },
     {
       "number": 6,
@@ -224,7 +229,8 @@
       "roadmap_milestones": [
         "RM-ROLES"
       ],
-      "local_queue": null
+      "local_queue": null,
+      "task_index": "P-006"
     },
     {
       "number": 7,
@@ -255,7 +261,8 @@
       "roadmap_milestones": [
         "RM-LIFECYCLE"
       ],
-      "local_queue": null
+      "local_queue": null,
+      "task_index": "P-007"
     },
     {
       "number": 8,
@@ -286,7 +293,8 @@
       "roadmap_milestones": [
         "RM-WHOLE-AGENT"
       ],
-      "local_queue": null
+      "local_queue": null,
+      "task_index": "P-008"
     },
     {
       "number": 9,
@@ -317,7 +325,8 @@
       "roadmap_milestones": [
         "RM-RECEIVER"
       ],
-      "local_queue": null
+      "local_queue": null,
+      "task_index": "P-009"
     },
     {
       "number": 10,
@@ -348,7 +357,8 @@
       "roadmap_milestones": [
         "RM-TRACEABILITY"
       ],
-      "local_queue": null
+      "local_queue": null,
+      "task_index": "P-010"
     },
     {
       "number": 11,
@@ -379,7 +389,8 @@
       "roadmap_milestones": [
         "RM-INTEGRATION"
       ],
-      "local_queue": null
+      "local_queue": null,
+      "task_index": "P-011"
     },
     {
       "number": 12,
@@ -410,7 +421,8 @@
       "roadmap_milestones": [
         "RM-VERIFICATION"
       ],
-      "local_queue": null
+      "local_queue": null,
+      "task_index": "P-012"
     },
     {
       "number": 13,
@@ -443,7 +455,8 @@
       "roadmap_milestones": [
         "RM-VERIFICATION"
       ],
-      "local_queue": null
+      "local_queue": null,
+      "task_index": "P-013"
     },
     {
       "number": 14,
@@ -474,7 +487,8 @@
       "roadmap_milestones": [
         "RM-SIIE"
       ],
-      "local_queue": null
+      "local_queue": null,
+      "task_index": "P-014"
     },
     {
       "number": 15,
@@ -506,7 +520,8 @@
         "repository": "ecooorg/Aether_Genesis",
         "path": "NEXT.md",
         "package": "G1"
-      }
+      },
+      "task_index": "G-001"
     },
     {
       "number": 16,
@@ -538,7 +553,8 @@
         "repository": "ecooorg/Aether_Genesis",
         "path": "NEXT.md",
         "package": "G1"
-      }
+      },
+      "task_index": "G-002"
     },
     {
       "number": 17,
@@ -570,7 +586,8 @@
         "repository": "ecooorg/Aether_Genesis",
         "path": "NEXT.md",
         "package": "G1"
-      }
+      },
+      "task_index": "G-003"
     },
     {
       "number": 18,
@@ -602,7 +619,8 @@
         "repository": "ecooorg/Aether_Genesis",
         "path": "NEXT.md",
         "package": "G1"
-      }
+      },
+      "task_index": "G-004"
     },
     {
       "number": 19,
@@ -634,7 +652,8 @@
         "repository": "ecooorg/Aether_Genesis",
         "path": "NEXT.md",
         "package": "G1"
-      }
+      },
+      "task_index": "G-005"
     },
     {
       "number": 20,
@@ -669,7 +688,8 @@
         "repository": "ecooorg/Aether_Genesis",
         "path": "NEXT.md",
         "package": "G2"
-      }
+      },
+      "task_index": "G-006"
     },
     {
       "number": 21,
@@ -704,7 +724,8 @@
         "repository": "ecooorg/Aether_Genesis",
         "path": "NEXT.md",
         "package": "G2"
-      }
+      },
+      "task_index": "G-007"
     },
     {
       "number": 22,
@@ -739,7 +760,8 @@
         "repository": "ecooorg/Aether_Genesis",
         "path": "NEXT.md",
         "package": "G2"
-      }
+      },
+      "task_index": "G-008"
     },
     {
       "number": 23,
@@ -774,7 +796,8 @@
         "repository": "ecooorg/Aether_Genesis",
         "path": "NEXT.md",
         "package": "G2"
-      }
+      },
+      "task_index": "G-009"
     },
     {
       "number": 24,
@@ -809,7 +832,8 @@
         "repository": "ecooorg/Aether_Genesis",
         "path": "NEXT.md",
         "package": "G2"
-      }
+      },
+      "task_index": "G-010"
     },
     {
       "number": 25,
@@ -844,7 +868,8 @@
         "repository": "ecooorg/Aether_Genesis",
         "path": "NEXT.md",
         "package": "G2"
-      }
+      },
+      "task_index": "G-011"
     },
     {
       "number": 26,
@@ -879,7 +904,8 @@
         "repository": "ecooorg/Aether_Genesis",
         "path": "NEXT.md",
         "package": "G2"
-      }
+      },
+      "task_index": "G-012"
     },
     {
       "number": 27,
@@ -914,7 +940,8 @@
         "repository": "ecooorg/Aether_Genesis",
         "path": "NEXT.md",
         "package": "G2"
-      }
+      },
+      "task_index": "G-013"
     },
     {
       "number": 28,
@@ -949,7 +976,8 @@
         "repository": "ecooorg/Aether_Genesis",
         "path": "NEXT.md",
         "package": "G2"
-      }
+      },
+      "task_index": "G-014"
     },
     {
       "number": 29,
@@ -980,7 +1008,8 @@
         "repository": "ecooorg/Aether_Genesis",
         "path": "NEXT.md",
         "package": "G3"
-      }
+      },
+      "task_index": "G-015"
     },
     {
       "number": 30,
@@ -1011,7 +1040,8 @@
         "repository": "ecooorg/Aether_Genesis",
         "path": "NEXT.md",
         "package": "G3"
-      }
+      },
+      "task_index": "G-016"
     },
     {
       "number": 31,
@@ -1042,7 +1072,8 @@
         "repository": "ecooorg/Aether_Genesis",
         "path": "NEXT.md",
         "package": "G3"
-      }
+      },
+      "task_index": "G-017"
     },
     {
       "number": 32,
@@ -1073,7 +1104,8 @@
         "repository": "ecooorg/Aether_Genesis",
         "path": "NEXT.md",
         "package": "G3"
-      }
+      },
+      "task_index": "G-018"
     },
     {
       "number": 33,
@@ -1104,7 +1136,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 1"
-      }
+      },
+      "task_index": "R-001"
     },
     {
       "number": 34,
@@ -1135,7 +1168,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 1"
-      }
+      },
+      "task_index": "R-002"
     },
     {
       "number": 35,
@@ -1166,7 +1200,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 1"
-      }
+      },
+      "task_index": "R-003"
     },
     {
       "number": 36,
@@ -1198,7 +1233,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 2"
-      }
+      },
+      "task_index": "R-004"
     },
     {
       "number": 37,
@@ -1230,7 +1266,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 2"
-      }
+      },
+      "task_index": "R-005"
     },
     {
       "number": 38,
@@ -1262,7 +1299,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 2"
-      }
+      },
+      "task_index": "R-006"
     },
     {
       "number": 39,
@@ -1294,7 +1332,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 2"
-      }
+      },
+      "task_index": "R-007"
     },
     {
       "number": 40,
@@ -1326,7 +1365,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 3"
-      }
+      },
+      "task_index": "R-008"
     },
     {
       "number": 41,
@@ -1358,7 +1398,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 3"
-      }
+      },
+      "task_index": "R-009"
     },
     {
       "number": 42,
@@ -1389,7 +1430,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 4"
-      }
+      },
+      "task_index": "R-010"
     },
     {
       "number": 43,
@@ -1420,7 +1462,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 4"
-      }
+      },
+      "task_index": "R-011"
     },
     {
       "number": 44,
@@ -1452,7 +1495,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 2"
-      }
+      },
+      "task_index": "R-012"
     },
     {
       "number": 45,
@@ -1483,7 +1527,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 4"
-      }
+      },
+      "task_index": "R-013"
     },
     {
       "number": 46,
@@ -1514,7 +1559,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 5"
-      }
+      },
+      "task_index": "R-014"
     },
     {
       "number": 47,
@@ -1545,7 +1591,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 5"
-      }
+      },
+      "task_index": "R-015"
     },
     {
       "number": 48,
@@ -1576,7 +1623,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 5"
-      }
+      },
+      "task_index": "R-016"
     },
     {
       "number": 49,
@@ -1607,7 +1655,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 5"
-      }
+      },
+      "task_index": "R-017"
     },
     {
       "number": 50,
@@ -1638,7 +1687,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 5"
-      }
+      },
+      "task_index": "R-018"
     },
     {
       "number": 51,
@@ -1669,7 +1719,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 5"
-      }
+      },
+      "task_index": "R-019"
     },
     {
       "number": 52,
@@ -1700,7 +1751,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 5"
-      }
+      },
+      "task_index": "R-020"
     },
     {
       "number": 53,
@@ -1731,7 +1783,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 6"
-      }
+      },
+      "task_index": "R-021"
     },
     {
       "number": 54,
@@ -1762,7 +1815,8 @@
         "repository": "ecooorg/Aether_Reverse",
         "path": "NEXT.md",
         "package": "Package 6"
-      }
+      },
+      "task_index": "R-022"
     },
     {
       "number": 55,
@@ -1793,7 +1847,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L1"
-      }
+      },
+      "task_index": "L-001"
     },
     {
       "number": 56,
@@ -1824,7 +1879,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L1"
-      }
+      },
+      "task_index": "L-002"
     },
     {
       "number": 57,
@@ -1857,7 +1913,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L1"
-      }
+      },
+      "task_index": "L-003"
     },
     {
       "number": 58,
@@ -1888,7 +1945,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L1"
-      }
+      },
+      "task_index": "L-004"
     },
     {
       "number": 59,
@@ -1921,7 +1979,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L1"
-      }
+      },
+      "task_index": "L-005"
     },
     {
       "number": 60,
@@ -1957,7 +2016,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L2"
-      }
+      },
+      "task_index": "L-006"
     },
     {
       "number": 61,
@@ -1993,7 +2053,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L2"
-      }
+      },
+      "task_index": "L-007"
     },
     {
       "number": 62,
@@ -2029,7 +2090,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L2"
-      }
+      },
+      "task_index": "L-008"
     },
     {
       "number": 63,
@@ -2065,7 +2127,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L2"
-      }
+      },
+      "task_index": "L-009"
     },
     {
       "number": 64,
@@ -2096,7 +2159,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L3"
-      }
+      },
+      "task_index": "L-010"
     },
     {
       "number": 65,
@@ -2127,7 +2191,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L3"
-      }
+      },
+      "task_index": "L-011"
     },
     {
       "number": 66,
@@ -2158,7 +2223,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L3"
-      }
+      },
+      "task_index": "L-012"
     },
     {
       "number": 67,
@@ -2189,7 +2255,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L3"
-      }
+      },
+      "task_index": "L-013"
     },
     {
       "number": 68,
@@ -2220,7 +2287,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L4"
-      }
+      },
+      "task_index": "L-014"
     },
     {
       "number": 69,
@@ -2251,7 +2319,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L4"
-      }
+      },
+      "task_index": "L-015"
     },
     {
       "number": 70,
@@ -2282,7 +2351,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L4"
-      }
+      },
+      "task_index": "L-016"
     },
     {
       "number": 71,
@@ -2313,7 +2383,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L4"
-      }
+      },
+      "task_index": "L-017"
     },
     {
       "number": 72,
@@ -2344,7 +2415,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L5"
-      }
+      },
+      "task_index": "L-018"
     },
     {
       "number": 73,
@@ -2375,7 +2447,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L5"
-      }
+      },
+      "task_index": "L-019"
     },
     {
       "number": 74,
@@ -2406,7 +2479,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L5"
-      }
+      },
+      "task_index": "L-020"
     },
     {
       "number": 75,
@@ -2437,7 +2511,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L5"
-      }
+      },
+      "task_index": "L-021"
     },
     {
       "number": 76,
@@ -2468,7 +2543,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L6"
-      }
+      },
+      "task_index": "L-022"
     },
     {
       "number": 77,
@@ -2499,7 +2575,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L6"
-      }
+      },
+      "task_index": "L-023"
     },
     {
       "number": 78,
@@ -2530,7 +2607,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L6"
-      }
+      },
+      "task_index": "L-024"
     },
     {
       "number": 79,
@@ -2561,7 +2639,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L6"
-      }
+      },
+      "task_index": "L-025"
     },
     {
       "number": 80,
@@ -2594,7 +2673,8 @@
         "repository": "ecooorg/Aether_Lab",
         "path": "NEXT.md",
         "package": "L6"
-      }
+      },
+      "task_index": "L-026"
     },
     {
       "number": 81,
@@ -2621,7 +2701,8 @@
       "roadmap_milestones": [
         "RM-GOVERNANCE"
       ],
-      "local_queue": null
+      "local_queue": null,
+      "task_index": "A-001"
     },
     {
       "number": 82,
@@ -2648,7 +2729,8 @@
       "roadmap_milestones": [
         "RM-ARCHIVE"
       ],
-      "local_queue": null
+      "local_queue": null,
+      "task_index": "D-001"
     }
   ],
   "intakeReceipts": [],
@@ -2689,5 +2771,20 @@
     "version": "1.2.0",
     "milestoneIds": "AETHER_DEVELOPMENT_ROADMAP.md#15-stable-roadmap-milestone-identifiers",
     "validator": "scripts/validate_execution_architecture.py"
+  },
+  "taskIndexing": {
+    "version": "1.0.0",
+    "field": "task_index",
+    "format": "<scope-prefix>-<three-digit-sequence>",
+    "prefixes": {
+      "A": "ecooorg/Aether only",
+      "G": "ecooorg/Aether_Genesis only",
+      "R": "ecooorg/Aether_Reverse only",
+      "L": "ecooorg/Aether_Lab only",
+      "D": "ecooorg/Aether-data only",
+      "P": "Cross-project tasks spanning multiple repositories"
+    },
+    "assignmentRule": "Permanent after assignment; multi-repository tasks use P; otherwise prefix follows the sole owning repository. Never renumber or reuse an assigned index.",
+    "relationToExistingIds": "Existing id, projectId and RM-* identifiers remain unchanged."
   }
 }
