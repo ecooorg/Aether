@@ -441,7 +441,7 @@ def sync() -> None:
     changed = reconcile_updates(register, token)
     canonical_text = json.dumps(register, ensure_ascii=False, indent=2) + "\n"
     ui_text = canonical_text
-    if changed or REGISTER_PATH.read_text(encoding="utf-8") != canonical_text or not UI_PATH.exists() or UI_PATH.read_text(encoding="utf-8") != ui_text:
+    if changed or REGISTER_PATH.read_text(encoding="utf-8") != canonical_text or not UI_PATH.exists() or UI_PATH.read_text(encoding="utf-8") != ui_text or not (ROOT / "AETHER_EXECUTION_REGISTER.md").exists():
         REGISTER_PATH.write_text(canonical_text, encoding="utf-8")
         UI_PATH.parent.mkdir(parents=True, exist_ok=True)
         UI_PATH.write_text(ui_text, encoding="utf-8")
