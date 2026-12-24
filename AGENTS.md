@@ -457,7 +457,7 @@ For self-improvement, model-routing, agent-role, capability-evaluation or evolut
 
 1. Read this `AGENTS.md`, inspect current code/configuration/workflows/tests, then read `NEXT.md` only for the active task queue. Treat other documents and checkpoints as subordinate references; never use them to infer runtime state.
 2. Take the next incomplete package from `NEXT.md` (section 4). Runtime autonomy level A2 is recorded, but `aether/state/autonomy.json` has `evolution_authority: false` and no published candidates; both self-evolution flags are false. Only the Cross-Evolution Trial is permitted; do not run self, test-lane or shadow self-evolution. Operational data and archives live in private `ecooorg/Aether-data`.
-3. Version: every documentation or product-code change bumps the decimal release in all carriers (section 4).
+3. Version: change only the root `VERSION` file when a deliberate SemVer bump is warranted; do not bump for every documentation or product-code change.
 4. This file may not grow beyond its budget in `tests/aether/test_docs_budget.py`; long policy text lives in `docs/`.
 5. The Shared Core is checked by `.github/scripts/agents-core-check.mjs` (workflow `structure.yml`). Do not edit the text between the Shared Core markers without the Owner's approval.
 
