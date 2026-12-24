@@ -34,6 +34,14 @@ def json_files(root: Path):
             yield path
 
 
+def jsonl_files(root: Path):
+    for path in root.rglob("*.jsonl"):
+        if any(part in SKIP_DIRS for part in path.relative_to(root).parts):
+            continue
+        if path.is_file():
+            yield path
+
+
 def main() -> int:
     roots = [Path(value).resolve() for value in sys.argv[1:]]
     if not roots:
@@ -42,6 +50,8 @@ def main() -> int:
 
     total_files = 0
     total_bytes = 0
+    total_jsonl_files = 0
+    total_jsonl_rows = 0
     errors: list[str] = []
     for root in roots:
         if not root.is_dir():
@@ -57,7 +67,27 @@ def main() -> int:
             except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
                 errors.append(f"{root.name}/{path.relative_to(root).as_posix()}: {exc}")
 
-    print(f"JSON audit: {total_files} files, {total_bytes} bytes, {len(errors)} invalid files")
+        for path in jsonl_files(root):
+            total_jsonl_files += 1
+            try:
+                raw = path.read_bytes()
+                total_bytes += len(raw)
+                text = raw.decode("utf-8")
+                for line_number, line in enumerate(text.splitlines(), start=1):
+                    if not line.strip():
+                        continue
+                    total_jsonl_rows += 1
+                    try:
+                        json.loads(line, object_pairs_hook=unique_object, parse_constant=reject_constant)
+                    except (json.JSONDecodeError, ValueError) as exc:
+                        errors.append(f"{root.name}/{path.relative_to(root).as_posix()}:{line_number}: {exc}")
+            except (OSError, UnicodeDecodeError) as exc:
+                errors.append(f"{root.name}/{path.relative_to(root).as_posix()}: cannot read JSONL: {exc}")
+
+    print(
+        f"JSON audit: {total_files} JSON files, {total_jsonl_rows} JSONL rows "
+        f"in {total_jsonl_files} files, {total_bytes} bytes, {len(errors)} invalid records"
+    )
     for error in errors:
         print(f"INVALID: {error}")
     return 1 if errors else 0
