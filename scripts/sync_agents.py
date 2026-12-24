@@ -17,7 +17,6 @@ TARGETS = {
 CORE_BEGIN = "<!-- BEGIN SHARED CORE v8 -->"
 CORE_END = "<!-- END SHARED CORE v8 -->"
 AI_BEGIN = "## AI-only development and documentation contract"
-PROJECT_PREFIX = "## Project rules — "
 
 
 def extract(source: str, begin: str, end: str, *, include_markers: bool = False) -> str:
@@ -61,7 +60,7 @@ def main() -> None:
     for directory, section in TARGETS.items():
         project_begin = f"<!-- BEGIN PROJECT: {section} -->"
         project_end = f"<!-- END PROJECT: {section} -->"
-        project = extract(source, project_begin, project_end)
+        project = source[source.index(project_begin) + len(project_begin):source.index(project_end)].strip() + "\n"
         project_heading = project.splitlines()[0]
         target = ROOT / "targets" / directory
         if not (target / ".git").exists():
@@ -87,6 +86,14 @@ def main() -> None:
         # Replace the complete project-specific tail, preserving the file preamble above it.
         project_start = content.index(project_heading)
         content = content[:project_start] + project
+        if extract(content, CORE_BEGIN, CORE_END, include_markers=True) != core:
+            raise RuntimeError(f"{directory}: generated Shared Core does not match canonical")
+        local_ai_start = content.index(AI_BEGIN)
+        local_project_start = content.index(project_heading, local_ai_start)
+        if content[local_ai_start:local_project_start].strip() != ai.strip():
+            raise RuntimeError(f"{directory}: generated AI contract does not match canonical")
+        if content[local_project_start:].strip() != project.strip():
+            raise RuntimeError(f"{directory}: generated project section does not match canonical")
         path.write_text(content, encoding="utf-8")
 
         status = git("status", "--porcelain", cwd=target).splitlines()
