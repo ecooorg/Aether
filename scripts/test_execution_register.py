@@ -18,6 +18,8 @@ class ExecutionRegisterTests(unittest.TestCase):
                 "task": "Shared task",
                 "status": "in_progress",
                 "evidence": [],
+                "depends_on": [],
+                "status_provenance": {"kind": "legacy_snapshot", "revalidated_by_current_intake_gate": False},
             },
             {
                 "id": "GEN-G1-01",
@@ -27,6 +29,8 @@ class ExecutionRegisterTests(unittest.TestCase):
                 "task": "Genesis task",
                 "status": "completed",
                 "evidence": [],
+                "depends_on": [],
+                "status_provenance": {"kind": "legacy_snapshot", "revalidated_by_current_intake_gate": False},
             },
             {
                 "id": "INF-AETHER-DATA",
@@ -36,6 +40,8 @@ class ExecutionRegisterTests(unittest.TestCase):
                 "task": "Private archive responsibility",
                 "status": "queued",
                 "evidence": [],
+                "depends_on": [],
+                "status_provenance": {"kind": "legacy_snapshot", "revalidated_by_current_intake_gate": False},
             },
         ]
         return {
