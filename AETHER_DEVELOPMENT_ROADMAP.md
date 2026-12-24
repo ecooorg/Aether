@@ -1,6 +1,6 @@
 # Aether Development Roadmap
 
-**Document version:** 1.1.0  
+**Document version:** 1.2.0  
 **Baseline date:** 2026-12-23  
 **Status:** Canonical cross-project strategic plan
 
@@ -267,7 +267,29 @@ Acceptance:
 
 **Status:** Partial implementation. A signed, idempotent access-event intake, fail-closed model-qualification policy, durable event ledger workflow and integration contract now exist in Aether. Automatic strong-model invocation, background research, package generation/validation/distribution, outcome learning and end-to-end effectiveness qualification remain **not implemented or not verified**. The event intake is not yet activated until its HMAC secret and trusted producer are configured.
 
-### Initial implementation baseline (2026-12-23)\n\nImplemented in Aether: `scripts/siie/coordinator.py` validates the event schema, exact repository SHAs and HMAC-SHA256 signature; deduplicates immutable event IDs; records safe metadata in `state/siie/events.jsonl`; and marks events deferred unless the exact model profile is explicitly qualified and research is enabled. `.github/workflows/siie-access-event.yml` accepts trusted `repository_dispatch` events and manual signed test events. `config/siie-policy.json` starts with research disabled and an empty qualified-model registry. Unit tests cover signature failure, duplicate delivery and event-ID reuse.\n\nThe deterministic four-lane fan-out descriptor and contract are implemented. Both agent repositories now maintain full tracked text-source snapshots for `twin_genesis/` and `twin_revers/`; each intake processes the same package against both targets. The generators can propose multi-file architectural changes, additions and deletions, and the intake workflows materialize isolated candidate snapshots and upload them as artifacts for Lab review. Legacy `arena_target/` workflows are retired. Candidate code is not executed and canonical twin snapshots are not modified by proposal preparation.\n\nNot yet implemented: trusted model-host event producer, measured strong-model profile, asynchronous research/provider adapter, automatic strategic package generation/distribution, isolated sandbox execution of candidate snapshots, independent Lab post-check orchestration and verdict ingestion, promotion/rollback of accepted experiments within twin baselines, and outcome learning. The four-lane proposal/materialization pipeline exists; the complete safe experiment-and-evaluation loop does not yet.\n\n### Architecture and authority boundaries
+### Implementation state (2026-12-24)
+
+Implemented in Aether: `scripts/siie/coordinator.py` validates the event schema, exact repository SHAs and HMAC-SHA256 signature, deduplicates immutable event IDs, records safe metadata in `state/siie/events.jsonl` and defers events unless the exact model profile is qualified and research is enabled. `.github/workflows/siie-access-event.yml` accepts trusted `repository_dispatch` events and manual signed test events. `config/siie-policy.json` keeps research disabled with an empty registry of qualified models.
+
+Implemented across the agents and Lab: the four-lane fan-out; full text-source twins with weekly generations; multi-file candidate generation into isolated snapshots; static validation; the behavior exam in disposable containers; gated promotion; an independent post-check of the promoted twin that undoes it on failure; manual rollback. A rehearsal on 2026-12-24 with two helpful and two harmful reviewed patches accepted only the helpful ones. The gates are described in `docs/SIIE_FOUR_LANE_EVOLUTION.md`.
+
+Not implemented or not shown: a trusted model-host event producer, a measured strong-model profile, the asynchronous research adapter, automatic package generation and distribution, outcome learning, and a candidate written by an agent's own mechanism that passes the exam. Automatic intake is paused.
+
+### Conditions for starting the main evolution
+
+Approved by the Owner on 2026-12-24. They replace the wish for an "ideal state"; starting still needs the Owner's word.
+
+| Condition | How it is shown | State on 2026-12-24 |
+|---|---|---|
+| The exam tells better from worse | an agent against itself gives exactly zero; known improvement and known regression are recognized | met |
+| Rehearsal | helpful patches accepted, harmful ones rejected, a promotion rolled back without a trace | met |
+| Documents match the code | no dead paths (checked in CI) and no statement that contradicts code or an Owner decision; the register's task statuses are an open Owner decision | met except the register |
+| Three days without a real failure | health checks and required workflows of all three repositories from 2026-12-24 evening; expected refusals do not count | running until 2026-12-27 |
+| Baseline fixed and twins refreshed | a tag of the starting version (needs the Owner's authorization), then a new generation of all four twins | after the three days |
+
+These three days are not the 72-hour continuity qualification (`qualified_72h`), which additionally needs accepted rounds in both directions. The large evolution modules are deliberately not rewritten before the start.
+
+### Architecture and authority boundaries
 
 SIIE is a cross-project orchestration capability with five separable components:
 

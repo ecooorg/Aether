@@ -71,6 +71,16 @@ class ExecutionRegisterTests(unittest.TestCase):
     def test_valid_register(self):
         validate_register(self.sample())
 
+    def test_a_task_added_by_owner_decision_names_the_decision_and_cannot_arrive_completed(self):
+        register = self.sample()
+        item = register["items"][2]
+        item["initial_status_provenance"] = {"kind": "owner_decision", "decided_at": "2026-12-24", "source_path": "x"}
+        validate_register(register)
+        item["status"] = "completed"
+        register["counts"] = status_counts(register["items"])
+        with self.assertRaises(ValueError):
+            validate_register(register)
+
     def test_duplicate_task_id_rejected(self):
         register = self.sample()
         register["items"].append(copy.deepcopy(register["items"][0]))

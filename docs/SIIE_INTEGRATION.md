@@ -68,19 +68,19 @@ by event ID.
 
 The intended experimental targets are exactly:
 
-- `ecooorg/Aether_Genesis/twin_genesis/`
-- `ecooorg/Aether_Reverse/twin_revers/`
+- `twin_genesis/` and `twin_revers/` in `ecooorg/Aether_Genesis`
+- `twin_genesis/` and `twin_revers/` in `ecooorg/Aether_Reverse`
+
+Each agent's repository holds both twins, and each agent works on both (four lanes).
 
 The package transport must remain proposal-only. It must never modify agent
 live source trees, execute untrusted candidates, promote a candidate, or alter
 self-evolution switches. The receiver must validate package provenance and its
 own current target baseline.
 
-Reverse's current active trial documentation also describes `arena_target/`
-as its authorized evolution surface. This is a known policy mismatch, not
-permission for SIIE to redirect packages. The receiver-side twin application
-lane must be explicitly reconciled and independently tested before enabling
-automatic package delivery or edits.
+`arena_target/` is retired in every repository. Applying a candidate to a twin is
+the agent's own gated step (`docs/SIIE_FOUR_LANE_EVOLUTION.md`), never part of the
+transport. Automatic package delivery stays disabled until the Owner enables it.
 
 ## Durable event record
 

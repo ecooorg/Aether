@@ -2,19 +2,19 @@
 
 > **Live owner-facing view.** Generated from `AETHER_EXECUTION_REGISTER.json`; edit the JSON source, never this projection directly.
 
-**Snapshot:** 2026-12-23  |  **Tasks:** 82  |  **Register version:** 1.0.0
+**Snapshot:** 2026-12-23  |  **Tasks:** 85  |  **Register version:** 1.0.0
 
 ## Portfolio overview
 
 | Index | Scope | Total | Completed | In progress | Queued | Blocked | Review required |
 |---|---|---:|---:|---:|---:|---:|---:|
 | **A** | Aether | 1 | 0 | 1 | 0 | 0 | 0 |
-| **G** | Aether_Genesis | 18 | 3 | 14 | 1 | 0 | 0 |
+| **G** | Aether_Genesis | 21 | 3 | 14 | 4 | 0 | 0 |
 | **R** | Aether_Reverse | 22 | 9 | 2 | 11 | 0 | 0 |
 | **L** | Aether_Lab | 26 | 0 | 17 | 9 | 0 | 0 |
 | **D** | Aether-data | 1 | 0 | 1 | 0 | 0 | 0 |
 | **P** | Cross-project | 14 | 0 | 10 | 4 | 0 | 0 |
-| **Total** | **All repositories** | **82** | **12** | **45** | **25** | **0** | **0** |
+| **Total** | **All repositories** | **85** | **12** | **45** | **28** | **0** | **0** |
 
 ## Task index standard
 
@@ -115,6 +115,9 @@ Indexes are permanent and are not derived from row numbers. Existing `id`, `proj
 | **L-026** | `LAB-L6-05` | `Aether_Lab` | Only after independently demonstrated cumulative held-out improvement, define a read-only export format and risk assessment; production integration requires separate Owner decision. | **Queued** | `LAB-L6-02` | `RM-ADOPTION` |
 | **A-001** | `INF-AETHER` | `Aether` | Maintain the canonical Roadmap, this consolidated register, shared normative specifications, mirror integrity and publication evidence. — **in progress** | **In progress** | — | `RM-GOVERNANCE` |
 | **D-001** | `INF-AETHER-DATA` | `Aether-data` | Retain private operational data and historical archives; maintain manifests, access boundaries and provenance. It is not an execution host and has no independent project task queue. — **in progress** | **In progress** | — | `RM-ARCHIVE` |
+| **G-019** | `GEN-G4-01` | `Aether_Genesis` | Judge Genesis's idea search on Lab task families published after it was written, against a random control. | **Queued** | — | `RM-SIIE` |
+| **G-020** | `GEN-G4-02` | `Aether_Genesis` | Let Genesis notice by itself which part it is missing, from tasks where no combination passes the examples. | **Queued** | — | `RM-SIIE` |
+| **G-021** | `GEN-G4-03` | `Aether_Genesis` | Try the approved idea-generation design one step at a time (agent world model, idea population, widening options, sleep, invented task features, library learning), each only if the previous step shows something. | **Queued** | `GEN-G4-01` | `RM-SIIE` |
 
 ## Reading and maintenance
 

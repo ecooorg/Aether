@@ -129,7 +129,11 @@ def validate_register(register: dict[str, Any]) -> None:
             if dependency not in ids or dependency == item["id"]:
                 raise ValueError(f"Invalid dependency for {item['id']}: {dependency}")
         provenance = item["initial_status_provenance"]
-        if provenance.get("kind") != "legacy_snapshot" or not isinstance(provenance.get("revalidated_by_current_intake_gate"), bool):
+        if provenance.get("kind") == "owner_decision":
+            # a task added later: it says who decided and when, and cannot arrive already completed
+            if not provenance.get("decided_at") or (item["status"] == "completed" and not item["evidence"]):
+                raise ValueError(f"Invalid status provenance for {item['id']}")
+        elif provenance.get("kind") != "legacy_snapshot" or not isinstance(provenance.get("revalidated_by_current_intake_gate"), bool):
             raise ValueError(f"Invalid status provenance for {item['id']}")
     expected = status_counts(register["items"])
     if register["counts"] != expected:

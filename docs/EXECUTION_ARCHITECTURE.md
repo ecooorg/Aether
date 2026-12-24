@@ -53,6 +53,8 @@ Allowed statuses are `queued`, `in_progress`, `blocked`, `review_required` and `
 
 A project may propose a status change and submit evidence. Only the canonical register update process accepts the change. A local task's completion never automatically completes its parent milestone. Parent milestone acceptance requires every mandatory child and independent acceptance condition in the Roadmap.
 
+A task added after the migration carries the provenance kind `owner_decision` with the date and the document that records the decision; it starts as `queued`.
+
 Historical baseline statuses remain historical until revalidated. Missing evidence is not positive evidence and must not be fabricated to make the ledger appear current.
 
 ## 6. Synchronization and validation

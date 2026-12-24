@@ -45,14 +45,28 @@ Within either pinned twin, experiments may propose broad changes, including
 multi-file and architectural changes. The proposal generator supports full-tree multi-file updates, file creation
 and deletion. Candidate materialization validates parent hashes and the full
 tree digest, then writes an isolated artifact snapshot without modifying the
-pinned twin. Rename is represented as delete plus create. Candidate execution,
-Lab evaluation, and any promotion back into the twin baseline remain separate
-future gates.
+pinned twin. Rename is represented as delete plus create.
+
+After generation a candidate passes these gates, all wired since 2026-12-24:
+
+1. Static validation by Lab.
+2. The behavior exam in Lab's `siie-behavior-evaluate.yml`: candidate code runs
+   only there, in disposable containers without network, secrets or write access
+   (Owner decision 2026-12-24). One verdict per candidate tree.
+3. `twin-promote.yml` in the agent's repository: both verdicts must match the
+   exact trees; deletions and rewritten existing tests are refused.
+4. The post-check by Lab: the resulting twin is exactly the judged candidate and
+   not worse than before on new tasks. Without a pass within 48 hours the
+   promotion is undone.
+5. `twin-rollback.yml` undoes a promotion by hand.
+
+A twin lives for one week; the next generation carries its changes onto the newest
+green parent by three-way merge.
 
 No candidate may write outside its selected twin. No candidate may access
 secrets, alter external infrastructure, permissions, CI authority, evaluation
 holdouts, deployment controls or production state. Candidate code is not run
-on the trusted runner. All execution happens in isolated disposable sandboxes.
+by the trusted runner process; it runs only in the disposable containers of gate 2 and 4.
 
 ## Promotion and eventual self-improvement
 

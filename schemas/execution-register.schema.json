@@ -189,39 +189,64 @@
             "type": "string"
           },
           "initial_status_provenance": {
-            "type": "object",
-            "required": [
-              "kind",
-              "source_path",
-              "source_blob_sha",
-              "source_commit",
-              "snapshot_at",
-              "revalidated_by_current_intake_gate"
-            ],
-            "properties": {
-              "kind": {
-                "const": "legacy_snapshot"
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "source_path",
+                  "source_blob_sha",
+                  "source_commit",
+                  "snapshot_at",
+                  "revalidated_by_current_intake_gate"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "legacy_snapshot"
+                  },
+                  "source_path": {
+                    "type": "string"
+                  },
+                  "source_blob_sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  "source_commit": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  "snapshot_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "revalidated_by_current_intake_gate": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
               },
-              "source_path": {
-                "type": "string"
-              },
-              "source_blob_sha": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{40}$"
-              },
-              "source_commit": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{40}$"
-              },
-              "snapshot_at": {
-                "type": "string",
-                "format": "date-time"
-              },
-              "revalidated_by_current_intake_gate": {
-                "type": "boolean"
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "decided_at",
+                  "source_path"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "owner_decision"
+                  },
+                  "decided_at": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "source_path": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
               }
-            },
-            "additionalProperties": false
+            ]
           },
           "task_index": {
             "type": "string",
