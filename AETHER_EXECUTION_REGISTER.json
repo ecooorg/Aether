@@ -54,7 +54,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -81,7 +81,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -108,7 +108,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -138,7 +138,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -165,7 +165,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -192,7 +192,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -219,7 +219,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -246,7 +246,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -273,7 +273,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -300,7 +300,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -327,7 +327,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -354,7 +354,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -383,7 +383,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -410,7 +410,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -433,7 +433,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -456,7 +456,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -479,7 +479,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -502,7 +502,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -525,7 +525,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -548,7 +548,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -571,7 +571,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -594,7 +594,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -617,7 +617,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -640,7 +640,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -663,7 +663,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -686,7 +686,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -709,7 +709,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -732,7 +732,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -755,7 +755,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -778,7 +778,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -801,7 +801,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -824,7 +824,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -847,7 +847,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -870,7 +870,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -893,7 +893,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -916,7 +916,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -939,7 +939,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -962,7 +962,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -985,7 +985,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1008,7 +1008,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1031,7 +1031,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1054,7 +1054,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1077,7 +1077,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1100,7 +1100,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1123,7 +1123,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1146,7 +1146,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1169,7 +1169,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1192,7 +1192,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1215,7 +1215,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1238,7 +1238,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1261,7 +1261,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1284,7 +1284,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1307,7 +1307,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1330,7 +1330,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1353,7 +1353,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1376,7 +1376,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1401,7 +1401,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1424,7 +1424,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1449,7 +1449,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1472,7 +1472,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1495,7 +1495,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1518,7 +1518,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1541,7 +1541,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1564,7 +1564,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1587,7 +1587,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1610,7 +1610,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1633,7 +1633,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1656,7 +1656,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1679,7 +1679,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1702,7 +1702,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1725,7 +1725,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1748,7 +1748,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1771,7 +1771,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1794,7 +1794,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1817,7 +1817,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1840,7 +1840,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1863,7 +1863,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1886,7 +1886,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1909,7 +1909,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1934,7 +1934,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1957,7 +1957,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
@@ -1980,7 +1980,7 @@
       "evidence": [],
       "updated_at": "2026-12-23T18:22:00Z",
       "updated_by": "canonical-migration",
-      "status_provenance": {
+      "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
         "source_blob_sha": "b952a963af57e746803975656da5b460b57cc111",
