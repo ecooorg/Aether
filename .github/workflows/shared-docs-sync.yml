@@ -5,10 +5,13 @@ on:
     branches: [main]
     paths:
       - 'AETHER_DEVELOPMENT_ROADMAP.md'
-      - 'AGENTS.md'
       - 'docs/**'
       - '.github/scripts/verify-shared-docs.mjs'
       - '.github/workflows/shared-docs-sync.yml'
+  workflow_run:
+    workflows: ["Synchronize canonical AGENTS.md"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: '17 4 * * *'
@@ -22,6 +25,7 @@ concurrency:
 
 jobs:
   verify-public:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     name: Verify canonical docs and public mirrors
     runs-on: ubuntu-latest
     steps:
@@ -37,6 +41,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   verify-all:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     name: Verify canonical docs and all four mirrors
     runs-on: ubuntu-latest
     steps:
