@@ -87,8 +87,9 @@ def main() -> None:
     lab_project = (lab / "pyproject.toml").read_text(encoding="utf-8")
     if 'version = {file = ["VERSION"]}' not in lab_project:
         fail("Lab package metadata must read root VERSION directly")
-    if "__version__" in (lab / "polygon/__init__.py").read_text(encoding="utf-8"):
-        fail("Lab polygon package must not define a duplicate product version")
+    polygon_init = (lab / "polygon/__init__.py").read_text(encoding="utf-8")
+    if 'parents[1] / "VERSION"' not in polygon_init:
+        fail("Lab polygon runtime version must read root VERSION directly")
     ace_init = (lab / "cognitive/ace/__init__.py").read_text(encoding="utf-8")
     if "parents[2] / \"VERSION\"" not in ace_init:
         fail("Lab ACE runtime version must read repository root VERSION")
