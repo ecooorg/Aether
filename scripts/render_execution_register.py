@@ -12,7 +12,7 @@ BT = chr(96)
 def cell(value): return str(value if value is not None else "").replace("|", r"\\|").replace("\\n", " ")
 def render(data):
     items=data["items"]; labels=data["statuses"]; total=len(items)
-    out=["# Aether Ecosystem Execution Register",""," > **Live owner-facing view.** Generated from `AETHER_EXECUTION_REGISTER.json`; edit the JSON source, never this projection directly.","",f"**Snapshot:** {data.get('snapshotDate','unknown')}  |  **Tasks:** {total}  |  **Register version:** {data.get('registerVersion','unknown')}","","## Portfolio overview","","| Index | Scope | Total | Completed | In progress | Queued | Blocked | Review required |","|---|---|---:|---:|---:|---:|---:|---:|"]
+    out=["# Aether Ecosystem Execution Register","","> **Live owner-facing view.** Generated from `AETHER_EXECUTION_REGISTER.json`; edit the JSON source, never this projection directly.","",f"**Snapshot:** {data.get('snapshotDate','unknown')}  |  **Tasks:** {total}  |  **Register version:** {data.get('registerVersion','unknown')}","","## Portfolio overview","","| Index | Scope | Total | Completed | In progress | Queued | Blocked | Review required |","|---|---|---:|---:|---:|---:|---:|---:|"]
     for prefix,scope in GROUPS.items():
         subset=[x for x in items if x.get("task_index","").startswith(prefix+"-")]
         c={s:sum(x["status"]==s for x in subset) for s in ORDER}
