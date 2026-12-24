@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: canonical-agents-sync
+  group: canonical-publication-sync
   cancel-in-progress: false
 
 jobs:
