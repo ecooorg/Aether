@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Synchronize shared and repository-specific AGENTS sections from Aether."""
+# The workflow uses the existing AGENTS_SYNC_TOKEN repository secret.
 from __future__ import annotations
 
 import hashlib
