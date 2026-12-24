@@ -7,6 +7,8 @@ on:
       - AETHER_DEVELOPMENT_ROADMAP.md
       - AETHER_EXECUTION_REGISTER.json
       - AETHER_EXECUTION_REGISTER.md
+      - '**/*.json'
+      - scripts/audit_repository_json.py
       - docs/EXECUTION_ARCHITECTURE.md
       - scripts/validate_execution_architecture.py
       - scripts/render_execution_register.py
@@ -29,7 +31,7 @@ jobs:
           AGENTS_SYNC_TOKEN: ${{ secrets.AGENTS_SYNC_TOKEN }}
         run: |
           if [ -z "$AGENTS_SYNC_TOKEN" ]; then
-            echo "::error::Configure AGENTS_SYNC_TOKEN with read access to Genesis, Reverse and Lab."
+            echo "::error::Configure AGENTS_SYNC_TOKEN with read access to Genesis, Reverse, Lab and private Aether-data."
             exit 1
           fi
       - name: Checkout canonical Aether
@@ -57,6 +59,15 @@ jobs:
           ref: main
           token: ${{ secrets.AGENTS_SYNC_TOKEN }}
           path: canonical/targets/Aether_Lab
+      - name: Checkout private Aether-data main
+        uses: actions/checkout@v4
+        with:
+          repository: ecooorg/Aether-data
+          ref: main
+          token: ${{ secrets.AGENTS_SYNC_TOKEN }}
+          path: canonical/targets/Aether-data
+      - name: Audit every JSON file in all five repositories
+        run: python canonical/scripts/audit_repository_json.py canonical
       - name: Verify owner-facing Markdown projection
         run: python canonical/scripts/render_execution_register.py --check
       - name: Validate canonical register, indexes and local queue links
