@@ -1,18 +1,18 @@
 {
   "schema_version": "2.0.0",
   "status": "verified",
-  "canonical_revision": "26b56a3749616a795d382614035ca9390715e7a7",
+  "canonical_revision": "37b14b6cfe9008fdbda524f4ea69c4b6da9d2aac",
   "shared_core": {
     "version": "v8",
     "sha256": "2464dfbdd8c65bb384f90728278bb1712d0a750bd7dbd77c2b45207cbd78ac82"
   },
   "mirrors": {
     "ecooorg/Aether_Genesis": {
-      "revision": "5a2892a042be31b991087effd10f67588763b5fd",
+      "revision": "faecf81d77a1bba2696a05e1c8b10223a9a154b7",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         ".github/scripts/doc_paths_check.py": "85c3eaca180784b3be16f9ca350a94636861b34fe4de5e8a8576592d57f902c1",
-        "AGENTS.md": "ccad653d02e93b691d99802d067d4ad24a7ddabf4c8a26b602ae3d19078aa9f3",
+        "AGENTS.md": "980fe572da6e15ef28cad3a39eaa7e00b117d6f3c6db19549d9b448294bb0d07",
         "aether_shared_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
         "docs/AI_AGENT_ROLES_AND_RESPONSIBILITIES.md": "f08c38999699e25660bc658fb3e3ca987c8616d7f3d4d4c6b3c4837cedb8c239",
         "docs/AI_MODEL_ORCHESTRATION.md": "99676e63de61fe4269402c2341d48c32fc0222dd90a3e2b8b8b742d1c7ba732f",
@@ -30,11 +30,11 @@
       }
     },
     "ecooorg/Aether_Reverse": {
-      "revision": "2407e9f2c94c6879e4981a3daec645164abbe5b0",
+      "revision": "e52a7af226fc0342c857109db4575a3a554f9707",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         ".github/scripts/doc_paths_check.py": "85c3eaca180784b3be16f9ca350a94636861b34fe4de5e8a8576592d57f902c1",
-        "AGENTS.md": "f7a62d23fee2626b518d0babc6f1b7f14c71a7affeea8c56b54e05ecf1b1c67d",
+        "AGENTS.md": "52f8b49542909aa425880238204bf29a97b18f576bb1d16c512f8390f98b6219",
         "aether/core/self_improvement_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
         "aether_shared_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
         "docs/AI_AGENT_ROLES_AND_RESPONSIBILITIES.md": "f08c38999699e25660bc658fb3e3ca987c8616d7f3d4d4c6b3c4837cedb8c239",
@@ -52,11 +52,11 @@
       }
     },
     "ecooorg/Aether_Lab": {
-      "revision": "bdaf57c7778f961bb92b7698e4abe19928535844",
+      "revision": "99a4256885030f00ca01ad63b3e9286447b19bdb",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         ".github/scripts/doc_paths_check.py": "85c3eaca180784b3be16f9ca350a94636861b34fe4de5e8a8576592d57f902c1",
-        "AGENTS.md": "0a0c5d0844caa8b244333bff60f36190ed4d11f03c1171344e576533013c65c5",
+        "AGENTS.md": "d60899d8a45015255c15ac7c359c17cd4ca2ec32fe8b2de220cf49b4fd25123c",
         "aether_shared_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
         "cognitive/scripts/health_check.py": "91e3cf785ab0bb827f14ee01f477ec3482f0257581f22bc7615e098f4af26eda",
         "docs/AI_AGENT_ROLES_AND_RESPONSIBILITIES.md": "f08c38999699e25660bc658fb3e3ca987c8616d7f3d4d4c6b3c4837cedb8c239",
@@ -75,10 +75,10 @@
       }
     },
     "ecooorg/Aether-data": {
-      "revision": "d9d01dca1760ca77127b66af28c1b5cb9e14affb",
+      "revision": "a1012ed1f216462d67a5d8e64c63cab06d911a9f",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
-        "AGENTS.md": "18b577d872cbda10e2c1055447c9f403486af98d85ba003ff9b95c969d884047",
+        "AGENTS.md": "338ecaeead2afefad4c162474407e184168a190a2dca88a8dc35fdcee0f0a4c4",
         "aether_shared_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
         "docs/AI_AGENT_ROLES_AND_RESPONSIBILITIES.md": "f08c38999699e25660bc658fb3e3ca987c8616d7f3d4d4c6b3c4837cedb8c239",
         "docs/AI_MODEL_ORCHESTRATION.md": "99676e63de61fe4269402c2341d48c32fc0222dd90a3e2b8b8b742d1c7ba732f",
@@ -94,5 +94,5 @@
       }
     }
   },
-  "workflow_run_id": "51665558433"
+  "workflow_run_id": "51751535534"
 }
