@@ -97,7 +97,7 @@ async function readOutside(gh, state, agent) {
   const { repo } = AGENTS[agent];
   const data = JSON.parse((await readFile(gh, repo, QUEUE_FILE)) || '{}');
   const ideas = (Array.isArray(data.ideas) ? data.ideas : [])
-    .map((row, i) => ({ id: String(row?.id || `o${i}`).slice(0, 40), component: row?.component, text: String(row?.text || '').slice(0, 1000), from: String(row?.from || 'outside').slice(0, 60) }))
+    .map((row, i) => ({ id: String(row?.id || `o${i}`).slice(0, 40), component: row?.component, text: String(row?.text || '').slice(0, 1000), from: String(row?.from || 'outside').slice(0, 60), ...(typeof row?.path === 'string' ? { path: row.path } : {}) }))
     .filter((row) => row.text && COMPONENTS[agent].includes(row.component));
   const used = new Set(slot.used || []);
   if (ideas.length) {
