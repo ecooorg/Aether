@@ -37,6 +37,21 @@ export function applyAction(control, { action, agent, value } = {}, now) {
   else if (action === 'cancel_run') {
     if (!REPOS.includes(value?.repo) || !Number.isSafeInteger(value?.id)) throw new Error('unknown run');
     next.requests.cancel_run = { at, repo: value.repo, id: value.id };
+  } else if (action === 'ask_outside' || action === 'add_ideas' || action === 'drop_idea') {
+    needAgent();
+    const text = typeof value === 'string' ? value.trim() : '';
+    let wanted;
+    if (action === 'ask_outside') {
+      if (!['chat', 'gemini'].includes(value)) throw new Error('unknown way to ask');
+      wanted = { action: 'ask', how: value };
+    } else if (action === 'add_ideas') {
+      if (!text || text.length > 4000) throw new Error('paste 1 to 4000 characters');
+      wanted = { action: 'add', text };
+    } else {
+      if (!/^[\w.-]{1,40}$/.test(text)) throw new Error('unknown idea');
+      wanted = { action: 'drop', id: text };
+    }
+    next.requests.outside = { ...next.requests.outside, [agent]: { at, ...wanted } };
   } else if (action === 'agent') {
     needAgent();
     next.agents[agent] = value === true;
@@ -47,6 +62,6 @@ export function applyAction(control, { action, agent, value } = {}, now) {
   else if (action === 'rollback') request('rollback');
   else if (action === 'compare') next.requests.compare = at;
   else throw new Error('unknown action');
-  next.history = [{ at, action, ...(agent ? { agent } : {}), ...(value !== undefined ? { value } : {}) }, ...next.history].slice(0, 50);
+  next.history = [{ at, action, ...(agent ? { agent } : {}), ...(value !== undefined && action !== 'add_ideas' ? { value } : {}) }, ...next.history].slice(0, 50);
   return next;
 }

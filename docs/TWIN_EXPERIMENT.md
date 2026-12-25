@@ -34,6 +34,14 @@ model is told so for the next one. Attempts and comparisons are kept in `ecooorg
 The Owner starts and stops it in the Control Center (`docs/AETHER_CONTROL_CENTER.md`). Nothing starts until a
 button is pressed; a run lasts 72 hours.
 
+## Outside ideas
+
+While the agents' own generators are weak, ideas may come from outside: Gemini (button), a chat assistant (the
+request waits in the agent repository, see the rule in `AGENTS.md`), or text the Owner pastes from any model.
+They wait in `twin_generations/outside.json`; an outside idea takes a whole cycle in place of the agent's own, never
+two in a row, passes the same exam and is counted separately. These files and the brief are public like the
+repository: they hold code, scores and ideas, never hidden tasks or private data.
+
 ## State
 
 - The loop and both generators are built (2026-12-25) and covered by tests.

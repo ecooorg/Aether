@@ -9,7 +9,7 @@ import { due, runLoop } from '../scheduler/worker.js';
 const T0 = Date.parse('2026-12-26T10:00:00Z');
 
 // A pretend GitHub: a dispatched workflow is a finished, successful run on the next look.
-function fake({ verdict = 'IMPROVED', report = 'candidate', post = 'passed', part: given } = {}) {
+function fake({ verdict = 'IMPROVED', report = 'candidate', post = 'passed', part: given, queue } = {}) {
   const calls = [];
   const runs = [];
   let clock = T0;
@@ -21,6 +21,7 @@ function fake({ verdict = 'IMPROVED', report = 'candidate', post = 'passed', par
     'twin-post-check.yml': () => 'twin-post-check',
     'twin-rollback.yml': () => 'twin-rollback',
     'twin-history.yml': (i) => `twin-history ${i.key}`,
+    'outside-ideas.yml': (i) => `outside-ideas ${i.key}`,
   };
   const gh = {
     calls,
@@ -34,6 +35,10 @@ function fake({ verdict = 'IMPROVED', report = 'candidate', post = 'passed', par
       }
       if (path.includes('/actions/runs?')) return { status: 200, json: { workflow_runs: [{ name: 'CI', display_title: 'push', status: 'in_progress', created_at: new Date(T0).toISOString(), html_url: 'u' }] } };
       if (path.includes('/runs?')) return { status: 200, json: { workflow_runs: runs.filter((r) => r.workflow === workflow).reverse() } };
+      if (path.includes('/contents/twin_generations/outside') || path.includes('/contents/twin_generations/ideas.json')) {
+        const file = path.includes('ideas.json') ? '{}' : path.includes('.md') ? '# brief' : queue && JSON.stringify(queue);
+        return file ? { status: 200, json: { content: Buffer.from(file).toString('base64') } } : { status: 404 };
+      }
       if (path.includes('/contents/')) {
         const receipt = runs.some((r) => r.workflow === 'twin-post-check.yml') ? { post_check: post, reason: 'worse' } : { post_check: 'pending' };
         return { status: 200, json: { content: Buffer.from(JSON.stringify(receipt)).toString('base64') } };
@@ -137,6 +142,27 @@ test('the owner cancels one attempt and only a listed run', async () => {
   state = await drive(gh, running({ agents: { genesis: true, reverse: false }, requests }), state, 1);
   assert.equal(state.rounds[0].outcome, 'stopped');
   assert.ok(!posts.some((p) => p.includes('/runs/8/')));
+});
+
+test('an outside idea takes its own cycle and never two in a row', async () => {
+  const queue = { request: { status: 'answered' }, ideas: [{ id: 'o1', component: 'solving', text: 'first' }, { id: 'o2', component: 'solving', text: 'second' }, { id: 'bad', component: 'nope', text: 'x' }] };
+  const gh = fake({ verdict: 'NOT_IMPROVED', queue });
+  const state = await drive(gh, running({ agents: { genesis: true, reverse: false }, interval_min: 30 }), newState(), 100);
+  const sent = gh.runs.filter((r) => r.workflow === 'twin-round.yml').map((r) => r.inputs.outside && JSON.parse(r.inputs.outside).id);
+  assert.deepEqual(sent, ['o1', '', 'o2', '']);
+  assert.deepEqual(state.rounds.map((r) => r.source).reverse(), ['outside', 'own', 'outside', 'own']);
+  assert.equal(state.error, null);
+});
+
+test('the owner asks for ideas and pastes them', async () => {
+  const gh = fake({ queue: { request: { status: 'open', how: 'chat' }, ideas: [] } });
+  let control = applyAction(running({ mode: 'paused' }), { action: 'ask_outside', agent: 'reverse', value: 'gemini' }, T0);
+  control = applyAction(control, { action: 'add_ideas', agent: 'genesis', value: 'solving: try' }, T0);
+  const state = await drive(gh, control, newState(), 3);
+  const sent = gh.runs.filter((r) => r.workflow === 'outside-ideas.yml').map((r) => [r.inputs.action, r.inputs.how]);
+  assert.deepEqual(sent.sort(), [['add', ''], ['ask', 'gemini']]);
+  assert.equal(state.agents.genesis.outside.brief, '# brief');
+  assert.throws(() => applyAction(control, { action: 'drop_idea', agent: 'genesis', value: '$(x)' }, T0));
 });
 
 test('nothing starts while stopped, paused or unreadable', async () => {

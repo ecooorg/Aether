@@ -4,6 +4,11 @@ export const AGENTS = {
   genesis: { repo: 'Aether_Genesis', twin: 'twin_genesis' },
   reverse: { repo: 'Aether_Reverse', twin: 'twin_revers' },
 };
+// exam parts an idea from outside may aim at
+export const COMPONENTS = { genesis: ['solving', 'parents'], reverse: ['choice', 'history', 'archives'] };
+const OUTSIDE = 'outside-ideas.yml';
+const QUEUE_FILE = 'twin_generations/outside.json';
+const BRIEF_FILE = 'twin_generations/outside_brief.md';
 const LAB = 'Aether_Lab';
 const EXAM = 'siie-behavior-evaluate.yml';
 const SAVE = 'twin-history.yml';
@@ -78,18 +83,69 @@ async function running(gh) {
   return found;
 }
 
+// A public file of an agent repository, or null when it does not exist.
+async function readFile(gh, repo, path) {
+  const r = await gh.api('GET', `repos/ecooorg/${repo}/contents/${path}?ref=main`);
+  if (r.status === 404) return null;
+  if (r.status !== 200) throw new Error(`${repo}/${path}: ${r.status}`);
+  return new TextDecoder().decode(Uint8Array.from(atob(r.json.content.replace(/\s/g, '')), (c) => c.charCodeAt(0)));
+}
+
+// What waits for an outside model, and which ideas from outside wait for their own cycle.
+async function readOutside(gh, state, agent) {
+  const slot = state.agents[agent];
+  const { repo } = AGENTS[agent];
+  const data = JSON.parse((await readFile(gh, repo, QUEUE_FILE)) || '{}');
+  const ideas = (Array.isArray(data.ideas) ? data.ideas : [])
+    .map((row, i) => ({ id: String(row?.id || `o${i}`).slice(0, 40), component: row?.component, text: String(row?.text || '').slice(0, 1000), from: String(row?.from || 'outside').slice(0, 60) }))
+    .filter((row) => row.text && COMPONENTS[agent].includes(row.component));
+  const used = new Set(slot.used || []);
+  if (ideas.length) {
+    const ledger = JSON.parse((await readFile(gh, repo, 'twin_generations/ideas.json')) || '{}');
+    for (const id of ledger.outside_used || []) used.add(id);
+  }
+  const open = data.request?.status === 'open';
+  slot.outside = {
+    open, how: open ? data.request.how || 'chat' : null,
+    brief: open ? await readFile(gh, repo, BRIEF_FILE) : null,
+    queue: ideas.filter((row) => !used.has(row.id)),
+  };
+}
+
+// The scores and attempts an outside model needs to aim its ideas.
+function outsideContext(state, agent) {
+  const latest = state.compares.at(-1)?.[agent] || {};
+  const quality = (c) => (c.candidate < 0 ? 1 + c.candidate : c.candidate); // errors are kept as negative scores
+  const weakest = COMPONENTS[agent].filter((p) => latest[p]).sort((a, b) => quality(latest[a]) - quality(latest[b]))[0];
+  const recent = state.rounds.filter((r) => r.agent === agent).slice(0, 6).map((r) => ({
+    outcome: r.outcome, part: r.idea?.component, idea: r.idea?.text?.slice(0, 200),
+  }));
+  return { weakest: weakest || COMPONENTS[agent][0], latest, recent };
+}
+
+// The owner's buttons for outside ideas; the agent repository does the writing.
+async function outsideRequest(gh, state, agent, wanted, now) {
+  const slot = state.agents[agent];
+  await dispatch(gh, AGENTS[agent].repo, OUTSIDE, {
+    key: now.toString(36), action: wanted.action, how: wanted.how || '', text: wanted.text || '', idea: wanted.id || '',
+    context: JSON.stringify(outsideContext(state, agent)),
+  });
+  if (wanted.action === 'drop') slot.used = [...(slot.used || []), wanted.id].slice(-100);
+  note(state, now, `${agent}: ${{ ask: `outside ideas requested (${wanted.how})`, add: 'your ideas sent to the queue', drop: 'a queued idea removed' }[wanted.action]}`);
+}
+
 function finish(state, agent, outcome, reason, now) {
   const slot = state.agents[agent];
   const round = slot.round;
   state.rounds.unshift({
     id: round.id, agent, started: round.started, ended: new Date(now).toISOString(), outcome, reason,
-    idea: round.idea || null, rationale: round.rationale || null, files: round.files || [], tokens: round.tokens || 0,
+    idea: round.idea || null, source: round.outside ? 'outside' : 'own', rationale: round.rationale || null, files: round.files || [], tokens: round.tokens || 0,
     components: round.components || {}, intake: round.intake || null, exam: round.exam || null,
   });
   state.rounds.length = Math.min(state.rounds.length, 200);
   if (round.idea) {
     const status = outcome === 'accepted' ? 'PASSED' : outcome.toUpperCase();
-    slot.feedback = { idea_id: round.idea.id, status, components: round.components || {}, why: (round.rationale || round.idea.text).slice(0, 160) };
+    slot.feedback = { idea_id: round.idea.id, status, components: round.components || {}, why: (round.rationale || round.idea.text).slice(0, 160), source: round.outside ? 'outside' : 'own', path: round.idea.path };
   }
   if (outcome === 'accepted') slot.last_promotion = { commit: round.commit, tree: round.tree, round: round.id };
   slot.round = null;
@@ -112,7 +168,7 @@ async function step(gh, state, agent, now) {
     return finish(state, agent, 'failed', `no answer in phase ${round.phase}`, now);
   }
   if (round.phase === 'idea') {
-    await dispatch(gh, repo, 'twin-round.yml', { round_id: round.id, feedback: slot.feedback ? JSON.stringify(slot.feedback) : '' });
+    await dispatch(gh, repo, 'twin-round.yml', { round_id: round.id, feedback: slot.feedback ? JSON.stringify(slot.feedback) : '', outside: round.outside ? JSON.stringify(round.outside) : '' });
     enter(round, 'idea_run', now);
   } else if (round.phase === 'idea_run') {
     const run = await ended(gh, round, repo, 'twin-round.yml', `twin-round ${round.id}`);
@@ -289,6 +345,13 @@ export async function tick(gh, control, state, now) {
     await attempt(`cancel ${agent}`, () => cancelRound(gh, state, agent, now));
     state.handled[`cancel_${agent}`] = at;
   }
+  for (const agent of Object.keys(state.agents)) {
+    await attempt(`outside ideas ${agent}`, () => readOutside(gh, state, agent));
+    const wanted = requests.outside?.[agent];
+    if (!wanted || wanted.at === state.handled[`outside_${agent}`]) continue;
+    await attempt(`outside ideas ${agent}`, () => outsideRequest(gh, state, agent, wanted, now));
+    state.handled[`outside_${agent}`] = wanted.at;
+  }
   // a new run starts at once: attempts made before it do not count against the interval
   if (control.mode === 'running' && control.until !== state.handled.run) {
     for (const slot of Object.values(state.agents)) slot.last_start = 0;
@@ -315,6 +378,14 @@ export async function tick(gh, control, state, now) {
     if (!slot.round && (single || due)) {
       slot.round = { id: `${agent[0]}${now.toString(36)}`, phase: 'idea', since: now, started: new Date(now).toISOString(), single: !!single };
       slot.last_start = now;
+      // an outside idea takes a cycle of its own instead of the agent's idea, never two in a row
+      const next = slot.outside?.queue.find((row) => !(slot.used || []).includes(row.id));
+      if (next && slot.last_source !== 'outside') {
+        slot.round.outside = next;
+        slot.used = [...(slot.used || []), next.id].slice(-100);
+        slot.outside.queue = slot.outside.queue.filter((row) => row.id !== next.id);
+        slot.last_source = 'outside';
+      } else slot.last_source = 'own';
       if (single) state.handled[`one_${agent}`] = one;
     }
     // a running experiment finishes its open rounds, also after the 72 hours and for a switched-off agent

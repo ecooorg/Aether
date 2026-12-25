@@ -62,7 +62,7 @@ async function route(request,env){
   const control=stored?JSON.parse(stored):defaultControl();
   if(request.method==="GET")return json({control,state:JSON.parse(await env.AETHER_CC.get("loop:state")||"null"),now:new Date().toISOString()});
   if(request.method==="POST"){
-   let next;try{next=applyAction(control,await boundedJson(request),Date.now())}catch(error){return json({error:String(error.message||error)},400)}
+   let next;try{next=applyAction(control,await boundedJson(request,20000),Date.now())}catch(error){return json({error:String(error.message||error)},400)}
    await env.AETHER_CC.put("loop:control",JSON.stringify(next));
    return json({ok:true,control:next});
   }

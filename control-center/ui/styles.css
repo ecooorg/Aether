@@ -35,3 +35,5 @@ h3{margin:12px 0 6px}
 .squares i.better,.key i.better{background:#6fd3a8}.squares i.same,.key i.same{background:#4a5d78}.squares i.worse,.key i.worse{background:#e06b6b}.squares i.discarded,.key i.discarded{background:#c9a24a}
 #scoremap .squares i{width:28px;height:10px}
 .key{display:flex;flex-wrap:wrap;gap:6px 14px}.key i{width:10px;height:10px}
+textarea{width:100%;margin-top:12px;font:inherit;background:#0c1522;color:inherit;border:1px solid #38516f;border-radius:10px;padding:10px}
+.list li.head{gap:10px}

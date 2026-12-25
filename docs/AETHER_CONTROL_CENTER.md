@@ -29,6 +29,7 @@ A button only writes the desired state; the loop acts on it within a minute.
 
 - Experiment: Start, Pause, Resume, Stop, Restart 72 h clock, Measure now, attempt interval.
 - Agent: One attempt, Cancel attempt, Switch off or on, Undo last change.
+- Outside ideas, per agent: Ask Gemini, Ask in chat, Copy brief, Add pasted ideas, Remove.
 - GitHub run: Cancel run, only for a run the page lists.
 
 Stop and Cancel attempt cancel running steps but let a promotion's second check finish.

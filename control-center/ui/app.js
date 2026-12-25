@@ -89,7 +89,9 @@ function factsLine() {
   const rounds = data.state?.rounds || [];
   const kept = rounds.filter((r) => r.outcome === 'accepted').length;
   const skills = rows.length ? `${count(rows, 'better')} of ${rows.length} skills improved · ` : '';
-  return `${skills}attempts: ${rounds.length}, kept: ${kept}`;
+  const outside = rounds.filter((r) => r.source === 'outside');
+  const extra = outside.length ? ` · outside ideas: ${outside.length}, kept: ${outside.filter((r) => r.outcome === 'accepted').length}` : '';
+  return `${skills}attempts: ${rounds.length}, kept: ${kept}${extra}`;
 }
 
 // A bar filled to `share` (0…1).
@@ -207,8 +209,54 @@ function agentCard(name) {
     button(on ? 'Switch off' : 'Switch on', { action: 'agent', agent: name, value: !on }),
     button('Undo last change', { action: 'rollback', agent: name }, `Undo the last kept change of ${NAMES[name]}?`, !slot.last_promotion || !!slot.round),
   );
-  return [head, row, el('h3', 'Now'), nowOf(name), el('h3', 'Copy against original'), skillList(name), el('h3', 'Its attempts'), squaresOf(name)];
+  return [head, row, el('h3', 'Now'), nowOf(name), el('h3', 'Outside ideas'), outsideBlock(name), el('h3', 'Copy against original'), skillList(name), el('h3', 'Its attempts'), squaresOf(name)];
 }
+
+// Ideas from outside the agent: the open request and the queue.
+function outsideBlock(name) {
+  const { control, state } = data;
+  const slot = state?.agents?.[name] || {};
+  const outside = slot.outside || { queue: [] };
+  const asked = control.requests?.outside?.[name];
+  const sending = asked && asked.at !== state?.handled?.[`outside_${name}`];
+  const box = el('div');
+  const row = el('div', null, { class: 'controls' });
+  row.append(
+    button('Ask Gemini', { action: 'ask_outside', agent: name, value: 'gemini' }, null, sending),
+    button('Ask in chat', { action: 'ask_outside', agent: name, value: 'chat' }, null, sending || outside.open),
+  );
+  if (outside.brief) {
+    const copy = el('button', 'Copy brief', { type: 'button' });
+    copy.dataset.brief = name;
+    row.append(copy);
+  }
+  box.append(row);
+  if (sending) box.append(el('p', 'Sending your request…', { class: 'muted' }));
+  if (outside.open) box.append(el('p', 'A request for ideas is open. Write anything to your assistant in chat and it answers it, or use "Copy brief" with another model.', { class: 'muted' }));
+  const list = el('ul', null, { class: 'list' });
+  for (const idea of outside.queue) {
+    const item = el('li', null, { class: 'head' });
+    const text = el('div');
+    text.append(el('b', `${PARTS[name][idea.component]?.[1] || idea.component} · from ${idea.from}`), el('div', idea.text));
+    item.append(text, button('Remove', { action: 'drop_idea', agent: name, value: idea.id }, null, sending));
+    list.append(item);
+  }
+  box.append(outside.queue.length ? list : el('p', 'No outside ideas are waiting.', { class: 'muted' }));
+  if (outside.queue.length) box.append(el('p', 'Each gets a cycle of its own, taking turns with the agent\'s own ideas.', { class: 'muted' }));
+  return box;
+}
+
+// Copy works on the tap itself; the brief is read from the latest report.
+document.addEventListener('click', async (event) => {
+  const name = event.target.dataset?.brief;
+  if (!name) return;
+  try {
+    await navigator.clipboard.writeText(data.state.agents[name].outside.brief);
+    alert('Brief copied. Paste it into a chat with a model, then paste the answer into the box below.');
+  } catch {
+    alert('The browser did not allow copying.');
+  }
+});
 
 // What happened to an attempt, in a few words.
 function result(r) {
@@ -243,7 +291,7 @@ function attempt(r) {
   const head = el('div');
   const part = PARTS[r.agent][r.idea?.component]?.[1] || 'a change';
   head.append(el('span', r.outcome === 'accepted' ? '✓ ' : '✕ ', { class: r.outcome === 'accepted' ? 'good' : 'bad' }),
-    el('b', `${NAMES[r.agent]} · ${part}`), el('span', ` · ${when(r.ended)}`, { class: 'muted' }));
+    el('b', `${NAMES[r.agent]} · ${part}${r.source === 'outside' ? ' · outside idea' : ''}`), el('span', ` · ${when(r.ended)}`, { class: 'muted' }));
   item.append(head, el('div', result(r), { class: r.outcome === 'accepted' ? 'good' : 'bad' }));
   if (r.idea) item.append(el('p', `Idea: ${r.idea.text}`));
   const scores = moved(r);
@@ -305,7 +353,7 @@ function renderStatus() {
   }));
 }
 
-const PRESSED = { one_round: 'one attempt', compare: 'measure now', cancel_attempt: 'cancel attempt', cancel_run: 'cancel run' };
+const PRESSED = { ask_outside: 'ask for outside ideas', add_ideas: 'add pasted ideas', drop_idea: 'remove an idea', one_round: 'one attempt', compare: 'measure now', cancel_attempt: 'cancel attempt', cancel_run: 'cancel run' };
 
 function render() {
   const { control, state } = data;
@@ -356,6 +404,14 @@ async function load() {
 
 for (const node of document.querySelectorAll('[data-action]')) {
   node.onclick = () => { if (!node.dataset.confirm || confirm(node.dataset.confirm)) send({ action: node.dataset.action }); };
+}
+for (const node of document.querySelectorAll('[data-paste]')) {
+  node.onclick = async () => {
+    const box = $(`paste-${node.dataset.paste}`);
+    if (!box.value.trim()) return;
+    await send({ action: 'add_ideas', agent: node.dataset.paste, value: box.value });
+    if (data.control.requests?.outside?.[node.dataset.paste]?.text === box.value.trim()) box.value = '';
+  };
 }
 load();
 setInterval(load, 30000);
