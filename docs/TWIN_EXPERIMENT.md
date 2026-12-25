@@ -101,6 +101,11 @@ returns (`solve`, `forecast`, the choice), not a helper beside it. Next in line 
 queueing: G3 (joining two solutions, on published tasks) and R2 (forecast trust and half-life, replayed on own records).
 G4 moves later: there is no open data to test parent choice on.
 
+Check 3 (22:40 UTC): `inj-join-1` queued for Genesis (when no program fits, a number from pairs or segments is joined
+with a plain one). On published tasks it changes answers on 5 tasks at 1.04 times the running time; with one example
+held out it is right 162 times in 210 against 161, which is a very small gain. R2 was not queued: trust and half-life
+chosen on the earlier half of 999 own records made the later half worse (squared error 0.1117 against 0.1035).
+
 ## Outside research
 
 Methods worth testing here. An entry is a candidate, not a result of this project.
