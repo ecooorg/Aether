@@ -38,6 +38,8 @@ stage; the agents' own initiative may give nothing yet.
    agent's own idea is still written into code by Gemini; that dependence has to be removed.
 7. Before an injection is prepared, open sources are checked for current work on initiative, motivation and idea
    generation in agents, and the best applicable method is tried. What was taken, and from where, is recorded below.
+   Before it is queued, an injection into a solver is run on published tasks with `scripts/check_injection.py`
+   (Aether_Genesis): it must not raise, take over 1.25 times the current running time, or leave every answer as it was.
 
 **Not there yet.** There is no real competition: each twin is compared only with its own parent. Competition between
 the agents has to be designed separately. Moving anything into the live agents, or letting them work on their own,
@@ -98,6 +100,17 @@ the range of a count, whether order matters, whether a longest length can shrink
 behind the others. The rules were written by Claude; correct reference solutions of all 30 published task families
 pass them. On 105 published tasks with three examples each, solved tasks went from 75 to 78 with none lost. The
 published tasks were seen while writing the rules, so only the exam's tasks are a clean test.
+
+The exam could not judge `inj-reading-1`: the changed copy returned no answer. It ran 1.8 times as long as the current
+solver, the likely cause (not confirmed). `inj-reading-2` searches each task once, falls back to the old answers on any
+error and runs 1.11 times as long, with the same solved tasks; it is queued first.
+
+### Reverse: factor analysis of past attempts, 2026-12-25
+
+A small logistic model over counts of earlier successes and failures
+([Performance Factors Analysis](https://arxiv.org/pdf/1501.02732)) was tried on 999 Reverse records as a correction of
+its acceptance forecast. On the later half its squared error was 0.1031 against 0.1035 now, which is noise, so nothing
+was queued.
 
 ## The chain
 
