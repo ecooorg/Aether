@@ -106,6 +106,11 @@ with a plain one). On published tasks it changes answers on 5 tasks at 1.04 time
 held out it is right 162 times in 210 against 161, which is a very small gain. R2 was not queued: trust and half-life
 chosen on the earlier half of 999 own records made the later half worse (squared error 0.1117 against 0.1035).
 
+Check 4 (23:10 UTC): `inj-join-1` left every score exactly as before. Filling places only when nothing fits seems not
+to reach the examined tasks. The one positive sign so far is a small rise from reordering fitting programs by how many
+others agree with them (not kept). Next for Genesis: a stronger form of that reordering, checked on published tasks
+with one example held out before queueing.
+
 ## Outside research
 
 Methods worth testing here. An entry is a candidate, not a result of this project.
