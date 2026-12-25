@@ -91,7 +91,9 @@ function factsLine() {
   const skills = rows.length ? `${count(rows, 'better')} of ${rows.length} skills improved · ` : '';
   const outside = rounds.filter((r) => r.source === 'outside');
   const extra = outside.length ? ` · outside ideas: ${outside.length}, kept: ${outside.filter((r) => r.outcome === 'accepted').length}` : '';
-  return `${skills}attempts: ${rounds.length}, kept: ${kept}${extra}`;
+  const ready = rounds.filter((r) => r.source === 'injected');
+  const injected = ready.length ? ` · ready-made code: ${ready.length}, kept: ${ready.filter((r) => r.outcome === 'accepted').length}` : '';
+  return `${skills}attempts: ${rounds.length}, kept: ${kept}${extra}${injected}`;
 }
 
 // A bar filled to `share` (0…1).
@@ -237,7 +239,7 @@ function outsideBlock(name) {
   for (const idea of outside.queue) {
     const item = el('li', null, { class: 'head' });
     const text = el('div');
-    text.append(el('b', `${PARTS[name][idea.component]?.[1] || idea.component} · from ${idea.from}`), el('div', idea.text));
+    text.append(el('b', `${PARTS[name][idea.component]?.[1] || idea.component} · from ${idea.from}${idea.id.startsWith('inj-') ? ' · ready-made code' : ''}`), el('div', idea.text));
     item.append(text, button('Remove', { action: 'drop_idea', agent: name, value: idea.id }, null, sending));
     list.append(item);
   }
@@ -291,7 +293,7 @@ function attempt(r) {
   const head = el('div');
   const part = PARTS[r.agent][r.idea?.component]?.[1] || 'a change';
   head.append(el('span', r.outcome === 'accepted' ? '✓ ' : '✕ ', { class: r.outcome === 'accepted' ? 'good' : 'bad' }),
-    el('b', `${NAMES[r.agent]} · ${part}${r.source === 'outside' ? ' · outside idea' : ''}`), el('span', ` · ${when(r.ended)}`, { class: 'muted' }));
+    el('b', `${NAMES[r.agent]} · ${part}${({ outside: ' · outside idea', injected: ' · ready-made code' })[r.source] || ''}`), el('span', ` · ${when(r.ended)}`, { class: 'muted' }));
   item.append(head, el('div', result(r), { class: r.outcome === 'accepted' ? 'good' : 'bad' }));
   if (r.idea) item.append(el('p', `Idea: ${r.idea.text}`));
   const scores = moved(r);

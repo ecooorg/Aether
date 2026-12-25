@@ -42,6 +42,22 @@ They wait in `twin_generations/outside.json`; an outside idea takes a whole cycl
 two in a row, passes the same exam and is counted separately. These files and the brief are public like the
 repository: they hold code, scores and ideas, never hidden tasks or private data.
 
+## Injections
+
+Owner decision 2026-12-25: while the agents are weak, an outside model may also write working code into a twin, not
+only suggest it. An injection is a file `twin_generations/injections/<id>.json` (new files and exact edits) queued
+under the same id (`inj-...`). Its cycle uses no model call: the file becomes the candidate and meets the same exam,
+promotion, post-check and rollback. It is shown and counted as ready-made code, never as the agent's own result. A
+kept injection is carried into later twin generations; the originals do not change. The author does not read the
+exam tasks or exam code.
+
+First injections (both by Claude, 2026-12-25):
+
+| Twin | What it adds | Author's own check, not the exam |
+| --- | --- | --- |
+| Genesis `inj-fold-1` | loop synthesis: builds recurrences over the list and keeps the most agreed one | published tasks with one example held out: 79 of 105 solved, 75 before |
+| Reverse `inj-experts-1` | mixture of experts for forecasts and expected fitness | replay of its own lab records, later half: fitness error 0.057 from 0.125, validation error 0.103 from 0.136 |
+
 ## State
 
 - The loop and both generators are built (2026-12-25) and covered by tests.

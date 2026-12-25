@@ -154,6 +154,13 @@ test('an outside idea takes its own cycle and never two in a row', async () => {
   assert.equal(state.error, null);
 });
 
+test('ready-made code is counted apart from outside ideas', async () => {
+  const queue = { request: { status: 'answered' }, ideas: [{ id: 'inj-x-1', component: 'solving', text: 'code' }] };
+  const gh = fake({ verdict: 'NOT_IMPROVED', queue });
+  const state = await drive(gh, running({ agents: { genesis: true, reverse: false }, interval_min: 30 }), newState(), 20);
+  assert.equal(state.rounds.at(-1).source, 'injected');
+});
+
 test('the owner asks for ideas and pastes them', async () => {
   const gh = fake({ queue: { request: { status: 'open', how: 'chat' }, ideas: [] } });
   let control = applyAction(running({ mode: 'paused' }), { action: 'ask_outside', agent: 'reverse', value: 'gemini' }, T0);

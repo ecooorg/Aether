@@ -112,6 +112,9 @@ async function readOutside(gh, state, agent) {
   };
 }
 
+// Ready-made code from an outside model is counted apart from plain outside ideas.
+const sourceOf = (round) => (!round.outside ? 'own' : round.outside.id.startsWith('inj-') ? 'injected' : 'outside');
+
 // The scores and attempts an outside model needs to aim its ideas.
 function outsideContext(state, agent) {
   const latest = state.compares.at(-1)?.[agent] || {};
@@ -139,7 +142,7 @@ function finish(state, agent, outcome, reason, now) {
   const round = slot.round;
   state.rounds.unshift({
     id: round.id, agent, started: round.started, ended: new Date(now).toISOString(), outcome, reason,
-    idea: round.idea || null, source: round.outside ? 'outside' : 'own', rationale: round.rationale || null, files: round.files || [], tokens: round.tokens || 0,
+    idea: round.idea || null, source: sourceOf(round), rationale: round.rationale || null, files: round.files || [], tokens: round.tokens || 0,
     components: round.components || {}, intake: round.intake || null, exam: round.exam || null,
   });
   state.rounds.length = Math.min(state.rounds.length, 200);
