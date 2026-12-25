@@ -180,7 +180,7 @@ async function step(gh, state, agent, now) {
     const files = run.conclusion === 'success' ? await gh.artifact(repo, run.id, `twin-round-${round.id}`) : null;
     if (!files?.['round.json']) return finish(state, agent, 'failed', 'the idea run did not produce a report', now);
     const report = files['round.json'];
-    Object.assign(round, { idea: report.idea, tokens: report.tokens || 0, intake: run.id });
+    Object.assign(round, { idea: round.outside?.title && report.idea ? { ...report.idea, title: round.outside.title } : report.idea, tokens: report.tokens || 0, intake: run.id });
     if (report.status !== 'candidate') return finish(state, agent, 'no_candidate', report.reason || '', now);
     enter(round, 'exam_wait', now, { rationale: report.rationale, files: report.files, tree: report.tree });
   } else if (round.phase === 'exam_wait') {

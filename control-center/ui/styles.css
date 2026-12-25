@@ -44,5 +44,4 @@ textarea{width:100%;margin-top:12px;font:inherit;background:#0c1522;color:inheri
 .skills li.compare{grid-template-columns:minmax(90px,1.1fr) 1fr auto;margin:0;padding:6px 0}
 .grid .controls{gap:6px}.grid .controls button{padding:6px 10px;min-height:40px;font-size:14px}
 .grid .squares{margin-top:10px}
-.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.columns>div{min-width:0;overflow-wrap:anywhere}
-@media (max-width:600px){.columns{grid-template-columns:1fr}}
+h2.band{margin:22px 4px 0}#history{margin:6px 4px 0}.grid section,.grid section h3~*{min-width:0;overflow-wrap:anywhere}.grid section>h3:first-child{margin-top:0}

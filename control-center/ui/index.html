@@ -57,33 +57,63 @@
     </section>
   </div>
 
-  <section id="kept-box" hidden>
-    <h2>Kept improvements</h2>
-    <ul id="kept" class="list"></ul>
+  <div id="kept-box" hidden>
+  <h2 class="band">Kept improvements</h2>
+  <div class="grid">
+    <section>
+      <h3>Genesis</h3>
+      <ul id="kept-genesis" class="list"></ul>
+    </section>
+    <section>
+      <h3>Reverse</h3>
+      <ul id="kept-reverse" class="list"></ul>
+    </section>
+  </div>
+  </div>
+
+  <h2 class="band">Attempts</h2>
+  <div id="history"></div>
+  <div class="grid">
+    <section>
+      <h3>Genesis</h3>
+      <div id="rounds-genesis"></div>
+    </section>
+    <section>
+      <h3>Reverse</h3>
+      <div id="rounds-reverse"></div>
+    </section>
+  </div>
+
+  <h2 class="band">Running on GitHub</h2>
+  <div class="grid">
+    <section>
+      <h3>Genesis</h3>
+      <ul id="runs-genesis" class="list"></ul>
+    </section>
+    <section>
+      <h3>Reverse</h3>
+      <ul id="runs-reverse" class="list"></ul>
+    </section>
+  </div>
+  <section id="shared-box" hidden>
+    <h3>Shared by both</h3>
+    <ul id="runs-shared" class="list"></ul>
   </section>
 
+  <h2 class="band">Log</h2>
+  <div class="grid">
+    <section>
+      <h3>Genesis</h3>
+      <ul id="events-genesis" class="list muted"></ul>
+    </section>
+    <section>
+      <h3>Reverse</h3>
+      <ul id="events-reverse" class="list muted"></ul>
+    </section>
+  </div>
   <section>
-    <h2>Attempts</h2>
-    <div id="history"></div>
-    <div class="columns">
-      <div><h3>Genesis</h3><div id="rounds-genesis"></div></div>
-      <div><h3>Reverse</h3><div id="rounds-reverse"></div></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Running on GitHub</h2>
-    <div class="columns">
-      <div><h3>Genesis</h3><ul id="runs-genesis" class="list"></ul></div>
-      <div><h3>Reverse</h3><ul id="runs-reverse" class="list"></ul></div>
-    </div>
-    <div id="shared-box" hidden><h3>Shared by both</h3><ul id="runs-shared" class="list"></ul></div>
-  </section>
-
-  <section>
-    <h2>Log</h2>
     <p id="totals" class="muted"></p>
-    <ul id="events" class="list muted"></ul>
+    <ul id="events-shared" class="list muted"></ul>
   </section>
 </div>
 </main>

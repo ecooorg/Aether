@@ -390,7 +390,10 @@ function render() {
   const rounds = state?.rounds || [];
   const kept = rounds.filter((r) => r.outcome === 'accepted');
   $('kept-box').hidden = !kept.length;
-  put('kept', ...kept.map((r) => el('li', `${when(r.ended)} · ${NAMES[r.agent]} · ${result(r)}`)));
+  for (const name of ['genesis', 'reverse']) {
+    const mine = kept.filter((r) => r.agent === name);
+    put(`kept-${name}`, ...(mine.length ? mine.map((r) => el('li', `${when(r.ended)} · ${result(r)}`)) : [el('li', 'None yet.', { class: 'muted' })]));
+  }
   put('history', legend());
   for (const name of ['genesis', 'reverse']) {
     const mine = rounds.filter((r) => r.agent === name);
@@ -411,7 +414,13 @@ function render() {
     ...(state?.events || []),
     ...(control.history || []).map((h) => ({ at: h.at, text: `you pressed: ${PRESSED[h.action] || h.action}${h.agent ? ` (${NAMES[h.agent]})` : ''}` })),
   ].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 25);
-  put('events', ...events.map((e) => el('li', `${when(e.at)} — ${e.text.replace(/: round \w+ /, ': attempt ').replace('no_candidate', 'no usable code').replace('no_effect', 'changed nothing')}`)));
+  // a line that names one agent goes to its column; the rest serves both
+  const about = (e) => ['genesis', 'reverse'].filter((n) => e.text.toLowerCase().includes(n));
+  const line = (e) => el('li', `${when(e.at)} — ${e.text.replace(/: round \w+ /, ': attempt ').replace('no_candidate', 'no usable code').replace('no_effect', 'changed nothing')}`);
+  for (const name of ['genesis', 'reverse', 'shared']) {
+    const mine = events.filter((e) => (about(e).length === 1 ? about(e)[0] : 'shared') === name);
+    put(`events-${name}`, ...(mine.length || name === 'shared' ? mine.map(line) : [el('li', 'Nothing yet.')]));
+  }
 }
 
 async function load() {
