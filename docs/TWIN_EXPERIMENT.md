@@ -32,10 +32,28 @@ stage; the agents' own initiative may give nothing yet.
    Today the agent chooses the direction of its own idea and a model writes the code.
 4. Own cycles are never switched off: while outside ideas wait, at least one cycle in four is the agent's own.
 5. Outside help is reduced as the results of the agents' own ideas grow.
+6. Frugality (Owner, 2026-12-25). The goal is to be reached locally, by the agents' own algorithms, with no huge
+   language model inside them. Outside models are builders for this early stage, not parts of the finished agent.
+   A mechanism that needs no model call is preferred, and the model tokens an agent spends are counted. Today an
+   agent's own idea is still written into code by Gemini; that dependence has to be removed.
+7. Before an injection is prepared, open sources are checked for current work on initiative, motivation and idea
+   generation in agents, and the best applicable method is tried. What was taken, and from where, is recorded below.
 
 **Not there yet.** There is no real competition: each twin is compared only with its own parent. Competition between
 the agents has to be designed separately. Moving anything into the live agents, or letting them work on their own,
 needs a separate Owner decision.
+
+## Outside research
+
+Methods worth testing here. An entry is a candidate, not a result of this project.
+
+| Seen | Work | What could be taken | Model needed |
+| --- | --- | --- | --- |
+| 2026-12-25 | [Intrinsically motivated goal exploration](https://arxiv.org/pdf/1708.02190) (IMGEP) | the agent invents goals and picks those where its competence is improving fastest | no |
+| 2026-12-25 | [MAGELLAN](https://arxiv.org/html/2502.07709v3) | predict learning progress for goals never tried, from similar ones | the original uses one; the estimate need not |
+| 2026-12-25 | [Stitch library learning](https://arxiv.org/abs/2211.16605v2) | turn repeated fragments of solved programs into new building blocks | no |
+| 2026-12-25 | [Darwin Gödel Machine](https://arxiv.org/abs/2505.22954) | keep an archive of different variants, not only the best one | yes, to write the changes |
+| 2026-12-25 | [Hyperagents](https://arxiv.org/pdf/2603.19461) | let the procedure that proposes changes be changed too | yes |
 
 ## The chain
 
@@ -100,6 +118,8 @@ independence count.
 - A candidate written by an agent's own generator has not yet passed the exam.
 - Both first injections were judged and refused on 2026-12-25 (`inj-fold-1`: solving 0.396 against 0.401;
   `inj-experts-1`: archives worse, history slightly better). The authors' own checks did not carry over to the exam.
+- Careful versions are queued (`inj-fold-2`: the synthesized answer only takes the last place; `inj-experts-2`: only
+  the acceptance forecast changes).
 - The generators are simple first versions; many candidates may be rejected.
 
 ## What is retired

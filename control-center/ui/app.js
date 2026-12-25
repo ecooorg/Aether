@@ -203,7 +203,8 @@ function ownOf(name) {
   if (!judged.length) return el('p', 'No own idea has been judged yet.', { class: 'muted' });
   const moved = judged.filter((r) => Object.values(r.components).some((c) => c.gain)).length;
   const kept = judged.filter((r) => r.outcome === 'accepted').length;
-  return el('p', `Own ideas judged: ${judged.length} · changed a score: ${moved} · kept: ${kept}`);
+  const tokens = Math.round(judged.reduce((sum, r) => sum + (r.tokens || 0), 0) / judged.length);
+  return el('p', `Own ideas judged: ${judged.length} · changed a score: ${moved} · kept: ${kept} · model tokens per idea: ${tokens}`);
 }
 
 function agentCard(name) {
