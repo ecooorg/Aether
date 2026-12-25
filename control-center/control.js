@@ -1,5 +1,6 @@
 // What the owner's buttons may change. Pure, so it is tested without a Worker.
 export const AGENT_NAMES = ['genesis', 'reverse'];
+export const REPOS = ['Aether', 'Aether_Genesis', 'Aether_Reverse', 'Aether_Lab'];
 export const INTERVALS = [30, 60, 120, 240];
 const RUN_MS = 72 * 3600e3;
 
@@ -32,6 +33,10 @@ export function applyAction(control, { action, agent, value } = {}, now) {
     next.requests.stop = at;
     delete next.requests.one_round;
     delete next.requests.compare;
+  } else if (action === 'cancel_attempt') request('cancel_attempt');
+  else if (action === 'cancel_run') {
+    if (!REPOS.includes(value?.repo) || !Number.isSafeInteger(value?.id)) throw new Error('unknown run');
+    next.requests.cancel_run = { at, repo: value.repo, id: value.id };
   } else if (action === 'agent') {
     needAgent();
     next.agents[agent] = value === true;

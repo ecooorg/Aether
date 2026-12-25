@@ -1,8 +1,8 @@
 :root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif;background:#080f1b;color:#edf4fc}
 *{box-sizing:border-box}body{margin:0}
-main{max-width:860px;margin:0 auto;padding:16px}
+main{max-width:1100px;margin:0 auto;padding:16px}
 h1{font-size:23px;margin:4px 0}h2{font-size:17px;margin:0}h3{margin:0;font-size:16px}
-section,details{background:#101b2b;border:1px solid #263950;border-radius:14px;padding:14px;margin:12px 0}
+section{background:#101b2b;border:1px solid #263950;border-radius:14px;padding:14px;margin:12px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px;margin-top:10px}
 .card{background:#0c1522;border:1px solid #263950;border-radius:12px;padding:12px}
 .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -20,12 +20,13 @@ button:disabled{opacity:.4;cursor:default}
 .badge.rejected,.badge.refused,.badge.no_candidate{background:#4a3f1f}
 .steps{display:flex;gap:4px;margin:10px 0}.steps span{flex:1;font-size:11px;text-align:center;padding:5px 2px;border-radius:6px;background:#1c2b40;color:#8da1ba}
 .steps span.done{background:#1f5c46;color:#dff}.steps span.now{background:#78d9d0;color:#092027;font-weight:700}
-a{color:#78d9d0}summary{cursor:pointer;min-height:32px}
+a{color:#78d9d0}a{display:inline-block;padding:4px 0}
 [hidden]{display:none!important}
 header p{margin:4px 0}
 h3{margin:12px 0 6px}
-summary b{margin-right:8px}
-.attempt{background:none;border:0;border-top:1px solid #22344b;border-radius:0;margin:0;padding:8px 0}
+.attempt{border-top:1px solid #22344b;padding:10px 0;font-size:14px;line-height:1.45}.attempt p{margin:6px 0}
+.moved{margin:6px 0;padding-left:18px;color:#b9c9de}.grid section{margin:0}#interval button,.controls button{justify-content:center}
+.list li.head{flex-wrap:nowrap}
 .good{color:#6fd3a8}.bad{color:#e0a36b}
 .controls{margin-top:8px}
 .bar.original i{background:#8da1ba}.bar.better i{background:#6fd3a8}.bar.worse i{background:#e06b6b}.bar.wait{height:5px;margin:-2px 0 8px}.bar.wait i{background:#38516f}
@@ -33,5 +34,4 @@ summary b{margin-right:8px}
 .squares{display:flex;flex-wrap:wrap;gap:4px}.squares i,.key i{display:inline-block;width:14px;height:14px;border-radius:4px}
 .squares i.better,.key i.better{background:#6fd3a8}.squares i.same,.key i.same{background:#4a5d78}.squares i.worse,.key i.worse{background:#e06b6b}.squares i.discarded,.key i.discarded{background:#c9a24a}
 #scoremap .squares i{width:28px;height:10px}
-.history{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:center;margin-top:8px;font-size:13px}
 .key{display:flex;flex-wrap:wrap;gap:6px 14px}.key i{width:10px;height:10px}

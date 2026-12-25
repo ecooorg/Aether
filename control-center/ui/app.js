@@ -34,7 +34,7 @@ const el = (tag, text, attrs = {}) => {
   for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
   return node;
 };
-const when = (iso) => new Date(iso).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+const when = (iso) => new Date(iso).toLocaleString('en-GB', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const score = (value, kind) => (kind === 'share' ? `${(value * 100).toFixed(1)}%` : `error ${Math.abs(value).toFixed(3)}`);
 const minutes = (from) => Math.max(0, Math.round((Date.parse(data.now) - Date.parse(from)) / 60e3));
 
@@ -110,41 +110,36 @@ function scoreMap() {
   return map;
 }
 
-// Every listed attempt as a square, oldest first, one line per agent.
+// Every listed attempt of one agent as a square, oldest first.
 const tone = (r) => (r.outcome === 'accepted' ? 'better' : r.outcome === 'rejected' ? 'discarded' : r.outcome === 'no_effect' || r.outcome === 'stopped' ? 'same' : 'worse');
-function history(rounds) {
-  const box = el('div');
-  for (const name of ['genesis', 'reverse']) {
-    const mine = rounds.filter((r) => r.agent === name).slice(0, 40).reverse();
-    if (!mine.length) continue;
-    const row = el('div', null, { class: 'history' });
-    const squares = el('div', null, { class: 'squares' });
-    squares.append(...mine.map((r) => el('i', '', { class: tone(r), title: `${when(r.ended)}: ${result(r)}` })));
-    row.append(el('span', NAMES[name]), squares);
-    box.append(row);
-  }
-  if (box.childNodes.length) {
-    const key = el('p', null, { class: 'muted key' });
-    for (const [kind, text] of [['better', 'kept'], ['discarded', 'not better'], ['same', 'changed nothing or stopped'], ['worse', 'broke before a verdict or undone']]) {
-      const item = el('span');
-      item.append(el('i', '', { class: kind }), ` ${text}`);
-      key.append(item);
-    }
-    box.append(key);
-  }
-  return box;
+function squaresOf(name) {
+  const mine = (data.state?.rounds || []).filter((r) => r.agent === name).slice(0, 40).reverse();
+  const squares = el('div', null, { class: 'squares' });
+  if (!mine.length) return el('p', 'None yet.', { class: 'muted' });
+  squares.append(...mine.map((r) => el('i', '', { class: tone(r), title: `${when(r.ended)}: ${result(r)}` })));
+  return squares;
 }
 
-function agentSummary(name) {
-  const rows = measured(name);
-  if (!rows.length) return 'not measured yet';
-  const changed = [['better', count(rows, 'better')], ['worse', count(rows, 'worse')]].filter(([, n]) => n);
-  return `${changed.map(([v, n]) => `${n} ${v}`).join(', ') || 'no change'} · ${rows.length} skills`;
+function legend() {
+  const key = el('p', null, { class: 'muted key' });
+  for (const [kind, text] of [['better', 'kept'], ['discarded', 'not better'], ['same', 'changed nothing or stopped'], ['worse', 'broke before a verdict or undone']]) {
+    const item = el('span');
+    item.append(el('i', '', { class: kind }), ` ${text}`);
+    key.append(item);
+  }
+  return key;
+}
+
+// The copy's score in the last measurements, oldest first.
+function trend(name, part, kind) {
+  const points = (data.state?.compares || []).slice(-6).map((c) => c[name]?.[part]).filter(Boolean);
+  if (points.length < 2) return null;
+  return el('div', `Copy over time: ${points.map((c) => score(c.candidate, kind)).join(' → ')}`, { class: 'muted' });
 }
 
 function skillList(name) {
   const rows = measured(name);
-  if (!rows.length) return el('p', 'Press "Measure now" under More.', { class: 'muted' });
+  if (!rows.length) return el('p', 'Not measured yet. Press "Measure now".', { class: 'muted' });
   const list = el('ul', null, { class: 'list' });
   for (const [part, c] of rows) {
     const [label, , kind] = PARTS[name][part];
@@ -157,6 +152,8 @@ function skillList(name) {
       line.append(el('span', who), meter(Math.abs(value), tint), el('b', score(value, kind)));
       item.append(line);
     }
+    const over = trend(name, part, kind);
+    if (over) item.append(over);
     list.append(item);
   }
   const box = el('div');
@@ -166,42 +163,51 @@ function skillList(name) {
 }
 
 const openRounds = () => ['genesis', 'reverse'].filter((n) => data.state?.agents?.[n]?.round);
-const ofExperiment = (run) => /twin|behavior|exam|post-check|compare/i.test(`${run.name} ${run.title}`);
 
-function runItem(run) {
-  const item = el('li');
-  item.append(el('a', `${run.repo.replace('Aether_', '')}: ${run.name}`, { href: run.url, target: '_blank', rel: 'noopener' }),
-    el('span', ` — ${run.status === 'in_progress' ? 'running' : 'waiting'}, ${minutes(run.since)} min`, { class: 'muted' }));
-  return item;
-}
-
-function nowBlock() {
+// What one agent is doing: the steps of its open attempt, or how long until the next one.
+function nowOf(name) {
+  const { control, state, now } = data;
+  const round = state?.agents?.[name]?.round;
   const box = el('div');
-  for (const name of openRounds()) {
-    const round = data.state.agents[name].round;
+  if (round) {
     const at = STEP_OF[round.phase];
     const bar = el('div', null, { class: 'steps' });
     bar.append(...STEPS.map((step, i) => el('span', step, { class: i < at ? 'done' : i === at ? 'now' : '' })));
     const part = PARTS[name][round.idea?.component]?.[1];
-    box.append(el('p', `${NAMES[name]}${part ? `: trying to improve ${part}` : ''} · ${minutes(round.started)} min`), bar);
+    box.append(el('p', `${part ? `Trying to improve ${part}` : 'Working on an attempt'} · ${minutes(round.started)} min`), bar);
+    if (round.idea) box.append(el('p', round.idea.text, { class: 'muted' }));
     if (round.run) box.append(el('a', 'Open the running step', { href: round.run.url, target: '_blank', rel: 'noopener' }));
+    return box;
   }
-  if (data.state?.compare) box.append(el('p', 'Measuring the copies against the originals.'));
-  if (!box.childNodes.length) box.append(el('p', 'Nothing is running.', { class: 'muted' }));
-  for (const [line, share] of nextAttempts()) box.append(el('p', line, { class: 'muted' }), meter(share, 'wait'));
+  const active = control.mode === 'running' && Date.parse(control.until || 0) > Date.parse(now);
+  if (!active || control.agents?.[name] === false) {
+    box.append(el('p', 'Waiting: no attempt is planned.', { class: 'muted' }));
+    return box;
+  }
+  const every = (control.interval_min || 60) * 60e3;
+  const at = (state?.agents?.[name]?.last_start || 0) + every;
+  const passed = Math.floor(20 * (1 - (at - Date.parse(now)) / every)) / 20; // steps of 5% keep the page calm
+  const next = at <= Date.parse(now) ? 'within a minute' : `at ${when(new Date(at).toISOString())}`;
+  box.append(el('p', `Next attempt ${next}`, { class: 'muted' }), meter(passed, 'wait'));
   return box;
 }
 
-// When each waiting agent starts its next attempt.
-function nextAttempts() {
-  const { control, state, now } = data;
-  if (control.mode !== 'running' || Date.parse(control.until || 0) <= Date.parse(now)) return [];
-  return ['genesis', 'reverse'].filter((n) => control.agents?.[n] !== false && !state?.agents?.[n]?.round).map((n) => {
-    const every = (control.interval_min || 60) * 60e3;
-    const at = (state?.agents?.[n]?.last_start || 0) + every;
-    const passed = Math.floor(20 * (1 - (at - Date.parse(now)) / every)) / 20; // steps of 5% keep the page calm
-    return [`${NAMES[n]}: next attempt ${at <= Date.parse(now) ? 'within a minute' : `at ${when(new Date(at).toISOString())}`}`, passed];
-  });
+function agentCard(name) {
+  const { control, state } = data;
+  const slot = state?.agents?.[name] || {};
+  const on = control.agents?.[name] !== false;
+  const asked = control.requests?.one_round?.[name];
+  const queued = !slot.round && asked && asked !== state?.handled?.[`one_${name}`];
+  const head = el('div', null, { class: 'head' });
+  head.append(el('h2', NAMES[name]), el('span', on ? 'on' : 'switched off', { class: `badge ${on ? 'better' : 'worse'}` }));
+  const row = el('div', null, { class: 'controls' });
+  row.append(
+    button(queued ? 'Starting…' : 'One attempt', { action: 'one_round', agent: name }, null, !!slot.round || queued),
+    button('Cancel attempt', { action: 'cancel_attempt', agent: name }, `Cancel the running attempt of ${NAMES[name]}?`, !slot.round || slot.round.phase === 'promote_run'),
+    button(on ? 'Switch off' : 'Switch on', { action: 'agent', agent: name, value: !on }),
+    button('Undo last change', { action: 'rollback', agent: name }, `Undo the last kept change of ${NAMES[name]}?`, !slot.last_promotion || !!slot.round),
+  );
+  return [head, row, el('h3', 'Now'), nowOf(name), el('h3', 'Copy against original'), skillList(name), el('h3', 'Its attempts'), squaresOf(name)];
 }
 
 // What happened to an attempt, in a few words.
@@ -214,38 +220,48 @@ function result(r) {
   const [part, c] = worse.find(([p]) => p === r.idea?.component) || worse[0] || [];
   if (!part) return 'no gain, discarded';
   const kind = PARTS[r.agent][part][2];
-  if (kind === 'share' && c.candidate < c.baseline / 2) return `broke it: ${score(c.baseline, kind)} → ${score(c.candidate, kind)}`;
-  return `made it worse: ${score(c.baseline, kind)} → ${score(c.candidate, kind)}`;
+  if (kind === 'share' && c.candidate < c.baseline / 2) return 'broke it, discarded';
+  return 'made it worse, discarded';
+}
+
+// Every skill whose score the attempt moved.
+function moved(r) {
+  const rows = Object.entries(PARTS[r.agent]).filter(([p]) => r.components?.[p]);
+  if (!rows.length) return null;
+  const changed = rows.filter(([p]) => r.components[p].candidate !== r.components[p].baseline);
+  if (!changed.length) return el('p', 'No score moved.', { class: 'muted' });
+  const list = el('ul', null, { class: 'moved' });
+  for (const [part, [, short, kind]] of changed) {
+    const c = r.components[part];
+    list.append(el('li', `${short}: ${score(c.baseline, kind)} → ${score(c.candidate, kind)} (${VERDICTS[c.verdict]})`));
+  }
+  return list;
 }
 
 function attempt(r) {
-  const item = el('details', null, { class: 'attempt' });
-  const head = el('summary');
+  const item = el('div', null, { class: 'attempt' });
+  const head = el('div');
   const part = PARTS[r.agent][r.idea?.component]?.[1] || 'a change';
   head.append(el('span', r.outcome === 'accepted' ? '✓ ' : '✕ ', { class: r.outcome === 'accepted' ? 'good' : 'bad' }),
-    el('b', `${NAMES[r.agent]} · ${part}`), el('div', result(r), { class: 'muted' }));
-  item.append(head, el('p', when(r.ended), { class: 'muted' }));
-  if (r.idea) item.append(el('p', r.idea.text));
-  if (r.reason) item.append(el('p', r.reason, { class: 'muted' }));
+    el('b', `${NAMES[r.agent]} · ${part}`), el('span', ` · ${when(r.ended)}`, { class: 'muted' }));
+  item.append(head, el('div', result(r), { class: r.outcome === 'accepted' ? 'good' : 'bad' }));
+  if (r.idea) item.append(el('p', `Idea: ${r.idea.text}`));
+  const scores = moved(r);
+  if (scores) item.append(scores);
+  if (r.reason && r.outcome !== 'rejected') item.append(el('p', `Reason: ${r.reason}`, { class: 'muted' }));
+  if (r.files?.length) item.append(el('p', `Changed files: ${r.files.join(', ')}`, { class: 'muted' }));
+  if (r.intake) item.append(el('a', 'Open the code run', { href: `https://github.com/ecooorg/Aether_${NAMES[r.agent]}/actions/runs/${r.intake}`, target: '_blank', rel: 'noopener' }));
   return item;
 }
 
-// Rarely used buttons of one agent.
-function agentControls(name) {
-  const { control, state } = data;
-  const slot = state?.agents?.[name] || {};
-  const on = control.agents?.[name] !== false;
-  const asked = control.requests?.one_round?.[name];
-  const queued = !slot.round && asked && asked !== state?.handled?.[`one_${name}`];
-  const box = el('div');
-  const row = el('div', null, { class: 'controls' });
-  row.append(
-    button(on ? 'Switch off' : 'Switch on', { action: 'agent', agent: name, value: !on }),
-    button(queued ? 'Starting…' : 'One attempt', { action: 'one_round', agent: name }, null, !!slot.round || queued),
-    button('Undo last change', { action: 'rollback', agent: name }, `Undo the last kept change of ${NAMES[name]}?`, !slot.last_promotion || !!slot.round),
-  );
-  box.append(el('h3', `${NAMES[name]} — ${on ? 'on' : 'switched off'}`), row);
-  return box;
+function runItem(run) {
+  const item = el('li', null, { class: 'head' });
+  const text = el('div');
+  text.append(el('a', `${run.repo.replace('Aether_', '')}: ${run.name}`, { href: run.url, target: '_blank', rel: 'noopener' }),
+    el('span', ` — ${run.status === 'in_progress' ? 'running' : 'waiting'}, ${minutes(run.since)} min`, { class: 'muted' }));
+  item.append(text);
+  if (run.id) item.append(button('Cancel run', { action: 'cancel_run', value: { repo: run.repo, id: run.id } }, `Cancel "${run.name}" in ${run.repo}?`));
+  return item;
 }
 
 function problems() {
@@ -261,6 +277,11 @@ function problems() {
       found.push(`${NAMES[name]}: the last 3 attempts broke before a verdict (${last[0].reason || last[0].outcome}).`);
     }
   }
+  for (const run of state?.running || []) {
+    if (run.status !== 'in_progress' && minutes(run.since) > 60) {
+      found.push(`${run.repo.replace('Aether_', '')}: "${run.name}" has been waiting for ${minutes(run.since)} min. You can cancel it under "Running on GitHub".`);
+    }
+  }
   return found;
 }
 
@@ -272,47 +293,46 @@ function renderStatus() {
   const idle = !running && !paused;
   const time = `${Math.floor(left / 3600e3)} h ${Math.floor((left % 3600e3) / 60e3)} min left`;
   put('status', running ? `Running — ${time}` : paused ? 'Paused' : control.mode === 'running' ? 'The 72 hours are over' : 'Stopped');
-  put('hint', running ? 'It works by itself, nothing to do.' : paused ? 'Press Resume to continue.' : 'Press Start to run for 72 hours.');
+  put('hint', running ? `It works by itself and ends ${when(control.until)}.` : paused ? 'Press Resume to continue.' : 'Press Start to run for 72 hours.');
   $('progress').hidden = idle || left <= 0;
   if (!$('progress').hidden) $('progress').firstElementChild.style.width = `${Math.min(100, 100 - left / (72 * 36e3))}%`;
-  const show = { start: idle, resume: paused, pause: running, stop: !idle || openRounds().length > 0 };
-  for (const [action, visible] of Object.entries(show)) document.querySelector(`[data-action="${action}"]`).hidden = !visible;
+  const show = { '[data-action="start"]:not(#restart)': idle, '[data-action="resume"]': paused, '[data-action="pause"]': running, '[data-action="stop"]': !idle || openRounds().length > 0, '#restart': running };
+  for (const [selector, visible] of Object.entries(show)) document.querySelector(selector).hidden = !visible;
+  put('interval', ...[[30, '30 min'], [60, '1 hour'], [120, '2 hours'], [240, '4 hours']].map(([value, text]) => {
+    const node = button(text, { action: 'interval', value });
+    if (value === (control.interval_min || 60)) node.className = 'primary';
+    return node;
+  }));
 }
+
+const PRESSED = { one_round: 'one attempt', compare: 'measure now', cancel_attempt: 'cancel attempt', cancel_run: 'cancel run' };
 
 function render() {
   const { control, state } = data;
   put('verdict', verdictLine());
   put('facts', factsLine());
   put('scoremap', scoreMap());
-  put('substatus', state?.tick_at ? `Checked ${minutes(state.tick_at)} min ago` : 'Waiting for the first report');
+  put('substatus', state?.tick_at ? `Last report from the loop: ${when(state.tick_at)}` : 'Waiting for the first report');
   const bad = problems();
   $('attention').hidden = !bad.length;
   put('problems', ...bad.map((text) => el('li', text)));
   renderStatus();
-  for (const name of ['genesis', 'reverse']) {
-    put(`sum-${name}`, agentSummary(name));
-    put(`skills-${name}`, skillList(name));
-  }
-  put('now', nowBlock());
+  for (const name of ['genesis', 'reverse']) put(`card-${name}`, ...agentCard(name));
   const rounds = state?.rounds || [];
-  put('history', history(rounds));
   const kept = rounds.filter((r) => r.outcome === 'accepted');
-  $('kept-box').hidden = !kept.length;
-  put('kept', ...kept.map((r) => el('li', `${when(r.ended)} · ${NAMES[r.agent]} · ${result(r)}`)));
-  put('rounds', ...(rounds.length ? rounds.slice(0, 3).map(attempt) : [el('p', 'No attempts yet.', { class: 'muted' })]));
-  $('older').hidden = rounds.length <= 3;
-  put('earlier', ...rounds.slice(3, 30).map(attempt));
-  $('interval').value = String(control.interval_min || 60);
-  put('agents', agentControls('genesis'), agentControls('reverse'));
-  const other = (state?.running || []).filter((r) => !ofExperiment(r));
-  put('other', ...(other.length ? other.map(runItem) : [el('li', 'None.', { class: 'muted' })]));
+  put('kept', ...(kept.length ? kept.map((r) => el('li', `${when(r.ended)} · ${NAMES[r.agent]} · ${result(r)}`)) : [el('li', 'None yet.', { class: 'muted' })]));
+  put('history', legend());
+  put('rounds', ...(rounds.length ? rounds.slice(0, 20).map(attempt) : [el('p', 'No attempts yet.', { class: 'muted' })]),
+    ...(rounds.length > 20 ? [el('p', `The newest 20 of ${rounds.length} are shown; all are kept in Aether-data, lab/twin-history.`, { class: 'muted' })] : []));
+  const runs = state?.running || [];
+  put('runs', ...(runs.length ? runs.map(runItem) : [el('li', 'Nothing is running.', { class: 'muted' })]));
   const tokens = rounds.reduce((s, r) => s + (r.tokens || 0), 0);
-  put('totals', `Model tokens used by the listed attempts: ${tokens.toLocaleString()}`);
+  put('totals', `Model tokens used by these attempts: ${tokens.toLocaleString('en-GB')}`);
   const events = [
     ...(state?.events || []),
-    ...(control.history || []).map((h) => ({ at: h.at, text: `you pressed: ${h.action.replace('one_round', 'one attempt').replace('compare', 'measure now')}${h.agent ? ` (${NAMES[h.agent]})` : ''}` })),
-  ].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 40);
-  put('events', ...events.map((e) => el('li', `${when(e.at)} — ${e.text.replace(/: round \w+ /, ': attempt ').replace('no_candidate', 'no usable code')}`)));
+    ...(control.history || []).map((h) => ({ at: h.at, text: `you pressed: ${PRESSED[h.action] || h.action}${h.agent ? ` (${NAMES[h.agent]})` : ''}` })),
+  ].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 25);
+  put('events', ...events.map((e) => el('li', `${when(e.at)} — ${e.text.replace(/: round \w+ /, ': attempt ').replace('no_candidate', 'no usable code').replace('no_effect', 'changed nothing')}`)));
 }
 
 async function load() {
@@ -337,6 +357,5 @@ async function load() {
 for (const node of document.querySelectorAll('[data-action]')) {
   node.onclick = () => { if (!node.dataset.confirm || confirm(node.dataset.confirm)) send({ action: node.dataset.action }); };
 }
-$('interval').onchange = (event) => send({ action: 'interval', value: Number(event.target.value) });
 load();
 setInterval(load, 30000);

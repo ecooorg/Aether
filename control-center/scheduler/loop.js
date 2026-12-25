@@ -72,7 +72,7 @@ async function running(gh) {
     const r = await gh.api('GET', `repos/ecooorg/${repo}/actions/runs?per_page=15`);
     if (r.status !== 200) throw new Error(`runs ${repo}: ${r.status}`);
     for (const run of r.json.workflow_runs.filter((x) => x.status !== 'completed')) {
-      found.push({ repo, name: run.name, title: run.display_title, status: run.status, since: run.created_at, url: run.html_url });
+      found.push({ repo, id: run.id, name: run.name, title: run.display_title, status: run.status, since: run.created_at, url: run.html_url });
     }
   }
   return found;
@@ -84,7 +84,7 @@ function finish(state, agent, outcome, reason, now) {
   state.rounds.unshift({
     id: round.id, agent, started: round.started, ended: new Date(now).toISOString(), outcome, reason,
     idea: round.idea || null, rationale: round.rationale || null, files: round.files || [], tokens: round.tokens || 0,
-    components: round.components || {},
+    components: round.components || {}, intake: round.intake || null, exam: round.exam || null,
   });
   state.rounds.length = Math.min(state.rounds.length, 200);
   if (round.idea) {
@@ -120,9 +120,9 @@ async function step(gh, state, agent, now) {
     const files = run.conclusion === 'success' ? await gh.artifact(repo, run.id, `twin-round-${round.id}`) : null;
     if (!files?.['round.json']) return finish(state, agent, 'failed', 'the idea run did not produce a report', now);
     const report = files['round.json'];
-    Object.assign(round, { idea: report.idea, tokens: report.tokens || 0 });
+    Object.assign(round, { idea: report.idea, tokens: report.tokens || 0, intake: run.id });
     if (report.status !== 'candidate') return finish(state, agent, 'no_candidate', report.reason || '', now);
-    enter(round, 'exam_wait', now, { rationale: report.rationale, files: report.files, tree: report.tree, intake: run.id });
+    enter(round, 'exam_wait', now, { rationale: report.rationale, files: report.files, tree: report.tree });
   } else if (round.phase === 'exam_wait') {
     if (examBusy(state)) return;
     await dispatch(gh, LAB, EXAM, { executor: agent, run_id: String(round.intake), artifact: `twin-candidate-${round.id}` });
@@ -134,6 +134,7 @@ async function step(gh, state, agent, now) {
     const verdict = files?.['behavior.json'];
     if (!verdict) return finish(state, agent, 'exam_failed', 'Lab could not judge the candidate', now);
     round.components = summarize(verdict.components);
+    round.exam = run.id;
     const parts = Object.values(round.components);
     if (verdict.status === 'NOT_IMPROVED' && parts.length && parts.every((c) => c.candidate === c.baseline)) {
       return finish(state, agent, 'no_effect', 'every score is exactly as before', now);
@@ -141,7 +142,7 @@ async function step(gh, state, agent, now) {
     if (verdict.status !== 'IMPROVED') {
       return finish(state, agent, 'rejected', verdict.status === 'REJECTED' ? 'the candidate broke the exam' : 'no measurable gain', now);
     }
-    enter(round, 'promote', now, { exam: run.id });
+    enter(round, 'promote', now);
   } else if (round.phase === 'promote') {
     await dispatch(gh, repo, 'twin-promote.yml', { intake_run_id: String(round.intake), artifact: `twin-candidate-${round.id}`, lab_run_id: String(round.exam) });
     enter(round, 'promote_run', now);
@@ -239,22 +240,31 @@ async function saveStep(gh, state, now) {
   state.saving = { since: now, key, ids: records.map((r) => r.id) };
 }
 
+// Ends one agent's open round. A candidate that is already going into the copy is not interrupted.
+async function cancelRound(gh, state, agent, now) {
+  const round = state.agents[agent].round;
+  if (!round || round.phase === 'promote_run') return;
+  if (round.run) await gh.api('POST', `repos/ecooorg/${round.run.repo}/actions/runs/${round.run.id}/cancel`);
+  if (KEPT_ON_STOP.includes(round.phase)) {
+    // a promotion that still needs its check stays open and is checked when the experiment runs again
+    enter(round, 'postcheck_wait', now);
+    round.single = false;
+  } else finish(state, agent, 'stopped', 'stopped by the owner', now);
+}
+
 async function stop(gh, state, now) {
-  for (const [agent, slot] of Object.entries(state.agents)) {
-    const round = slot.round;
-    if (!round) continue;
-    if (round.run && round.phase !== 'promote_run') await gh.api('POST', `repos/ecooorg/${round.run.repo}/actions/runs/${round.run.id}/cancel`);
-    if (KEPT_ON_STOP.includes(round.phase)) {
-      // a promotion that still needs its check stays open and is checked when the experiment runs again
-      enter(round, 'postcheck_wait', now);
-      round.single = false;
-    } else if (round.phase !== 'promote_run') {
-      finish(state, agent, 'stopped', 'stopped by the owner', now);
-    }
-  }
+  for (const agent of Object.keys(state.agents)) await cancelRound(gh, state, agent, now);
   if (state.compare?.run) await gh.api('POST', `repos/ecooorg/${LAB}/actions/runs/${state.compare.run.id}/cancel`);
   state.compare = null;
   note(state, now, 'stop: open runs cancelled');
+}
+
+// The owner's cancel of one run shown on the page; anything the page did not list is ignored.
+async function cancelRun(gh, state, wanted, now) {
+  if (!state.running?.some((r) => r.repo === wanted.repo && r.id === wanted.id)) return;
+  const r = await gh.api('POST', `repos/ecooorg/${wanted.repo}/actions/runs/${wanted.id}/cancel`);
+  if (r.status !== 202) throw new Error(`cancel ${wanted.repo}: ${r.status}`);
+  note(state, now, `cancel of a run in ${wanted.repo} requested`);
 }
 
 export async function tick(gh, control, state, now) {
@@ -267,6 +277,17 @@ export async function tick(gh, control, state, now) {
   if (requests.stop && requests.stop !== state.handled.stop) {
     await attempt('stop', () => stop(gh, state, now));
     state.handled.stop = requests.stop;
+  }
+  const asked = requests.cancel_run;
+  if (asked && asked.at !== state.handled.cancel_run) {
+    await attempt('cancel run', () => cancelRun(gh, state, asked, now));
+    state.handled.cancel_run = asked.at;
+  }
+  for (const agent of Object.keys(state.agents)) {
+    const at = requests.cancel_attempt?.[agent];
+    if (!at || at === state.handled[`cancel_${agent}`]) continue;
+    await attempt(`cancel ${agent}`, () => cancelRound(gh, state, agent, now));
+    state.handled[`cancel_${agent}`] = at;
   }
   // a new run starts at once: attempts made before it do not count against the interval
   if (control.mode === 'running' && control.until !== state.handled.run) {

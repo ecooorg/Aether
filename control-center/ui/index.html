@@ -37,47 +37,39 @@
       <button class="primary" data-action="resume">Resume</button>
       <button data-action="pause">Pause</button>
       <button class="danger" data-action="stop" data-confirm="Stop now and cancel the running steps?">Stop</button>
+      <button id="restart" data-action="start" data-confirm="Restart the 72-hour clock from now? Both agents start a new attempt at once.">Restart 72 h clock</button>
+      <button data-action="compare">Measure now</button>
     </div>
+    <h3>New attempt every</h3>
+    <div id="interval" class="controls"></div>
   </section>
 
-  <details id="box-genesis" class="agent"><summary><b>Genesis</b> <span id="sum-genesis"></span></summary><div id="skills-genesis"></div></details>
-  <details id="box-reverse" class="agent"><summary><b>Reverse</b> <span id="sum-reverse"></span></summary><div id="skills-reverse"></div></details>
+  <div class="grid">
+    <section id="card-genesis"></section>
+    <section id="card-reverse"></section>
+  </div>
 
   <section>
-    <h2>Now</h2>
-    <div id="now"></div>
-  </section>
-
-  <section id="kept-box" hidden>
     <h2>Kept improvements</h2>
     <ul id="kept" class="list"></ul>
   </section>
 
   <section>
-    <h2>Last attempts</h2>
+    <h2>Attempts</h2>
     <div id="history"></div>
     <div id="rounds"></div>
-    <details id="older" hidden><summary>Earlier attempts</summary><div id="earlier"></div></details>
   </section>
 
-  <details>
-    <summary>More</summary>
-    <div class="controls">
-      <label>New attempt every
-        <select id="interval">
-          <option value="30">30 min</option><option value="60">1 hour</option>
-          <option value="120">2 hours</option><option value="240">4 hours</option>
-        </select>
-      </label>
-      <button data-action="compare">Measure now</button>
-    </div>
-    <div id="agents"></div>
-    <h3>Other GitHub runs</h3>
-    <ul id="other" class="list"></ul>
+  <section>
+    <h2>Running on GitHub</h2>
+    <ul id="runs" class="list"></ul>
+  </section>
+
+  <section>
+    <h2>Log</h2>
     <p id="totals" class="muted"></p>
-    <h3>Log</h3>
     <ul id="events" class="list muted"></ul>
-  </details>
+  </section>
 </div>
 </main>
 <script src="./app.js" defer></script>

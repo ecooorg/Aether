@@ -12,22 +12,26 @@ experiment (`docs/TWIN_EXPERIMENT.md`) and the only place where the Owner starts
 
 ## What the page shows
 
-Top to bottom, the most important first:
+Everything is open: no folded blocks and no drop-down lists. Dates are written in English. Top to bottom:
 
 - One sentence: are the copies better than the originals, and one coloured mark per skill.
-- Stopped, running (time left) or paused, what to do next, and only the buttons that apply.
-- One line per agent; opening it shows every part of the exam as two bars, original and copy.
-- The step each open attempt has reached, and how far each agent is from its next attempt.
-- Kept improvements, then all recent attempts as coloured squares (kept, not better, changed nothing,
-  broken) and the last ones in a few words, with the idea's text behind a tap.
-- "More": attempt interval, Measure now, per-agent switch, One attempt, Undo last change, other GitHub
-  runs and the log.
-- "Needs your attention" appears only when the loop is silent, reports an error or keeps breaking.
+- "Needs your attention", only when the loop is silent, reports an error, keeps breaking, or a GitHub run
+  has been waiting for more than an hour.
+- The experiment: stopped, running (time left and end) or paused, its buttons and the attempt interval.
+- One card per agent: its buttons, what it does now or how long until its next attempt, every part of the
+  exam as two bars (original and copy, with the copy's earlier scores) and its attempts as squares.
+- Kept improvements, then the newest 20 attempts in full: idea, every score it moved, changed files.
+- What runs on GitHub, then the log.
 
 ## Buttons
 
-A button only writes the desired state; the loop acts on it within a minute. Stop cancels running steps
-but lets a promotion's second check finish.
+A button only writes the desired state; the loop acts on it within a minute.
+
+- Experiment: Start, Pause, Resume, Stop, Restart 72 h clock, Measure now, attempt interval.
+- Agent: One attempt, Cancel attempt, Switch off or on, Undo last change.
+- GitHub run: Cancel run, only for a run the page lists.
+
+Stop and Cancel attempt cancel running steps but let a promotion's second check finish.
 
 ## State and security
 

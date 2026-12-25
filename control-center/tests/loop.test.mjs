@@ -122,6 +122,23 @@ test('a change that moves no score is called so', async () => {
   assert.equal(state.agents.genesis.feedback.status, 'NO_EFFECT');
 });
 
+test('the owner cancels one attempt and only a listed run', async () => {
+  const gh = fake();
+  let state = await drive(gh, running({ agents: { genesis: true, reverse: false } }), newState(), 2);
+  assert.ok(state.agents.genesis.round);
+  state.running = [{ repo: 'Aether_Lab', id: 7 }];
+  const posts = [];
+  const api = gh.api;
+  gh.api = async (method, path, body) => {
+    if (path.endsWith('/cancel')) { posts.push(path); return { status: 202, json: {} }; }
+    return api(method, path, body);
+  };
+  const requests = { cancel_attempt: { genesis: 'a' }, cancel_run: { at: 'b', repo: 'Aether_Lab', id: 8 } };
+  state = await drive(gh, running({ agents: { genesis: true, reverse: false }, requests }), state, 1);
+  assert.equal(state.rounds[0].outcome, 'stopped');
+  assert.ok(!posts.some((p) => p.includes('/runs/8/')));
+});
+
 test('nothing starts while stopped, paused or unreadable', async () => {
   for (const control of [defaultControl(), { ...running(), mode: 'paused' }, { mode: 'nonsense' }, null]) {
     const gh = fake();
