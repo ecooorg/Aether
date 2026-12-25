@@ -66,6 +66,27 @@ Without the list of possible rules, holding only 12 guesses of its own, the agen
 
 With memory of pairs of steps taken from its own answers, the same agent improved as it went in worlds whose rules share pieces: 75.5% against 57.7% without memory on the last ten of 30 mysteries (200 worlds), while random pairs gave nothing and worlds without shared pieces lost 0.7 points. Knowing the true pairs gave 88.5%. The shared pieces were put there by us, and nothing was moved into an agent.
 
+### Injection plan, 2026-12-25 evening to 2026-12-26 morning
+
+Owner approved: 24 checks, one every 30 minutes (at :10 and :40 UTC, first 21:40, last 09:10), up to 12 injections per
+agent, at most one per agent per hour. At each check the author reads the verdicts, repairs failures, and may change
+this plan and the next items according to the results (Owner permission, 2026-12-25). At least one cycle in four stays
+the agent's own.
+
+| Twin | Item | Up to | Part |
+| --- | --- | --- | --- |
+| Genesis | G1 pairs of steps from solved published tasks, written into the code ahead of time | 3 | solving |
+| Genesis | G2 search order: what was right more often is tried first | 3 | solving |
+| Genesis | G3 joining two found solutions | 2 | solving |
+| Genesis | G4 choosing parents by difference, not only by the total score | 4 | parents |
+| Reverse | R1 acceptance forecast calibrated on its own past records | 4 | history |
+| Reverse | R2 strength of trust in a task family fitted to data instead of set by hand | 4 | archives |
+| Reverse | R3 task choice by Thompson sampling | 4 | choice |
+
+Queued only if it changes answers or forecasts on published or own past data and takes at most 1.25 times as long. If
+it does not pass, the cycle is left to the agent. After three injections into one part with no score moved, the next
+item is taken. No promised gains.
+
 ## Outside research
 
 Methods worth testing here. An entry is a candidate, not a result of this project.
