@@ -8,16 +8,8 @@ import { readFileSync } from 'node:fs';
 
 const CANONICAL_REPO = 'ecooorg/Aether';
 const NEXT_HEADINGS = [
-  '## 1. Strategic alignment',
-  '## 2. Current state',
-  '## 3. Current development phase',
-  '## 4. Active work packages',
-  '## 5. Execution backlog',
-  '## 6. Cross-project dependencies',
-  '## 7. Acceptance criteria',
-  '## 8. Risks and blockers',
-  '## 9. Evidence and verification',
-  '## 10. Next transition',
+  '## Twin experiment',
+  '## Gates that stay',
 ];
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
 
@@ -150,9 +142,8 @@ function checkNext(repo, text) {
   if (text.includes('Owner plan execution checklist')) {
     fail(`${repo}/NEXT.md: shared Owner Plan must live in Aether Development Roadmap, not a local queue`);
   }
-  if (repo === 'ecooorg/Aether_Reverse') {
-    const packages = [...text.matchAll(/^### Package [1-6] — /gm)].map((match) => match[0]);
-    if (packages.length !== 6) fail('Aether_Reverse/NEXT.md: expected all six ordered package headings under section 4');
+  for (const task of ['TWIN-01', 'TWIN-02', 'TWIN-03', 'TWIN-04']) {
+    if (!text.includes(task)) fail(`${repo}/NEXT.md: missing twin experiment task ${task}`);
   }
 }
 
