@@ -95,6 +95,12 @@ from them do not go into a public repository without the Owner's yes. G2 with a 
 short programs) gave no more correct answers on published tasks than the present order. R1, a calibration layer on the
 acceptance forecast, gave no gain on 999 own records (squared error 0.1040 against 0.1035 on the later half).
 
+Check 2 (22:10 UTC): 45 rounds so far, none kept; 24 left every score exactly as before, 15 gave no measurable gain,
+4 could not be judged, 2 produced no candidate. Adjustment: an injection must change what the examined entry function
+returns (`solve`, `forecast`, the choice), not a helper beside it. Next in line are the items that can be tested before
+queueing: G3 (joining two solutions, on published tasks) and R2 (forecast trust and half-life, replayed on own records).
+G4 moves later: there is no open data to test parent choice on.
+
 ## Outside research
 
 Methods worth testing here. An entry is a candidate, not a result of this project.
