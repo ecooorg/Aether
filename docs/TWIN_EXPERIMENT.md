@@ -60,6 +60,8 @@ The second trial is the [life bench](https://github.com/ecooorg/Aether_Reverse/t
 task between easy and hidden tasks. Blocks built from its own solutions raised the hidden tasks solved from 12.4% to
 21.7%; choosing what to do in free time added almost nothing over doing it at random (300 worlds, 2026-12-25).
 
+A third bench, [askbench](https://github.com/ecooorg/Aether_Reverse/tree/main/askbench), gives the agent a world that answers: it chooses an input and sees what a hidden rule makes of it. On 300 worlds, asking the input on which the still possible rules disagree most solved 87.2% of rules with one question each, against 76.0% for a random ordinary input; with 18 questions shared by 12 rules, moving on once sure solved 99.7% against 93.4% for an even split. The method is a known one, written by us, and it needs the full list of possible rules, which real tasks do not give. Nothing was moved into an agent.
+
 ## Outside research
 
 Methods worth testing here. An entry is a candidate, not a result of this project.
