@@ -62,6 +62,8 @@ task between easy and hidden tasks. Blocks built from its own solutions raised t
 
 A third bench, [askbench](https://github.com/ecooorg/Aether_Reverse/tree/main/askbench), gives the agent a world that answers: it chooses an input and sees what a hidden rule makes of it. On 300 worlds, asking the input on which the still possible rules disagree most solved 87.2% of rules with one question each, against 76.0% for a random ordinary input; with 18 questions shared by 12 rules, moving on once sure solved 99.7% against 93.4% for an even split. The method is a known one, written by us, and it needs the full list of possible rules, which real tasks do not give. Nothing was moved into an agent.
 
+Without the list of possible rules, holding only 12 guesses of its own, the agent gained just 1 to 3 points from choosing questions on 300 worlds. Raising the tries for inventing guesses from 300 to 10000 per answer took it from 42% to 94% to 98% (60 worlds, 4 questions per rule): the limit is inventing the right guess, not asking.
+
 ## Outside research
 
 Methods worth testing here. An entry is a candidate, not a result of this project.
