@@ -1,18 +1,18 @@
 {
   "schema_version": "2.0.0",
   "status": "verified",
-  "canonical_revision": "37b14b6cfe9008fdbda524f4ea69c4b6da9d2aac",
+  "canonical_revision": "2b657c3b3ff27080c7096195bd97634303af3a4e",
   "shared_core": {
     "version": "v8",
     "sha256": "2464dfbdd8c65bb384f90728278bb1712d0a750bd7dbd77c2b45207cbd78ac82"
   },
   "mirrors": {
     "ecooorg/Aether_Genesis": {
-      "revision": "faecf81d77a1bba2696a05e1c8b10223a9a154b7",
+      "revision": "5a5e82864c3f95a57e6cb3d667cbddab9facf479",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         ".github/scripts/doc_paths_check.py": "85c3eaca180784b3be16f9ca350a94636861b34fe4de5e8a8576592d57f902c1",
-        "AGENTS.md": "980fe572da6e15ef28cad3a39eaa7e00b117d6f3c6db19549d9b448294bb0d07",
+        "AGENTS.md": "e91271eb52e2d362cef23f1497856d4d548ea820164e6789907170bdb3f8fa15",
         "aether_shared_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
         "docs/AI_AGENT_ROLES_AND_RESPONSIBILITIES.md": "f08c38999699e25660bc658fb3e3ca987c8616d7f3d4d4c6b3c4837cedb8c239",
         "docs/AI_MODEL_ORCHESTRATION.md": "99676e63de61fe4269402c2341d48c32fc0222dd90a3e2b8b8b742d1c7ba732f",
@@ -30,11 +30,11 @@
       }
     },
     "ecooorg/Aether_Reverse": {
-      "revision": "e52a7af226fc0342c857109db4575a3a554f9707",
+      "revision": "97a80e6c1af3df348f0c3e7347e25e77d09b6905",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         ".github/scripts/doc_paths_check.py": "85c3eaca180784b3be16f9ca350a94636861b34fe4de5e8a8576592d57f902c1",
-        "AGENTS.md": "52f8b49542909aa425880238204bf29a97b18f576bb1d16c512f8390f98b6219",
+        "AGENTS.md": "1b0eb1baebe0884b3e2b6f633902214cba65d97b67200325de453358c8004c67",
         "aether/core/self_improvement_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
         "aether_shared_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
         "docs/AI_AGENT_ROLES_AND_RESPONSIBILITIES.md": "f08c38999699e25660bc658fb3e3ca987c8616d7f3d4d4c6b3c4837cedb8c239",
@@ -52,11 +52,11 @@
       }
     },
     "ecooorg/Aether_Lab": {
-      "revision": "99a4256885030f00ca01ad63b3e9286447b19bdb",
+      "revision": "dcf0b56a97b5dbea83d5754c81861999023d0ed3",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         ".github/scripts/doc_paths_check.py": "85c3eaca180784b3be16f9ca350a94636861b34fe4de5e8a8576592d57f902c1",
-        "AGENTS.md": "d60899d8a45015255c15ac7c359c17cd4ca2ec32fe8b2de220cf49b4fd25123c",
+        "AGENTS.md": "0d62c68a0d3900af9d397486c5c0b9b0e3b8722cab14072d771135e0e05f88fd",
         "aether_shared_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
         "cognitive/scripts/health_check.py": "91e3cf785ab0bb827f14ee01f477ec3482f0257581f22bc7615e098f4af26eda",
         "docs/AI_AGENT_ROLES_AND_RESPONSIBILITIES.md": "f08c38999699e25660bc658fb3e3ca987c8616d7f3d4d4c6b3c4837cedb8c239",
@@ -75,7 +75,7 @@
       }
     },
     "ecooorg/Aether-data": {
-      "revision": "a1012ed1f216462d67a5d8e64c63cab06d911a9f",
+      "revision": "be26c367a36efd7b3b36336f810a0dca77333bb8",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         "AGENTS.md": "338ecaeead2afefad4c162474407e184168a190a2dca88a8dc35fdcee0f0a4c4",
@@ -94,5 +94,5 @@
       }
     }
   },
-  "workflow_run_id": "51751535534"
+  "workflow_run_id": "51760102460"
 }
