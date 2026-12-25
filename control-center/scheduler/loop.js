@@ -231,6 +231,11 @@ export async function tick(gh, control, state, now) {
     await attempt('stop', () => stop(gh, state, now));
     state.handled.stop = requests.stop;
   }
+  // a new run starts at once: attempts made before it do not count against the interval
+  if (control.mode === 'running' && control.until !== state.handled.run) {
+    for (const slot of Object.values(state.agents)) slot.last_start = 0;
+    state.handled.run = control.until;
+  }
   for (const [agent, slot] of Object.entries(state.agents)) {
     const enabled = control.agents?.[agent] !== false;
     const one = requests.one_round?.[agent];

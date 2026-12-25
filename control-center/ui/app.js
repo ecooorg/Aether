@@ -145,7 +145,18 @@ function nowBlock() {
   }
   if (data.state?.compare) box.append(el('p', 'Measuring the copies against the originals.'));
   if (!box.childNodes.length) box.append(el('p', 'Nothing is running.', { class: 'muted' }));
+  for (const line of nextAttempts()) box.append(el('p', line, { class: 'muted' }));
   return box;
+}
+
+// When each waiting agent starts its next attempt.
+function nextAttempts() {
+  const { control, state, now } = data;
+  if (control.mode !== 'running' || Date.parse(control.until || 0) <= Date.parse(now)) return [];
+  return ['genesis', 'reverse'].filter((n) => control.agents?.[n] !== false && !state?.agents?.[n]?.round).map((n) => {
+    const at = (state?.agents?.[n]?.last_start || 0) + (control.interval_min || 60) * 60e3;
+    return `${NAMES[n]}: next attempt ${at <= Date.parse(now) ? 'within a minute' : `at ${when(new Date(at).toISOString())}`}`;
+  });
 }
 
 // What happened to an attempt, in a few words.
@@ -252,9 +263,9 @@ function render() {
   put('totals', `Model tokens used by the listed attempts: ${tokens.toLocaleString()}`);
   const events = [
     ...(state?.events || []),
-    ...(control.history || []).map((h) => ({ at: h.at, text: `you pressed: ${h.action}${h.agent ? ` (${h.agent})` : ''}` })),
+    ...(control.history || []).map((h) => ({ at: h.at, text: `you pressed: ${h.action.replace('one_round', 'one attempt').replace('compare', 'measure now')}${h.agent ? ` (${NAMES[h.agent]})` : ''}` })),
   ].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 40);
-  put('events', ...events.map((e) => el('li', `${when(e.at)} — ${e.text}`)));
+  put('events', ...events.map((e) => el('li', `${when(e.at)} — ${e.text.replace(/: round \w+ /, ': attempt ').replace('no_candidate', 'no usable code')}`)));
 }
 
 async function load() {

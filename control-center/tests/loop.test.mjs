@@ -96,6 +96,14 @@ test('only one exam runs at a time', async () => {
   }
 });
 
+test('start begins at once, also right after a single attempt', async () => {
+  const gh = fake();
+  const state = newState();
+  for (const slot of Object.values(state.agents)) slot.last_start = T0 - 60e3;
+  await tick(gh, running(), state, T0);
+  assert.ok(state.agents.genesis.round && state.agents.reverse.round);
+});
+
 test('nothing starts while stopped, paused or unreadable', async () => {
   for (const control of [defaultControl(), { ...running(), mode: 'paused' }, { mode: 'nonsense' }, null]) {
     const gh = fake();
