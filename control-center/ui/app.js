@@ -28,6 +28,15 @@ const PARTS = {
 const VERDICTS = { better: 'better', same: 'no clear difference', worse: 'worse' };
 const NAMES = { genesis: 'Genesis', reverse: 'Reverse' };
 
+// The short name of an idea; the long text stays in the repository.
+function title(agent, idea) {
+  if (idea.title) return idea.title;
+  const part = PARTS[agent][idea.component]?.[1] || 'a change';
+  if (!idea.from && !String(idea.id || '').startsWith('inj-')) return `Own idea: ${part}`;
+  const words = String(idea.text || part).replace(/^Ready-made code[^:]*: /, '').split(/[.;,:]/)[0].split(/\s+/);
+  return words.length > 7 ? `${words.slice(0, 7).join(' ')}…` : words.join(' ');
+}
+
 const el = (tag, text, attrs = {}) => {
   const node = document.createElement(tag);
   if (text !== undefined && text !== null) node.textContent = text;
@@ -134,35 +143,21 @@ function legend() {
   return key;
 }
 
-// The copy's score in the last measurements, oldest first.
-function trend(name, part, kind) {
-  const points = (data.state?.compares || []).slice(-6).map((c) => c[name]?.[part]).filter(Boolean);
-  if (points.length < 2) return null;
-  return el('div', `Copy over time: ${points.map((c) => score(c.candidate, kind)).join(' → ')}`, { class: 'muted' });
-}
-
+// One line per skill: the copy's score, and the original's where it differs.
 function skillList(name) {
   const rows = measured(name);
   if (!rows.length) return el('p', 'Not measured yet. Press "Measure now".', { class: 'muted' });
-  const list = el('ul', null, { class: 'list' });
+  const list = el('ul', null, { class: 'list skills' });
   for (const [part, c] of rows) {
-    const [label, , kind] = PARTS[name][part];
-    const item = el('li');
-    const head = el('div', null, { class: 'head' });
-    head.append(el('span', label), el('span', VERDICTS[c.verdict], { class: `badge ${c.verdict}` }));
-    item.append(head);
-    for (const [who, value, tint] of [['Original', c.baseline, 'original'], ['Copy', c.candidate, c.verdict]]) {
-      const line = el('div', null, { class: 'compare' });
-      line.append(el('span', who), meter(Math.abs(value), tint), el('b', score(value, kind)));
-      item.append(line);
-    }
-    const over = trend(name, part, kind);
-    if (over) item.append(over);
+    const [, short, kind] = PARTS[name][part];
+    const item = el('li', null, { class: 'compare' });
+    const moved = c.candidate !== c.baseline ? ` (was ${score(c.baseline, kind)})` : '';
+    item.append(el('span', short), meter(Math.abs(c.candidate), c.verdict), el('b', `${score(c.candidate, kind)}${moved}`));
     list.append(item);
   }
   const box = el('div');
-  const errors = rows.some(([p]) => PARTS[name][p][2] === 'error') ? ' For errors a shorter bar is better; 0 is perfect.' : '';
-  box.append(list, el('p', `Measured ${when(data.state.compares.at(-1).at)}.${errors}`, { class: 'muted' }));
+  const errors = rows.some(([p]) => PARTS[name][p][2] === 'error') ? ' · error: less is better' : '';
+  box.append(list, el('p', `Against the original: green better, red worse · ${when(data.state.compares.at(-1).at)}${errors}`, { class: 'muted' }));
   return box;
 }
 
@@ -177,9 +172,7 @@ function nowOf(name) {
     const at = STEP_OF[round.phase];
     const bar = el('div', null, { class: 'steps' });
     bar.append(...STEPS.map((step, i) => el('span', step, { class: i < at ? 'done' : i === at ? 'now' : '' })));
-    const part = PARTS[name][round.idea?.component]?.[1];
-    box.append(el('p', `${part ? `Trying to improve ${part}` : 'Working on an attempt'} · ${minutes(round.started)} min`), bar);
-    if (round.idea) box.append(el('p', round.idea.text, { class: 'muted' }));
+    box.append(el('p', `${round.idea ? title(name, round.idea) : 'Working on an attempt'} · ${minutes(round.started)} min`, { class: 'lead' }), bar);
     if (round.run) box.append(el('a', 'Open the running step', { href: round.run.url, target: '_blank', rel: 'noopener' }));
     return box;
   }
@@ -192,7 +185,10 @@ function nowOf(name) {
   const at = (state?.agents?.[name]?.last_start || 0) + every;
   const passed = Math.floor(20 * (1 - (at - Date.parse(now)) / every)) / 20; // steps of 5% keep the page calm
   const next = at <= Date.parse(now) ? 'within a minute' : `at ${when(new Date(at).toISOString())}`;
-  box.append(el('p', `Next attempt ${next}`, { class: 'muted' }), meter(passed, 'wait'));
+  const slot = state?.agents?.[name] || {};
+  const waiting = (slot.outside?.queue || []).find((row) => !(slot.used || []).includes(row.id));
+  const what = waiting && (slot.outside_streak ?? 0) < 3 ? title(name, waiting) : 'its own idea';
+  box.append(el('p', `Next ${next}: ${what}`, { class: 'lead' }), meter(passed, 'wait'));
   return box;
 }
 
@@ -204,7 +200,7 @@ function ownOf(name) {
   const moved = judged.filter((r) => Object.values(r.components).some((c) => c.gain)).length;
   const kept = judged.filter((r) => r.outcome === 'accepted').length;
   const tokens = Math.round(judged.reduce((sum, r) => sum + (r.tokens || 0), 0) / judged.length);
-  return el('p', `Own ideas judged: ${judged.length} · changed a score: ${moved} · kept: ${kept} · model tokens per idea: ${tokens}`);
+  return el('p', `Own ideas: ${judged.length} judged, ${moved} moved a score, ${kept} kept · ${tokens} model tokens each`, { class: 'muted' });
 }
 
 function agentCard(name) {
@@ -222,10 +218,32 @@ function agentCard(name) {
     button(on ? 'Switch off' : 'Switch on', { action: 'agent', agent: name, value: !on }),
     button('Undo last change', { action: 'rollback', agent: name }, `Undo the last kept change of ${NAMES[name]}?`, !slot.last_promotion || !!slot.round),
   );
-  return [head, row, el('h3', 'Now'), nowOf(name), el('h3', 'On its own'), ownOf(name), el('h3', 'Outside ideas'), outsideBlock(name), el('h3', 'Copy against original'), skillList(name), el('h3', 'Its attempts'), squaresOf(name)];
+  const last = (state?.rounds || []).find((r) => r.agent === name);
+  const before = el('p', last ? `Last: ${result(last)}` : 'No attempts yet.', { class: last?.outcome === 'accepted' ? 'lead good' : 'lead' });
+  return [head, nowOf(name), before, row, squaresOf(name), el('h3', 'Queue'), queueList(name), el('h3', 'Skills of the copy'), skillList(name), ownOf(name), outsideBlock(name)];
 }
 
-// Ideas from outside the agent: the open request and the queue.
+// Waiting ideas by name only, in the order they will be tried.
+function queueList(name) {
+  const { control, state } = data;
+  const queue = state?.agents?.[name]?.outside?.queue || [];
+  if (!queue.length) return el('p', 'No outside ideas are waiting.', { class: 'muted' });
+  const asked = control.requests?.outside?.[name];
+  const sending = asked && asked.at !== state?.handled?.[`outside_${name}`];
+  const list = el('ol', null, { class: 'queue' });
+  for (const idea of queue) {
+    const item = el('li');
+    const remove = button('✕', { action: 'drop_idea', agent: name, value: idea.id }, `Remove "${title(name, idea)}" from the queue?`, sending);
+    remove.setAttribute('aria-label', 'Remove');
+    const text = el('span', title(name, idea));
+    if (idea.id.startsWith('inj-')) text.append(' ', el('span', 'ready code', { class: 'badge' }));
+    item.append(text, remove);
+    list.append(item);
+  }
+  return list;
+}
+
+// Asking an outside model for ideas.
 function outsideBlock(name) {
   const { control, state } = data;
   const slot = state?.agents?.[name] || {};
@@ -246,16 +264,6 @@ function outsideBlock(name) {
   box.append(row);
   if (sending) box.append(el('p', 'Sending your request…', { class: 'muted' }));
   if (outside.open) box.append(el('p', 'A request for ideas is open. Write anything to your assistant in chat and it answers it, or use "Copy brief" with another model.', { class: 'muted' }));
-  const list = el('ul', null, { class: 'list' });
-  for (const idea of outside.queue) {
-    const item = el('li', null, { class: 'head' });
-    const text = el('div');
-    text.append(el('b', `${PARTS[name][idea.component]?.[1] || idea.component} · from ${idea.from}${idea.id.startsWith('inj-') ? ' · ready-made code' : ''}`), el('div', idea.text));
-    item.append(text, button('Remove', { action: 'drop_idea', agent: name, value: idea.id }, null, sending));
-    list.append(item);
-  }
-  box.append(outside.queue.length ? list : el('p', 'No outside ideas are waiting.', { class: 'muted' }));
-  if (outside.queue.length) box.append(el('p', 'Each gets a cycle of its own, taking turns with the agent\'s own ideas.', { class: 'muted' }));
   return box;
 }
 
@@ -306,7 +314,7 @@ function attempt(r) {
   head.append(el('span', r.outcome === 'accepted' ? '✓ ' : '✕ ', { class: r.outcome === 'accepted' ? 'good' : 'bad' }),
     el('b', `${NAMES[r.agent]} · ${part}${({ outside: ' · outside idea', injected: ' · ready-made code' })[r.source] || ''}`), el('span', ` · ${when(r.ended)}`, { class: 'muted' }));
   item.append(head, el('div', result(r), { class: r.outcome === 'accepted' ? 'good' : 'bad' }));
-  if (r.idea) item.append(el('p', `Idea: ${r.idea.text}`));
+  if (r.idea) item.append(el('p', title(r.agent, r.idea)));
   const scores = moved(r);
   if (scores) item.append(scores);
   if (r.reason && r.outcome !== 'rejected') item.append(el('p', `Reason: ${r.reason}`, { class: 'muted' }));
