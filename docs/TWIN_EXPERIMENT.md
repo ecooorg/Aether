@@ -13,8 +13,8 @@ The goal is twins that are better than their parent agents.
 
 ## The chain
 
-1. Candidate: `strategic-injection-intake.yml` (agent's mechanism, code written by Gemini) or
-   `twin-candidate.yml` (reviewed patch).
+1. Candidate: `twin-round.yml` (agent's own idea, code written by Gemini); by hand also
+   `strategic-injection-intake.yml` or `twin-candidate.yml` (reviewed patch).
 2. Exam: `siie-behavior-evaluate.yml` in Aether_Lab, the only place where candidate code runs.
 3. Promotion into a twin: `twin-promote.yml`, only for a candidate judged better.
 4. Post-check: Lab's `siie-behavior-evaluate.yml`, then `twin-post-check.yml`.
@@ -22,12 +22,21 @@ The goal is twins that are better than their parent agents.
 
 Live agent sources are never changed. Self-evolution of the live agents needs a later Owner decision.
 
+## The loop
+
+`control-center/scheduler/` (Worker `ecooorg-scheduler`) runs the chain by itself. For each agent: its idea
+generator (`twin-round.yml`) proposes one change, the model writes the code, the Lab examines it, a candidate
+judged better goes into the twin, is examined again and is kept or rolled back. The verdict returns to the
+generator. One exam runs at a time. Every 6 hours, and on request, twins are compared with their parents.
+
+The Owner starts and stops it in the Control Center (`docs/AETHER_CONTROL_CENTER.md`). Nothing starts until a
+button is pressed; a run lasts 72 hours.
+
 ## State
 
-- Every step of the chain exists and is started by hand, except the daily generation check.
-- The automatic loop for the 72-hour run is **not built**.
-- A candidate written by an agent's own mechanism has not yet passed the exam.
-- The 72-hour run: both agents evolve their twins for 72 hours, then the results are compared with the baseline.
+- The loop and both generators are built (2026-12-25) and covered by tests.
+- A candidate written by an agent's own generator has not yet passed the exam.
+- The generators are simple first versions; many candidates may be rejected.
 
 ## What is retired
 
@@ -40,4 +49,4 @@ repositories and in Git history; bringing a process back needs a new Owner decis
 ## Still in place
 
 Code checks on push, version and size guards, the Stage B containment checks of Genesis, and the health check,
-data archive and log archive, which are started by hand until the automatic loop runs.
+data archive and log archive, which are started by hand.

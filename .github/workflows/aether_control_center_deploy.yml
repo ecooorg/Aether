@@ -19,11 +19,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate Control Center assets
+      - name: Validate and test the Control Center and the loop
         run: |
-          node --check control-center/worker.js
-          node --check control-center/ui/diagnostics.js
-          python -m json.tool control-center/ui/execution-register.json >/dev/null
+          for file in control-center/worker.js control-center/control.js control-center/ui/app.js control-center/scheduler/*.js; do
+            node --check "$file"
+          done
+          node --test control-center/tests/*.test.mjs
       - name: Install Wrangler
         run: npm install --global wrangler@4.68.0
       - name: Create or locate Control Center KV namespace
@@ -85,8 +86,27 @@ jobs:
           printf '%s' "$GITHUB_APP_CLIENT_SECRET" | wrangler secret put GITHUB_APP_CLIENT_SECRET --config wrangler.toml
           printf '%s' "$AETHER_WORKFLOW_SECRET" | wrangler secret put AETHER_WORKFLOW_SECRET --config wrangler.toml
           curl --fail --silent --show-error https://cc.ecooorg.workers.dev/health
-          curl --location --fail --silent --show-error --retry 5 --retry-all-errors https://cc.ecooorg.workers.dev/diagnostics.html -o /tmp/cc-diagnostics.html
-          test -s /tmp/cc-diagnostics.html
-          grep -Fq '<title>Aether — Control Center</title>' /tmp/cc-diagnostics.html
           curl --location --fail --silent --show-error --retry 5 --retry-all-errors https://cc.ecooorg.workers.dev/ -o /tmp/cc-index.html
-          grep -Fq 'Control Center' /tmp/cc-index.html
+          grep -Fq '<title>Aether — Control Center</title>' /tmp/cc-index.html
+      - name: Deploy the scheduler that runs the experiment loop
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          KV_ID: ${{ steps.kv.outputs.id }}
+        run: |
+          set -euo pipefail
+          # its GitHub token is a secret set by the owner; a deploy keeps it
+          cat > wrangler.scheduler.toml <<EOF
+          name = "ecooorg-scheduler"
+          main = "control-center/scheduler/worker.js"
+          compatibility_date = "2026-12-23"
+          workers_dev = false
+          [triggers]
+          crons = ["* * * * *"]
+          [observability]
+          enabled = true
+          [[kv_namespaces]]
+          binding = "AETHER_CC"
+          id = "${KV_ID}"
+          EOF
+          wrangler deploy --config wrangler.scheduler.toml

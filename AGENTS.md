@@ -152,8 +152,7 @@ The only active program is the twin experiment: [TWIN_EXPERIMENT.md](https://git
 
 ## Strategic Intelligence Injection Engine (SIIE)
 
-- SIIE access events are emitted only by a trusted model-host/GitHub App integration after meaningful repository access is actually granted or refreshed. Reading this file does not itself prove access and must not be represented as an event.
-- Producers must use the signed `siie-access-event@1` contract in `docs/SIIE_INTEGRATION.md`; never fabricate model identity, capability tier, repository HEAD SHAs or access scope.
+- The SIIE access-event intake is retired (2026-12-25): emit no access events and never fabricate model identity, repository HEAD SHAs or access scope. See `docs/SIIE_INTEGRATION.md`.
 - The coordinator is fail-closed. An event is not eligible for research until the exact provider/model profile is independently measured and explicitly qualified in `config/siie-policy.json`.
 - SIIE expands each shared package into four lanes: Genesis→`twin_genesis/`, Genesis→`twin_revers/`, Reverse→`twin_genesis/`, Reverse→`twin_revers/`. Both agents process the same package against both twins with independent native mechanisms.
 - `arena_target/` is retired. No workflow or new package may use it.

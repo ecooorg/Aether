@@ -1,14 +1,32 @@
 # Aether Control Center — Architecture
 
-The Control Center is owned and deployed from `ecooorg/Aether`; Reverse remains a monitored project, not the dashboard host.
+The Control Center is owned and deployed from `ecooorg/Aether`. It is the Owner's view of the twin
+experiment (`docs/TWIN_EXPERIMENT.md`) and the only place where the Owner starts and stops it.
 
-- UI: `control-center/ui/diagnostics.html`, `diagnostics.css`, `diagnostics.js`.
-- API and owner OAuth: `control-center/worker.js`.
-- Collector: `.github/workflows/aether_diagnostics.yml` and `scripts/aether_diagnostics.py`.
-- Canonical execution register: `AETHER_EXECUTION_REGISTER.md`.
+| Part | File | Runs as |
+|---|---|---|
+| Page | `control-center/ui/` | assets of Worker `cc` |
+| Sign-in and button API | `control-center/worker.js`, `control-center/control.js` | Worker `cc` |
+| Experiment loop | `control-center/scheduler/` | Worker `ecooorg-scheduler`, every minute |
+| Tests | `control-center/tests/` | the deploy workflow |
 
-The UI reads `GET /api/diagnostics` and refreshes with `POST /api/diagnostics/refresh`. Both require the owner GitHub OAuth session; refresh additionally enforces same-origin mutation protection. The Worker dispatches one read-only collector workflow only when the snapshot is stale, with a KV cooldown and in-flight workflow check.
+## What the page shows
 
-The collector reads Reverse's trial state and configuration, Genesis public population history, Lab status/evidence from the private Aether-data ledger via sparse checkout, and recent Actions runs. It publishes only a compact aggregate `aether-diagnostics@1` snapshot to `POST /api/diagnostics/publish`, authenticated by `AETHER_WORKFLOW_SECRET`.
+- Original against copy for every part of the exam: both scores and `better`, `no clear difference` or `worse`.
+- Every workflow run that is not finished in Aether, Genesis, Reverse and Lab, and the step each agent's attempt has reached.
+- What was tried and how it ended.
+- A "needs your attention" block, only when the loop is silent, reports an error or keeps breaking.
 
-The Control Center uses a dedicated Cloudflare Worker and KV namespace, independent of the Aether Chat Worker and its private conversation storage. The browser never receives private ledger rows, candidate source, access tokens, or webhook secrets. No diagnostic action starts agents, changes configuration, writes project repositories, or grants promotion authority.
+## Buttons
+
+Start 72 h, Pause, Resume, Stop, attempt interval, switch an agent on or off, One attempt, Undo last
+change, Measure now. A button only writes the desired state; the loop acts on it within a minute.
+Stop cancels running steps but lets a promotion's second check finish.
+
+## State and security
+
+The Workers share the KV namespace `AETHER_CONTROL_CENTER`: `loop:control` is written by `cc` after
+the owner GitHub sign-in (same-origin requests only), `loop:state` by the loop. If `loop:control`
+cannot be read, nothing is started. The loop's GitHub token is a secret of `ecooorg-scheduler` set by
+the Owner; the browser never receives tokens, candidate source or private ledger rows. The buttons
+grant no authority beyond the twin experiment: live agents and Stage B stay closed.
