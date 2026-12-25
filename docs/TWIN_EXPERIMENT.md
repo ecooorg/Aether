@@ -64,6 +64,8 @@ A third bench, [askbench](https://github.com/ecooorg/Aether_Reverse/tree/main/as
 
 Without the list of possible rules, holding only 12 guesses of its own, the agent gained just 1 to 3 points from choosing questions on 300 worlds. Raising the tries for inventing guesses from 300 to 10000 per answer took it from 42% to 94% to 98% (60 worlds, 4 questions per rule): the limit is inventing the right guess, not asking.
 
+With memory of pairs of steps taken from its own answers, the same agent improved as it went in worlds whose rules share pieces: 75.5% against 57.7% without memory on the last ten of 30 mysteries (200 worlds), while random pairs gave nothing and worlds without shared pieces lost 0.7 points. Knowing the true pairs gave 88.5%. The shared pieces were put there by us, and nothing was moved into an agent.
+
 ## Outside research
 
 Methods worth testing here. An entry is a candidate, not a result of this project.
