@@ -38,7 +38,7 @@ stage; the agents' own initiative may give nothing yet.
    agent's own idea is still written into code by Gemini; that dependence has to be removed.
 7. Before an injection is prepared, open sources are checked for current work on initiative, motivation and idea
    generation in agents, and the best applicable method is tried. What was taken, and from where, is recorded below.
-   Before it is queued, an injection into a solver is run on published tasks with `scripts/check_injection.py`
+   Before it is queued, an injection into a solver is run on published tasks with the [injection check](https://github.com/ecooorg/Aether_Genesis/blob/main/scripts/check_injection.py)
    (Aether_Genesis): it must not raise, take over 1.25 times the current running time, or leave every answer as it was.
 
 **Not there yet.** There is no real competition: each twin is compared only with its own parent. Competition between
