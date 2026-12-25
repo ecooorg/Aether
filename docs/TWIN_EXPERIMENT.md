@@ -73,6 +73,9 @@ agent, at most one per agent per hour. At each check the author reads the verdic
 this plan and the next items according to the results (Owner permission, 2026-12-25). At least one cycle in four stays
 the agent's own.
 
+Owner permission, 2026-12-25, for these 12 hours: actions in the four twin folders of the two agent repositories and
+in Aether_Lab need no further confirmation. The exam, the promotion rules and the originals stay as they are.
+
 | Twin | Item | Up to | Part |
 | --- | --- | --- | --- |
 | Genesis | G1 pairs of steps from solved published tasks, written into the code ahead of time | 3 | solving |
