@@ -78,6 +78,15 @@ and variant archives, which need a different promotion gate.
 
 Risk for all four: success on self-made tasks may not raise the exam score. Each is judged by the exam.
 
+### New parts (loop invention), 2026-12-25
+
+`inj-invent-1` (kept in Aether_Genesis, not queued) lets the solver build small loops with memory from a grammar and
+keep those that open the most self-invented tasks. On 105 published tasks, given three examples each, solved tasks went
+from 75 to 73 and none was gained. Some new loops are right: for 30 unsolved tasks one fitting all examples exists in a
+few cases. But a few examples are matched by chance by many loops, and neither the simplest loop nor a majority vote
+picks the right one. The limit is telling right from wrong, not making parts. Next: use what a task states in words
+(its description and declared constants) to choose among fitting programs.
+
 ## The chain
 
 1. Candidate: `twin-round.yml` (agent's own idea, code written by Gemini); by hand also
