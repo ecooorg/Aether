@@ -42,6 +42,10 @@ stage; the agents' own initiative may give nothing yet.
 **Not there yet.** There is no real competition: each twin is compared only with its own parent. Competition between
 the agents has to be designed separately. Moving anything into the live agents, or letting them work on their own,
 needs a separate Owner decision.
+8. Telling right from chance (Owner, 2026-12-25). At this stage this skill is delegated to strong outside models.
+Fully self-directed improvement returns to the agents once, with that help, mechanisms that really work have been
+built inside them. The exam runs candidates without network access, so the delegation takes the form of a model's
+knowledge written into the agent ahead of time, not of a model called while it solves.
 
 ## Outside research
 
@@ -86,6 +90,14 @@ from 75 to 73 and none was gained. Some new loops are right: for 30 unsolved tas
 few cases. But a few examples are matched by chance by many loops, and neither the simplest loop nor a majority vote
 picks the right one. The limit is telling right from wrong, not making parts. Next: use what a task states in words
 (its description and declared constants) to choose among fitting programs.
+
+### Checking programs against the words of a task, 2026-12-25
+
+`inj-reading-1` (first in Genesis' queue) reads properties out of a task's description (the value for an empty list,
+the range of a count, whether order matters, whether a longest length can shrink) and puts programs that break them
+behind the others. The rules were written by Claude; correct reference solutions of all 30 published task families
+pass them. On 105 published tasks with three examples each, solved tasks went from 75 to 78 with none lost. The
+published tasks were seen while writing the rules, so only the exam's tasks are a clean test.
 
 ## The chain
 
