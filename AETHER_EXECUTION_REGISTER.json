@@ -1,8 +1,8 @@
 {
   "schemaVersion": "aether-execution-register@1",
-  "registerVersion": "1.0.0",
+  "registerVersion": "2.0.0",
   "title": "Aether Ecosystem Execution Register",
-  "snapshotDate": "2026-12-23",
+  "snapshotDate": "2026-12-25",
   "canonical": {
     "repository": "ecooorg/Aether",
     "path": "AETHER_EXECUTION_REGISTER.json"
@@ -18,7 +18,8 @@
     "in_progress": "In progress",
     "blocked": "Blocked",
     "review_required": "Review required",
-    "completed": "Completed"
+    "completed": "Completed",
+    "retired": "Retired"
   },
   "projects": {
     "Aether": "Ecosystem governance and canonical publication",
@@ -28,12 +29,13 @@
     "Aether-data": "Private operational data and archive"
   },
   "counts": {
-    "completed": 12,
-    "in_progress": 45,
-    "queued": 28,
+    "queued": 4,
+    "in_progress": 0,
     "blocked": 0,
     "review_required": 0,
-    "total": 85
+    "completed": 12,
+    "retired": 73,
+    "total": 89
   },
   "items": [
     {
@@ -49,11 +51,11 @@
         "Aether-data"
       ],
       "task": "Confirm shared interfaces, schemas and traceability identifiers — Aether + all projects — Shared specifications and mirrors exist; end-to-end traceability enforcement is not complete.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -82,11 +84,11 @@
         "Aether-data"
       ],
       "task": "Complete measured model registry — Genesis + Reverse; Lab validates — Registry contracts exist; independently measured, provenance-qualified profiles and cross-platform qualification remain outstanding.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -114,11 +116,11 @@
         "Aether-data"
       ],
       "task": "Complete capability-aware routing — Genesis + Reverse; Lab validates — Routing contracts and partial adapters exist; live qualification against measured profiles is not established.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -146,14 +148,14 @@
         "Aether-data"
       ],
       "task": "Complete adaptive routing optimization — Genesis + Reverse; Lab validates — Fully calibrated adaptive optimization is not verified; depends on MR0/MR1.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [
         "ECO-MR0",
         "ECO-MR1"
       ],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -181,11 +183,11 @@
         "Aether-data"
       ],
       "task": "Complete fail-closed fallback and no-silent-downgrade — Genesis + Reverse; Lab validates — Fail-closed contracts exist; full negative and independent cross-platform acceptance evidence remains open.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -213,11 +215,11 @@
         "Aether-data"
       ],
       "task": "Implement and independently verify seven roles — Genesis + Reverse; Lab validates — Role contracts and partial adapters exist; distinct runtime responsibilities and independent verification remain open.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -245,11 +247,11 @@
         "Aether-data"
       ],
       "task": "Complete real lifecycle and receiver-validated handoffs — Genesis + Reverse; Lab validates — Partial lifecycle and digest-bound handoffs exist; full provider-backed cross-platform execution is unverified.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -277,11 +279,11 @@
         "Aether-data"
       ],
       "task": "Complete paired whole-agent benchmark and ECI calibration — Lab — Candidate-level evaluation exists; whole-agent adapters, paired runs and independent ECI calibration are not verified.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -309,11 +311,11 @@
         "Aether-data"
       ],
       "task": "Complete receiver-side validation and rollback proof — Genesis + Reverse; Lab verifies — Reverse records broader implementation; Genesis has remaining decision/rollback transitions; end-to-end acceptance remains open.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -341,11 +343,11 @@
         "Aether-data"
       ],
       "task": "Complete evidence traceability enforcement — All projects; Lab audits — Specifications and matrices exist; automated stale/missing/mismatched evidence enforcement is incomplete.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -373,11 +375,11 @@
         "Aether-data"
       ],
       "task": "Complete cross-project integration and bidirectional qualification — All projects — Target/receipt protocols and workflows exist; fresh accepted rounds, both-direction post-checks and 72-hour qualification remain outstanding.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -405,11 +407,11 @@
         "Aether-data"
       ],
       "task": "Complete full verification on exact SHAs — All projects — Full unit, contract, integration, end-to-end, negative, failure-injection, regression and security acceptance follows implementation milestones.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -437,13 +439,13 @@
         "Aether-data"
       ],
       "task": "Independently verify final evidence and publish milestone status — Lab + Aether — Final independent acceptance and ecosystem publication follow EC-12.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [
         "ECO-EC-12"
       ],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -471,11 +473,11 @@
         "Aether-data"
       ],
       "task": "Implement Strategic Intelligence Injection Engine: access-event capture, asynchronous strong-model research, validated target-specific packages, dispatch receipts and outcome learning; queue-only until independently qualified.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -499,11 +501,11 @@
         "Aether_Genesis"
       ],
       "task": "Extend Genesis EvolutionEngine to operate on complete project trees and isolated `twin_genesis/` and `twin_revers/` copies.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -532,11 +534,11 @@
         "Aether_Genesis"
       ],
       "task": "Use the same substantive generation, validation, evaluation/Critic, selection, application-gate, post-check and rollback pipeline for cross-evolution and future self-target mode.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -598,11 +600,11 @@
         "Aether_Genesis"
       ],
       "task": "Keep trial writes confined to Owner-authorized isolated targets; never mutate live core or `main`.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -631,11 +633,11 @@
         "Aether_Genesis"
       ],
       "task": "Prove failure handling, digest binding, rollback and receiver-side evidence with focused tests.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -664,11 +666,11 @@
         "Aether_Genesis"
       ],
       "task": "Complete receiver-validation states and receipt-backed rollback behavior missing from `transfer_validation.py`.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -772,11 +774,11 @@
         "Aether_Genesis"
       ],
       "task": "Add signed checkpoints anchored in independently controlled storage.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -808,11 +810,11 @@
         "Aether_Genesis"
       ],
       "task": "Provide a separately operated evaluator and independently controlled confidential benchmark corpus.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -844,11 +846,11 @@
         "Aether_Genesis"
       ],
       "task": "Run adversarial container-escape tests against the hostile-candidate threat model.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -880,11 +882,11 @@
         "Aether_Genesis"
       ],
       "task": "Run physical host power-loss and daemon-loss drills and restore onto a separate clean machine.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -916,11 +918,11 @@
         "Aether_Genesis"
       ],
       "task": "Complete an independent AI security audit and a separate second-model critique with exact commit, worker image and evidence.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -952,11 +954,11 @@
         "Aether_Genesis"
       ],
       "task": "Keep optional canary integration blocked until exact-SHA assurance gates pass and separate Owner authorization is granted.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -988,11 +990,11 @@
         "Aether_Genesis"
       ],
       "task": "Complete applicable unit, integration, negative, failure-injection and regression tests for G1/G2 increments.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1020,11 +1022,11 @@
         "Aether_Genesis"
       ],
       "task": "Complete Ruff, mypy, pytest coverage, English-artifact checks and required CI on the final SHA.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1052,11 +1054,11 @@
         "Aether_Genesis"
       ],
       "task": "Obtain independent AI security audit and second-model critique before any Stage B authorization request.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1084,11 +1086,11 @@
         "Aether_Genesis"
       ],
       "task": "Keep the automated Stage B gate fail-closed; require exact-commit/worker-image GO evidence and separate Owner authorization.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1377,11 +1379,11 @@
         "Aether_Reverse"
       ],
       "task": "Run and record full restore rehearsal for Lab/ACE ledgers, Reverse memory, manifests and evidence-chain checkpoints.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1410,11 +1412,11 @@
         "Aether_Reverse"
       ],
       "task": "Resolve the 13/32 Health Check problems, including workflow freshness and ledger/ACE continuity.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1442,11 +1444,11 @@
         "Aether_Reverse"
       ],
       "task": "Repair Arena/continuity monitor failures and complete a continuous 72-hour observation window.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1507,11 +1509,11 @@
         "Aether_Reverse"
       ],
       "task": "Enforce host-side TypeScript `tsc --noEmit` before sandbox execution with bounded diagnostics repair; exact CI verification remains pending.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1539,11 +1541,11 @@
         "Aether_Reverse"
       ],
       "task": "Verify admission-prefilter forecast integration with implementation and test evidence.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1571,11 +1573,11 @@
         "Aether_Reverse"
       ],
       "task": "Verify E4-measurable target filtering with implementation and test evidence.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1603,11 +1605,11 @@
         "Aether_Reverse"
       ],
       "task": "Verify candidate process/quality evidence attribution.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1635,11 +1637,11 @@
         "Aether_Reverse"
       ],
       "task": "Verify deterministic operation-count evidence.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1667,11 +1669,11 @@
         "Aether_Reverse"
       ],
       "task": "Verify E4 baseline operation attribution and candidate filtering.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1699,11 +1701,11 @@
         "Aether_Reverse"
       ],
       "task": "Regenerate the Lab evaluation report against current Lab code and current evidence; do not reuse stale reports.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1731,11 +1733,11 @@
         "Aether_Reverse"
       ],
       "task": "Add agent-level capability evaluation, routing coverage, no-silent-downgrade checks and calibrated ECI.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1763,11 +1765,11 @@
         "Aether_Reverse"
       ],
       "task": "Add cross-agent knowledge-transfer validation with provenance-bound inputs, destination verification and rollback evidence.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1795,11 +1797,11 @@
         "Aether_Reverse"
       ],
       "task": "Complete lifecycle integration and fair capability comparison, updating requirements only on code and exact-SHA test evidence.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1827,11 +1829,11 @@
         "Aether_Lab"
       ],
       "task": "Implement whole-agent runtime adapters for both complete agents.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1859,11 +1861,11 @@
         "Aether_Lab"
       ],
       "task": "Execute reproducible paired benchmarks across all 20 capability categories with identical inputs, budgets, tools, evaluator and baselines.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1891,13 +1893,13 @@
         "Aether_Lab"
       ],
       "task": "Calibrate ECI only after minimum independent sample and validation requirements are met.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [
         "LAB-L1-02"
       ],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1925,11 +1927,11 @@
         "Aether_Lab"
       ],
       "task": "Publish category/aggregate scores, process/result scoring, sample sizes, baselines, methodology, confidence intervals and limitations.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1957,13 +1959,13 @@
         "Aether_Lab"
       ],
       "task": "Keep ECI unavailable when calibration evidence is missing, stale, mixed-baseline or invalid.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [
         "LAB-L1-03"
       ],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -1991,11 +1993,11 @@
         "Aether_Lab"
       ],
       "task": "Independently validate MR0–MR3 registry, routing, adaptive optimization and no-silent-downgrade in both platforms.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2028,11 +2030,11 @@
         "Aether_Lab"
       ],
       "task": "Verify seven role contracts, permissions and distinct runtime responsibilities in Genesis and Reverse.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2065,11 +2067,11 @@
         "Aether_Lab"
       ],
       "task": "Exercise the real eight-stage lifecycle across the two platforms.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2102,11 +2104,11 @@
         "Aether_Lab"
       ],
       "task": "Verify receiver-validated handoffs, rejection/rework, timeouts, retries and fail-closed behavior through real interfaces.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2139,11 +2141,11 @@
         "Aether_Lab"
       ],
       "task": "Independently validate patches, knowledge, hypotheses, artifacts and research results at the receiving platform.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2171,11 +2173,11 @@
         "Aether_Lab"
       ],
       "task": "Verify source identity/revision, digest, schema, compatibility, dependencies, baseline/environment, semantics, security, tests, evaluator evidence and rollback.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2203,11 +2205,11 @@
         "Aether_Lab"
       ],
       "task": "Verify ACCEPTED, ACCEPTED_WITH_LIMITATIONS, REJECTED, NEEDS_REVIEW and receipt-backed ROLLED_BACK decisions.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2235,11 +2237,11 @@
         "Aether_Lab"
       ],
       "task": "Add negative tests for corruption, stale baseline, source substitution, incompatible schema, malicious artifacts, false claims, conflicts, failed tests and rollback.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2267,11 +2269,11 @@
         "Aether_Lab"
       ],
       "task": "Enforce the full Requirement → Design → Implementation → Test → CI → exact SHA → Artifact → Independent Validation → Final Status chain.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2299,11 +2301,11 @@
         "Aether_Lab"
       ],
       "task": "Detect missing, stale, mismatched, corrupted and fabricated evidence.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2331,11 +2333,11 @@
         "Aether_Lab"
       ],
       "task": "Bind evidence to repository, exact SHA, requirement/component IDs, artifact digest, test/CI IDs, provenance, timestamp, result and independent validation.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2363,11 +2365,11 @@
         "Aether_Lab"
       ],
       "task": "Prevent DONE without implementation, passing exact-SHA checks and required independent evidence.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2395,11 +2397,11 @@
         "Aether_Lab"
       ],
       "task": "Complete fresh exact-SHA verification for both Arena directions.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2427,11 +2429,11 @@
         "Aether_Lab"
       ],
       "task": "Require accepted results, receiver post-check receipts and matching target/result digests in both directions.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2459,11 +2461,11 @@
         "Aether_Lab"
       ],
       "task": "Run uninterrupted 72-hour GREEN monitor interval.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2491,11 +2493,11 @@
         "Aether_Lab"
       ],
       "task": "Keep `qualified_72h=false` until the full evidence window is independently verified.",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2523,11 +2525,11 @@
         "Aether_Lab"
       ],
       "task": "Improve predictive planning on a held-out task family with separate-seed calibration and evaluation.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2555,11 +2557,11 @@
         "Aether_Lab"
       ],
       "task": "Measure cumulative improvement from prior experience across consecutive real-ledger runs on a new held-out task family.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2587,11 +2589,11 @@
         "Aether_Lab"
       ],
       "task": "Run and retain ACE failure-recovery drills, including interrupted experiment/finalization and ledger recovery.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2619,11 +2621,11 @@
         "Aether_Lab"
       ],
       "task": "Complete read-only Reverse reuse-boundary comparison for prediction, planning and evidence interfaces.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2651,13 +2653,13 @@
         "Aether_Lab"
       ],
       "task": "Only after independently demonstrated cumulative held-out improvement, define a read-only export format and risk assessment; production integration requires separate Owner decision.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [
         "LAB-L6-02"
       ],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2685,11 +2687,11 @@
         "Aether"
       ],
       "task": "Maintain the canonical Roadmap, this consolidated register, shared normative specifications, mirror integrity and publication evidence. — **in progress**",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2713,11 +2715,11 @@
         "Aether-data"
       ],
       "task": "Retain private operational data and historical archives; maintain manifests, access boundaries and provenance. It is not an execution host and has no independent project task queue. — **in progress**",
-      "status": "in_progress",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-23T18:22:00Z",
-      "updated_by": "canonical-migration",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "initial_status_provenance": {
         "kind": "legacy_snapshot",
         "source_path": "AETHER_EXECUTION_REGISTER.md",
@@ -2741,11 +2743,11 @@
         "Aether_Genesis"
       ],
       "task": "Judge Genesis's idea search on Lab task families published after it was written, against a random control.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-24T21:00:00Z",
-      "updated_by": "owner-decision-2026-12-24",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "roadmap_milestones": [
         "RM-SIIE"
       ],
@@ -2770,11 +2772,11 @@
         "Aether_Genesis"
       ],
       "task": "Let Genesis notice by itself which part it is missing, from tasks where no combination passes the examples.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [],
       "evidence": [],
-      "updated_at": "2026-12-24T21:00:00Z",
-      "updated_by": "owner-decision-2026-12-24",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "roadmap_milestones": [
         "RM-SIIE"
       ],
@@ -2799,13 +2801,13 @@
         "Aether_Genesis"
       ],
       "task": "Try the approved idea-generation design one step at a time (agent world model, idea population, widening options, sleep, invented task features, library learning), each only if the previous step shows something.",
-      "status": "queued",
+      "status": "retired",
       "depends_on": [
         "GEN-G4-01"
       ],
       "evidence": [],
-      "updated_at": "2026-12-24T21:00:00Z",
-      "updated_by": "owner-decision-2026-12-24",
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
       "roadmap_milestones": [
         "RM-SIIE"
       ],
@@ -2820,6 +2822,120 @@
         "decided_at": "2026-12-24",
         "source_path": "ecooorg/Aether_Genesis/docs/IDEA_GENERATION.md"
       }
+    },
+    {
+      "number": 86,
+      "id": "TWIN-01",
+      "projectId": "ECO·TWIN-01",
+      "owner": "Aether",
+      "projects": [
+        "Aether",
+        "Aether_Genesis",
+        "Aether_Reverse",
+        "Aether_Lab"
+      ],
+      "task": "Build the automatic loop (candidate, exam, promotion, post-check) for both agents on their twins.",
+      "status": "queued",
+      "depends_on": [],
+      "evidence": [],
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
+      "initial_status_provenance": {
+        "kind": "owner_decision",
+        "decided_at": "2026-12-25"
+      },
+      "roadmap_milestones": [
+        "RM-TWIN"
+      ],
+      "local_queue": null,
+      "task_index": "P-015"
+    },
+    {
+      "number": 87,
+      "id": "TWIN-02",
+      "projectId": "ECO·TWIN-02",
+      "owner": "Aether",
+      "projects": [
+        "Aether",
+        "Aether_Genesis",
+        "Aether_Reverse",
+        "Aether_Lab"
+      ],
+      "task": "Run one full round of the automatic loop.",
+      "status": "queued",
+      "depends_on": [
+        "TWIN-01"
+      ],
+      "evidence": [],
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
+      "initial_status_provenance": {
+        "kind": "owner_decision",
+        "decided_at": "2026-12-25"
+      },
+      "roadmap_milestones": [
+        "RM-TWIN"
+      ],
+      "local_queue": null,
+      "task_index": "P-016"
+    },
+    {
+      "number": 88,
+      "id": "TWIN-03",
+      "projectId": "ECO·TWIN-03",
+      "owner": "Aether",
+      "projects": [
+        "Aether",
+        "Aether_Genesis",
+        "Aether_Reverse",
+        "Aether_Lab"
+      ],
+      "task": "Fix the baseline tag (Owner authorization) and refresh the four twins.",
+      "status": "queued",
+      "depends_on": [
+        "TWIN-02"
+      ],
+      "evidence": [],
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
+      "initial_status_provenance": {
+        "kind": "owner_decision",
+        "decided_at": "2026-12-25"
+      },
+      "roadmap_milestones": [
+        "RM-TWIN"
+      ],
+      "local_queue": null,
+      "task_index": "P-017"
+    },
+    {
+      "number": 89,
+      "id": "TWIN-04",
+      "projectId": "ECO·TWIN-04",
+      "owner": "Aether",
+      "projects": [
+        "Aether",
+        "Aether_Genesis",
+        "Aether_Reverse",
+        "Aether_Lab"
+      ],
+      "task": "Run 72 hours of twin evolution by both agents and compare the twins with the baseline.",
+      "status": "queued",
+      "depends_on": [
+        "TWIN-03"
+      ],
+      "evidence": [],
+      "updated_at": "2026-12-25T00:00:00Z",
+      "updated_by": "owner-decision-2026-12-25",
+      "initial_status_provenance": {
+        "kind": "owner_decision",
+        "decided_at": "2026-12-25"
+      },
+      "roadmap_milestones": [
+        "RM-TWIN"
+      ],
+      "local_queue": null,
+      "task_index": "P-018"
     }
   ],
   "intakeReceipts": [],

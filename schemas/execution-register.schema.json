@@ -54,7 +54,8 @@
         "in_progress",
         "blocked",
         "review_required",
-        "completed"
+        "completed",
+        "retired"
       ],
       "properties": {
         "queued": {
@@ -71,6 +72,9 @@
         },
         "completed": {
           "type": "string"
+        },
+        "retired": {
+          "type": "string"
         }
       }
     },
@@ -85,6 +89,7 @@
         "blocked",
         "review_required",
         "completed",
+        "retired",
         "total"
       ],
       "properties": {
@@ -109,6 +114,10 @@
           "minimum": 0
         },
         "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "retired": {
           "type": "integer",
           "minimum": 0
         }
@@ -165,7 +174,8 @@
               "in_progress",
               "blocked",
               "review_required",
-              "completed"
+              "completed",
+              "retired"
             ]
           },
           "depends_on": {

@@ -1,0 +1,43 @@
+# Twin experiment — the only active program
+
+Owner decision, 2026-12-25. The development program of Aether_Genesis, Aether_Reverse and Aether_Lab consists of
+one thing: experiments on the isolated copies (twins) of the two agents with the mechanisms built on 2026-12-24.
+Every earlier research program and automatic process is retired.
+
+## What is researched
+
+Motivation, initiative and pseudo-consciousness inside the agents: an idea generator that notices, asks and
+proposes by itself. Self-improvement tests and develops it. The agents keep two different mechanisms: Reverse
+forecasts its own results and asks about its mistakes; Genesis combines parts into ideas, tries them and selects.
+The goal is twins that are better than their parent agents.
+
+## The chain
+
+1. Candidate: `strategic-injection-intake.yml` (agent's mechanism, code written by Gemini) or
+   `twin-candidate.yml` (reviewed patch).
+2. Exam: `siie-behavior-evaluate.yml` in Aether_Lab, the only place where candidate code runs.
+3. Promotion into a twin: `twin-promote.yml`, only for a candidate judged better.
+4. Post-check: Lab's `siie-behavior-evaluate.yml`, then `twin-post-check.yml`.
+5. Undo: `twin-rollback.yml`. Weekly generations: `twin-pair-sync.yml`.
+
+Live agent sources are never changed. Self-evolution of the live agents needs a later Owner decision.
+
+## State
+
+- Every step of the chain exists and is started by hand, except the daily generation check.
+- The automatic loop for the 72-hour run is **not built**.
+- A candidate written by an agent's own mechanism has not yet passed the exam.
+- The 72-hour run: both agents evolve their twins for 72 hours, then the results are compared with the baseline.
+
+## What is retired
+
+Lab submissions of the agents, the Lab session and ledger rounds, ACE, the Arena and continuity monitor, the
+Reverse pulse, sleep, measurement, digest, self-repair, old evolution rollback and owner chat console, the Genesis
+Stage A matrix and Gemini research. Their last workflows and documents are in the private repository
+`ecooorg/Aether-data` under `archive/retired-workflows/` and `archive/superseded-docs/`. Code stays in the
+repositories and in Git history; bringing a process back needs a new Owner decision.
+
+## Still in place
+
+Code checks on push, version and size guards, the Stage B containment checks of Genesis, and the health check,
+data archive and log archive, which are started by hand until the automatic loop runs.

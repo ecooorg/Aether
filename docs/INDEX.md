@@ -37,3 +37,5 @@ This directory contains the canonical shared governance and self-improvement doc
 - [Synchronization Contract](SELF_IMPROVEMENT_SYNC.md)
 - [Synchronization Manifest](SELF_IMPROVEMENT_SYNC.json)
 - [Publication Evidence](SYNC_EVIDENCE.json) — written only by the verification workflow.
+
+**Current program:** [TWIN_EXPERIMENT.md](TWIN_EXPERIMENT.md) (Owner decision, 2026-12-25).

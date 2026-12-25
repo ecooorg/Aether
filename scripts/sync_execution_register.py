@@ -18,7 +18,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 REGISTER_PATH = ROOT / "AETHER_EXECUTION_REGISTER.json"
 UI_PATH = ROOT / "control-center" / "ui" / "execution-register.json"
-STATUS_KEYS = ("queued", "in_progress", "blocked", "review_required", "completed")
+STATUS_KEYS = ("queued", "in_progress", "blocked", "review_required", "completed", "retired")
 TARGETS = {
     "ecooorg/Aether_Genesis": {
         "directory": ROOT / "targets" / "Aether_Genesis",

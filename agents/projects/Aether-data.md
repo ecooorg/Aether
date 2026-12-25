@@ -1,5 +1,9 @@
 ## Project rules — Aether-data
 
+### Current program (Owner decision, 2026-12-25)
+
+The only active program is the twin experiment: [TWIN_EXPERIMENT.md](https://github.com/ecooorg/Aether/blob/main/docs/TWIN_EXPERIMENT.md). It overrides any older passage below. All earlier research programs and automatic processes are retired; their workflows and documents are archived in `ecooorg/Aether-data`. Do not restart them.
+
 - `EXECUTION_REGISTER_VIEW.json` is a generated, read-only private operational summary from `ecooorg/Aether/AETHER_EXECUTION_REGISTER.json`. This repository MUST NOT maintain an execution queue or submit task-status proposals; it remains a data/archive store, not an execution host.
 - The canonical register publisher may materialize only `EXECUTION_REGISTER_VIEW.json` and update `MANIFEST.json` metadata for that file; it must not read, copy, or modify operational payloads.
 - The canonical documentation publisher writes only the files listed in `AETHER_SYNC_LOCK.json`, the lock itself and `MANIFEST.json` metadata for them; it must not read, copy, or modify operational payloads.

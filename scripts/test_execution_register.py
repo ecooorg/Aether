@@ -92,7 +92,7 @@ class ExecutionRegisterTests(unittest.TestCase):
         counts = status_counts(self.sample()["items"])
         self.assertEqual(counts, {
             "queued": 1, "in_progress": 1, "blocked": 0,
-            "review_required": 0, "completed": 1, "total": 3,
+            "review_required": 0, "completed": 1, "retired": 0, "total": 3,
         })
 
     def test_genesis_view_contains_shared_and_owned_tasks(self):

@@ -1,5 +1,9 @@
 ## Project rules — Aether
 
+### Current program (Owner decision, 2026-12-25)
+
+The only active program is the twin experiment: [TWIN_EXPERIMENT.md](https://github.com/ecooorg/Aether/blob/main/docs/TWIN_EXPERIMENT.md). It overrides any older passage below. All earlier research programs and automatic processes are retired; their workflows and documents are archived in `ecooorg/Aether-data`. Do not restart them.
+
 ## Repository role
 
 `ecooorg/Aether` is the canonical publication and governance source for shared Aether ecosystem documentation. It is not a fourth research implementation, an evaluator, a runtime host or an operational data store. Genesis and Reverse remain independent competing research platforms; Lab remains the neutral evaluator; private Aether-data remains the operational data and archive repository.

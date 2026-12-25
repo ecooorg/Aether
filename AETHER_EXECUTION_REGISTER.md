@@ -2,19 +2,19 @@
 
 > **Live owner-facing view.** Generated from `AETHER_EXECUTION_REGISTER.json`; edit the JSON source, never this projection directly.
 
-**Snapshot:** 2026-12-23  |  **Tasks:** 85  |  **Register version:** 1.0.0
+**Snapshot:** 2026-12-25  |  **Tasks:** 89  |  **Register version:** 2.0.0
 
 ## Portfolio overview
 
-| Index | Scope | Total | Completed | In progress | Queued | Blocked | Review required |
-|---|---|---:|---:|---:|---:|---:|---:|
-| **A** | Aether | 1 | 0 | 1 | 0 | 0 | 0 |
-| **G** | Aether_Genesis | 21 | 3 | 14 | 4 | 0 | 0 |
-| **R** | Aether_Reverse | 22 | 9 | 2 | 11 | 0 | 0 |
-| **L** | Aether_Lab | 26 | 0 | 17 | 9 | 0 | 0 |
-| **D** | Aether-data | 1 | 0 | 1 | 0 | 0 | 0 |
-| **P** | Cross-project | 14 | 0 | 10 | 4 | 0 | 0 |
-| **Total** | **All repositories** | **85** | **12** | **45** | **28** | **0** | **0** |
+| Index | Scope | Total | Completed | In progress | Queued | Blocked | Review required | Retired |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **A** | Aether | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| **G** | Aether_Genesis | 21 | 3 | 0 | 0 | 0 | 0 | 18 |
+| **R** | Aether_Reverse | 22 | 9 | 0 | 0 | 0 | 0 | 13 |
+| **L** | Aether_Lab | 26 | 0 | 0 | 0 | 0 | 0 | 26 |
+| **D** | Aether-data | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| **P** | Cross-project | 18 | 0 | 0 | 4 | 0 | 0 | 14 |
+| **Total** | **All repositories** | **89** | **12** | **0** | **4** | **0** | **0** | **73** |
 
 ## Task index standard
 
@@ -33,38 +33,38 @@ Indexes are permanent and are not derived from row numbers. Existing `id`, `proj
 
 | Index | Existing ID | Owner | Task | Status | Depends on | Roadmap |
 |---|---|---|---|---|---|---|
-| **P-001** | `ECO-EC-01` | `Aether` | Confirm shared interfaces, schemas and traceability identifiers — Aether + all projects — Shared specifications and mirrors exist; end-to-end traceability enforcement is not complete. | **In progress** | — | `RM-GOVERNANCE`, `RM-TRACEABILITY` |
-| **P-002** | `ECO-MR0` | `Aether` | Complete measured model registry — Genesis + Reverse; Lab validates — Registry contracts exist; independently measured, provenance-qualified profiles and cross-platform qualification remain outstanding. | **In progress** | — | `RM-MR0` |
-| **P-003** | `ECO-MR1` | `Aether` | Complete capability-aware routing — Genesis + Reverse; Lab validates — Routing contracts and partial adapters exist; live qualification against measured profiles is not established. | **In progress** | — | `RM-MR1` |
-| **P-004** | `ECO-MR2` | `Aether` | Complete adaptive routing optimization — Genesis + Reverse; Lab validates — Fully calibrated adaptive optimization is not verified; depends on MR0/MR1. | **Queued** | `ECO-MR0`, `ECO-MR1` | `RM-MR2` |
-| **P-005** | `ECO-MR3` | `Aether` | Complete fail-closed fallback and no-silent-downgrade — Genesis + Reverse; Lab validates — Fail-closed contracts exist; full negative and independent cross-platform acceptance evidence remains open. | **In progress** | — | `RM-MR3` |
-| **P-006** | `ECO-EC-06` | `Aether` | Implement and independently verify seven roles — Genesis + Reverse; Lab validates — Role contracts and partial adapters exist; distinct runtime responsibilities and independent verification remain open. | **In progress** | — | `RM-ROLES` |
-| **P-007** | `ECO-EC-07` | `Aether` | Complete real lifecycle and receiver-validated handoffs — Genesis + Reverse; Lab validates — Partial lifecycle and digest-bound handoffs exist; full provider-backed cross-platform execution is unverified. | **In progress** | — | `RM-LIFECYCLE` |
-| **P-008** | `ECO-EC-08` | `Aether` | Complete paired whole-agent benchmark and ECI calibration — Lab — Candidate-level evaluation exists; whole-agent adapters, paired runs and independent ECI calibration are not verified. | **Queued** | — | `RM-WHOLE-AGENT` |
-| **P-009** | `ECO-EC-09` | `Aether` | Complete receiver-side validation and rollback proof — Genesis + Reverse; Lab verifies — Reverse records broader implementation; Genesis has remaining decision/rollback transitions; end-to-end acceptance remains open. | **In progress** | — | `RM-RECEIVER` |
-| **P-010** | `ECO-EC-10` | `Aether` | Complete evidence traceability enforcement — All projects; Lab audits — Specifications and matrices exist; automated stale/missing/mismatched evidence enforcement is incomplete. | **In progress** | — | `RM-TRACEABILITY` |
-| **P-011** | `ECO-EC-11` | `Aether` | Complete cross-project integration and bidirectional qualification — All projects — Target/receipt protocols and workflows exist; fresh accepted rounds, both-direction post-checks and 72-hour qualification remain outstanding. | **In progress** | — | `RM-INTEGRATION` |
-| **P-012** | `ECO-EC-12` | `Aether` | Complete full verification on exact SHAs — All projects — Full unit, contract, integration, end-to-end, negative, failure-injection, regression and security acceptance follows implementation milestones. | **Queued** | — | `RM-VERIFICATION` |
-| **P-013** | `ECO-EC-13` | `Aether` | Independently verify final evidence and publish milestone status — Lab + Aether — Final independent acceptance and ecosystem publication follow EC-12. | **Queued** | `ECO-EC-12` | `RM-VERIFICATION` |
-| **P-014** | `ECO-EC-SIIE` | `Aether` | Implement Strategic Intelligence Injection Engine: access-event capture, asynchronous strong-model research, validated target-specific packages, dispatch receipts and outcome learning; queue-only until independently qualified. | **In progress** | — | `RM-SIIE` |
-| **G-001** | `GEN-G1-01` | `Aether_Genesis` | Extend Genesis EvolutionEngine to operate on complete project trees and isolated `twin_genesis/` and `twin_revers/` copies. | **In progress** | — | `RM-RECEIVER`, `RM-INTEGRATION` |
-| **G-002** | `GEN-G1-02` | `Aether_Genesis` | Use the same substantive generation, validation, evaluation/Critic, selection, application-gate, post-check and rollback pipeline for cross-evolution and future self-target mode. | **In progress** | — | `RM-RECEIVER`, `RM-INTEGRATION` |
+| **P-001** | `ECO-EC-01` | `Aether` | Confirm shared interfaces, schemas and traceability identifiers — Aether + all projects — Shared specifications and mirrors exist; end-to-end traceability enforcement is not complete. | **Retired** | — | `RM-GOVERNANCE`, `RM-TRACEABILITY` |
+| **P-002** | `ECO-MR0` | `Aether` | Complete measured model registry — Genesis + Reverse; Lab validates — Registry contracts exist; independently measured, provenance-qualified profiles and cross-platform qualification remain outstanding. | **Retired** | — | `RM-MR0` |
+| **P-003** | `ECO-MR1` | `Aether` | Complete capability-aware routing — Genesis + Reverse; Lab validates — Routing contracts and partial adapters exist; live qualification against measured profiles is not established. | **Retired** | — | `RM-MR1` |
+| **P-004** | `ECO-MR2` | `Aether` | Complete adaptive routing optimization — Genesis + Reverse; Lab validates — Fully calibrated adaptive optimization is not verified; depends on MR0/MR1. | **Retired** | `ECO-MR0`, `ECO-MR1` | `RM-MR2` |
+| **P-005** | `ECO-MR3` | `Aether` | Complete fail-closed fallback and no-silent-downgrade — Genesis + Reverse; Lab validates — Fail-closed contracts exist; full negative and independent cross-platform acceptance evidence remains open. | **Retired** | — | `RM-MR3` |
+| **P-006** | `ECO-EC-06` | `Aether` | Implement and independently verify seven roles — Genesis + Reverse; Lab validates — Role contracts and partial adapters exist; distinct runtime responsibilities and independent verification remain open. | **Retired** | — | `RM-ROLES` |
+| **P-007** | `ECO-EC-07` | `Aether` | Complete real lifecycle and receiver-validated handoffs — Genesis + Reverse; Lab validates — Partial lifecycle and digest-bound handoffs exist; full provider-backed cross-platform execution is unverified. | **Retired** | — | `RM-LIFECYCLE` |
+| **P-008** | `ECO-EC-08` | `Aether` | Complete paired whole-agent benchmark and ECI calibration — Lab — Candidate-level evaluation exists; whole-agent adapters, paired runs and independent ECI calibration are not verified. | **Retired** | — | `RM-WHOLE-AGENT` |
+| **P-009** | `ECO-EC-09` | `Aether` | Complete receiver-side validation and rollback proof — Genesis + Reverse; Lab verifies — Reverse records broader implementation; Genesis has remaining decision/rollback transitions; end-to-end acceptance remains open. | **Retired** | — | `RM-RECEIVER` |
+| **P-010** | `ECO-EC-10` | `Aether` | Complete evidence traceability enforcement — All projects; Lab audits — Specifications and matrices exist; automated stale/missing/mismatched evidence enforcement is incomplete. | **Retired** | — | `RM-TRACEABILITY` |
+| **P-011** | `ECO-EC-11` | `Aether` | Complete cross-project integration and bidirectional qualification — All projects — Target/receipt protocols and workflows exist; fresh accepted rounds, both-direction post-checks and 72-hour qualification remain outstanding. | **Retired** | — | `RM-INTEGRATION` |
+| **P-012** | `ECO-EC-12` | `Aether` | Complete full verification on exact SHAs — All projects — Full unit, contract, integration, end-to-end, negative, failure-injection, regression and security acceptance follows implementation milestones. | **Retired** | — | `RM-VERIFICATION` |
+| **P-013** | `ECO-EC-13` | `Aether` | Independently verify final evidence and publish milestone status — Lab + Aether — Final independent acceptance and ecosystem publication follow EC-12. | **Retired** | `ECO-EC-12` | `RM-VERIFICATION` |
+| **P-014** | `ECO-EC-SIIE` | `Aether` | Implement Strategic Intelligence Injection Engine: access-event capture, asynchronous strong-model research, validated target-specific packages, dispatch receipts and outcome learning; queue-only until independently qualified. | **Retired** | — | `RM-SIIE` |
+| **G-001** | `GEN-G1-01` | `Aether_Genesis` | Extend Genesis EvolutionEngine to operate on complete project trees and isolated `twin_genesis/` and `twin_revers/` copies. | **Retired** | — | `RM-RECEIVER`, `RM-INTEGRATION` |
+| **G-002** | `GEN-G1-02` | `Aether_Genesis` | Use the same substantive generation, validation, evaluation/Critic, selection, application-gate, post-check and rollback pipeline for cross-evolution and future self-target mode. | **Retired** | — | `RM-RECEIVER`, `RM-INTEGRATION` |
 | **G-003** | `GEN-G1-03` | `Aether_Genesis` | Preserve the independent Genesis mechanism; do not copy or merge Reverse's algorithm. | **Completed** | — | `RM-RECEIVER`, `RM-INTEGRATION` |
-| **G-004** | `GEN-G1-04` | `Aether_Genesis` | Keep trial writes confined to Owner-authorized isolated targets; never mutate live core or `main`. | **In progress** | — | `RM-RECEIVER`, `RM-INTEGRATION` |
-| **G-005** | `GEN-G1-05` | `Aether_Genesis` | Prove failure handling, digest binding, rollback and receiver-side evidence with focused tests. | **In progress** | — | `RM-RECEIVER`, `RM-INTEGRATION` |
-| **G-006** | `GEN-G2-01` | `Aether_Genesis` | Complete receiver-validation states and receipt-backed rollback behavior missing from `transfer_validation.py`. | **In progress** | — | `RM-MR0`, `RM-MR1`, `RM-MR3`, `RM-TRACEABILITY`, `RM-VERIFICATION` |
+| **G-004** | `GEN-G1-04` | `Aether_Genesis` | Keep trial writes confined to Owner-authorized isolated targets; never mutate live core or `main`. | **Retired** | — | `RM-RECEIVER`, `RM-INTEGRATION` |
+| **G-005** | `GEN-G1-05` | `Aether_Genesis` | Prove failure handling, digest binding, rollback and receiver-side evidence with focused tests. | **Retired** | — | `RM-RECEIVER`, `RM-INTEGRATION` |
+| **G-006** | `GEN-G2-01` | `Aether_Genesis` | Complete receiver-validation states and receipt-backed rollback behavior missing from `transfer_validation.py`. | **Retired** | — | `RM-MR0`, `RM-MR1`, `RM-MR3`, `RM-TRACEABILITY`, `RM-VERIFICATION` |
 | **G-007** | `GEN-G2-02` | `Aether_Genesis` | Keep model profiles provenance-bound; do not claim provider routing or MR2 optimization before independent measurements and live adapter tests. | **Completed** | — | `RM-MR0`, `RM-MR1`, `RM-MR3`, `RM-TRACEABILITY`, `RM-VERIFICATION` |
 | **G-008** | `GEN-G2-03` | `Aether_Genesis` | Keep experiment-queue semantics, replay and evidence integrity aligned with implementation and tests. | **Completed** | — | `RM-MR0`, `RM-MR1`, `RM-MR3`, `RM-TRACEABILITY`, `RM-VERIFICATION` |
-| **G-009** | `GEN-G2-04` | `Aether_Genesis` | Add signed checkpoints anchored in independently controlled storage. | **In progress** | — | `RM-MR0`, `RM-MR1`, `RM-MR3`, `RM-TRACEABILITY`, `RM-VERIFICATION` |
-| **G-010** | `GEN-G2-05` | `Aether_Genesis` | Provide a separately operated evaluator and independently controlled confidential benchmark corpus. | **In progress** | — | `RM-MR0`, `RM-MR1`, `RM-MR3`, `RM-TRACEABILITY`, `RM-VERIFICATION` |
-| **G-011** | `GEN-G2-06` | `Aether_Genesis` | Run adversarial container-escape tests against the hostile-candidate threat model. | **In progress** | — | `RM-MR0`, `RM-MR1`, `RM-MR3`, `RM-TRACEABILITY`, `RM-VERIFICATION` |
-| **G-012** | `GEN-G2-07` | `Aether_Genesis` | Run physical host power-loss and daemon-loss drills and restore onto a separate clean machine. | **In progress** | — | `RM-MR0`, `RM-MR1`, `RM-MR3`, `RM-TRACEABILITY`, `RM-VERIFICATION` |
-| **G-013** | `GEN-G2-08` | `Aether_Genesis` | Complete an independent AI security audit and a separate second-model critique with exact commit, worker image and evidence. | **In progress** | — | `RM-MR0`, `RM-MR1`, `RM-MR3`, `RM-TRACEABILITY`, `RM-VERIFICATION` |
-| **G-014** | `GEN-G2-09` | `Aether_Genesis` | Keep optional canary integration blocked until exact-SHA assurance gates pass and separate Owner authorization is granted. | **In progress** | — | `RM-MR0`, `RM-MR1`, `RM-MR3`, `RM-TRACEABILITY`, `RM-VERIFICATION` |
-| **G-015** | `GEN-G3-01` | `Aether_Genesis` | Complete applicable unit, integration, negative, failure-injection and regression tests for G1/G2 increments. | **In progress** | — | `RM-VERIFICATION` |
-| **G-016** | `GEN-G3-02` | `Aether_Genesis` | Complete Ruff, mypy, pytest coverage, English-artifact checks and required CI on the final SHA. | **In progress** | — | `RM-VERIFICATION` |
-| **G-017** | `GEN-G3-03` | `Aether_Genesis` | Obtain independent AI security audit and second-model critique before any Stage B authorization request. | **Queued** | — | `RM-VERIFICATION` |
-| **G-018** | `GEN-G3-04` | `Aether_Genesis` | Keep the automated Stage B gate fail-closed; require exact-commit/worker-image GO evidence and separate Owner authorization. | **In progress** | — | `RM-VERIFICATION` |
+| **G-009** | `GEN-G2-04` | `Aether_Genesis` | Add signed checkpoints anchored in independently controlled storage. | **Retired** | — | `RM-MR0`, `RM-MR1`, `RM-MR3`, `RM-TRACEABILITY`, `RM-VERIFICATION` |
+| **G-010** | `GEN-G2-05` | `Aether_Genesis` | Provide a separately operated evaluator and independently controlled confidential benchmark corpus. | **Retired** | — | `RM-MR0`, `RM-MR1`, `RM-MR3`, `RM-TRACEABILITY`, `RM-VERIFICATION` |
+| **G-011** | `GEN-G2-06` | `Aether_Genesis` | Run adversarial container-escape tests against the hostile-candidate threat model. | **Retired** | — | `RM-MR0`, `RM-MR1`, `RM-MR3`, `RM-TRACEABILITY`, `RM-VERIFICATION` |
+| **G-012** | `GEN-G2-07` | `Aether_Genesis` | Run physical host power-loss and daemon-loss drills and restore onto a separate clean machine. | **Retired** | — | `RM-MR0`, `RM-MR1`, `RM-MR3`, `RM-TRACEABILITY`, `RM-VERIFICATION` |
+| **G-013** | `GEN-G2-08` | `Aether_Genesis` | Complete an independent AI security audit and a separate second-model critique with exact commit, worker image and evidence. | **Retired** | — | `RM-MR0`, `RM-MR1`, `RM-MR3`, `RM-TRACEABILITY`, `RM-VERIFICATION` |
+| **G-014** | `GEN-G2-09` | `Aether_Genesis` | Keep optional canary integration blocked until exact-SHA assurance gates pass and separate Owner authorization is granted. | **Retired** | — | `RM-MR0`, `RM-MR1`, `RM-MR3`, `RM-TRACEABILITY`, `RM-VERIFICATION` |
+| **G-015** | `GEN-G3-01` | `Aether_Genesis` | Complete applicable unit, integration, negative, failure-injection and regression tests for G1/G2 increments. | **Retired** | — | `RM-VERIFICATION` |
+| **G-016** | `GEN-G3-02` | `Aether_Genesis` | Complete Ruff, mypy, pytest coverage, English-artifact checks and required CI on the final SHA. | **Retired** | — | `RM-VERIFICATION` |
+| **G-017** | `GEN-G3-03` | `Aether_Genesis` | Obtain independent AI security audit and second-model critique before any Stage B authorization request. | **Retired** | — | `RM-VERIFICATION` |
+| **G-018** | `GEN-G3-04` | `Aether_Genesis` | Keep the automated Stage B gate fail-closed; require exact-commit/worker-image GO evidence and separate Owner authorization. | **Retired** | — | `RM-VERIFICATION` |
 | **R-001** | `REV-A-01` | `Aether_Reverse` | Route both private Lab ledger readers through mounted `AETHER_LAB_LEDGER_DIR`; fail closed on missing store, path escape and read errors. | **Completed** | — | `RM-TRACEABILITY` |
 | **R-002** | `REV-A-02` | `Aether_Reverse` | Use existing `ECOOORG_DATA_TOKEN` for sparse, read-only checkout in submission and pulse workflows. | **Completed** | — | `RM-TRACEABILITY` |
 | **R-003** | `REV-A-03` | `Aether_Reverse` | Cover private path resolution, permission denial, missing records, path/symlink escape and fail-closed behavior with regression tests. | **Completed** | — | `RM-TRACEABILITY` |
@@ -73,51 +73,55 @@ Indexes are permanent and are not derived from row numbers. Existing `id`, `proj
 | **R-006** | `REV-A-06` | `Aether_Reverse` | Bind `APPLIED.json` to exact patch/result/baseline/result-tree digests and round/evaluator provenance; fail closed on missing provenance or unsafe patch names. | **Completed** | — | `RM-RECEIVER`, `RM-INTEGRATION` |
 | **R-007** | `REV-A-07` | `Aether_Reverse` | Attach independent Lab post-check report and digest to receiver receipts; verify receipt chains and provenance. | **Completed** | — | `RM-RECEIVER`, `RM-INTEGRATION` |
 | **R-008** | `REV-A-08` | `Aether_Reverse` | Enforce the authorized 500 MiB Aether-data source-payload ceiling in writers, source-tree guards and configs. | **Completed** | — | `RM-ARCHIVE`, `RM-VERIFICATION` |
-| **R-009** | `REV-A-09` | `Aether_Reverse` | Run and record full restore rehearsal for Lab/ACE ledgers, Reverse memory, manifests and evidence-chain checkpoints. | **In progress** | — | `RM-ARCHIVE`, `RM-VERIFICATION` |
-| **R-010** | `REV-A-10` | `Aether_Reverse` | Resolve the 13/32 Health Check problems, including workflow freshness and ledger/ACE continuity. | **Queued** | — | `RM-INTEGRATION` |
-| **R-011** | `REV-A-11` | `Aether_Reverse` | Repair Arena/continuity monitor failures and complete a continuous 72-hour observation window. | **Queued** | — | `RM-INTEGRATION` |
+| **R-009** | `REV-A-09` | `Aether_Reverse` | Run and record full restore rehearsal for Lab/ACE ledgers, Reverse memory, manifests and evidence-chain checkpoints. | **Retired** | — | `RM-ARCHIVE`, `RM-VERIFICATION` |
+| **R-010** | `REV-A-10` | `Aether_Reverse` | Resolve the 13/32 Health Check problems, including workflow freshness and ledger/ACE continuity. | **Retired** | — | `RM-INTEGRATION` |
+| **R-011** | `REV-A-11` | `Aether_Reverse` | Repair Arena/continuity monitor failures and complete a continuous 72-hour observation window. | **Retired** | — | `RM-INTEGRATION` |
 | **R-012** | `REV-CG-09` | `Aether_Reverse` | Implement deterministic E4 evidence producer in shadow-only mode, without publication or execution authority. | **Completed** | — | `RM-TRACEABILITY`, `RM-SIIE` |
-| **R-013** | `REV-CG-13` | `Aether_Reverse` | Enforce host-side TypeScript `tsc --noEmit` before sandbox execution with bounded diagnostics repair; exact CI verification remains pending. | **In progress** | — | `RM-VERIFICATION` |
-| **R-014** | `REV-EV-02` | `Aether_Reverse` | Verify admission-prefilter forecast integration with implementation and test evidence. | **Queued** | — | `RM-WHOLE-AGENT` |
-| **R-015** | `REV-EV-03` | `Aether_Reverse` | Verify E4-measurable target filtering with implementation and test evidence. | **Queued** | — | `RM-WHOLE-AGENT` |
-| **R-016** | `REV-EV-06` | `Aether_Reverse` | Verify candidate process/quality evidence attribution. | **Queued** | — | `RM-WHOLE-AGENT` |
-| **R-017** | `REV-EV-07` | `Aether_Reverse` | Verify deterministic operation-count evidence. | **Queued** | — | `RM-WHOLE-AGENT` |
-| **R-018** | `REV-EV-08` | `Aether_Reverse` | Verify E4 baseline operation attribution and candidate filtering. | **Queued** | — | `RM-WHOLE-AGENT` |
-| **R-019** | `REV-A-12` | `Aether_Reverse` | Regenerate the Lab evaluation report against current Lab code and current evidence; do not reuse stale reports. | **Queued** | — | `RM-WHOLE-AGENT` |
-| **R-020** | `REV-A-13` | `Aether_Reverse` | Add agent-level capability evaluation, routing coverage, no-silent-downgrade checks and calibrated ECI. | **Queued** | — | `RM-WHOLE-AGENT` |
-| **R-021** | `REV-A-14` | `Aether_Reverse` | Add cross-agent knowledge-transfer validation with provenance-bound inputs, destination verification and rollback evidence. | **Queued** | — | `RM-RECEIVER` |
-| **R-022** | `REV-A-15` | `Aether_Reverse` | Complete lifecycle integration and fair capability comparison, updating requirements only on code and exact-SHA test evidence. | **Queued** | — | `RM-RECEIVER` |
-| **L-001** | `LAB-L1-01` | `Aether_Lab` | Implement whole-agent runtime adapters for both complete agents. | **In progress** | — | `RM-WHOLE-AGENT` |
-| **L-002** | `LAB-L1-02` | `Aether_Lab` | Execute reproducible paired benchmarks across all 20 capability categories with identical inputs, budgets, tools, evaluator and baselines. | **In progress** | — | `RM-WHOLE-AGENT` |
-| **L-003** | `LAB-L1-03` | `Aether_Lab` | Calibrate ECI only after minimum independent sample and validation requirements are met. | **In progress** | `LAB-L1-02` | `RM-WHOLE-AGENT` |
-| **L-004** | `LAB-L1-04` | `Aether_Lab` | Publish category/aggregate scores, process/result scoring, sample sizes, baselines, methodology, confidence intervals and limitations. | **In progress** | — | `RM-WHOLE-AGENT` |
-| **L-005** | `LAB-L1-05` | `Aether_Lab` | Keep ECI unavailable when calibration evidence is missing, stale, mixed-baseline or invalid. | **In progress** | `LAB-L1-03` | `RM-WHOLE-AGENT` |
-| **L-006** | `LAB-L2-01` | `Aether_Lab` | Independently validate MR0–MR3 registry, routing, adaptive optimization and no-silent-downgrade in both platforms. | **Queued** | — | `RM-MR0`, `RM-MR1`, `RM-MR2`, `RM-MR3`, `RM-ROLES`, `RM-LIFECYCLE` |
-| **L-007** | `LAB-L2-02` | `Aether_Lab` | Verify seven role contracts, permissions and distinct runtime responsibilities in Genesis and Reverse. | **Queued** | — | `RM-MR0`, `RM-MR1`, `RM-MR2`, `RM-MR3`, `RM-ROLES`, `RM-LIFECYCLE` |
-| **L-008** | `LAB-L2-03` | `Aether_Lab` | Exercise the real eight-stage lifecycle across the two platforms. | **Queued** | — | `RM-MR0`, `RM-MR1`, `RM-MR2`, `RM-MR3`, `RM-ROLES`, `RM-LIFECYCLE` |
-| **L-009** | `LAB-L2-04` | `Aether_Lab` | Verify receiver-validated handoffs, rejection/rework, timeouts, retries and fail-closed behavior through real interfaces. | **Queued** | — | `RM-MR0`, `RM-MR1`, `RM-MR2`, `RM-MR3`, `RM-ROLES`, `RM-LIFECYCLE` |
-| **L-010** | `LAB-L3-01` | `Aether_Lab` | Independently validate patches, knowledge, hypotheses, artifacts and research results at the receiving platform. | **In progress** | — | `RM-RECEIVER` |
-| **L-011** | `LAB-L3-02` | `Aether_Lab` | Verify source identity/revision, digest, schema, compatibility, dependencies, baseline/environment, semantics, security, tests, evaluator evidence and rollback. | **In progress** | — | `RM-RECEIVER` |
-| **L-012** | `LAB-L3-03` | `Aether_Lab` | Verify ACCEPTED, ACCEPTED_WITH_LIMITATIONS, REJECTED, NEEDS_REVIEW and receipt-backed ROLLED_BACK decisions. | **In progress** | — | `RM-RECEIVER` |
-| **L-013** | `LAB-L3-04` | `Aether_Lab` | Add negative tests for corruption, stale baseline, source substitution, incompatible schema, malicious artifacts, false claims, conflicts, failed tests and rollback. | **In progress** | — | `RM-RECEIVER` |
-| **L-014** | `LAB-L4-01` | `Aether_Lab` | Enforce the full Requirement → Design → Implementation → Test → CI → exact SHA → Artifact → Independent Validation → Final Status chain. | **In progress** | — | `RM-TRACEABILITY` |
-| **L-015** | `LAB-L4-02` | `Aether_Lab` | Detect missing, stale, mismatched, corrupted and fabricated evidence. | **In progress** | — | `RM-TRACEABILITY` |
-| **L-016** | `LAB-L4-03` | `Aether_Lab` | Bind evidence to repository, exact SHA, requirement/component IDs, artifact digest, test/CI IDs, provenance, timestamp, result and independent validation. | **In progress** | — | `RM-TRACEABILITY` |
-| **L-017** | `LAB-L4-04` | `Aether_Lab` | Prevent DONE without implementation, passing exact-SHA checks and required independent evidence. | **In progress** | — | `RM-TRACEABILITY` |
-| **L-018** | `LAB-L5-01` | `Aether_Lab` | Complete fresh exact-SHA verification for both Arena directions. | **In progress** | — | `RM-INTEGRATION` |
-| **L-019** | `LAB-L5-02` | `Aether_Lab` | Require accepted results, receiver post-check receipts and matching target/result digests in both directions. | **In progress** | — | `RM-INTEGRATION` |
-| **L-020** | `LAB-L5-03` | `Aether_Lab` | Run uninterrupted 72-hour GREEN monitor interval. | **In progress** | — | `RM-INTEGRATION` |
-| **L-021** | `LAB-L5-04` | `Aether_Lab` | Keep `qualified_72h=false` until the full evidence window is independently verified. | **In progress** | — | `RM-INTEGRATION` |
-| **L-022** | `LAB-L6-01` | `Aether_Lab` | Improve predictive planning on a held-out task family with separate-seed calibration and evaluation. | **Queued** | — | `RM-ADOPTION` |
-| **L-023** | `LAB-L6-02` | `Aether_Lab` | Measure cumulative improvement from prior experience across consecutive real-ledger runs on a new held-out task family. | **Queued** | — | `RM-ADOPTION` |
-| **L-024** | `LAB-L6-03` | `Aether_Lab` | Run and retain ACE failure-recovery drills, including interrupted experiment/finalization and ledger recovery. | **Queued** | — | `RM-ADOPTION` |
-| **L-025** | `LAB-L6-04` | `Aether_Lab` | Complete read-only Reverse reuse-boundary comparison for prediction, planning and evidence interfaces. | **Queued** | — | `RM-ADOPTION` |
-| **L-026** | `LAB-L6-05` | `Aether_Lab` | Only after independently demonstrated cumulative held-out improvement, define a read-only export format and risk assessment; production integration requires separate Owner decision. | **Queued** | `LAB-L6-02` | `RM-ADOPTION` |
-| **A-001** | `INF-AETHER` | `Aether` | Maintain the canonical Roadmap, this consolidated register, shared normative specifications, mirror integrity and publication evidence. — **in progress** | **In progress** | — | `RM-GOVERNANCE` |
-| **D-001** | `INF-AETHER-DATA` | `Aether-data` | Retain private operational data and historical archives; maintain manifests, access boundaries and provenance. It is not an execution host and has no independent project task queue. — **in progress** | **In progress** | — | `RM-ARCHIVE` |
-| **G-019** | `GEN-G4-01` | `Aether_Genesis` | Judge Genesis's idea search on Lab task families published after it was written, against a random control. | **Queued** | — | `RM-SIIE` |
-| **G-020** | `GEN-G4-02` | `Aether_Genesis` | Let Genesis notice by itself which part it is missing, from tasks where no combination passes the examples. | **Queued** | — | `RM-SIIE` |
-| **G-021** | `GEN-G4-03` | `Aether_Genesis` | Try the approved idea-generation design one step at a time (agent world model, idea population, widening options, sleep, invented task features, library learning), each only if the previous step shows something. | **Queued** | `GEN-G4-01` | `RM-SIIE` |
+| **R-013** | `REV-CG-13` | `Aether_Reverse` | Enforce host-side TypeScript `tsc --noEmit` before sandbox execution with bounded diagnostics repair; exact CI verification remains pending. | **Retired** | — | `RM-VERIFICATION` |
+| **R-014** | `REV-EV-02` | `Aether_Reverse` | Verify admission-prefilter forecast integration with implementation and test evidence. | **Retired** | — | `RM-WHOLE-AGENT` |
+| **R-015** | `REV-EV-03` | `Aether_Reverse` | Verify E4-measurable target filtering with implementation and test evidence. | **Retired** | — | `RM-WHOLE-AGENT` |
+| **R-016** | `REV-EV-06` | `Aether_Reverse` | Verify candidate process/quality evidence attribution. | **Retired** | — | `RM-WHOLE-AGENT` |
+| **R-017** | `REV-EV-07` | `Aether_Reverse` | Verify deterministic operation-count evidence. | **Retired** | — | `RM-WHOLE-AGENT` |
+| **R-018** | `REV-EV-08` | `Aether_Reverse` | Verify E4 baseline operation attribution and candidate filtering. | **Retired** | — | `RM-WHOLE-AGENT` |
+| **R-019** | `REV-A-12` | `Aether_Reverse` | Regenerate the Lab evaluation report against current Lab code and current evidence; do not reuse stale reports. | **Retired** | — | `RM-WHOLE-AGENT` |
+| **R-020** | `REV-A-13` | `Aether_Reverse` | Add agent-level capability evaluation, routing coverage, no-silent-downgrade checks and calibrated ECI. | **Retired** | — | `RM-WHOLE-AGENT` |
+| **R-021** | `REV-A-14` | `Aether_Reverse` | Add cross-agent knowledge-transfer validation with provenance-bound inputs, destination verification and rollback evidence. | **Retired** | — | `RM-RECEIVER` |
+| **R-022** | `REV-A-15` | `Aether_Reverse` | Complete lifecycle integration and fair capability comparison, updating requirements only on code and exact-SHA test evidence. | **Retired** | — | `RM-RECEIVER` |
+| **L-001** | `LAB-L1-01` | `Aether_Lab` | Implement whole-agent runtime adapters for both complete agents. | **Retired** | — | `RM-WHOLE-AGENT` |
+| **L-002** | `LAB-L1-02` | `Aether_Lab` | Execute reproducible paired benchmarks across all 20 capability categories with identical inputs, budgets, tools, evaluator and baselines. | **Retired** | — | `RM-WHOLE-AGENT` |
+| **L-003** | `LAB-L1-03` | `Aether_Lab` | Calibrate ECI only after minimum independent sample and validation requirements are met. | **Retired** | `LAB-L1-02` | `RM-WHOLE-AGENT` |
+| **L-004** | `LAB-L1-04` | `Aether_Lab` | Publish category/aggregate scores, process/result scoring, sample sizes, baselines, methodology, confidence intervals and limitations. | **Retired** | — | `RM-WHOLE-AGENT` |
+| **L-005** | `LAB-L1-05` | `Aether_Lab` | Keep ECI unavailable when calibration evidence is missing, stale, mixed-baseline or invalid. | **Retired** | `LAB-L1-03` | `RM-WHOLE-AGENT` |
+| **L-006** | `LAB-L2-01` | `Aether_Lab` | Independently validate MR0–MR3 registry, routing, adaptive optimization and no-silent-downgrade in both platforms. | **Retired** | — | `RM-MR0`, `RM-MR1`, `RM-MR2`, `RM-MR3`, `RM-ROLES`, `RM-LIFECYCLE` |
+| **L-007** | `LAB-L2-02` | `Aether_Lab` | Verify seven role contracts, permissions and distinct runtime responsibilities in Genesis and Reverse. | **Retired** | — | `RM-MR0`, `RM-MR1`, `RM-MR2`, `RM-MR3`, `RM-ROLES`, `RM-LIFECYCLE` |
+| **L-008** | `LAB-L2-03` | `Aether_Lab` | Exercise the real eight-stage lifecycle across the two platforms. | **Retired** | — | `RM-MR0`, `RM-MR1`, `RM-MR2`, `RM-MR3`, `RM-ROLES`, `RM-LIFECYCLE` |
+| **L-009** | `LAB-L2-04` | `Aether_Lab` | Verify receiver-validated handoffs, rejection/rework, timeouts, retries and fail-closed behavior through real interfaces. | **Retired** | — | `RM-MR0`, `RM-MR1`, `RM-MR2`, `RM-MR3`, `RM-ROLES`, `RM-LIFECYCLE` |
+| **L-010** | `LAB-L3-01` | `Aether_Lab` | Independently validate patches, knowledge, hypotheses, artifacts and research results at the receiving platform. | **Retired** | — | `RM-RECEIVER` |
+| **L-011** | `LAB-L3-02` | `Aether_Lab` | Verify source identity/revision, digest, schema, compatibility, dependencies, baseline/environment, semantics, security, tests, evaluator evidence and rollback. | **Retired** | — | `RM-RECEIVER` |
+| **L-012** | `LAB-L3-03` | `Aether_Lab` | Verify ACCEPTED, ACCEPTED_WITH_LIMITATIONS, REJECTED, NEEDS_REVIEW and receipt-backed ROLLED_BACK decisions. | **Retired** | — | `RM-RECEIVER` |
+| **L-013** | `LAB-L3-04` | `Aether_Lab` | Add negative tests for corruption, stale baseline, source substitution, incompatible schema, malicious artifacts, false claims, conflicts, failed tests and rollback. | **Retired** | — | `RM-RECEIVER` |
+| **L-014** | `LAB-L4-01` | `Aether_Lab` | Enforce the full Requirement → Design → Implementation → Test → CI → exact SHA → Artifact → Independent Validation → Final Status chain. | **Retired** | — | `RM-TRACEABILITY` |
+| **L-015** | `LAB-L4-02` | `Aether_Lab` | Detect missing, stale, mismatched, corrupted and fabricated evidence. | **Retired** | — | `RM-TRACEABILITY` |
+| **L-016** | `LAB-L4-03` | `Aether_Lab` | Bind evidence to repository, exact SHA, requirement/component IDs, artifact digest, test/CI IDs, provenance, timestamp, result and independent validation. | **Retired** | — | `RM-TRACEABILITY` |
+| **L-017** | `LAB-L4-04` | `Aether_Lab` | Prevent DONE without implementation, passing exact-SHA checks and required independent evidence. | **Retired** | — | `RM-TRACEABILITY` |
+| **L-018** | `LAB-L5-01` | `Aether_Lab` | Complete fresh exact-SHA verification for both Arena directions. | **Retired** | — | `RM-INTEGRATION` |
+| **L-019** | `LAB-L5-02` | `Aether_Lab` | Require accepted results, receiver post-check receipts and matching target/result digests in both directions. | **Retired** | — | `RM-INTEGRATION` |
+| **L-020** | `LAB-L5-03` | `Aether_Lab` | Run uninterrupted 72-hour GREEN monitor interval. | **Retired** | — | `RM-INTEGRATION` |
+| **L-021** | `LAB-L5-04` | `Aether_Lab` | Keep `qualified_72h=false` until the full evidence window is independently verified. | **Retired** | — | `RM-INTEGRATION` |
+| **L-022** | `LAB-L6-01` | `Aether_Lab` | Improve predictive planning on a held-out task family with separate-seed calibration and evaluation. | **Retired** | — | `RM-ADOPTION` |
+| **L-023** | `LAB-L6-02` | `Aether_Lab` | Measure cumulative improvement from prior experience across consecutive real-ledger runs on a new held-out task family. | **Retired** | — | `RM-ADOPTION` |
+| **L-024** | `LAB-L6-03` | `Aether_Lab` | Run and retain ACE failure-recovery drills, including interrupted experiment/finalization and ledger recovery. | **Retired** | — | `RM-ADOPTION` |
+| **L-025** | `LAB-L6-04` | `Aether_Lab` | Complete read-only Reverse reuse-boundary comparison for prediction, planning and evidence interfaces. | **Retired** | — | `RM-ADOPTION` |
+| **L-026** | `LAB-L6-05` | `Aether_Lab` | Only after independently demonstrated cumulative held-out improvement, define a read-only export format and risk assessment; production integration requires separate Owner decision. | **Retired** | `LAB-L6-02` | `RM-ADOPTION` |
+| **A-001** | `INF-AETHER` | `Aether` | Maintain the canonical Roadmap, this consolidated register, shared normative specifications, mirror integrity and publication evidence. — **in progress** | **Retired** | — | `RM-GOVERNANCE` |
+| **D-001** | `INF-AETHER-DATA` | `Aether-data` | Retain private operational data and historical archives; maintain manifests, access boundaries and provenance. It is not an execution host and has no independent project task queue. — **in progress** | **Retired** | — | `RM-ARCHIVE` |
+| **G-019** | `GEN-G4-01` | `Aether_Genesis` | Judge Genesis's idea search on Lab task families published after it was written, against a random control. | **Retired** | — | `RM-SIIE` |
+| **G-020** | `GEN-G4-02` | `Aether_Genesis` | Let Genesis notice by itself which part it is missing, from tasks where no combination passes the examples. | **Retired** | — | `RM-SIIE` |
+| **G-021** | `GEN-G4-03` | `Aether_Genesis` | Try the approved idea-generation design one step at a time (agent world model, idea population, widening options, sleep, invented task features, library learning), each only if the previous step shows something. | **Retired** | `GEN-G4-01` | `RM-SIIE` |
+| **P-015** | `TWIN-01` | `Aether` | Build the automatic loop (candidate, exam, promotion, post-check) for both agents on their twins. | **Queued** | — | `RM-TWIN` |
+| **P-016** | `TWIN-02` | `Aether` | Run one full round of the automatic loop. | **Queued** | `TWIN-01` | `RM-TWIN` |
+| **P-017** | `TWIN-03` | `Aether` | Fix the baseline tag (Owner authorization) and refresh the four twins. | **Queued** | `TWIN-02` | `RM-TWIN` |
+| **P-018** | `TWIN-04` | `Aether` | Run 72 hours of twin evolution by both agents and compare the twins with the baseline. | **Queued** | `TWIN-03` | `RM-TWIN` |
 
 ## Reading and maintenance
 

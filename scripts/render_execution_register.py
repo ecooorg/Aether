@@ -7,18 +7,18 @@ ROOT = Path(__file__).resolve().parents[1]
 JSON_PATH = ROOT / "AETHER_EXECUTION_REGISTER.json"
 MD_PATH = ROOT / "AETHER_EXECUTION_REGISTER.md"
 GROUPS = {"A":"Aether","G":"Aether_Genesis","R":"Aether_Reverse","L":"Aether_Lab","D":"Aether-data","P":"Cross-project"}
-ORDER = ("completed","in_progress","queued","blocked","review_required")
+ORDER = ("completed","in_progress","queued","blocked","review_required","retired")
 BT = chr(96)
 def cell(value): return str(value if value is not None else "").replace("|", r"\|").replace("\n", " ")
 def render(data):
     items=data["items"]; labels=data["statuses"]; total=len(items)
-    out=["# Aether Ecosystem Execution Register","","> **Live owner-facing view.** Generated from `AETHER_EXECUTION_REGISTER.json`; edit the JSON source, never this projection directly.","",f"**Snapshot:** {data.get('snapshotDate','unknown')}  |  **Tasks:** {total}  |  **Register version:** {data.get('registerVersion','unknown')}","","## Portfolio overview","","| Index | Scope | Total | Completed | In progress | Queued | Blocked | Review required |","|---|---|---:|---:|---:|---:|---:|---:|"]
+    out=["# Aether Ecosystem Execution Register","","> **Live owner-facing view.** Generated from `AETHER_EXECUTION_REGISTER.json`; edit the JSON source, never this projection directly.","",f"**Snapshot:** {data.get('snapshotDate','unknown')}  |  **Tasks:** {total}  |  **Register version:** {data.get('registerVersion','unknown')}","","## Portfolio overview","","| Index | Scope | Total | Completed | In progress | Queued | Blocked | Review required | Retired |","|---|---|---:|---:|---:|---:|---:|---:|---:|"]
     for prefix,scope in GROUPS.items():
         subset=[x for x in items if x.get("task_index","").startswith(prefix+"-")]
         c={s:sum(x["status"]==s for x in subset) for s in ORDER}
-        out.append(f"| **{prefix}** | {scope} | {len(subset)} | {c['completed']} | {c['in_progress']} | {c['queued']} | {c['blocked']} | {c['review_required']} |")
+        out.append(f"| **{prefix}** | {scope} | {len(subset)} | {c['completed']} | {c['in_progress']} | {c['queued']} | {c['blocked']} | {c['review_required']} | {c['retired']} |")
     c={s:sum(x["status"]==s for x in items) for s in ORDER}
-    out += [f"| **Total** | **All repositories** | **{total}** | **{c['completed']}** | **{c['in_progress']}** | **{c['queued']}** | **{c['blocked']}** | **{c['review_required']}** |","","## Task index standard","","| Prefix | Repository / scope | Assignment rule |","|---|---|---|","| A | `ecooorg/Aether` | Aether-only tasks |","| G | `ecooorg/Aether_Genesis` | Genesis-only tasks |","| R | `ecooorg/Aether_Reverse` | Reverse-only tasks |","| L | `ecooorg/Aether_Lab` | Lab-only tasks |","| D | `ecooorg/Aether-data` | Aether-data-only tasks |","| P | Cross-project | Tasks spanning multiple repositories |","","Indexes are permanent and are not derived from row numbers. Existing `id`, `projectId`, and `RM-*` identifiers remain intact. `owner` remains accountable owner; `task_index` identifies scope.","","## Complete task register","","| Index | Existing ID | Owner | Task | Status | Depends on | Roadmap |","|---|---|---|---|---|---|---|"]
+    out += [f"| **Total** | **All repositories** | **{total}** | **{c['completed']}** | **{c['in_progress']}** | **{c['queued']}** | **{c['blocked']}** | **{c['review_required']}** | **{c['retired']}** |","","## Task index standard","","| Prefix | Repository / scope | Assignment rule |","|---|---|---|","| A | `ecooorg/Aether` | Aether-only tasks |","| G | `ecooorg/Aether_Genesis` | Genesis-only tasks |","| R | `ecooorg/Aether_Reverse` | Reverse-only tasks |","| L | `ecooorg/Aether_Lab` | Lab-only tasks |","| D | `ecooorg/Aether-data` | Aether-data-only tasks |","| P | Cross-project | Tasks spanning multiple repositories |","","Indexes are permanent and are not derived from row numbers. Existing `id`, `projectId`, and `RM-*` identifiers remain intact. `owner` remains accountable owner; `task_index` identifies scope.","","## Complete task register","","| Index | Existing ID | Owner | Task | Status | Depends on | Roadmap |","|---|---|---|---|---|---|---|"]
     for x in items:
         deps=", ".join(BT+cell(v)+BT for v in x.get("depends_on",[])) or "—"
         rms=", ".join(BT+cell(v)+BT for v in x.get("roadmap_milestones",[])) or "—"
