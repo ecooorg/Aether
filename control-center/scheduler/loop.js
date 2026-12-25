@@ -7,6 +7,7 @@ export const AGENTS = {
 // exam parts an idea from outside may aim at
 export const COMPONENTS = { genesis: ['solving', 'parents'], reverse: ['choice', 'history', 'archives'] };
 const OUTSIDE = 'outside-ideas.yml';
+const OUTSIDE_IN_A_ROW = 3;
 const QUEUE_FILE = 'twin_generations/outside.json';
 const BRIEF_FILE = 'twin_generations/outside_brief.md';
 const LAB = 'Aether_Lab';
@@ -381,14 +382,20 @@ export async function tick(gh, control, state, now) {
     if (!slot.round && (single || due)) {
       slot.round = { id: `${agent[0]}${now.toString(36)}`, phase: 'idea', since: now, started: new Date(now).toISOString(), single: !!single };
       slot.last_start = now;
-      // an outside idea takes a cycle of its own instead of the agent's idea, never two in a row
+      // an outside idea takes a cycle of its own instead of the agent's idea; while some wait, the agent
+      // still gets one cycle in four for its own, the only way to see its independence grow
       const next = slot.outside?.queue.find((row) => !(slot.used || []).includes(row.id));
-      if (next && slot.last_source !== 'outside') {
+      const streak = slot.outside_streak ?? (slot.last_source === 'outside' ? 1 : 0);
+      if (next && streak < OUTSIDE_IN_A_ROW) {
         slot.round.outside = next;
         slot.used = [...(slot.used || []), next.id].slice(-100);
         slot.outside.queue = slot.outside.queue.filter((row) => row.id !== next.id);
         slot.last_source = 'outside';
-      } else slot.last_source = 'own';
+        slot.outside_streak = streak + 1;
+      } else {
+        slot.last_source = 'own';
+        slot.outside_streak = 0;
+      }
       if (single) state.handled[`one_${agent}`] = one;
     }
     // a running experiment finishes its open rounds, also after the 72 hours and for a switched-off agent

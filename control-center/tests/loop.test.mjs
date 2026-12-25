@@ -144,13 +144,13 @@ test('the owner cancels one attempt and only a listed run', async () => {
   assert.ok(!posts.some((p) => p.includes('/runs/8/')));
 });
 
-test('an outside idea takes its own cycle and never two in a row', async () => {
-  const queue = { request: { status: 'answered' }, ideas: [{ id: 'o1', component: 'solving', text: 'first' }, { id: 'o2', component: 'solving', text: 'second' }, { id: 'bad', component: 'nope', text: 'x' }] };
+test('outside ideas take their own cycles, three at most before the agent has its own', async () => {
+  const ideas = ['o1', 'o2', 'o3', 'o4'].map((id) => ({ id, component: 'solving', text: id }));
+  const queue = { request: { status: 'answered' }, ideas: [...ideas, { id: 'bad', component: 'nope', text: 'x' }] };
   const gh = fake({ verdict: 'NOT_IMPROVED', queue });
-  const state = await drive(gh, running({ agents: { genesis: true, reverse: false }, interval_min: 30 }), newState(), 100);
+  const state = await drive(gh, running({ agents: { genesis: true, reverse: false }, interval_min: 30 }), newState(), 160);
   const sent = gh.runs.filter((r) => r.workflow === 'twin-round.yml').map((r) => r.inputs.outside && JSON.parse(r.inputs.outside).id);
-  assert.deepEqual(sent, ['o1', '', 'o2', '']);
-  assert.deepEqual(state.rounds.map((r) => r.source).reverse(), ['outside', 'own', 'outside', 'own']);
+  assert.deepEqual(sent.slice(0, 6), ['o1', 'o2', 'o3', '', 'o4', '']);
   assert.equal(state.error, null);
 });
 

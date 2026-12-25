@@ -11,6 +11,32 @@ proposes by itself. Self-improvement tests and develops it. The agents keep two 
 forecasts its own results and asks about its mistakes; Genesis combines parts into ideas, tries them and selects.
 The goal is twins that are better than their parent agents.
 
+## Goal and approach
+
+Agreed with the Owner on 2026-12-25. Every plan and setting is measured against this.
+
+**Goal.** Two agents, Genesis and Reverse, develop in competition a mechanism of initiative and motivation and,
+through it, ideas of their own that improve their own algorithms and code. Meaningful autonomous behavior is the
+aim. In the ideal course the agents continue on their own, under the Owner's control, improving their code with the
+mechanisms they have.
+
+**Now.** The agents are very weak when they start from nothing, so strong outside models build working mechanisms
+into them, which the agents then test and develop further. Outside help is expected to bring most progress at this
+stage; the agents' own initiative may give nothing yet.
+
+**Rules that follow.**
+
+1. Outside help aims at the goal itself: the idea generators and motivation, not only skill at tasks.
+2. An agent must be able to change what was built into it, or it only uses somebody else's mechanism.
+3. Independence is measured separately: how many of an agent's own ideas moved a score, and how many were kept.
+   Today the agent chooses the direction of its own idea and a model writes the code.
+4. Own cycles are never switched off: while outside ideas wait, at least one cycle in four is the agent's own.
+5. Outside help is reduced as the results of the agents' own ideas grow.
+
+**Not there yet.** There is no real competition: each twin is compared only with its own parent. Competition between
+the agents has to be designed separately. Moving anything into the live agents, or letting them work on their own,
+needs a separate Owner decision.
+
 ## The chain
 
 1. Candidate: `twin-round.yml` (agent's own idea, code written by Gemini); by hand also
@@ -38,8 +64,8 @@ button is pressed; a run lasts 72 hours.
 
 While the agents' own generators are weak, ideas may come from outside: Gemini (button), a chat assistant (the
 request waits in the agent repository, see the rule in `AGENTS.md`), or text the Owner pastes from any model.
-They wait in `twin_generations/outside.json`; an outside idea takes a whole cycle in place of the agent's own, never
-two in a row, passes the same exam and is counted separately. These files and the brief are public like the
+They wait in `twin_generations/outside.json`; an outside idea takes a whole cycle in place of the agent's own, at most
+three in a row, passes the same exam and is counted separately. These files and the brief are public like the
 repository: they hold code, scores and ideas, never hidden tasks or private data.
 
 ## Injections
@@ -58,10 +84,22 @@ First injections (both by Claude, 2026-12-25):
 | Genesis `inj-fold-1` | loop synthesis: builds recurrences over the list and keeps the most agreed one | published tasks with one example held out: 79 of 105 solved, 75 before |
 | Reverse `inj-experts-1` | mixture of experts for forecasts and expected fitness | replay of its own lab records, later half: fitness error 0.057 from 0.125, validation error 0.103 from 0.136 |
 
+## Idea generators
+
+Built by Claude, so none of it counts as the agents' own work. Since 2026-12-25 both keep a short journal of judged
+changes and tell the model that writes the next one what was already refused. Genesis builds ideas only from code the
+exam can reach and credits each verdict to the place, the move and the ingredients of an idea. Reverse turns its
+attention to the parts whose scores react to changes, and its question names its score there and what the last
+refusal suggests. The generators are the experiment's own code in `scripts/`, not twin files: the exam cannot judge
+them, so these changes did not pass through it. They are covered by tests; their worth shows only in the
+independence count.
+
 ## State
 
 - The loop, both generators and the injection route are built (2026-12-25) and covered by tests.
 - A candidate written by an agent's own generator has not yet passed the exam.
+- Both first injections were judged and refused on 2026-12-25 (`inj-fold-1`: solving 0.396 against 0.401;
+  `inj-experts-1`: archives worse, history slightly better). The authors' own checks did not carry over to the exam.
 - The generators are simple first versions; many candidates may be rejected.
 
 ## What is retired

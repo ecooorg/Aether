@@ -196,6 +196,16 @@ function nowOf(name) {
   return box;
 }
 
+// Independence: what the agent's own ideas have achieved, without any outside help.
+function ownOf(name) {
+  const judged = (data.state?.rounds || []).filter((r) => r.agent === name && (r.source || 'own') === 'own'
+    && Object.keys(r.components || {}).length);
+  if (!judged.length) return el('p', 'No own idea has been judged yet.', { class: 'muted' });
+  const moved = judged.filter((r) => Object.values(r.components).some((c) => c.gain)).length;
+  const kept = judged.filter((r) => r.outcome === 'accepted').length;
+  return el('p', `Own ideas judged: ${judged.length} · changed a score: ${moved} · kept: ${kept}`);
+}
+
 function agentCard(name) {
   const { control, state } = data;
   const slot = state?.agents?.[name] || {};
@@ -211,7 +221,7 @@ function agentCard(name) {
     button(on ? 'Switch off' : 'Switch on', { action: 'agent', agent: name, value: !on }),
     button('Undo last change', { action: 'rollback', agent: name }, `Undo the last kept change of ${NAMES[name]}?`, !slot.last_promotion || !!slot.round),
   );
-  return [head, row, el('h3', 'Now'), nowOf(name), el('h3', 'Outside ideas'), outsideBlock(name), el('h3', 'Copy against original'), skillList(name), el('h3', 'Its attempts'), squaresOf(name)];
+  return [head, row, el('h3', 'Now'), nowOf(name), el('h3', 'On its own'), ownOf(name), el('h3', 'Outside ideas'), outsideBlock(name), el('h3', 'Copy against original'), skillList(name), el('h3', 'Its attempts'), squaresOf(name)];
 }
 
 // Ideas from outside the agent: the open request and the queue.

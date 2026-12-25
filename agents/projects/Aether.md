@@ -72,6 +72,14 @@ The only active program is the twin experiment: [TWIN_EXPERIMENT.md](https://git
 - Bound SIIE twin source context to 128 KiB and the complete Gemini prompt to 160 KiB. Do not raise these limits without measuring actual model token counts and validating the relevant per-model TPM ceiling.
 - These provider constraints do not authorize candidate execution, mutation of live source trees, promotion, deployment, or changes to self-evolution authority.
 
+## Goal and approach (Owner, 2026-12-25)
+
+Genesis and Reverse are to develop, in competition, initiative and motivation and through them ideas of their own
+that improve their code, up to meaningful autonomy under the Owner's control. While they are weak, outside models
+build mechanisms into their twins and idea generators; help aims at that goal, the agents can change what was built
+in, their own results are counted apart and help shrinks as those grow. The full text is in
+`docs/TWIN_EXPERIMENT.md` of `ecooorg/Aether`, section "Goal and approach"; read it before planning further work.
+
 ## Outside ideas for the twins (Owner decision 2026-12-25)
 
 After every new message from the Owner in a chat, an assistant that can read this repository makes one short check
