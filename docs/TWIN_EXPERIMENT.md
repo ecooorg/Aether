@@ -55,6 +55,26 @@ Methods worth testing here. An entry is a candidate, not a result of this projec
 | 2026-12-25 | [Darwin Gödel Machine](https://arxiv.org/abs/2505.22954) | keep an archive of different variants, not only the best one | yes, to write the changes |
 | 2026-12-25 | [Hyperagents](https://arxiv.org/pdf/2603.19461) | let the procedure that proposes changes be changed too | yes |
 
+### Review of 2026-12-25
+
+Chosen for the agents, in this order. None is built yet.
+
+1. Self-invented tasks ([PowerPlay](https://arxiv.org/pdf/1112.5309)): the agent looks for the simplest task it cannot
+   yet solve, then for a change that solves it without losing earlier ones. Tasks can be made locally by running a
+   program built from known parts, so each has a checked solution and needs no model.
+2. A growing library of parts ([Stitch](https://arxiv.org/abs/2211.16605v2)): fragments that recur in solved programs
+   become new building blocks, which widens what (1) and the solver can reach.
+3. Motivation by learning progress ([IMGEP](https://arxiv.org/pdf/1708.02190)): work goes where results improve
+   fastest. For Reverse this can be the drop in its forecast error.
+4. Competition through tasks ([POET](https://arxiv.org/pdf/1901.01753), minimal criterion coevolution): each agent
+   invents tasks it can solve and the other cannot. Needs a separate Owner decision, since it goes beyond twins.
+
+Put aside for now: a bandit choosing among mutation operators
+([a study on program repair](https://arxiv.org/html/2306.05792v2) found no more bugs fixed than with random choice),
+and variant archives, which need a different promotion gate.
+
+Risk for all four: success on self-made tasks may not raise the exam score. Each is judged by the exam.
+
 ## The chain
 
 1. Candidate: `twin-round.yml` (agent's own idea, code written by Gemini); by hand also
