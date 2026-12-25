@@ -56,6 +56,10 @@ Such a trial runs apart from the exam and changes no promotion rule until the Ow
 [code bench](https://github.com/ecooorg/Aether_Reverse/tree/main/codebench): ready-made rules that rewrite code. On 22
 tasks they fully improved 12, partly 5 and left 5 as they were, with no test broken (2026-12-25).
 
+The second trial is the [life bench](https://github.com/ecooorg/Aether_Reverse/tree/main/lifebench): free actions with no
+task between easy and hidden tasks. Blocks built from its own solutions raised the hidden tasks solved from 12.4% to
+21.7%; choosing what to do in free time added almost nothing over doing it at random (300 worlds, 2026-12-25).
+
 ## Outside research
 
 Methods worth testing here. An entry is a candidate, not a result of this project.
