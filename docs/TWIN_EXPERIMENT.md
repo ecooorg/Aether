@@ -49,6 +49,13 @@ Fully self-directed improvement returns to the agents once, with that help, mech
 built inside them. The exam runs candidates without network access, so the delegation takes the form of a model's
 knowledge written into the agent ahead of time, not of a model called while it solves.
 
+## Several ways to the goal
+
+The Owner asks to approach the goal from more than one side and to try unusual methods, not only the current line.
+Such a trial runs apart from the exam and changes no promotion rule until the Owner decides so. The first one is the
+[code bench](https://github.com/ecooorg/Aether_Reverse/tree/main/codebench): ready-made rules that rewrite code. On 22
+tasks they fully improved 12, partly 5 and left 5 as they were, with no test broken (2026-12-25).
+
 ## Outside research
 
 Methods worth testing here. An entry is a candidate, not a result of this project.
