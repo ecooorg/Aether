@@ -57,7 +57,7 @@
     </section>
   </div>
 
-  <section>
+  <section id="kept-box" hidden>
     <h2>Kept improvements</h2>
     <ul id="kept" class="list"></ul>
   </section>
@@ -65,12 +65,19 @@
   <section>
     <h2>Attempts</h2>
     <div id="history"></div>
-    <div id="rounds"></div>
+    <div class="columns">
+      <div><h3>Genesis</h3><div id="rounds-genesis"></div></div>
+      <div><h3>Reverse</h3><div id="rounds-reverse"></div></div>
+    </div>
   </section>
 
   <section>
     <h2>Running on GitHub</h2>
-    <ul id="runs" class="list"></ul>
+    <div class="columns">
+      <div><h3>Genesis</h3><ul id="runs-genesis" class="list"></ul></div>
+      <div><h3>Reverse</h3><ul id="runs-reverse" class="list"></ul></div>
+    </div>
+    <div id="shared-box" hidden><h3>Shared by both</h3><ul id="runs-shared" class="list"></ul></div>
   </section>
 
   <section>

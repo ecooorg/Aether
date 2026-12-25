@@ -312,7 +312,7 @@ function attempt(r) {
   const head = el('div');
   const part = PARTS[r.agent][r.idea?.component]?.[1] || 'a change';
   head.append(el('span', r.outcome === 'accepted' ? '✓ ' : '✕ ', { class: r.outcome === 'accepted' ? 'good' : 'bad' }),
-    el('b', `${NAMES[r.agent]} · ${part}${({ outside: ' · outside idea', injected: ' · ready-made code' })[r.source] || ''}`), el('span', ` · ${when(r.ended)}`, { class: 'muted' }));
+    el('b', `${part}${({ outside: ' · outside idea', injected: ' · ready-made code' })[r.source] || ''}`), el('span', ` · ${when(r.ended)}`, { class: 'muted' }));
   item.append(head, el('div', result(r), { class: r.outcome === 'accepted' ? 'good' : 'bad' }));
   if (r.idea) item.append(el('p', title(r.agent, r.idea)));
   const scores = moved(r);
@@ -389,12 +389,22 @@ function render() {
   for (const name of ['genesis', 'reverse']) put(`card-${name}`, ...agentCard(name));
   const rounds = state?.rounds || [];
   const kept = rounds.filter((r) => r.outcome === 'accepted');
-  put('kept', ...(kept.length ? kept.map((r) => el('li', `${when(r.ended)} · ${NAMES[r.agent]} · ${result(r)}`)) : [el('li', 'None yet.', { class: 'muted' })]));
+  $('kept-box').hidden = !kept.length;
+  put('kept', ...kept.map((r) => el('li', `${when(r.ended)} · ${NAMES[r.agent]} · ${result(r)}`)));
   put('history', legend());
-  put('rounds', ...(rounds.length ? rounds.slice(0, 20).map(attempt) : [el('p', 'No attempts yet.', { class: 'muted' })]),
-    ...(rounds.length > 20 ? [el('p', `The newest 20 of ${rounds.length} are shown; all are kept in Aether-data, lab/twin-history.`, { class: 'muted' })] : []));
+  for (const name of ['genesis', 'reverse']) {
+    const mine = rounds.filter((r) => r.agent === name);
+    put(`rounds-${name}`, ...(mine.length ? mine.slice(0, 10).map(attempt) : [el('p', 'No attempts yet.', { class: 'muted' })]),
+      ...(mine.length > 10 ? [el('p', `The newest 10 of ${mine.length} are shown; all are kept in Aether-data, lab/twin-history.`, { class: 'muted' })] : []));
+  }
+  // a run of an agent's repository, or a Lab run named after it, is that agent's; the rest serves both
   const runs = state?.running || [];
-  put('runs', ...(runs.length ? runs.map(runItem) : [el('li', 'Nothing is running.', { class: 'muted' })]));
+  const owner = (run) => ['genesis', 'reverse'].find((n) => `${run.repo} ${run.title || ''}`.toLowerCase().includes(n)) || 'shared';
+  for (const name of ['genesis', 'reverse', 'shared']) {
+    const mine = runs.filter((r) => owner(r) === name);
+    if (name === 'shared') $('shared-box').hidden = !mine.length;
+    put(`runs-${name}`, ...(mine.length ? mine.map(runItem) : [el('li', 'Nothing is running.', { class: 'muted' })]));
+  }
   const tokens = rounds.reduce((s, r) => s + (r.tokens || 0), 0);
   put('totals', `Model tokens used by these attempts: ${tokens.toLocaleString('en-GB')}`);
   const events = [
