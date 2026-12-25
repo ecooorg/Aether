@@ -90,6 +90,11 @@ Queued only if it changes answers or forecasts on published or own past data and
 it does not pass, the cycle is left to the agent. After three injections into one part with no score moved, the next
 item is taken. No promised gains.
 
+Check 1 (21:40 UTC): nothing queued. G1 is held: the solved programs are in the Lab's private store, and statistics
+from them do not go into a public repository without the Owner's yes. G2 with a hand-written order (plain constants,
+short programs) gave no more correct answers on published tasks than the present order. R1, a calibration layer on the
+acceptance forecast, gave no gain on 999 own records (squared error 0.1040 against 0.1035 on the later half).
+
 ## Outside research
 
 Methods worth testing here. An entry is a candidate, not a result of this project.
