@@ -12,16 +12,21 @@ experiment (`docs/TWIN_EXPERIMENT.md`) and the only place where the Owner starts
 
 ## What the page shows
 
-- Original against copy for every part of the exam: both scores and `better`, `no clear difference` or `worse`.
-- Every workflow run that is not finished in Aether, Genesis, Reverse and Lab, and the step each agent's attempt has reached.
-- What was tried and how it ended.
-- A "needs your attention" block, only when the loop is silent, reports an error or keeps breaking.
+Top to bottom, the most important first:
+
+- One sentence: are the copies better than the originals.
+- Stopped, running (time left) or paused, what to do next, and only the buttons that apply.
+- One line per agent; opening it lists every part of the exam, with both scores only where they differ.
+- The step each open attempt has reached.
+- Kept improvements, then the last attempts in a few words, with the idea's text behind a tap.
+- "More": attempt interval, Measure now, per-agent switch, One attempt, Undo last change, other GitHub
+  runs and the log.
+- "Needs your attention" appears only when the loop is silent, reports an error or keeps breaking.
 
 ## Buttons
 
-Start 72 h, Pause, Resume, Stop, attempt interval, switch an agent on or off, One attempt, Undo last
-change, Measure now. A button only writes the desired state; the loop acts on it within a minute.
-Stop cancels running steps but lets a promotion's second check finish.
+A button only writes the desired state; the loop acts on it within a minute. Stop cancels running steps
+but lets a promotion's second check finish.
 
 ## State and security
 

@@ -21,3 +21,10 @@ button:disabled{opacity:.4;cursor:default}
 .steps{display:flex;gap:4px;margin:10px 0}.steps span{flex:1;font-size:11px;text-align:center;padding:5px 2px;border-radius:6px;background:#1c2b40;color:#8da1ba}
 .steps span.done{background:#1f5c46;color:#dff}.steps span.now{background:#78d9d0;color:#092027;font-weight:700}
 a{color:#78d9d0}summary{cursor:pointer;min-height:32px}
+[hidden]{display:none!important}
+header p{margin:4px 0}
+h3{margin:12px 0 6px}
+summary b{margin-right:8px}
+.attempt{background:none;border:0;border-top:1px solid #22344b;border-radius:0;margin:0;padding:8px 0}
+.good{color:#6fd3a8}.bad{color:#e0a36b}
+.controls{margin-top:8px}

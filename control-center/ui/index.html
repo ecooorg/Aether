@@ -11,9 +11,9 @@
 <body>
 <main>
 <header>
-  <h1 id="status" role="status">Loading…</h1>
+  <h1 id="verdict" role="status">Loading…</h1>
+  <p id="facts"></p>
   <p id="substatus" class="muted"></p>
-  <div id="progress" class="bar" hidden><i></i></div>
 </header>
 
 <section id="signin" hidden>
@@ -24,41 +24,56 @@
 <div id="panel" hidden>
   <section id="attention" class="attention" hidden>
     <h2>Needs your attention</h2>
-    <ul id="problems"></ul>
-  </section>
-
-  <section class="controls">
-    <button class="primary" data-action="start" data-confirm="Start a new 72-hour run? Both switched-on agents will begin improving their copies.">Start 72 h</button>
-    <button data-action="pause">Pause</button>
-    <button data-action="resume">Resume</button>
-    <button class="danger" data-action="stop" data-confirm="Stop now and cancel the running steps?">Stop</button>
-    <label>New attempt every
-      <select id="interval">
-        <option value="30">30 min</option><option value="60">1 hour</option>
-        <option value="120">2 hours</option><option value="240">4 hours</option>
-      </select>
-    </label>
+    <ul id="problems" class="list"></ul>
   </section>
 
   <section>
-    <div class="head"><h2>Are the copies better than the originals?</h2><button data-action="compare">Measure now</button></div>
-    <p id="measured" class="muted"></p>
-    <div id="results" class="grid"></div>
+    <h2 id="status"></h2>
+    <p id="hint" class="muted"></p>
+    <div id="progress" class="bar" hidden><i></i></div>
+    <div class="controls">
+      <button class="primary" data-action="start" data-confirm="Start a new 72-hour run? Both switched-on agents will begin improving their copies.">Start 72 h</button>
+      <button class="primary" data-action="resume">Resume</button>
+      <button data-action="pause">Pause</button>
+      <button class="danger" data-action="stop" data-confirm="Stop now and cancel the running steps?">Stop</button>
+    </div>
+  </section>
+
+  <details id="box-genesis" class="agent"><summary><b>Genesis</b> <span id="sum-genesis"></span></summary><div id="skills-genesis"></div></details>
+  <details id="box-reverse" class="agent"><summary><b>Reverse</b> <span id="sum-reverse"></span></summary><div id="skills-reverse"></div></details>
+
+  <section>
+    <h2>Now</h2>
+    <div id="now"></div>
+  </section>
+
+  <section id="kept-box" hidden>
+    <h2>Kept improvements</h2>
+    <ul id="kept" class="list"></ul>
   </section>
 
   <section>
-    <h2>Running now</h2>
-    <div id="agents" class="grid"></div>
-    <ul id="processes" class="list"></ul>
-  </section>
-
-  <section>
-    <div class="head"><h2>What was tried</h2><span id="totals" class="muted"></span></div>
-    <ol id="rounds" class="list"></ol>
+    <h2>Last attempts</h2>
+    <div id="rounds"></div>
+    <details id="older" hidden><summary>Earlier attempts</summary><div id="earlier"></div></details>
   </section>
 
   <details>
-    <summary>Log</summary>
+    <summary>More</summary>
+    <div class="controls">
+      <label>New attempt every
+        <select id="interval">
+          <option value="30">30 min</option><option value="60">1 hour</option>
+          <option value="120">2 hours</option><option value="240">4 hours</option>
+        </select>
+      </label>
+      <button data-action="compare">Measure now</button>
+    </div>
+    <div id="agents"></div>
+    <h3>Other GitHub runs</h3>
+    <ul id="other" class="list"></ul>
+    <p id="totals" class="muted"></p>
+    <h3>Log</h3>
     <ul id="events" class="list muted"></ul>
   </details>
 </div>
