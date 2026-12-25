@@ -57,7 +57,10 @@ Methods worth testing here. An entry is a candidate, not a result of this projec
 
 ### Review of 2026-12-25
 
-Chosen for the agents, in this order. None is built yet.
+Chosen for the agents, in this order. A small form of (1) with (2) is queued for Genesis (`inj-selftask-1`) and of (3)
+for Reverse (`inj-progress-1`). On published tasks `inj-selftask-1` changed no answer, so a refusal is expected: its
+self-made tasks only reach one step past the present parts. On a replay of old records `inj-progress-1` changed 6 of 42
+task choices with the same later acceptance.
 
 1. Self-invented tasks ([PowerPlay](https://arxiv.org/pdf/1112.5309)): the agent looks for the simplest task it cannot
    yet solve, then for a change that solves it without losing earlier ones. Tasks can be made locally by running a
