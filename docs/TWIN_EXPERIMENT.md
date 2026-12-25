@@ -111,6 +111,11 @@ to reach the examined tasks. The one positive sign so far is a small rise from r
 others agree with them (not kept). Next for Genesis: a stronger form of that reordering, checked on published tasks
 with one example held out before queueing.
 
+Check 5 (23:40 UTC): three stronger orderings by agreement were all clearly worse on published tasks (112 to 123 right
+first answers of 210 against 138), so nothing was queued for Genesis. R3 queued for Reverse as `inj-thompson-1`: in a
+replay of 40 choices on own records it picks another task in 39, over 33 different tasks instead of 13, at 1.03 times
+the running time. Whether that is better cannot be told from records; the exam decides.
+
 ## Outside research
 
 Methods worth testing here. An entry is a candidate, not a result of this project.
