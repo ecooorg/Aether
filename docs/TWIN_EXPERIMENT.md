@@ -60,7 +60,7 @@ First injections (both by Claude, 2026-12-25):
 
 ## State
 
-- The loop and both generators are built (2026-12-25) and covered by tests.
+- The loop, both generators and the injection route are built (2026-12-25) and covered by tests.
 - A candidate written by an agent's own generator has not yet passed the exam.
 - The generators are simple first versions; many candidates may be rejected.
 
