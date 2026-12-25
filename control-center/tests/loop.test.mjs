@@ -9,7 +9,7 @@ import { due, runLoop } from '../scheduler/worker.js';
 const T0 = Date.parse('2026-12-26T10:00:00Z');
 
 // A pretend GitHub: a dispatched workflow is a finished, successful run on the next look.
-function fake({ verdict = 'IMPROVED', report = 'candidate', post = 'passed' } = {}) {
+function fake({ verdict = 'IMPROVED', report = 'candidate', post = 'passed', part: given } = {}) {
   const calls = [];
   const runs = [];
   let clock = T0;
@@ -20,6 +20,7 @@ function fake({ verdict = 'IMPROVED', report = 'candidate', post = 'passed' } = 
     'twin-promote.yml': (i) => `twin-promote ${i.lab_run_id}`,
     'twin-post-check.yml': () => 'twin-post-check',
     'twin-rollback.yml': () => 'twin-rollback',
+    'twin-history.yml': (i) => `twin-history ${i.key}`,
   };
   const gh = {
     calls,
@@ -44,7 +45,7 @@ function fake({ verdict = 'IMPROVED', report = 'candidate', post = 'passed' } = 
       if (name.startsWith('twin-round-')) {
         return { 'round.json': { status: report, idea: { id: 'g1', text: 'try it', component: 'solving' }, tree: 'a'.repeat(64), tokens: 7, rationale: 'why', files: ['x.py'] } };
       }
-      const part = { verdict: 'better', stages: { screen: { gain: 0.05, baseline: 0.4, candidate: 0.45 }, confirm: { gain: 0.03, baseline: 0.42, candidate: 0.45 } } };
+      const part = given || { verdict: 'better', stages: { screen: { gain: 0.05, baseline: 0.4, candidate: 0.45 }, confirm: { gain: 0.03, baseline: 0.42, candidate: 0.45 } } };
       return { 'behavior.json': { status: verdict, components: { solving: part } }, 'genesis__twin_genesis.json': { components: { solving: part } }, run };
     },
     runs,
@@ -102,6 +103,23 @@ test('start begins at once, also right after a single attempt', async () => {
   for (const slot of Object.values(state.agents)) slot.last_start = T0 - 60e3;
   await tick(gh, running(), state, T0);
   assert.ok(state.agents.genesis.round && state.agents.reverse.round);
+});
+
+test('finished attempts and comparisons are saved outside Cloudflare, once', async () => {
+  const gh = fake();
+  const state = await drive(gh, running({ agents: { genesis: true, reverse: false } }), newState(), 30);
+  const sent = gh.runs.filter((r) => r.workflow === 'twin-history.yml').flatMap((r) => JSON.parse(r.inputs.records));
+  assert.equal(sent.length, new Set(sent.map((r) => r.id)).size);
+  assert.ok(sent.some((r) => r.type === 'attempt') && sent.some((r) => r.type === 'comparison'));
+  assert.ok(state.rounds.every((r) => r.saved) && state.compares.every((c) => c.saved));
+});
+
+test('a change that moves no score is called so', async () => {
+  const same = { verdict: 'same', stages: { screen: { gain: 0, baseline: 0.4, candidate: 0.4 } } };
+  const gh = fake({ verdict: 'NOT_IMPROVED', part: same });
+  const state = await drive(gh, running({ agents: { genesis: true, reverse: false } }), newState(), 20);
+  assert.equal(state.rounds[0].outcome, 'no_effect');
+  assert.equal(state.agents.genesis.feedback.status, 'NO_EFFECT');
 });
 
 test('nothing starts while stopped, paused or unreadable', async () => {

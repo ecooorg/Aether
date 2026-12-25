@@ -6,7 +6,7 @@ const STEP_OF = {
   postcheck_wait: 3, postcheck: 3, settle_start: 4, settle: 4,
 };
 const OUTCOMES = {
-  accepted: 'Kept in the copy', rejected: 'Not better, discarded', refused: 'Refused', no_candidate: 'No usable code',
+  accepted: 'Kept in the copy', no_effect: 'Changed nothing', rejected: 'Not better, discarded', refused: 'Refused', no_candidate: 'No usable code',
   exam_failed: 'Exam failed', failed: 'Failed', rolled_back: 'Undone', stopped: 'Stopped by you',
 };
 // exam part -> [what it means, how to show its score]; 'error' scores are better when smaller
@@ -92,6 +92,49 @@ function factsLine() {
   return `${skills}attempts: ${rounds.length}, kept: ${kept}`;
 }
 
+// A bar filled to `share` (0…1).
+function meter(share, kind = '') {
+  const bar = el('div', null, { class: `bar ${kind}`, 'aria-hidden': 'true' });
+  const fill = el('i');
+  fill.style.width = `${(Math.min(1, Math.max(0, share)) * 100).toFixed(1)}%`;
+  bar.append(fill);
+  return bar;
+}
+
+// One square per skill: how many copies are better, the same or worse.
+function scoreMap() {
+  const rows = [...measured('genesis'), ...measured('reverse')];
+  const map = el('div', null, { class: 'squares', 'aria-hidden': 'true' });
+  const order = ['better', 'same', 'worse'];
+  map.append(...rows.map(([, c]) => c.verdict).sort((a, b) => order.indexOf(a) - order.indexOf(b)).map((v) => el('i', '', { class: v })));
+  return map;
+}
+
+// Every listed attempt as a square, oldest first, one line per agent.
+const tone = (r) => (r.outcome === 'accepted' ? 'better' : r.outcome === 'rejected' ? 'discarded' : r.outcome === 'no_effect' || r.outcome === 'stopped' ? 'same' : 'worse');
+function history(rounds) {
+  const box = el('div');
+  for (const name of ['genesis', 'reverse']) {
+    const mine = rounds.filter((r) => r.agent === name).slice(0, 40).reverse();
+    if (!mine.length) continue;
+    const row = el('div', null, { class: 'history' });
+    const squares = el('div', null, { class: 'squares' });
+    squares.append(...mine.map((r) => el('i', '', { class: tone(r), title: `${when(r.ended)}: ${result(r)}` })));
+    row.append(el('span', NAMES[name]), squares);
+    box.append(row);
+  }
+  if (box.childNodes.length) {
+    const key = el('p', null, { class: 'muted key' });
+    for (const [kind, text] of [['better', 'kept'], ['discarded', 'not better'], ['same', 'changed nothing or stopped'], ['worse', 'broke before a verdict or undone']]) {
+      const item = el('span');
+      item.append(el('i', '', { class: kind }), ` ${text}`);
+      key.append(item);
+    }
+    box.append(key);
+  }
+  return box;
+}
+
 function agentSummary(name) {
   const rows = measured(name);
   if (!rows.length) return 'not measured yet';
@@ -106,18 +149,18 @@ function skillList(name) {
   for (const [part, c] of rows) {
     const [label, , kind] = PARTS[name][part];
     const item = el('li');
-    item.append(el('div', label));
-    if (c.verdict === 'same') {
-      item.append(el('div', `${score(c.candidate, kind)}, same as the original`, { class: 'muted' }));
-    } else {
-      const line = el('div', null, { class: 'head' });
-      line.append(el('b', `${score(c.baseline, kind)} → ${score(c.candidate, kind)}`), el('span', c.verdict, { class: `badge ${c.verdict}` }));
+    const head = el('div', null, { class: 'head' });
+    head.append(el('span', label), el('span', VERDICTS[c.verdict], { class: `badge ${c.verdict}` }));
+    item.append(head);
+    for (const [who, value, tint] of [['Original', c.baseline, 'original'], ['Copy', c.candidate, c.verdict]]) {
+      const line = el('div', null, { class: 'compare' });
+      line.append(el('span', who), meter(Math.abs(value), tint), el('b', score(value, kind)));
       item.append(line);
     }
     list.append(item);
   }
   const box = el('div');
-  const errors = rows.some(([p]) => PARTS[name][p][2] === 'error') ? ' Errors: 0 is perfect.' : '';
+  const errors = rows.some(([p]) => PARTS[name][p][2] === 'error') ? ' For errors a shorter bar is better; 0 is perfect.' : '';
   box.append(list, el('p', `Measured ${when(data.state.compares.at(-1).at)}.${errors}`, { class: 'muted' }));
   return box;
 }
@@ -145,7 +188,7 @@ function nowBlock() {
   }
   if (data.state?.compare) box.append(el('p', 'Measuring the copies against the originals.'));
   if (!box.childNodes.length) box.append(el('p', 'Nothing is running.', { class: 'muted' }));
-  for (const line of nextAttempts()) box.append(el('p', line, { class: 'muted' }));
+  for (const [line, share] of nextAttempts()) box.append(el('p', line, { class: 'muted' }), meter(share, 'wait'));
   return box;
 }
 
@@ -154,8 +197,10 @@ function nextAttempts() {
   const { control, state, now } = data;
   if (control.mode !== 'running' || Date.parse(control.until || 0) <= Date.parse(now)) return [];
   return ['genesis', 'reverse'].filter((n) => control.agents?.[n] !== false && !state?.agents?.[n]?.round).map((n) => {
-    const at = (state?.agents?.[n]?.last_start || 0) + (control.interval_min || 60) * 60e3;
-    return `${NAMES[n]}: next attempt ${at <= Date.parse(now) ? 'within a minute' : `at ${when(new Date(at).toISOString())}`}`;
+    const every = (control.interval_min || 60) * 60e3;
+    const at = (state?.agents?.[n]?.last_start || 0) + every;
+    const passed = Math.floor(20 * (1 - (at - Date.parse(now)) / every)) / 20; // steps of 5% keep the page calm
+    return [`${NAMES[n]}: next attempt ${at <= Date.parse(now) ? 'within a minute' : `at ${when(new Date(at).toISOString())}`}`, passed];
   });
 }
 
@@ -238,6 +283,7 @@ function render() {
   const { control, state } = data;
   put('verdict', verdictLine());
   put('facts', factsLine());
+  put('scoremap', scoreMap());
   put('substatus', state?.tick_at ? `Checked ${minutes(state.tick_at)} min ago` : 'Waiting for the first report');
   const bad = problems();
   $('attention').hidden = !bad.length;
@@ -249,6 +295,7 @@ function render() {
   }
   put('now', nowBlock());
   const rounds = state?.rounds || [];
+  put('history', history(rounds));
   const kept = rounds.filter((r) => r.outcome === 'accepted');
   $('kept-box').hidden = !kept.length;
   put('kept', ...kept.map((r) => el('li', `${when(r.ended)} · ${NAMES[r.agent]} · ${result(r)}`)));

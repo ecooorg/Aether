@@ -27,7 +27,9 @@ Live agent sources are never changed. Self-evolution of the live agents needs a 
 `control-center/scheduler/` (Worker `ecooorg-scheduler`) runs the chain by itself. For each agent: its idea
 generator (`twin-round.yml`) proposes one change, the model writes the code, the Lab examines it, a candidate
 judged better goes into the twin, is examined again and is kept or rolled back. The verdict returns to the
-generator. One exam runs at a time. Every 6 hours, and on request, twins are compared with their parents.
+generator; a change that leaves every score exactly as before is reported as having had no effect, and the
+model is told so for the next one. Attempts and comparisons are kept in `ecooorg/Aether-data`,
+`lab/twin-history/`. One exam runs at a time. Every 6 hours, and on request, twins are compared with their parents.
 
 The Owner starts and stops it in the Control Center (`docs/AETHER_CONTROL_CENTER.md`). Nothing starts until a
 button is pressed; a run lasts 72 hours.

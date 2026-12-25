@@ -6,6 +6,8 @@ export const AGENTS = {
 };
 const LAB = 'Aether_Lab';
 const EXAM = 'siie-behavior-evaluate.yml';
+const SAVE = 'twin-history.yml';
+const SAVE_RETRY_MS = 30 * 60e3;
 const PHASE_LIMIT_MS = 90 * 60e3;
 const COMPARE_EVERY_MS = 6 * 3600e3;
 const EXAM_PHASES = ['exam', 'postcheck'];
@@ -132,6 +134,10 @@ async function step(gh, state, agent, now) {
     const verdict = files?.['behavior.json'];
     if (!verdict) return finish(state, agent, 'exam_failed', 'Lab could not judge the candidate', now);
     round.components = summarize(verdict.components);
+    const parts = Object.values(round.components);
+    if (verdict.status === 'NOT_IMPROVED' && parts.length && parts.every((c) => c.candidate === c.baseline)) {
+      return finish(state, agent, 'no_effect', 'every score is exactly as before', now);
+    }
     if (verdict.status !== 'IMPROVED') {
       return finish(state, agent, 'rejected', verdict.status === 'REJECTED' ? 'the candidate broke the exam' : 'no measurable gain', now);
     }
@@ -202,6 +208,37 @@ async function compareStep(gh, state, control, now, wanted) {
   }
 }
 
+// Finished attempts and comparisons are copied to the private data repository, so Cloudflare holds only a
+// working copy of them. A record is marked saved only after the writing run has succeeded.
+async function saveStep(gh, state, now) {
+  const rounds = state.rounds.filter((r) => !r.saved).map(({ saved, ...r }) => ({ type: 'attempt', ...r }));
+  const points = state.compares.filter((c) => !c.saved).map(({ saved, ...c }) => ({ type: 'comparison', id: `compare-${c.at}`, ...c }));
+  if (state.saving) {
+    const run = await ended(gh, state.saving, LAB, SAVE, `twin-history ${state.saving.key}`);
+    if (!run && now - state.saving.since <= PHASE_LIMIT_MS) return;
+    if (run?.conclusion === 'success') {
+      const done = new Set(state.saving.ids);
+      for (const r of state.rounds) if (done.has(r.id)) r.saved = true;
+      for (const c of state.compares) if (done.has(`compare-${c.at}`)) c.saved = true;
+    } else state.save_failed = now;
+    state.saving = null;
+    return;
+  }
+  const records = [];
+  let size = 0; // one workflow input takes at most 65,535 characters
+  for (const record of [...rounds.reverse(), ...points]) {
+    size += JSON.stringify(record).length + 1;
+    if (records.length && size > 50_000) break;
+    records.push(record);
+  }
+  if (!records.length || now - (state.save_failed || 0) < SAVE_RETRY_MS) return;
+  const key = now.toString(36);
+  state.save_failed = now; // cleared below; a refused dispatch is not repeated every minute
+  await dispatch(gh, LAB, SAVE, { key, records: JSON.stringify(records) });
+  state.save_failed = 0;
+  state.saving = { since: now, key, ids: records.map((r) => r.id) };
+}
+
 async function stop(gh, state, now) {
   for (const [agent, slot] of Object.entries(state.agents)) {
     const round = slot.round;
@@ -266,6 +303,7 @@ export async function tick(gh, control, state, now) {
   }
   const wanted = !!requests.compare && requests.compare !== state.handled.compare;
   if (control.mode === 'running' || wanted || state.compare) await attempt('compare', () => compareStep(gh, state, control, now, wanted));
+  await attempt('saving the history', () => saveStep(gh, state, now));
   await attempt('running list', async () => { state.running = await running(gh); });
   return state;
 }

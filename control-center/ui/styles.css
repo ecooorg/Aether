@@ -28,3 +28,10 @@ summary b{margin-right:8px}
 .attempt{background:none;border:0;border-top:1px solid #22344b;border-radius:0;margin:0;padding:8px 0}
 .good{color:#6fd3a8}.bad{color:#e0a36b}
 .controls{margin-top:8px}
+.bar.original i{background:#8da1ba}.bar.better i{background:#6fd3a8}.bar.worse i{background:#e06b6b}.bar.wait{height:5px;margin:-2px 0 8px}.bar.wait i{background:#38516f}
+.compare{display:grid;grid-template-columns:64px 1fr 88px;gap:8px;align-items:center;margin-top:6px;font-size:13px}.compare b{text-align:right}
+.squares{display:flex;flex-wrap:wrap;gap:4px}.squares i,.key i{display:inline-block;width:14px;height:14px;border-radius:4px}
+.squares i.better,.key i.better{background:#6fd3a8}.squares i.same,.key i.same{background:#4a5d78}.squares i.worse,.key i.worse{background:#e06b6b}.squares i.discarded,.key i.discarded{background:#c9a24a}
+#scoremap .squares i{width:28px;height:10px}
+.history{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:center;margin-top:8px;font-size:13px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px}.key i{width:10px;height:10px}

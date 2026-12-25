@@ -31,6 +31,7 @@ The only active program is the twin experiment: [TWIN_EXPERIMENT.md](https://git
 | `archive/superseded-docs/` | Frozen historical documentation moved from public Reverse, Genesis and Lab repositories; never runtime inputs | Manual archival migration only; no workflow executes or reads these documents |
 | `logs/<repo>/workflow-logs/` | Compact workflow logs of the three repositories with index and `_state.json` | `archive_workflow_logs.yml` of `ecooorg/Aether_Lab` (every 3 h) |
 | `lab/lab-ledger/` | Task contract, hash-chained Lab evidence, reports, candidates and signed checkpoints | Lab workflows through `Aether_Lab/ops/store.py` |
+| `lab/twin-history/` | Finished attempts and comparisons of the twin experiment | Lab `twin-history.yml` through `ops/store.py` |
 | `lab/ace-ledger/`, `lab/ace-history/` | ACE current learning state and append-only change history | Lab ACE finalize/history workflows through `ops/store.py` |
 | `reverse/`, `reverse/memory-slices/` | Reverse live memory database and daily memory slices | Reverse workflows through `scripts/memory_store.py` |
 | `arena/`, `diagnostics/` | Cross-arena results and token checks | The arena and token-check workflows |

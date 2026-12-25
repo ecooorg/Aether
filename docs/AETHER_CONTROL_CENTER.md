@@ -14,11 +14,12 @@ experiment (`docs/TWIN_EXPERIMENT.md`) and the only place where the Owner starts
 
 Top to bottom, the most important first:
 
-- One sentence: are the copies better than the originals.
+- One sentence: are the copies better than the originals, and one coloured mark per skill.
 - Stopped, running (time left) or paused, what to do next, and only the buttons that apply.
-- One line per agent; opening it lists every part of the exam, with both scores only where they differ.
-- The step each open attempt has reached.
-- Kept improvements, then the last attempts in a few words, with the idea's text behind a tap.
+- One line per agent; opening it shows every part of the exam as two bars, original and copy.
+- The step each open attempt has reached, and how far each agent is from its next attempt.
+- Kept improvements, then all recent attempts as coloured squares (kept, not better, changed nothing,
+  broken) and the last ones in a few words, with the idea's text behind a tap.
 - "More": attempt interval, Measure now, per-agent switch, One attempt, Undo last change, other GitHub
   runs and the log.
 - "Needs your attention" appears only when the loop is silent, reports an error or keeps breaking.
@@ -35,3 +36,8 @@ the owner GitHub sign-in (same-origin requests only), `loop:state` by the loop. 
 cannot be read, nothing is started. The loop's GitHub token is a secret of `ecooorg-scheduler` set by
 the Owner; the browser never receives tokens, candidate source or private ledger rows. The buttons
 grant no authority beyond the twin experiment: live agents and Stage B stay closed.
+
+`loop:state` is only a working copy. The loop sends every finished attempt and comparison to
+`twin-history.yml` in the Lab, which adds them to `lab/twin-history/history.jsonl` of the private
+`ecooorg/Aether-data`. A record counts as saved after that run succeeds; a failed save is tried again
+after 30 minutes.
