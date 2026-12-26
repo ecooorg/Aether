@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T11:13:39Z",
+ "updated": "2026-12-26T11:35:39Z",
  "question": null,
  "phase": 3,
  "title": "Homeostat (the agent chooses what to learn)",
@@ -8,9 +8,9 @@
   {
    "id": "03.0",
    "title": "A larger set of tasks",
-   "state": "now",
-   "text": "Twice as many practice sequences built; measuring the new bar",
-   "evidence": null
+   "state": "done",
+   "text": "Pack 2 built and measured: 218-224 matches of 3,480 (plain search 116); the Dreamer adds 24-29",
+   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0021.json"
   },
   {
    "id": "03.1",
