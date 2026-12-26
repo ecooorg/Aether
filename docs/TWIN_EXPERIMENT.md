@@ -121,6 +121,12 @@ exam counts as no measurable gain, and nothing was kept. Choice is a place where
 Reverse: one more form of it (how wide the draw is). At most two such follow-ups, because picking variants by the
 exam's own numbers would fit the exam rather than improve the agent.
 
+Check 7 (00:40 UTC): queued `inj-thompson-2` for Reverse (a wider draw; in a replay 35 of 40 choices differ from the
+present ones, 1.05 times the running time) and `inj-parts-1` for Genesis (two more reducers: spread, last minus first).
+The latter changes answers on 22 published tasks at 1.22 times the running time, close to the limit of 1.25, and gives
+no more right answers there (161 of 210); the exam's unseen tasks decide. Fuller forms with more parts took 1.31 to
+1.38 times as long and were not queued.
+
 ## Outside research
 
 Methods worth testing here. An entry is a candidate, not a result of this project.
