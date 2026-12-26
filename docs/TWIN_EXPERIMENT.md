@@ -131,6 +131,13 @@ Check 8 (01:10 UTC): `inj-thompson-2` moved the choice score slightly down (0.24
 better and this line is closed. `inj-parts-1` has not been examined yet. 57 rounds so far, none kept. Next for Reverse:
 the history score, by a form of the forecast that first passes a replay on own records.
 
+Check 9 (01:40 UTC): `inj-parts-1` gave the largest rise so far, composed tasks 0.3325 to 0.3917 and solving 0.3463 to
+0.3733 (families 0.3600 to 0.3550), which the exam still counts as no measurable gain, so it was not kept. More parts is
+the line to follow for Genesis, made cheap enough to stay under 1.25 times the running time. The same change is not sent
+again in the hope of a luckier draw. For Reverse, simple forms of the forecast gave nothing on own records, so `history`
+is left; queued `inj-trust-1` (fitness of a pair leans less on the average; replayed error 0.1180 to 0.1156 on the later
+half of 766 own attempts, within noise on the earlier half).
+
 ## Outside research
 
 Methods worth testing here. An entry is a candidate, not a result of this project.
