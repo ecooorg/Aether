@@ -77,7 +77,7 @@ One text file per session, one JSON message per line, only ever extended.
 | `drive` | the four values and what they were computed from |
 | `idea` | proposed change of the agent, predicted effect (see [Autonomy and self](AUTONOMY_AND_SELF.md)) |
 
-The format is a versioned JSON schema in `Aether` at `schemas/board-message.schema.json` (step 00.3). An unknown or malformed message stops the session.
+The format is a versioned JSON schema kept in `Aether` with the other schemas; it is written in step 00.3. An unknown or malformed message stops the session.
 
 ## 4. Homeostat
 
