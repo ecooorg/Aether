@@ -198,6 +198,18 @@ the ceiling of 6 set by hand. On 100 new tasks Genesis solved 30% with habits, 1
 with its own questions and 34% with random extra examples. On randomly drawn tasks habits did not help (54% and 55%).
 Next: Reverse forecasts by keeping its own picture of what Genesis has learned.
 
+Check 14 (04:10 UTC), step 2 done: Reverse forecasts by rehearsal. Before giving a task it tries the task itself, with
+a third of Genesis' tries and with the habits it has seen in Genesis' answers, and learns how much its own success
+says about Genesis'. On the same 8 games of 400 tasks the squared error fell from 0.234 to 0.162 (0.25 is always
+saying one half); a picture of the habits alone gave 0.211, 100 tries 0.205, 300 tries 0.195. In whole games of its
+own (6 of 300 tasks) it was 0.16 to 0.18 against 0.22 to 0.24. Side effect: these games grew less deep, 4.2 steps
+against 4.8. Now in Reverse's copy; the ceiling on steps rose from 6 to 10.
+
+Fourth session showed tasks padded with steps that cancel out (reverse twice); such tasks are now refused. Fifth
+session, 400 tasks: 148 solved, forecast error 0.15, 3.9 steps on average. On 100 new tasks: habits
+19%, none 12%, shuffled 18%, own questions 33%, random examples 24%. Randomly drawn tasks: habits 60%, none 64%.
+Round of 03:48 UTC: both agents' own ideas left every score as before (69 rounds, none kept).
+
 ## Outside research
 
 Methods worth testing here. An entry is a candidate, not a result of this project.
