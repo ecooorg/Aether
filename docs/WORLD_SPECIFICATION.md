@@ -201,6 +201,6 @@ The ladder is a second pack beside pack 2, for learning. Its sequences are not f
 - **Rungs 1 to 5.** A task of rung k is a short program with k operations put on it. Terms are cut as in pack 2 (below 10^12, 24 to 40 terms), with at least five different values among the twelve shown.
 - **No repeats.** No task may equal, shifted, negated or multiplied, another task or a sequence of pack 2. So no exam task is ever practised.
 - **Above rung 1, beyond plain search.** A task on rungs 2 to 5 stays only if the plain search (B0) does not solve it.
-- **Sets per rung.** 8,000 practice, 400 probe, 600 in each of tuning A, B, C and the final test: 42,000 practice, 1,800 per tuning set and 3,000 final tasks in all.
+- **Sets per rung.** 8,000 practice, 400 probe, 600 in each of tuning A, B, C and the final test. In all: 40,000 practice and 2,000 probe tasks, 3,000 tasks in each tuning set and 3,000 in the final test.
 - **Same judge and rules.** Sessions, exams and comparisons work as on any pack. The ladder has no planted cases, so the Critic's doubts are not measured on it.
 - **The generator belongs to the world.** No version of the agent may contain it or read the exam sets.

@@ -171,6 +171,19 @@ unseen sequences of the encyclopedia, where almost nothing is left that the pres
 **Gate 3.** Main risk: progress per family is too noisy to steer by. Way out: fewer and larger families; closeness
 instead of matches; steer by surprise alone.
 
+**Result of step 03.13 (26.12.2026), the present version on the ladder** (cmp-0025 and cmp-0026, empty memory, five pairs, exam of 3,000 tasks in tuning set A):
+
+| Sessions | Whole version | Without the Dreamer |
+|---|---|---|
+| 10 | 1,741 to 1,749 (mean 1,744) | 1,745 to 1,754 (mean 1,750) |
+| 30 | 1,748 to 1,756 (mean 1,752) | 1,760 to 1,767 (mean 1,762) |
+
+- From 10 to 30 sessions the whole version gains 0.4%. It does not grow here either.
+- The Dreamer does not help on made tasks and raises the false share from about 4% to 7%.
+- **The bar, from the goal as written:** after 30 sessions at least 2,011 to 2,020 matches, by seed, and at least 15% more than the new version itself after 10.
+- Probe tasks (400 per rung, one seed, 10 sessions): rung 1 to 5 solved 346, 291, 227, 178, 136. Plain search solves 135 on rung 1 and none above. The room is in rungs 3 to 5.
+
+
 ## 6. Phase 4 - Alone (`WORLD-04`)
 
 | Step | Where | Work | Done when |
