@@ -207,7 +207,8 @@ switched off for a comparison.
 | `doubt` | Critic | How likely an answer is wrong, and a rival program |
 | `result` | Checker of the world | `match` or `refuted` |
 | `piece` | Dreamer | A new building block and the solutions it came from |
-| `link` | Dreamer | Two sequences whose programs are related, for the Critic to test |
+| `link` | Dreamer | Two sequences whose programs are related; from phase 2 the world can be asked to check it |
+| `task` | Dreamer | A riddle made from its own programs for the Solver, from phase 2 |
 | `question` | any | A request to another chain |
 
 A family is a group of sequences that behave alike by simple measured signs (growth, sign changes, remainders,
@@ -219,21 +220,28 @@ Four values between 0 and 1, computed from the board after every session. They d
 
 | Value | Measured as | High value leads to |
 | --- | --- | --- |
-| Curiosity (per family) | Learning progress: change in results between the last 100 and the previous 100 attempts, counted only when it exceeds its own noise | more goals from that family |
-| Boredom | 1 minus the best learning progress over all families, smoothed over sessions | unfamiliar families, longer sleep, in the end a request for help |
+| Curiosity (per family) | Learning progress: a fast against a slow running average of results compared with their forecasts, counted only when it exceeds its own noise | more goals from that family |
+| Boredom | 1 minus the best learning progress over all families, smoothed over sessions | unfamiliar families, a sleep session, resting pieces tried again, in the end a request for help |
 | Tension | Forecast error beyond what chance explains: average of `(p - y)^2 - p(1 - p)`, scaled and cut to 0 to 1 (`p` forecast, `y` result) | rechecking recent matches, new forecast weights |
 | Energy | Share of the session's step budget still left | long searches early, cheap checks late |
 
 Rules at the start, to be adjusted only on the tuning part of the data:
 
 1. Tension above 0.6: the Critic goes first.
-2. Boredom above 0.7: at least half of the goals come from families with fewer than 50 attempts.
+2. Boredom above 0.7: at least half of the Explorer's own choices come from families with few attempts.
 3. Boredom above 0.8 for three sessions in a row: the agent may ask an outside model (section 10).
 4. In every session 10% of goals are drawn at random. This keeps a fair measure of ability and prevents the agent from
    studying only what it already likes.
 
 Exact formulas are in the [architecture](UNITED_AGENT_ARCHITECTURE.md), section 4. The existing code for homeostasis, goals, motivation, self-model, sleep and the knowledge graph in Reverse is reviewed
 first and reused where it fits. Each reused part passes the same comparison as new code.
+
+**What lasts longer than a session.** From phase 3 the agent keeps up to three projects with a measured aim and a rule for giving
+up, and it may ask for sleep: a session without new goals in which it checks guesses, tidies its pieces and tries old
+sequences with new means.
+
+**Asking the world.** From phase 2 the agent no longer only answers. It may have a link between two sequences checked, and it may set
+itself tasks made from its own programs. Only success on real, unseen sequences decides whether this helps.
 
 **Knowledge graph.** Nodes are sequences, families, programs and pieces. Links are only facts that were checked:
 `solved_by`, `uses_piece`, `shift_of`, `differs_by_program`. Guesses are kept apart as hypotheses with the classes of
@@ -326,8 +334,8 @@ gets a short report with options. Steps are in the [development plan](DEVELOPMEN
 | --- | --- | --- |
 | **0. Foundation** | Data pack, split, interpreter, checker, message format, the new folders, simple search as a baseline | Two runs with the same seed give identical results; the checker refuses planted wrong programs; the baseline is measured on the tuning part |
 | **1. Solver and Explorer** | Both existing mechanisms moved to real sequences, sessions with memory | Better than the baseline on the tuning part in all five runs, and forecasts better than the past average |
-| **2. Dreamer and Critic** | Pieces, links, refutation, the board | With pieces more sequences are matched than without them on the same budget; the Critic finds at least 90% of planted false matches |
-| **3. Homeostat** | The four values choose what to do | Chosen goals bring more learning per step than random ones; every drive compared with and without |
+| **2. Dreamer and Critic** | Pieces that can rest, links checked by the world, own tasks, refutation, the board | With pieces more sequences are matched than without them on the same budget; the Critic finds at least 90% of planted false matches |
+| **3. Homeostat** | A larger pack first; then the four values choose what to do, steps follow forecasts, projects and sleep | Chosen goals bring more learning per step than random ones; every drive compared with and without |
 | **4. Running alone** | Sessions every 30 minutes for seven days, then the switch-off test | The random goals show growth over the week; no manual repair; learning continues without outside help |
 | **5. Own challengers** | The agent proposes changes to its own mechanisms and tests them as challengers | At least one challenger proposed by the agent, without an outside model, becomes champion |
 | **6. Second world** | Small open-source functions with their tests, run in the Lab's isolation | Written as a separate plan after phase 4 |
@@ -339,6 +347,9 @@ Phases 1 to 3 allow three serious attempts each. A serious attempt changes the m
 
 | Risk | Answer |
 | --- | --- |
+| Practice sequences run out (after about 38 sessions with pack 1) | New abilities and own tasks in phase 2, a larger pack before phase 3 |
+| Learning levels off (seen after three to ten sessions) | New kinds of steps through pieces, not more practice of the same |
+| The agent grows good only at its own riddles | Own tasks are counted apart and must win on real sequences |
 | The agents learn only easy families | 10% random goals; results shown per family |
 | Solver and Explorer fit each other and nothing else | The final test and random goals do not depend on either of them |
 | Rules that fit by chance | At least 9 terms that stay hidden even after all questions, Critic, preference for short programs, the word *match* |
@@ -359,6 +370,9 @@ Phases 1 to 3 allow three serious attempts each. A serious attempt changes the m
 | `champion/` and `challenger/` in place of the twin folders, and a new exam on sequences | Agreed 2026-12-26 |
 | Up to 20 MiB per agent, 60 MiB per repository with its two versions | Agreed 2026-12-26, applied when needed |
 | End of the half-hourly rounds and move to the rebuild | Agreed 2026-12-26, rounds stopped |
+| The agent may have links checked by the world and set itself tasks, without network and without running foreign code | Agreed 2026-12-26 |
+| Larger pack of sequences | Agreed 2026-12-26, after phase 2 |
+| Order: Dreamer, Critic and own tasks first, then motivation, projects and sleep, limits for own challengers in phase 5 | Agreed 2026-12-26 |
 | Automatic sessions every 30 minutes (phase 4) | Open, asked when phase 3 closes |
 | Second world, transfer into the originals | Open, later |
 
@@ -381,6 +395,20 @@ The Owner's four concept papers of 2026-12-26 are the origin of this strategy. T
 | Automatic merge after a check against the self-description | Not taken: it would bypass the exam |
 | Hypotheses run in the same job as access keys | Not taken: separate jobs, no keys near agent output |
 | News feeds and articles as senses | Later: text does not answer the agent and cannot be checked cheaply |
+
+**Recommendations for the architecture (2026-12-26).** A fifth paper in the same folder reviewed the architecture. It was weighed
+against the results of phase 1. All seven recommendations and one of its warnings lead to a change, most in another form:
+
+| Recommendation | Decision | Where | Step |
+| --- | --- | --- | --- |
+| Inner simulation before spending steps | Taken in part. The rehearsal exists; new are a forecast of the Critic's doubt and steps by forecast. Not called a core of the self | architecture 2 | 02.3, 03.5 |
+| Questions to the world of the agent's own | Taken, and the most valuable one. The world cannot invent right answers for real sequences, so it checks links on hidden terms, and the agent makes tasks from its own programs | architecture 4a, world 11 | 02.4, 02.5 |
+| Protection of rare pieces | Taken with another sign: not tension at the time of finding, but whether a solution is lost without the piece. Rare pieces rest and leave the search instead of being deleted | architecture 2 | 02.1 |
+| Running averages in the homeostat | Right about the weakness, not enough as a cure: about 5% success is mostly noise in any average. Added are a denser signal and fading that slows down when noise grows | architecture 4 | 03.2 |
+| Steps as a stake for bold changes | Not taken as a penalty: it would teach caution and reward self-protection. Instead few attempts and a scored forecast of winning | architecture 4, 8 | 05.4 |
+| Aims beyond one session | Taken, with a rule for giving up and with skill instead of raw error | architecture 5 | 03.6 |
+| Reflection between sessions | Taken as sleep: a normal, recorded session without new goals. State goes into memory, not into `VERSION.json` | architecture 7a | 03.7 |
+| Warning: formulas may fit the practice data only | Taken: a third of the families is left out of the search | architecture 8 | 05.2 |
 
 ## 18. Sources
 

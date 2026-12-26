@@ -26,6 +26,7 @@ mechanism was tried.
 | **Learning per step** | Matches on a fixed probe set after a session minus before, divided by steps used |
 | **Value of a question** | Matches with own questions minus matches with as many questions at random positions |
 | **Reuse** | Share of new matches whose program uses a piece learned at least 5 sessions earlier |
+| **Success on own tasks** | Own tasks solved, always reported apart. It is no measure of progress |
 | **Own share** | Share of learning per step reached with `source: own` only |
 | **Random-goal success** | Matches among the 10% random goals; the fair curve of growth |
 
@@ -89,6 +90,8 @@ journal, is exempt and named as such.
 | `habits` | Genesis | the starting belief in moves, short ones first; nothing is learned |
 | `questions` | Genesis | questions about any goals that have an answer, at random |
 | `picture` | Reverse | the rehearsal does not learn how the Solver works |
+| planned: `resting`, `links`, `tasks` | Genesis | resting pieces are deleted; no link checks; no own tasks |
+| planned: `effort`, `projects`, `sleep`, one switch per drive | Reverse | equal steps for every goal; no projects; no sleep; the drive stays at its middle value |
 
 When another measure than matches is compared, better in all five pairs of one kind is enough, provided that on average no
 matches are lost. Better forecasts cost steps that the search then lacks; for them the loss must stay below the paired error,
@@ -102,8 +105,8 @@ While the champion's memory is still empty, both kinds of pairs are the same run
 | --- | --- |
 | 0 | Two runs with the same seed give identical files; all 400 planted cases judged correctly; B0 and B1 measured with their spread |
 | 1 | On tuning A and B at least 10% more matches than B0 in all five pairs; forecast skill above 0 in all five; own questions give a lower false share than as many random ones, without fewer matches |
-| 2 | Win with the Dreamer against without; at least 90% of planted false answers doubted while at most 20% of correct ones are; false share at most half of phase 1 |
-| 3 | Learning per step on chosen goals above random goals in all five pairs; each drive that stays has won its own comparison |
+| 2 | Win with the Dreamer against without; at least 90% of planted false answers doubted while at most 20% of correct ones are; false share at most half of phase 1. Own tasks, link checks and resting pieces stay only if each has won its own comparison on real sequences; losing one does not close the gate |
+| 3 | Learning per step on chosen goals above random goals in all five pairs; each drive, the division of steps, projects and sleep stay only if each has won its own comparison |
 | 4 | Random-goal success in the last two days above the first two days, by more than its spread; no manual repair; learning continues in the switch-off test at no less than half the earlier speed |
 | 5 | A challenger with `source: own` becomes champion after full confirmation |
 | 6 | Defined in the plan of the second world |
@@ -136,5 +139,8 @@ reads the private pack, one runs the versions without secret, network or the hid
 | The Explorer picks easy goals | Random goals, fixed tuning set |
 | Many tries, one lucky | Two-stage confirmation, count of comparisons, worn-out parts |
 | Matches that are not true rules | False share, hidden terms, planted cases |
+| Good at its own riddles only | Own tasks are counted apart; only real tuning sequences decide |
+| Formulas that fit known families only | Search on two thirds of the families, check on the rest, then tuning data |
+| Practice has run out and looks like a standstill | Share of sequences never tried is shown beside every curve |
 | The builder tunes on the test | Totals only, log of every opening |
 | Stories about the agent's mind | Only measures of section 2 and the tests of the ladder are reported |

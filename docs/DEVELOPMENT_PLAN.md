@@ -79,30 +79,36 @@ stay; more practice with the same kinds of moves adds nothing.
 
 | Step | Where | Work | Done when |
 | --- | --- | --- | --- |
-| 02.1 | G | Pieces from repeated subtrees, kept by size saved; forgetting | Pieces used again in later sessions; reuse measured |
+| 02.1 | G | Pieces from repeated subtrees, kept by size saved; active and resting pieces | Pieces used again in later sessions; reuse measured; a rare needed piece planted in a test is found again after 40 sessions |
 | 02.2 | R | Critic: cheaper rivals, informative terms, chance of being wrong | Planted false answers doubted, correct ones left alone, within the limits of the gate |
-| 02.3 | G, R | Doubt leads to a question, a recheck or a withheld answer | False share falls without losing more than 5% of matches |
-| 02.4 | G | Links between solved sequences, each with a testable consequence | At least 20 links confirmed or refuted by the checker |
-| 02.5 | L | Full comparison tool: champion against challenger, both ways, confirmation | A challenger that is a plain copy does not win; one with a planted improvement does |
-| 02.6 | G, R, L | First real comparison: with and without Dreamer, with and without Critic | Records complete |
+| 02.3 | G, R | Doubt leads to a question, a recheck or a withheld answer; the Explorer foretells the Critic's doubt | False share falls without losing more than 5% of matches; skill of this forecast above 0 |
+| 02.4 | G, L | Links between sequences and their check by the world ([World specification](WORLD_SPECIFICATION.md), section 11) | At least 20 links confirmed or refuted; refused claims tested; no hidden term in any answer |
+| 02.5 | G, L | Own tasks: made by the Dreamer, solved by the Solver, judged by the interpreter | Limits of the World specification tested; results kept apart; compared with and without |
+| 02.6 | G, R, L | Comparisons with and without Dreamer, Critic, resting pieces, link checks, own tasks | Records complete |
 | 02.7 | all | Old copies, their workflows, the old exam and the documents about them are taken out and archived; references removed | All checks pass; archive verified; originals untouched |
 
+The comparison tool planned here was built early, in step 01.7: a plain copy does not win, a planted improvement does.
+
 **Gate 2.** Main risk: pieces widen the search more than they shorten it, as seen before. Way out: a piece costs steps
-according to its use; pieces only inside the family they came from; fewer, larger pieces.
+according to its use; pieces only inside the family they came from; fewer, larger pieces. Second risk: own tasks teach only
+own riddles. Way out: build them from solutions of real sequences only; if they still lose, take them out.
 
 ## 5. Phase 3 - Homeostat (`WORLD-03`)
 
 | Step | Where | Work | Done when |
 | --- | --- | --- | --- |
+| 03.0 | L, D | Pack 2 with more practice sequences ([World specification](WORLD_SPECIFICATION.md), section 12); baselines and the present version measured on it | Two builds identical; no group of the old tuning or final part in practice; new bar recorded |
 | 03.1 | R | Review of the old code for homeostasis, goals, motivation, self-model, sleep and graph; written decision for each: reuse, rewrite or leave | List in the journal |
-| 03.2 | R | The four values, computed and shown but not yet used | 30 sessions of values that react to planted events: a standstill, a run of surprises |
+| 03.2 | R | The four values, computed and shown but not yet used. Progress by surprise and adaptive running averages, against windows of 100 | 30 sessions of values that react to planted events: a standstill, a run of surprises; the better method is kept |
 | 03.3 | R | Explorer chooses by curiosity; 10% stay random | Compared with random goals |
 | 03.4 | R | Boredom, tension and energy divide the session | One comparison for each value |
-| 03.5 | R | Goals that last several sessions, with a reason to start and to stop | Goals are finished or given up, none forgotten |
-| 03.6 | G, R | Outside help under the boredom rule, template and limits | One full pass on a planted standstill; then switched off again |
+| 03.5 | R, G | Steps per goal by forecast: few for hopeless and certain goals, many for open ones | Compared with equal steps |
+| 03.6 | R | Projects over several sessions, with a measured aim and a rule for giving up | Projects are finished or given up, none forgotten; compared with and without |
+| 03.7 | G, R | Sleep sessions without new goals | Learning per step in the sessions after sleep, compared with the same steps without sleep |
+| 03.8 | G, R | Outside help under the boredom rule, template and limits | One full pass on a planted standstill; then switched off again |
 
 **Gate 3.** Main risk: progress per family is too noisy to steer by. Way out: fewer and larger families; closeness
-instead of matches; steer by forecast error alone.
+instead of matches; steer by surprise alone.
 
 ## 6. Phase 4 - Alone (`WORLD-04`)
 
@@ -124,15 +130,15 @@ from outside the first pack; then a richer language as a new version of the worl
 | Step | Where | Work | Done when |
 | --- | --- | --- | --- |
 | 05.1 | G, R | Decisions of the chains moved into slots, with the same behaviour as before | Champion with slots gives identical sessions |
-| 05.2 | G | Dreamer searches for better slot formulas on practice data | Finds a planted better formula by itself |
+| 05.2 | G | Dreamer searches for better slot formulas on practice data, with a third of the families left out | Finds a planted better formula by itself; refuses a planted one that fits only the families it was searched on |
 | 05.3 | L | The agent submits challengers in a fixed form; the Lab compares them without our hand | A bad and a good planted challenger are both handled correctly |
-| 05.4 | G, R | Own challengers in normal operation, one at a time | At least ten submitted, each with a prediction |
+| 05.4 | G, R | Own challengers in normal operation, one at a time, at most two a week, each with a stated chance of winning | At least ten submitted; forecasts of winning scored |
 | 05.5 | R | Reasons for changes come from the self-model: the weakest place first | Compared with changes at random places |
 | 05.6 | L | Stranger and continuity tests | Records with controls |
 | 05.7 | G, R | Proposals of kind I5 and I6: new groupings, goals, kinds of slots | List of proposals with predictions; the best one built and tested |
 
-**Gate 5.** Main risk: the agent tunes itself to the practice part. Way out: proposals are chosen on the probe set and judged
-on tuning data only.
+**Gate 5.** Main risk: the agent tunes itself to the practice part. Way out: proposals are chosen on the probe set and on families
+left out of the search, and judged on tuning data only.
 
 ## 8. Phase 6 - Second world (`WORLD-06`)
 
@@ -161,7 +167,7 @@ Running foreign code needs stronger isolation than the interpreter of phase 0. T
 
 | When | What |
 | --- | --- |
-| Now | Start of phase 0 |
+| Done | Start of phase 0; own tasks and link checks; larger pack after phase 2 |
 | Gates 0 to 3 | Nothing if passed, except to object; a decision if missed |
 | Before 04.3 | Start of the week alone |
 | Phase 4 and 5 | Mark the weekly messages as useful or not |
@@ -170,4 +176,6 @@ Running foreign code needs stronger isolation than the interpreter of phase 0. T
 
 ## 11. Order of the next work
 
-00.1 and 00.2 come first and do not depend on each other. 00.3 follows, then 00.4, 00.5, 00.6, 00.7, 00.8, 00.9.
+Phases 0 and 1 are finished. Phase 2 follows in this order: 02.1 (pieces) and 02.2 (Critic) do not depend on each other; then
+02.3, 02.4, 02.5, the comparisons of 02.6 and the clearing of 02.7. The agent lacks abilities and new tasks rather than motivation:
+stronger drives would now only choose among sequences it cannot solve. This is why pieces and own tasks come before the homeostat.

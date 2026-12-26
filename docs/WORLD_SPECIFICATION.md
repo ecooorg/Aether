@@ -142,3 +142,47 @@ All get the same step budget as the version they are compared with. Measured val
 
 It is a world of short exact rules. Success here says nothing about language, physical things or people. It was chosen
 because it answers quickly and cannot be persuaded. The second world (phase 6) tests whether the mechanisms carry over.
+
+## 11. Experiments asked for by the agent
+
+Agreed on 2026-12-26, built in steps 02.4 and 02.5. The world still answers only what it can know: it never invents an example
+for a real sequence, because nobody could say whether it is right.
+
+**Check of a link.**
+
+| Item | Rule |
+| --- | --- |
+| Claim | "Term `n` of B is this program", where the program may use the terms of A (written `x`) beside `n`. Examples: B is the sum of A, the differences of A, every second term of A |
+| Test | The world runs the program with *all* known terms of A and compares with all terms of B |
+| Answer | `holds`, or `refuted` without the position, so no hidden term leaks out |
+| Allowed | A and B both practice, neither from the probe |
+| Not counted | Links the shown terms already refute; B equal to A, shifted or multiplied by a constant. The pack groups such pairs |
+| Limit | 200 checks a session; steps are charged as for an answer |
+| Use | A link that holds is verified knowledge. B counts as solved only when a program without A's hidden terms passes as an answer |
+
+**Own task.**
+
+| Item | Rule |
+| --- | --- |
+| Making | The Dreamer combines pieces and confirmed programs into a new program, without looking at an unsolved sequence |
+| Showing | The Solver gets the first 12 terms, as with a real sequence, and may ask up to 3 more. It does not get the program |
+| Judge | The interpreter: the answer must give the same 24 terms |
+| Refused | Programs that fail, repeat a constant, are found by the shared table, or behave like an earlier task |
+| Hardness | Only tasks with a forecast between 0.1 and 0.9; others teach nothing |
+| Limit | 15% of the steps of a session |
+| Kept apart | Own file and own numbers. Never part of matches, false share, random-goal success, families or `solutions.jsonl` |
+| Teaches | Habits and forecasts, in separate counts that are weighed against real experience |
+
+**Danger and guard.** An agent that sets its own tasks can grow good at its own riddles and at nothing else. Only comparisons on real
+tuning sequences decide whether own tasks stay.
+
+## 12. Next version of the pack
+
+With pack 1 all practice sequences have been tried once after about 38 sessions, and second tries solve almost nothing. The Owner
+decided on 2026-12-26 to enlarge the pack after phase 2, because the Dreamer may first make old sequences worth another try.
+
+- The source holds many more sequences than the 60,000 drawn. How many pass the filter and are not yet used is counted first.
+- Practice grows. Tuning and final test of pack 1 stay closed to practice, whole groups included.
+- New tuning parts come from new sequences, because parts A and B are partly used up.
+- B0 and B1 are measured again. Results of the two packs are never compared with each other.
+- The agent keeps its memory; its version is measured on the new pack before anything else changes.

@@ -49,7 +49,8 @@ Undo is always a new commit. History is never rewritten.
 | Malformed message on the board | Session stopped | Fix the chain, add a test |
 | Memory larger than its share | Next session cleans hypotheses first, then moves old records | Report if still too large |
 | Planted cases fail | Everything stops | Results since the last pass are marked as doubtful |
-| No learning for 100 sessions | Boredom rises, outside help may be asked | At the next gate: review |
+| No learning for 100 sessions | Boredom rises, outside help may be asked | First look at the share of sequences never tried; if it is used up, the pack is the cause, not the agent. At the next gate: review |
+| Own tasks above 15% of the steps, or found among real results | Session discarded | Fault of the session frame: repair it with a test |
 
 A fault in our code is repaired with a test that would have caught it. Tests and thresholds are not loosened to make
 something pass.
@@ -80,6 +81,7 @@ The prompt templates among the Owner's concept papers (`archive/new_concept/` in
 
 - Jobs that load agent code have no secrets and cannot write. Jobs with secrets never load agent code.
 - The pack is read only by the `prepare` and comparison jobs.
+- Links are checked on practice sequences only; the answer never names a position or a term.
 - Every new kind of file is added to the backup in the same change.
 - Full boards go to `Aether-data` after each session; the restore from there is rehearsed once in phase 1 and before
   phase 4.

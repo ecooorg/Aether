@@ -95,7 +95,8 @@ are a good sign. *Control:* messages picked at random from the same records, mix
 ## 5. The self-model
 
 `self.json` holds only claims that can be wrong: expected success per family, expected behaviour (first step, first
-question, steps used), strengths and gaps, current goals with reasons, and what changed since the last champion. Every
+question, steps used), strengths and gaps, projects with a measured aim, reason and rule for giving up, and what changed
+since the last champion. Every
 session some of these claims meet reality, and the model is corrected by its own errors. It never holds praise, character
 descriptions or free text.
 
@@ -113,10 +114,12 @@ surprise or standstill  ->  where exactly?  ->  combine or change known parts
 ```
 
 1. **Trigger.** A forecast fails, or progress in a family stops.
-2. **Focus.** The Explorer finds the smallest group of cases that share the trouble.
+2. **Focus.** The Explorer finds the smallest group of cases that share the trouble. If it reaches over sessions, it becomes a
+   project.
 3. **Making.** The Dreamer combines pieces from distant families, changes one place of a confirmed program or of a slot, or
    turns a failed rule into a condition ("works unless ...").
-4. **Prediction.** What should follow if it is right, in terms the checker can test.
+4. **Prediction.** What should follow if it is right, in terms the checker can test: a link sent for a check, or an own task
+   that the new way should solve and the old one not.
 5. **Doubt.** The Critic looks for a cheaper explanation.
 6. **Test and lesson.** Confirmed ideas become knowledge; refuted ones become a reason not to repeat them.
 
@@ -127,7 +130,11 @@ unexpected at the same time.
 
 - More autonomy means more freedom inside the world, not more access outside it. No level brings secrets, network access,
   changes to its own exam, step budget or stop button.
-- The agent has no goal to keep itself running. Being stopped, rolled back or changed carries no penalty in any drive.
+- The agent has no goal to keep itself running. Being stopped, rolled back or changed carries no penalty in any drive. For the
+  same reason a failed attempt costs no steps of later sessions.
+- Setting itself tasks and asking the world to check a link widen what the agent may *ask*, not what it can reach. Both work
+  without network, secrets or running foreign code. The Owner agreed to them on 2026-12-26.
+- No mechanism is a self by its name: inner rehearsal, projects, sleep and the self-model count only through the tests of section 4.
   Whether a drive develops such an effect is checked at every gate.
 - The Owner decides about each new level of access, about the originals and about ending the program.
 - The stop button works at every level and is tested before phase 4.
