@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T13:40:29Z",
+ "updated": "2026-12-26T14:00:00Z",
  "question": null,
  "phase": 3,
  "title": "Homeostat (the agent chooses what to learn)",
@@ -57,9 +57,9 @@
   {
    "id": "03.10",
    "title": "Skills built from earlier skills",
-   "state": "now",
-   "text": "Pieces built from learned pieces",
-   "evidence": null
+   "state": "dropped",
+   "text": "Compound pieces give nothing: the search already combines pieces (tried on practice sequences)",
+   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/dev-pieces-and-ceiling.json"
   },
   {
    "id": "03.11",
