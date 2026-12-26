@@ -180,6 +180,13 @@ Genesis that has habits, which favours that side. Whether anything carries over 
 `inj-parts-2` was not kept (03:18 UTC round): composed 0.3833 to 0.4167, solving 0.3792 to 0.3958, families and
 parents unchanged. Both forms of this change moved the same two scores up, each time within noise.
 
+Next steps for checks 13 to 24, in this order, changed by results: (1) Genesis asks: when several answers fit, it
+chooses an input and asks for its result, because 21 to 27% of its answers in the game fit the examples and are still
+wrong; (2) Reverse forecasts better: its error in the game is 0.24, no better than always saying one half; (3) both
+sides invent and solve, with a score for each; (4) habits learned in the game go into Genesis' real solver and take the
+normal exam; (5) near misses of the exam become stepping stones for later ideas instead of being thrown away. A longer
+game session runs at each check and its row goes into the journal.
+
 ## Outside research
 
 Methods worth testing here. An entry is a candidate, not a result of this project.
