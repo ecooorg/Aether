@@ -1,15 +1,15 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T19:04:41Z",
+ "updated": "2026-12-26T19:16:20Z",
  "question": null,
  "phase": 3,
- "title": "Homeostat (the agent chooses what to learn)",
+ "title": "A strong solver first, then free running and motivation",
  "steps": [
   {
    "id": "03.0",
    "title": "A larger set of tasks",
    "state": "done",
-   "text": "Pack 2 built and measured: 218-224 matches of 3,480 (plain search 116); the Dreamer adds 24-29",
+   "text": "Encyclopedia pack 2, first measurement: 218-224 matches of 3,480 (plain search 116)",
    "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0021.json"
   },
   {
@@ -27,81 +27,95 @@
    "evidence": "https://github.com/ecooorg/Aether_Reverse/blob/main/champion/homeostat/__init__.py"
   },
   {
+   "id": "03.9",
+   "title": "How much does more practice give today",
+   "state": "done",
+   "text": "Measured then, on the encyclopedia: no growth with more practice (211 after 10 sessions, 212 after 30)",
+   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0024.json"
+  },
+  {
+   "id": "03.13",
+   "title": "Ladders of made tasks to learn on",
+   "state": "done",
+   "text": "Built; the second one has shared parts. It is the test bench for the next steps",
+   "evidence": "https://github.com/ecooorg/Aether_Lab/actions/runs/51970455960"
+  },
+  {
+   "id": "03.14",
+   "title": "The search meets its own finds half way",
+   "state": "done",
+   "text": "Confirmed on two sets: about 17% more on the ladder from empty memory; no change on the encyclopedia",
+   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0029.json"
+  },
+  {
+   "id": "03.11",
+   "title": "The Solver's own neural network",
+   "state": "now",
+   "text": "Gate 1: 10% more with it than without. First try added nothing; next it learns to propose missing parts",
+   "evidence": null
+  },
+  {
+   "id": "03.15",
+   "title": "Growth over three rounds",
+   "state": "next",
+   "text": "Gate 2: search, learn from the finds, search again; each of three rounds at least 3% more",
+   "evidence": null
+  },
+  {
+   "id": "03.16",
+   "title": "Free running on the encyclopedia",
+   "state": "next",
+   "text": "Gate 3: runs until three rounds in a row each add less than 2%",
+   "evidence": null
+  },
+  {
    "id": "03.3",
    "title": "Chooses what to study by curiosity",
-   "state": "dropped",
-   "text": "Goals by curiosity: +0.4 matches, no difference from random goals. Random goals stay",
+   "state": "later",
+   "text": "No gain while the agent did not grow (+0.4 matches). Tested again after gate 2",
    "evidence": "https://github.com/ecooorg/Aether_Reverse/blob/main/journal/cmp-0022.json"
   },
   {
    "id": "03.4",
    "title": "Boredom, tension and energy divide the session",
-   "state": "dropped",
-   "text": "Boredom and tension never reach their thresholds in 30 sessions, so a session split would change nothing",
+   "state": "later",
+   "text": "Thresholds were never reached while the agent did not grow. Tested again after gate 2",
    "evidence": "https://github.com/ecooorg/Aether_Reverse/blob/main/journal/drives-30-sessions.json"
   },
   {
    "id": "03.5",
    "title": "More effort where the outcome is open",
-   "state": "dropped",
-   "text": "Steps by forecast: +1.5% to +3.6% matches, under the 5% needed. Equal steps stay",
+   "state": "later",
+   "text": "+1.5% to +3.6% then, under the 5% needed. Tested again after gate 2",
    "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0023.json"
-  },
-  {
-   "id": "03.9",
-   "title": "How much does more practice give today",
-   "state": "done",
-   "text": "No growth with more practice: 211 matches on average after 10 sessions, 212 after 30",
-   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0024.json"
   },
   {
    "id": "03.10",
    "title": "Skills built from earlier skills",
-   "state": "dropped",
-   "text": "Compound pieces give nothing: the search already combines pieces (tried on practice sequences)",
+   "state": "later",
+   "text": "Gave nothing with the old search. Tested again with the meet search and the network",
    "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/dev-pieces-and-ceiling.json"
-  },
-  {
-   "id": "03.13",
-   "title": "A ladder of made tasks to learn on",
-   "state": "done",
-   "text": "Ladder built; present version solves 58% of its exam and grows 0.4% from 10 to 30 sessions",
-   "evidence": "https://github.com/ecooorg/Aether_Lab/actions/runs/51970455960"
-  },
-  {
-   "id": "03.11",
-   "title": "A small neural network of its own as a guide",
-   "state": "now",
-   "text": "School for the Solver's network. New: meet search promoted (+17% on the ladder); gate 1 measured against it",
-   "evidence": null
-  },
-  {
-   "id": "03.12",
-   "title": "Sleep sessions that train both",
-   "state": "next",
-   "text": "",
-   "evidence": null
   },
   {
    "id": "03.6",
    "title": "Projects over several sessions",
-   "state": "next",
-   "text": "Waits for cumulative learning (steps 03.9-03.12)",
+   "state": "later",
+   "text": "After the growing solver",
    "evidence": null
-  },
-  {
-   "id": "03.7",
-   "title": "Sleep sessions",
-   "state": "dropped",
-   "text": "Merged into step 03.12",
-   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md"
   },
   {
    "id": "03.8",
    "title": "Outside help when bored",
-   "state": "next",
-   "text": "Waits for cumulative learning (steps 03.9-03.12)",
+   "state": "later",
+   "text": "After the growing solver",
    "evidence": null
+  },
+  {
+   "id": "03.12",
+   "title": "Sleep sessions",
+   "state": "dropped",
+   "text": "Merged into 03.15: learning between rounds is the agent's sleep",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md"
   }
  ],
  "past": [

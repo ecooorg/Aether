@@ -8,7 +8,7 @@ test('the progress file is honest: a finished step has a result and a proof, onl
   assert.ok(Date.parse(file.updated) <= Date.now() + 60e3);
   assert.ok(file.steps.filter((s) => s.state === 'now').length <= 1);
   for (const step of file.steps) {
-    assert.ok(['done', 'dropped', 'now', 'next'].includes(step.state), step.id);
+    assert.ok(['done', 'dropped', 'now', 'next', 'later'].includes(step.state), step.id);
     assert.ok(step.text.length <= 140, step.id);
     if (step.state === 'done' || step.state === 'dropped') {
       assert.ok(step.text, step.id);

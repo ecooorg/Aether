@@ -160,9 +160,11 @@ function ago(iso) {
 function phase() {
   const now = data.state?.progress;
   if (!now) return [el('h2', 'Current phase'), el('p', 'No data yet.', { class: 'muted' })];
-  const done = now.steps.filter((s) => s.state === 'done' || s.state === 'dropped').length;
+  const count = (state) => now.steps.filter((s) => s.state === state).length;
+  const done = count('done');
+  const open = now.steps.length - count('dropped');
   const head = el('div', null, { class: 'head' });
-  head.append(el('h2', `Phase ${now.phase}: ${now.title}`), el('span', `${done} of ${now.steps.length} steps done`, { class: 'badge' }));
+  head.append(el('h2', `Phase ${now.phase}: ${now.title}`), el('span', `${done} of ${open} steps done · ${count('later')} come back later`, { class: 'badge' }));
   const list = el('ul', null, { class: 'plan' });
   for (const step of now.steps) {
     const item = el('li', null, { class: step.state });
@@ -173,12 +175,12 @@ function phase() {
       if (step.state === 'now') more.append(` · updated ${ago(now.updated)}`);
       text.append(more);
     }
-    item.append(el('i', { done: '✓', dropped: '✕', now: '●', next: '○' }[step.state], { 'aria-hidden': 'true' }), text);
+    item.append(el('i', { done: '✓', dropped: '✕', now: '●', next: '○', later: '↻' }[step.state], { 'aria-hidden': 'true' }), text);
     if (step.evidence) item.append(el('a', 'proof', { href: step.evidence, target: '_blank', rel: 'noopener' }));
     list.append(item);
   }
   const past = [...now.past].reverse().map((p) => el('p', `Phase ${p.phase} ✓ ${p.text}`, { class: 'muted' }));
-  return [head, meter(done / now.steps.length), list, ...past];
+  return [head, meter(done / open), list, ...past];
 }
 
 function half(name) {

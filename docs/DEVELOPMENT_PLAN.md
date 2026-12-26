@@ -203,6 +203,28 @@ Gates, fixed before any measurement on pack 4:
 The goals above that were not met stay recorded as not met.
 
 
+### The plan of phase 3 from the evening of 26.12.2026
+
+Accepted by the Assistant under the Owner's standing instruction of that evening to take obvious decisions without asking. The gates above are unchanged.
+
+| Order | Step | Work | Done when |
+| --- | --- | --- | --- |
+| done | 03.14 | The search meets its own finds half way: one operation forward from a found program, one move back from the task | Won cmp-0027, confirmed by cmp-0029 |
+| 1 | 03.11 | The Solver's own network proposes parts that the search cannot list | Gate 1 |
+| 2 | 03.15 | Rounds: search, learn from the finds, search. This learning between rounds is the sleep of 03.12 | Gate 2 |
+| 3 | 03.16 | Free running on the encyclopedia | Gate 3 |
+| 4 | 03.3, 03.4, 03.5, 03.10 | Curiosity, the division of the session, effort by forecast and compound pieces are **tested again** on an agent that grows | One comparison each |
+| 5 | 03.6, 03.8 | Projects over several sessions; outside help under the boredom rule | As in the tables above |
+
+Steps 03.3 to 03.5 were measured on an agent that did not grow, so their results do not settle whether motivation helps.
+
+**Measured (26.12.2026).**
+
+- **Meet search** (cmp-0027, cmp-0029, pack 4, five pairs, two tuning sets): from empty memory about 250 more matches of 3,000 (about 17%); with the champion's memory about 80 more. On the encyclopedia (cmp-0028) no change. The version "without the network" of gate 1 includes this search.
+- **First network** (one seed, probe tasks): it chooses the programs to search around no better than "shortest first". It was not put into the agent.
+- **Room for spending steps more cleverly** (one seed, 2,000 probe tasks): 1,187 matches with the session budget, 1,242 with four times as much (+4.6%). A network that only reorders the search cannot pass gate 1; it has to propose parts the search does not reach.
+- **Missing parts** (one seed): the agent's memory held 638 of the 1,500 shared parts of the pack.
+
 ## 6. Phase 4 - Alone (`WORLD-04`)
 
 | Step | Where | Work | Done when |
@@ -273,5 +295,5 @@ Phases 0 and 1 are finished. Phase 2 follows in this order: 02.1 (pieces) and 02
 02.3, 02.4, 02.5, the comparisons of 02.6 and the clearing of 02.7. The agent lacks abilities and new tasks rather than motivation:
 stronger drives would now only choose among sequences it cannot solve. This is why pieces and own tasks come before the homeostat.
 
-Phase 3: 03.0 to 03.5 first, then 03.9 to 03.12, then 03.6 and 03.8. Gate 3 counts only what has won a comparison; a condition
+Phase 3: the order is the table "The plan of phase 3 from the evening of 26.12.2026" in section 5. Gate 3 counts only what has won a comparison; a condition
 that is not met is reported as not met.
