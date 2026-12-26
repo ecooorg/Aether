@@ -34,7 +34,8 @@ HEALTH_CHECK = {
     "ecooorg/Aether_Lab": ("scripts/health_check.py", "cognitive/scripts/health_check.py"),
 }
 DOC_PATHS = ".github/scripts/doc_paths_check.py"  # code repositories only: Aether-data runs no checks
-INPUTS = ["agents", "docs", "mirror-assets", "aether_shared_outcomes.py", "scripts/publish.py", ":!docs/SYNC_EVIDENCE.json"]
+WORLD_SCHEMAS = "schemas/world"  # formats of the united agent; the Lab checks messages against its mirror of them
+INPUTS = ["agents", "docs", "mirror-assets", WORLD_SCHEMAS, "aether_shared_outcomes.py", "scripts/publish.py", ":!docs/SYNC_EVIDENCE.json"]
 CORE_RE = re.compile(r"<!-- BEGIN SHARED CORE (v\d+) -->.*?<!-- END SHARED CORE \1 -->\n", re.S)
 ATTEMPTS = 5
 
@@ -89,6 +90,9 @@ def managed_files(repository: str) -> dict[str, bytes]:
         files[DOC_PATHS] = (ROOT / "mirror-assets" / "doc_paths_check.py").read_bytes()
     for path in HEALTH_CHECK.get(repository, ()):
         files[path] = (ROOT / "mirror-assets" / "health_check.py").read_bytes()
+    if repository == "ecooorg/Aether_Lab":
+        for path in sorted((ROOT / WORLD_SCHEMAS).glob("*.schema.json")):
+            files[f"world/schemas/{path.name}"] = path.read_bytes()
     for contract in data["shared_code_contracts"]:
         source = (ROOT / contract["canonical_path"]).read_bytes()
         files[contract["canonical_path"]] = source

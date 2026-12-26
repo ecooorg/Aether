@@ -9,6 +9,7 @@ on:
       - 'docs/**'
       - '!docs/SYNC_EVIDENCE.json'
       - 'mirror-assets/**'
+      - 'schemas/world/**'
       - aether_shared_outcomes.py
       - scripts/publish.py
       - .github/workflows/publish-mirrors.yml

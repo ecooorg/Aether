@@ -135,7 +135,7 @@ nothing [found programs for more than 78,000 sequences](https://arxiv.org/abs/23
 a larger scale than planned here, so that number is not a promise.
 
 **Size, measured.** In a random sample of 600 entries the median length was 37 terms, and 50% passed the filter below. An
-entry of up to 40 terms takes about 155 bytes, so 20,000 sequences need roughly 3 MB.
+entry of up to 40 terms takes about 155 bytes.
 
 **Difficulty, measured.** A plain search through a million short programs matched 13 of 302 sampled sequences on all 24 terms.
 With 12 terms shown, 37 programs fitted and 24 of them were wrong further on. Success is rare and false matches are common,
@@ -145,7 +145,7 @@ so doubt and questions matter from the first day.
 
 - Filter: at least 24 terms, the first 24 below 10^12 in size, and none of the keywords `dead`, `word`, `cons`, `tabl`,
   `tabf`, `dumb`, `less`, `fini`.
-- One frozen pack of 20,000 sequences, made by a script from a named export date, with a SHA-256 of the result.
+- One frozen pack of 60,000 sequences, made by a script from a named commit of the export, with a SHA-256 of the result.
 - Split by a hash of the sequence number: 70% practice, 15% tuning, 15% final test. The final test is not opened for
   tuning; every use of it is logged.
 - Duplicates and plain shifts of one sequence stay in the same part of the split.

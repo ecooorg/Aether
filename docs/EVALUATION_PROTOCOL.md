@@ -35,8 +35,8 @@ A single mixed score is not used. It would hide which part changed.
 | Set | Use | Opened |
 | --- | --- | --- |
 | Practice | Learning, daily numbers | always |
-| Probe | 500 practice sequences set aside for learning per step; the agent never gets them as goals | automatically |
-| Tuning A, B, C | Three equal parts of the tuning set. A decides, B confirms, C is a reserve | one comparison at a time |
+| Probe | 2,000 practice sequences set aside for learning per step; the agent never gets them as goals | automatically |
+| Tuning A, B, C | Three parts of the tuning set with 2,969, 2,834 and 2,931 sequences. A decides, B confirms, C is a reserve | one comparison at a time |
 | Final test | State of the agent when a phase closes | at gates only, with a log entry; totals only |
 
 After 20 comparisons on the same tuning part it is worn out by repeated choice, and the reserve takes its place. When all

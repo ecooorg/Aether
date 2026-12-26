@@ -32,6 +32,8 @@ The only active program is the agent development strategy: [AGENT_DEVELOPMENT_ST
 | `logs/<repo>/workflow-logs/` | Compact workflow logs of the three repositories with index and `_state.json` | `archive_workflow_logs.yml` of `ecooorg/Aether_Lab` (every 3 h) |
 | `lab/lab-ledger/` | Task contract, hash-chained Lab evidence, reports, candidates and signed checkpoints | Lab workflows through `Aether_Lab/ops/store.py` |
 | `lab/twin-history/` | Finished attempts and comparisons of the twin experiment | Lab `twin-history.yml` through `ops/store.py` |
+| `lab/world-pack/` | Frozen sequence packs of the united agent with licence and manifest (CC BY-SA 4.0, OEIS); never changed after freezing | Assistant, once per version; read by Lab jobs `prepare` and comparison |
+| `lab/world-boards/` | Full boards of sessions | Lab `archive` job through `ops/store.py` |
 | `lab/ace-ledger/`, `lab/ace-history/` | ACE current learning state and append-only change history | Lab ACE finalize/history workflows through `ops/store.py` |
 | `reverse/`, `reverse/memory-slices/` | Reverse live memory database and daily memory slices | Reverse workflows through `scripts/memory_store.py` |
 | `arena/`, `diagnostics/` | Cross-arena results and token checks | The arena and token-check workflows |

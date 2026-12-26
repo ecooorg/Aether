@@ -1,7 +1,8 @@
 # World specification: number sequences and the language of programs
 
 **Topic owner:** this document. **Parent:** [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md), sections 6 and 7.
-**Status:** target contract for phase 0. Nothing described here is built yet.
+**Status:** contract of phase 0. Language version 1 and data pack version 1 are built (2026-12-26); the checker and the baselines
+follow. Progress is in the [execution register](../AETHER_EXECUTION_REGISTER.json).
 
 ## 1. What was measured before writing this
 
@@ -24,15 +25,19 @@ The sample is small and the search was a sketch. Step 00.6 of the plan repeats t
 | --- | --- |
 | Source | [Official GitHub export](https://github.com/oeis/oeisdata) of the encyclopedia at one recorded commit |
 | Filter | At least 24 terms; the first 24 smaller than 10^12 in size; none of the keywords `dead`, `word`, `cons`, `tabl`, `tabf`, `dumb`, `less`, `fini` |
-| Size | 20,000 sequences drawn at random with a recorded seed, up to 40 terms each, about 3 MB |
-| Groups | Sequences that are equal, shifted, negated or multiplied by a constant form one group |
-| Split | By a hash of the group: 70% practice, 15% tuning, 15% final test |
+| Size | 60,000 sequences drawn at random with a recorded seed, up to 40 terms each and only up to the first term of 10^12 or more, 12 MB |
+| Groups | Sequences that are equal, shifted by up to three places, negated or multiplied by a constant form one group (54,704 groups) |
+| Split | By a hash of the group: practice 42,352 (of these 2,000 probe), tuning 8,734 in three parts, final test 8,914 |
 | Names | Titles, formulas and comments are removed. The agent gets a number and terms, nothing else |
 | Fixing | A manifest with the source commit, script version, seed, counts and SHA-256 of every part |
 
+**Why 60,000.** The first plan said 20,000. One tuning part would then have held about 1,000 sequences and, at 4 to 7% solved, some
+50 matches: a gain of 5 to 10% would drown in chance. The size was changed on 2026-12-26 before the pack was frozen and before
+anything was measured on it.
+
 **Where it lives.** Shared Core allows public Aether_Lab to keep only its already documented public data. The pack is therefore
-stored in private `Aether-data` under `world/sequences/<version>/`. Aether_Lab holds the script that builds it and the
-manifest, so anybody can rebuild the same pack from the public source.
+stored in private `Aether-data` under `lab/world-pack/<version>/`, the place of all stores of the Lab. Aether_Lab holds the script that
+builds it and the manifest, so anybody can rebuild the same pack from the public source.
 
 **Licence.** The encyclopedia is published under CC BY-SA 4.0. The pack keeps attribution, the licence text and a note of the
 changes. Before any larger extract is published, it is checked whether the same licence must apply to it.
@@ -65,17 +70,21 @@ A program gives the term at position `n`, where `n` starts at 0. It is written a
 | `(sum x)`, `(prod x)` | sum or product of `x` over all positions from 0 to `n` |
 | `(a 1)`, `(a 2)` | the term one or two positions earlier |
 | `(first k)` | shown term number `k`, for `k` below 2: starting values of a rule that uses earlier terms |
-| `(loop x y z)` | start with `z`, apply `x` as often as `y` says; inside `x`, `s` is the running value and `i` the round |
-| `(piece name x ...)` | a learned piece with up to two inputs |
+| `(loop x y z)` | start with `z`, apply `x` as often as `y` says; inside `x`, `s` is the running value and `i` the round, counted from 1. `x` may not contain `sum`, `prod`, `loop`, `(a k)` or `(first k)` |
+| `(piece name x ...)` | a learned piece with up to two inputs, called `p` and `q` in its definition |
 
 Example: `(if n (add (mul 2 (a 1)) 1) (first 0))`.
 
 **Exact behaviour.**
 
-- Only whole numbers. A value above 10^12 in size makes the program fail at that position.
-- Terms before the start do not exist: `(a 1)` at position 0 fails, unless an `if` avoids it.
-- While a program is searched for, `(a 1)` reads the shown term. For a verdict it reads the program's own earlier result.
-- **Step:** one operation carried out at one position. One program may use at most 10,000 steps per position.
+- Only whole numbers. A value above 10^12 in size is a failure at that position.
+- Every part is computed at every position. A failure counts only where its value is used: `if` ignores a failure in the branch
+  it does not take. A `sum` or `prod` that met a failure stays failed at all later positions.
+- Terms before the start do not exist: `(a 1)` at position 0 fails.
+- `(a 1)` reads a known term where there is one, otherwise the program's own result. Up to its first wrong position this makes no
+  difference, so a verdict is not affected.
+- **Step:** one operation carried out at one position; a loop also counts every operation of every round. A loop whose rounds
+  times operations would exceed 10,000 at one position fails.
 - A failure is a normal result with a reason: `too_big`, `too_long`, `no_term`, `zero_division`.
 - **Size:** number of operations and values. A piece counts as 1 plus its inputs where it is used, and its full size
   counts once in memory.
@@ -99,7 +108,8 @@ Both ways pay from the same step budget.
 
 A family is computed from the shown terms only: growth (constant, slow, polynomial, exponential, irregular), signs, how
 often terms repeat, remainders by 2 and 3, and whether differences become simpler. Sequences with the same signs form a
-family. Families with fewer than 30 practice sequences are joined with their nearest neighbour. The rule is fixed with the
+family. Families with fewer than 200 practice sequences are joined with their nearest neighbour, because progress is measured
+over windows of 100 attempts. Pack 1 has 33 families. The rule is fixed with the
 data pack. In phase 3 and later the agent may propose a different grouping, which is then compared like any change.
 
 ## 7. Closeness: a finer signal than solved

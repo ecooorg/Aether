@@ -77,7 +77,8 @@ One text file per session, one JSON message per line, only ever extended.
 | `drive` | the four values and what they were computed from |
 | `idea` | proposed change of the agent, predicted effect (see [Autonomy and self](AUTONOMY_AND_SELF.md)) |
 
-The format is a versioned JSON schema kept in `Aether` with the other schemas; it is written in step 00.3. An unknown or malformed message stops the session.
+The formats of messages, journal rows and comparisons are JSON schemas in `schemas/world/`; the publisher mirrors them to the
+Lab, which checks every message. An unknown or malformed message stops the session.
 
 ## 4. Homeostat
 
@@ -209,7 +210,7 @@ exists.
 | --- | --- | --- |
 | Genesis copy: `habits.py`, `play_session.py` | Solver habits, questions, session frame | 01.1, 01.4 |
 | Reverse copy: `curiosity.py`, `rehearsal.py` | Explorer | 01.2, 01.3 |
-| Genesis: bottom-up search | Shared table | 00.6 |
+| Genesis: bottom-up search | Shared table | 00.1 |
 | Reverse: homeostasis, motivation, attention | Homeostat | 03.1 |
 | Reverse: goals | Goals that last over sessions | 03.1, 04.1 |
 | Reverse: self-model, outcome predictor | `self.json` | 03.1, 04.5 |
