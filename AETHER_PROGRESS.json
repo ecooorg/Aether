@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T10:14:12Z",
+ "updated": "2026-12-26T10:35:04Z",
  "question": null,
  "phase": 2,
  "title": "Dreamer and Critic",
@@ -29,9 +29,9 @@
   {
    "id": "02.4",
    "title": "Links between sequences, checked by the world",
-   "state": "now",
-   "text": "4 of 10 of its guesses about links now hold, 1 of 10 at first; the official test of links and own tasks is running",
-   "evidence": null
+   "state": "dropped",
+   "text": "Links between sequences: built and checked by the world, but did not win on tuning A; left out",
+   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0019.json"
   },
   {
    "id": "02.5",
