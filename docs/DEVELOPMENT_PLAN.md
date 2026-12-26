@@ -58,6 +58,23 @@ unchanged, before phase 1.
 **Gate 1.** Main risk: habits do not carry over, as in the preparatory stage. Way out, one attempt each: habits per family;
 habits over two steps back; learning from near misses by closeness.
 
+**Outcome (2026-12-26).** Five comparisons on part A, each confirmed on part B; all ten records are in the journals of the
+halves. Averages of five seeds:
+
+| Question | Tuning A | Tuning B |
+| --- | --- | --- |
+| New Solver against plain search, matches | 171 against 105 | 157 against 86 |
+| Learned habits against the starting belief, matches | 171 against 155 | 157 against 144 |
+| Own questions against random ones, false share | 55.8% against 63.3% | 49.2% against 58.4% |
+| Forecast skill of the Explorer; the average has 0 | 0.44 | 0.44 |
+| The same with the picture of the Solver against without, skill | 0.44 against 0.38 | 0.44 against 0.35 |
+
+The main risk did not come true: habits carried over to unseen sequences. Two limits became visible and belong into the next
+phases. (1) **Practice runs out.** After about 38 sessions every practice sequence has been tried once, and second tries solve
+almost nothing (1 to 5 of 1,000). A week alone (phase 4) needs more sequences or new abilities that make old ones worth
+another try. (2) **Learning levels off early.** Matches on unseen sequences rise within the first three to ten sessions and then
+stay; more practice with the same kinds of moves adds nothing.
+
 ## 4. Phase 2 - Dreamer and Critic (`WORLD-02`)
 
 | Step | Where | Work | Done when |

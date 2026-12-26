@@ -37,12 +37,18 @@ stand-ins until their steps are done; see the [execution register](../AETHER_EXE
 
 If a chain is switched off, a stand-in takes over: random goals, plain search, no doubt, no pieces.
 
-**Explorer.** Takes candidates from the families the homeostat asks for, rehearses each with a small step budget, forecasts
-the chance of success and chooses. The forecast is fixed before the Solver starts.
+**Explorer.** Rehearses each goal with a small part of the steps (5%), as the Solver would do it, and forecasts the chance of
+success from what it saw: whether something fitted, how short that was for what it explains, how the family went so far. Its
+picture of the Solver comes only from confirmed answers. First and repeated tries are weighed apart. The forecast is fixed
+before the Solver starts. Until the homeostat exists goals are drawn at random among the sequences tried least often; later it
+takes them from the families the homeostat asks for.
 
-**Solver.** Works through the shared table first, then a directed search. Order of trying comes from habits: which step
-followed which in confirmed solutions, with a fixed share of belief kept even. It keeps up to eight programs that fit. If
-they disagree on the next terms, it asks for the position where they disagree most.
+**Solver.** Looks every goal up in the shared table of short programs first (20% of its steps). Then it takes something simple
+away from the sequence - subtracts, adds, divides or multiplies by a small program - and looks the rest up, one or two such
+moves deep. The order of the moves comes from habits: which moves led to confirmed solutions, in this family and in all, with a
+fixed share of belief kept for the rest. It keeps up to eight programs that fit. It asks first where they disagree most, then
+about the answers it believes least. The five kinds of moves were given from outside; which of about 700 single moves and 40,000
+pairs are worth trying is learned.
 
 **Critic.** Looks for reasons not to believe an answer: a cheaper program that also fits but continues differently, too
 few informative terms, a size close to the number of terms it explains. It states a chance that the answer is wrong. A
@@ -114,18 +120,23 @@ Each half owns its memory in `champion/memory/`.
 | --- | --- | --- | --- |
 | `solutions.jsonl` | Genesis | confirmed programs, cost, session, pieces used | verified |
 | `pieces.json` | Genesis | pieces, origin, use counts | verified use |
-| `habits.json` | Genesis | counts of step after step | derived |
+| `habits.json` | Genesis | how often each move led to a confirmed solution, per family and in all | derived |
+| `refuted.json` | Genesis | fingerprints of refuted answers, so none is given twice | rejected |
 | `graph.jsonl` | Genesis | checked links: `solved_by`, `uses_piece`, `shift_of`, `differs_by_program` | verified |
 | `hypotheses.jsonl` | Genesis | links and ideas not yet checked, with a fading weight | hypothesis |
 | `families.json` | Reverse | attempts, result values, progress | observation |
-| `forecasts.json` | Reverse | weights of the forecast and recent errors | derived |
+| `attempted.json` | Reverse | how often each sequence was tried, and which are solved | observation |
+| `forecasts.json` | Reverse | weights of the forecast, for first and for repeated tries | derived |
 | `other_half.json` | Reverse | its picture of the Solver, learned from answers | derived |
 | `drives.json` | Reverse | the four values and their history | observation |
-| `refuted.jsonl` | Reverse | refuted answers and why | rejected |
+| `doubts.jsonl` | Reverse | what the Critic doubted, why, and what came of it | rejected or verified |
 | `self.json` | Reverse | what the agent predicts about itself | hypothesis until tested |
 
-Classes follow [Evolution memory and knowledge](EVOLUTION_MEMORY_AND_KNOWLEDGE.md). Every file carries a format version, the last
-session number and the pack version. Hypotheses lose 5% of their weight per session without use and are dropped below
+Files of chains that are not built yet are planned: `pieces.json`, `graph.jsonl`, `hypotheses.jsonl`, `drives.json`, `doubts.jsonl`,
+`self.json`.
+
+Classes follow [Evolution memory and knowledge](EVOLUTION_MEMORY_AND_KNOWLEDGE.md). `state.json` beside them holds the last session
+number and the pack version. Hypotheses lose 5% of their weight per session without use and are dropped below
 0.1. Verified entries are not faded; when space runs out, the oldest full records move to `Aether-data` and a short entry
 stays.
 
@@ -152,7 +163,7 @@ Aether_Lab/world/
   tests/
 ```
 
-`VERSION.json` names the commit, language version, board version and the last comparison won. There is one interpreter, in
+`VERSION.json` names the version, what it brought, language and board version and the last comparison won. There is one interpreter, in
 Aether_Lab; sessions load both halves and the interpreter from exact commits, so nothing is copied between repositories.
 
 ## 7. One session
