@@ -1,0 +1,104 @@
+# Evaluation protocol: how a result is told from chance
+
+**Topic owner:** this document. **Parent:** [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md), sections 5 and 11.
+It fills in [Capability evaluation](CAPABILITY_EVALUATION.md) for the united agent; where they differ, this document counts
+for the current program.
+**Status:** target contract. Thresholds marked *first setting* are fixed for good in step 00.7.
+
+## 1. Rules that always hold
+
+1. The question, measure, threshold and number of runs are written into the journal and committed **before** the run.
+2. Both sides get the same sequences, seeds, step budget and pack version. All steps count, including the Dreamer's.
+3. Five pairs of runs with five different seeds. Every pair is reported, not only the mean.
+4. A result that was not asked for beforehand is called an observation and needs a new run before it counts.
+5. Failed and inconclusive runs are published like good ones.
+6. A broken run is repeated once with the same seed. If it breaks again, the result is `inconclusive`.
+7. Nobody changes a threshold after seeing the numbers.
+
+## 2. Measures
+
+| Measure | Definition |
+| --- | --- |
+| **Matches** | Number of sequences whose program fits all terms, on a fixed set and budget |
+| **False share** | Refuted answers divided by all answers given |
+| **Forecast skill** | `1 - error / reference`. Error is the mean of `(p - y)^2`; the reference always names the average success of the 200 attempts before. Above 0 is better than the average |
+| **Learning per step** | Matches on a fixed probe set after a session minus before, divided by steps used |
+| **Value of a question** | Matches with own questions minus matches with as many questions at random positions |
+| **Reuse** | Share of new matches whose program uses a piece learned at least 5 sessions earlier |
+| **Own share** | Share of learning per step reached with `source: own` only |
+| **Random-goal success** | Matches among the 10% random goals; the fair curve of growth |
+
+A single mixed score is not used. It would hide which part changed.
+
+## 3. Sets
+
+| Set | Use | Opened |
+| --- | --- | --- |
+| Practice | Learning, daily numbers | always |
+| Probe | 500 practice sequences set aside for learning per step; the agent never gets them as goals | automatically |
+| Tuning A, B, C | Three equal parts of the tuning set. A decides, B confirms, C is a reserve | one comparison at a time |
+| Final test | State of the agent when a phase closes | at gates only, with a log entry; totals only |
+
+After 20 comparisons on the same tuning part it is worn out by repeated choice, and the reserve takes its place. When all
+are used, a new pack version is made.
+
+## 4. Champion against challenger
+
+| Item | Rule |
+| --- | --- |
+| Change | Exactly one, described in one sentence |
+| Runs | Five pairs from a copy of the champion's memory and five from empty memory |
+| Length | Ten sessions each, then the tuning part is solved with learning switched off |
+| Win | Better in all five pairs of one kind, at least 5% more matches there (*first setting*), not worse on average in the other kind, false share not higher by more than 2 points |
+| Confirmation | The same on tuning part B |
+| Small and useful | A challenger that keeps the matches and saves at least 20% of the steps also wins |
+| Loss | Anything else, including "nearly" |
+
+Five of five by pure chance happens in about 3% of cases for one kind, and there are two kinds; the confirmation on part B
+is what makes an accidental win unlikely. The same change is not sent again hoping for luck. It may return only with a
+new reason.
+
+## 5. With and without a mechanism
+
+For chains, drives and pieces. The agent runs once complete and once with the stand-in, by the rules of section 4. A
+mechanism that does not help is taken out or changed. A mechanism needed only for safety or understanding, such as the
+journal, is exempt and named as such.
+
+## 6. Gates of the phases
+
+| Phase | Passed when |
+| --- | --- |
+| 0 | Two runs with the same seed give identical files; all 400 planted cases judged correctly; B0 and B1 measured with their spread |
+| 1 | On tuning A and B at least 10% more matches than B0 in all five pairs; forecast skill above 0 in all five; own questions better than random ones |
+| 2 | Win with the Dreamer against without; at least 90% of planted false answers doubted while at most 20% of correct ones are; false share at most half of phase 1 |
+| 3 | Learning per step on chosen goals above random goals in all five pairs; each drive that stays has won its own comparison |
+| 4 | Random-goal success in the last two days above the first two days, by more than its spread; no manual repair; learning continues in the switch-off test at no less than half the earlier speed |
+| 5 | A challenger with `source: own` becomes champion after full confirmation |
+| 6 | Defined in the plan of the second world |
+| 7 | Owner decision, based on the final test and the [ladder](AUTONOMY_AND_SELF.md) |
+
+## 7. Record of one comparison
+
+```json
+{"id": "cmp-0007", "written": "before the run", "question": "Do pieces help on the same budget?",
+ "change": "Dreamer keeps repeated subtrees", "source": "outside",
+ "champion": "<commit>", "challenger": "<commit>", "other_half": "<commit>",
+ "world": {"pack": "1", "language": "1", "board": "1"},
+ "measure": "matches", "threshold": "5 of 5, +5%", "seeds": [1, 2, 3, 4, 5], "steps": 0,
+ "pairs": [], "false_share": [], "confirmation": null,
+ "verdict": "won | lost | inconclusive", "lesson": ""}
+```
+
+`pairs`, `false_share`, `confirmation`, `verdict` and `lesson` are filled in afterwards in a second commit. The first commit
+shows what was promised.
+
+## 8. Common ways to fool oneself
+
+| Trap | Guard |
+| --- | --- |
+| More computing looks like learning | Equal steps, all chains counted |
+| The Explorer picks easy goals | Random goals, fixed tuning set |
+| Many tries, one lucky | Two-stage confirmation, count of comparisons, worn-out parts |
+| Matches that are not true rules | False share, hidden terms, planted cases |
+| The builder tunes on the test | Totals only, log of every opening |
+| Stories about the agent's mind | Only measures of section 2 and the tests of the ladder are reported |

@@ -1,0 +1,134 @@
+# World specification: number sequences and the language of programs
+
+**Topic owner:** this document. **Parent:** [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md), sections 6 and 7.
+**Status:** target contract for phase 0. Nothing described here is built yet.
+
+## 1. What was measured before writing this
+
+On 2026-12-26 a plain search was tried on a random sample of 600 entries of the encyclopedia, of which 302 passed the
+filter. It listed all short programs built from the basic operations and looked each result up among the sequences.
+
+| Fact | Consequence |
+| --- | --- |
+| 1,033,340 programs with different results were built in 11 seconds | Listing programs is cheap. The baseline must use this, or every later gain is an illusion |
+| 13 of 302 sequences (4%) were matched on all 24 terms | Room to grow is large; success is rare, so signals finer than solved or not solved are needed |
+| A short linear recurrence matched 9 more | Rules that use earlier terms belong in the language from the start |
+| With 12 terms shown, 37 programs fitted and only 13 were right on the hidden terms | Two of three matches were false. Doubt and questions are a necessity, not a decoration |
+| With 15 terms shown, 18 fitted and 13 were right | Three more terms removed most false matches: a well-placed question is worth much |
+
+The sample is small and the search was a sketch. Step 00.6 of the plan repeats the measurement properly.
+
+## 2. Data pack
+
+| Item | Rule |
+| --- | --- |
+| Source | [Official GitHub export](https://github.com/oeis/oeisdata) of the encyclopedia at one recorded commit |
+| Filter | At least 24 terms; the first 24 smaller than 10^12 in size; none of the keywords `dead`, `word`, `cons`, `tabl`, `tabf`, `dumb`, `less`, `fini` |
+| Size | 20,000 sequences drawn at random with a recorded seed, up to 40 terms each, about 3 MB |
+| Groups | Sequences that are equal, shifted, negated or multiplied by a constant form one group |
+| Split | By a hash of the group: 70% practice, 15% tuning, 15% final test |
+| Names | Titles, formulas and comments are removed. The agent gets a number and terms, nothing else |
+| Fixing | A manifest with the source commit, script version, seed, counts and SHA-256 of every part |
+
+**Where it lives.** Shared Core allows public Aether_Lab to keep only its already documented public data. The pack is therefore
+stored in private `Aether-data` under `world/sequences/<version>/`. Aether_Lab holds the script that builds it and the
+manifest, so anybody can rebuild the same pack from the public source.
+
+**Licence.** The encyclopedia is published under CC BY-SA 4.0. The pack keeps attribution, the licence text and a note of the
+changes. Before any larger extract is published, it is checked whether the same licence must apply to it.
+
+**A new version** of the pack is made only for a reason written down first. Results of different versions are never
+compared with each other.
+
+## 3. What the agent may see
+
+| Part | Shown at once | On request | Answer of the checker |
+| --- | --- | --- | --- |
+| Practice | 12 terms | up to 3 further terms, one per question | at once: `match` or `refuted` |
+| Tuning | 12 terms | up to 3 further terms | after the session, only as totals per version |
+| Final test | 12 terms | up to 3 further terms | after a gate decision, only as totals |
+
+At least 9 terms always stay hidden. A refuted answer on a practice sequence may be followed by one more answer in a later
+session; the number of answers is recorded, so luck by repetition can be seen.
+
+## 4. Language
+
+A program gives the term at position `n`, where `n` starts at 0. It is written as nested lists in text form.
+
+| Form | Meaning |
+| --- | --- |
+| `n` | position |
+| `0`, `1`, `2` | constants; larger ones are built from them |
+| `(add x y)`, `(sub x y)`, `(mul x y)` | arithmetic on whole numbers |
+| `(div x y)`, `(mod x y)` | whole division rounded down and its remainder; division by 0 fails |
+| `(if x y z)` | `y` when `x` is greater than 0, otherwise `z` |
+| `(sum x)`, `(prod x)` | sum or product of `x` over all positions from 0 to `n` |
+| `(a 1)`, `(a 2)` | the term one or two positions earlier |
+| `(first k)` | shown term number `k`, for `k` below 2: starting values of a rule that uses earlier terms |
+| `(loop x y z)` | start with `z`, apply `x` as often as `y` says; inside `x`, `s` is the running value and `i` the round |
+| `(piece name x ...)` | a learned piece with up to two inputs |
+
+Example: `(if n (add (mul 2 (a 1)) 1) (first 0))`.
+
+**Exact behaviour.**
+
+- Only whole numbers. A value above 10^12 in size makes the program fail at that position.
+- Terms before the start do not exist: `(a 1)` at position 0 fails, unless an `if` avoids it.
+- While a program is searched for, `(a 1)` reads the shown term. For a verdict it reads the program's own earlier result.
+- **Step:** one operation carried out at one position. One program may use at most 10,000 steps per position.
+- A failure is a normal result with a reason: `too_big`, `too_long`, `no_term`, `zero_division`.
+- **Size:** number of operations and values. A piece counts as 1 plus its inputs where it is used, and its full size
+  counts once in memory.
+- **Cost:** size plus the logarithm to base 2 of the average steps per position. Of two programs with equal results
+  the cheaper one stays.
+
+**Fixing the language.** The list above is frozen, dated and tested before the final test exists. A later addition is a
+change of the world: it needs a new version number, a new baseline and is listed as outside work, unless the agent itself
+proposed it.
+
+## 5. Two ways to search
+
+1. **Shared table.** Programs without earlier terms do not depend on a sequence. Each is computed once and compared with
+   all sequences together. A program may thereby solve a sequence nobody was working on; this is recorded as `by_the_way`.
+2. **Directed search.** Programs with earlier terms, and longer programs, are searched for one sequence, guided by what
+   the agent has learned.
+
+Both ways pay from the same step budget.
+
+## 6. Families
+
+A family is computed from the shown terms only: growth (constant, slow, polynomial, exponential, irregular), signs, how
+often terms repeat, remainders by 2 and 3, and whether differences become simpler. Sequences with the same signs form a
+family. Families with fewer than 30 practice sequences are joined with their nearest neighbour. The rule is fixed with the
+data pack. In phase 3 and later the agent may propose a different grouping, which is then compared like any change.
+
+## 7. Closeness: a finer signal than solved
+
+For an unsolved sequence, closeness is the share of the 12 shown terms reproduced without a break from the start by the
+best program found. It is used for learning progress, never as a success in a report.
+
+## 8. Checker
+
+- Input: sequence number, program, version of pack and language. Output: `match`, `refuted` with the first wrong
+  position, or `failed` with the reason.
+- It runs the program again itself and never trusts results sent by the agent.
+- On tuning and final test it returns only totals.
+- It counts all questions and answers, and refuses a fourth question.
+- **Planted cases:** a fixed set of 200 programs that fit the shown terms and are wrong later, and 200 correct ones. All must
+  be judged correctly before the checker is used.
+
+## 9. Baselines
+
+| Name | What it does | Used for |
+| --- | --- | --- |
+| **B0** | Shared table filled by size, then short linear recurrences, no memory, no questions | The bar for every later version |
+| **B1** | B0 with questions on random positions | The bar for asking |
+| **Random goals** | Sequences drawn at random in place of the Explorer | The bar for choosing |
+| **Plain solver** | B0 on the goals of the Explorer, in place of the Solver | The bar for solving |
+
+All get the same step budget as the version they are compared with.
+
+## 10. What this world cannot show
+
+It is a world of short exact rules. Success here says nothing about language, physical things or people. It was chosen
+because it answers quickly and cannot be persuaded. The second world (phase 6) tests whether the mechanisms carry over.

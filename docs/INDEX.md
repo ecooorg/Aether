@@ -10,18 +10,34 @@ This directory contains the canonical shared governance and self-improvement doc
 ## Strategy
 
 - [Aether Development Roadmap](../AETHER_DEVELOPMENT_ROADMAP.md) — cross-project milestones, dependencies and acceptance criteria. Project missions and authority remain in each project's `AGENTS.md`.
-- [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md) — **the current program** (Owner decision, 2026-12-26): one agent with two halves, a real world, four chains, measured drives, champion and challenger versions.
+
+## Current program: the united agent Aether
+
+Read in this order.
+
+1. [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md) — why and what.
+2. [Development plan](DEVELOPMENT_PLAN.md) — every phase in steps, each with its proof.
+3. [Architecture](UNITED_AGENT_ARCHITECTURE.md) — halves, chains, board, homeostat, memory, folders, one session.
+4. [World specification](WORLD_SPECIFICATION.md) — data, language of programs, checker, baselines.
+5. [Evaluation protocol](EVALUATION_PROTOCOL.md) — measures, comparisons, gates.
+6. [Autonomy and self](AUTONOMY_AND_SELF.md) — what an own idea is, the ladder of levels, tests of a self.
+7. [Operations](OPERATIONS.md) — running, stopping, repairing, reporting.
 
 ## Execution architecture
 
 - [Execution Architecture](EXECUTION_ARCHITECTURE.md) — ownership, traceability, stable task indexes and the relationship between Roadmap, JSON register, owner-facing Markdown and local NEXT queues.
 
-## Strategic evolution and integration
+## Preparatory stage (closed)
 
+They describe files that still exist and are archived with them in step 02.7 of the development plan.
+
+- [Twin experiment](TWIN_EXPERIMENT.md)
 - [SIIE Four-Lane Evolution](SIIE_FOUR_LANE_EVOLUTION.md)
 - [SIIE Integration](SIIE_INTEGRATION.md)
 
 ## Shared normative specifications
+
+They stay valid as general rules. For the united agent the documents of the current program are more exact and count first.
 
 - [Self-Improvement System Specification](SELF_IMPROVEMENT_SYSTEM_SPECIFICATION.md)
 - [AI Model Orchestration](AI_MODEL_ORCHESTRATION.md)
@@ -38,5 +54,3 @@ This directory contains the canonical shared governance and self-improvement doc
 - [Synchronization Contract](SELF_IMPROVEMENT_SYNC.md)
 - [Synchronization Manifest](SELF_IMPROVEMENT_SYNC.json)
 - [Publication Evidence](SYNC_EVIDENCE.json) — written only by the verification workflow.
-
-**Current program:** [AGENT_DEVELOPMENT_STRATEGY.md](AGENT_DEVELOPMENT_STRATEGY.md) (Owner decision, 2026-12-26). The preparatory stage before it: [TWIN_EXPERIMENT.md](TWIN_EXPERIMENT.md).

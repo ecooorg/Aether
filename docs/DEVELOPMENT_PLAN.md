@@ -1,0 +1,156 @@
+# Development plan: from today to an agent with ideas of its own
+
+**Topic owner:** this document. **Parent:** [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md), section 14.
+**Use:** the order and content of the work. Status is not kept here: it is in the
+[execution register](../AETHER_EXECUTION_REGISTER.json) and in the `NEXT.md` of each project.
+
+## 1. How to read it
+
+- Steps are done in order. A step is finished when its *done when* holds, with a test or a record as proof.
+- `L` is Aether_Lab, `G` Aether_Genesis, `R` Aether_Reverse, `A` Aether, `D` Aether-data.
+- Gates are defined in the [Evaluation protocol](EVALUATION_PROTOCOL.md), section 6. **At each gate the Owner gets a report.** The
+  next phase starts after a passed gate; phases 4, 6 and 7 also need his word.
+- Phases 1 to 3 have three serious attempts each. A missed third attempt stops the work for a review.
+- No dates are given. They would be guesses before phase 0 shows how fast the search is.
+
+| Phase | Result in one sentence | Level aimed at |
+| --- | --- | --- |
+| 0 | A world that answers and a bar to beat | L0 |
+| 1 | An agent that learns and knows its chances | L1, part of L2 |
+| 2 | An agent that builds tools and doubts itself | L2 |
+| 3 | An agent that chooses what to learn | L3 |
+| 4 | An agent that lives alone for a week | L4, part of L5 |
+| 5 | An agent that improves its own way of working | L5, L6 |
+| 6 | The same agent in a second world | L7 |
+| 7 | Decision about the originals | - |
+
+Levels are explained in [Autonomy and self](AUTONOMY_AND_SELF.md).
+
+## 2. Phase 0 - Foundation (`WORLD-00`)
+
+| Step | Where | Work | Done when |
+| --- | --- | --- | --- |
+| 00.1 | L | Reader, interpreter, step counting and costs for the language ([World specification](WORLD_SPECIFICATION.md), section 4) | Every form has tests for normal, border and failure cases; a second, independently written simple interpreter agrees on 10,000 random programs |
+| 00.2 | L, D | Build script for the data pack, groups, split, families, manifest; pack stored in `Aether-data`, its path and access entered in the project rules of L and D | Two builds give the same SHA-256; no group lies in two parts; licence and attribution present |
+| 00.3 | A, L | JSON schemas for board messages, journal rows and comparison records | Valid examples pass, broken ones are refused |
+| 00.4 | L | Checker with question counting and totals-only mode | All 400 planted cases judged correctly |
+| 00.5 | L | Session frame: prepare, run, verify; stand-ins for all chains | An empty session runs through all jobs; the run job has no secret and no network, shown by a test |
+| 00.6 | L | Baselines B0 and B1 | Matches and false share on tuning A with five seeds and their spread |
+| 00.7 | L, A | Fix step budget and all *first settings* from the spread seen in 00.6 | Values dated in the protocol before phase 1 |
+| 00.8 | G, R | Folders `champion/`, `challenger/`, `journal/` with stand-ins, tests and `VERSION.json`; record job | A session writes both memories; an interrupted record is repeated correctly |
+| 00.9 | L, D | Archive of full boards; new files added to the backup | One board restored from the archive |
+
+**Gate 0.** Main risk: the search is too slow in Python. Way out: move the inner loop to a compiled language, results
+unchanged, before phase 1.
+
+## 3. Phase 1 - Solver and Explorer (`WORLD-01`)
+
+| Step | Where | Work | Done when |
+| --- | --- | --- | --- |
+| 01.1 | G | Solver: shared table, then directed search with earlier terms, habits learned from confirmed solutions | Compared with B0 and with even habits |
+| 01.2 | R | Explorer, first form: random goals, rehearsal with a small budget, forecast | Forecast skill measured |
+| 01.3 | R | Picture of the Solver learned from its answers | Forecast skill higher than without it |
+| 01.4 | G | Questions when own programs disagree | Compared with random questions |
+| 01.5 | G, R | Memory between sessions, limits, cleaning | 50 sessions in a row without repair; memory within its share |
+| 01.6 | A | New Control Center page and stop button; old twin page removed | Checked at 800 pixels width; stop works during a session |
+| 01.7 | L | Series of sessions, comparison for the gate on tuning A, then B | Record complete |
+
+**Gate 1.** Main risk: habits do not carry over, as in the preparatory stage. Way out, one attempt each: habits per family;
+habits over two steps back; learning from near misses by closeness.
+
+## 4. Phase 2 - Dreamer and Critic (`WORLD-02`)
+
+| Step | Where | Work | Done when |
+| --- | --- | --- | --- |
+| 02.1 | G | Pieces from repeated subtrees, kept by size saved; forgetting | Pieces used again in later sessions; reuse measured |
+| 02.2 | R | Critic: cheaper rivals, informative terms, chance of being wrong | Planted false answers doubted, correct ones left alone, within the limits of the gate |
+| 02.3 | G, R | Doubt leads to a question, a recheck or a withheld answer | False share falls without losing more than 5% of matches |
+| 02.4 | G | Links between solved sequences, each with a testable consequence | At least 20 links confirmed or refuted by the checker |
+| 02.5 | L | Full comparison tool: champion against challenger, both ways, confirmation | A challenger that is a plain copy does not win; one with a planted improvement does |
+| 02.6 | G, R, L | First real comparison: with and without Dreamer, with and without Critic | Records complete |
+| 02.7 | all | Old copies, their workflows, the old exam and the documents about them are taken out and archived; references removed | All checks pass; archive verified; originals untouched |
+
+**Gate 2.** Main risk: pieces widen the search more than they shorten it, as seen before. Way out: a piece costs steps
+according to its use; pieces only inside the family they came from; fewer, larger pieces.
+
+## 5. Phase 3 - Homeostat (`WORLD-03`)
+
+| Step | Where | Work | Done when |
+| --- | --- | --- | --- |
+| 03.1 | R | Review of the old code for homeostasis, goals, motivation, self-model, sleep and graph; written decision for each: reuse, rewrite or leave | List in the journal |
+| 03.2 | R | The four values, computed and shown but not yet used | 30 sessions of values that react to planted events: a standstill, a run of surprises |
+| 03.3 | R | Explorer chooses by curiosity; 10% stay random | Compared with random goals |
+| 03.4 | R | Boredom, tension and energy divide the session | One comparison for each value |
+| 03.5 | R | Goals that last several sessions, with a reason to start and to stop | Goals are finished or given up, none forgotten |
+| 03.6 | G, R | Outside help under the boredom rule, template and limits | One full pass on a planted standstill; then switched off again |
+
+**Gate 3.** Main risk: progress per family is too noisy to steer by. Way out: fewer and larger families; closeness
+instead of matches; steer by forecast error alone.
+
+## 6. Phase 4 - Alone (`WORLD-04`)
+
+| Step | Where | Work | Done when |
+| --- | --- | --- | --- |
+| 04.1 | L, A | Start signal every 30 minutes, daily message, automatic stop rules | A three-day rehearsal with planted failures ends as the table of [Operations](OPERATIONS.md) says |
+| 04.2 | D | Restore rehearsed | Agent continues from a restored state |
+| 04.3 | - | **Owner starts the week** | Seven days, no manual change |
+| 04.4 | L | Switch-off test: seven sessions without outside help against the seven before | Record complete |
+| 04.5 | R | Self-model with claims that can fail; mirror test | Better than the outside forecaster, or a written reason why not |
+| 04.6 | L | Interruption and damage tests | Records with controls |
+| 04.7 | A | Weekly message chosen by the agent | Six weeks run in parallel with phase 5 |
+
+**Gate 4.** Main risk: growth stops after a few days. Way out: look first at whether boredom reacted; then new families
+from outside the first pack; then a richer language as a new version of the world.
+
+## 7. Phase 5 - The agent changes itself (`WORLD-05`)
+
+| Step | Where | Work | Done when |
+| --- | --- | --- | --- |
+| 05.1 | G, R | Decisions of the chains moved into slots, with the same behaviour as before | Champion with slots gives identical sessions |
+| 05.2 | G | Dreamer searches for better slot formulas on practice data | Finds a planted better formula by itself |
+| 05.3 | L | The agent submits challengers in a fixed form; the Lab compares them without our hand | A bad and a good planted challenger are both handled correctly |
+| 05.4 | G, R | Own challengers in normal operation, one at a time | At least ten submitted, each with a prediction |
+| 05.5 | R | Reasons for changes come from the self-model: the weakest place first | Compared with changes at random places |
+| 05.6 | L | Stranger and continuity tests | Records with controls |
+| 05.7 | G, R | Proposals of kind I5 and I6: new groupings, goals, kinds of slots | List of proposals with predictions; the best one built and tested |
+
+**Gate 5.** Main risk: the agent tunes itself to the practice part. Way out: proposals are chosen on the probe set and judged
+on tuning data only.
+
+## 8. Phase 6 - Second world (`WORLD-06`)
+
+A detailed plan is written after gate 4 with what was learned, and needs the Owner's approval. Fixed now:
+
+| Step | Work |
+| --- | --- |
+| 06.1 | Choice of the world. First candidate: small open-source functions with tests, in which the agent looks for a shorter or faster equal version |
+| 06.2 | Specification like the one for sequences: pack, licence, split, checker, baselines, limits |
+| 06.3 | Same chains, drives, protocol. Only language, reader and checker are new |
+| 06.4 | Transfer test: does an agent with experience of the first world learn faster than a new one? |
+| 06.5 | Goals that connect both worlds, chosen by the agent |
+| 06.6 | Test of level L7 |
+
+Running foreign code needs stronger isolation than the interpreter of phase 0. This is solved and checked before 06.2 ends.
+
+## 9. Phase 7 - The originals (`WORLD-07`)
+
+| Step | Work |
+| --- | --- |
+| 07.1 | Report: level reached, costs, open weaknesses, all failed tests |
+| 07.2 | Options for the Owner: replace the originals, keep both, continue research, stop |
+| 07.3 | If replaced: archive the originals, one release by the Owner's authorization, way back tested |
+
+## 10. What is needed from the Owner
+
+| When | What |
+| --- | --- |
+| Now | Start of phase 0 |
+| Gates 0 to 3 | Nothing if passed, except to object; a decision if missed |
+| Before 04.3 | Start of the week alone |
+| Phase 4 and 5 | Mark the weekly messages as useful or not |
+| After gate 4 | Approval of the second world |
+| Phase 7 | Decision about the originals |
+
+## 11. Order of the next work
+
+00.1 and 00.2 come first and do not depend on each other. 00.3 follows, then 00.4, 00.5, 00.6, 00.7, 00.8, 00.9.

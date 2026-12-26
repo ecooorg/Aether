@@ -1,5 +1,8 @@
 # Aether Control Center — Architecture
 
+**State:** this describes the page as it is, made for the closed preparatory stage. Its replacement is step 01.6 of the
+[development plan](DEVELOPMENT_PLAN.md); what it will show is in [Operations](OPERATIONS.md), section 2.
+
 The Control Center is owned and deployed from `ecooorg/Aether`. It is the Owner's view of the twin
 experiment (`docs/TWIN_EXPERIMENT.md`) and the only place where the Owner starts and stops it.
 

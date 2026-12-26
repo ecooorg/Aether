@@ -7,6 +7,19 @@ stopped on 2026-12-26 at 04:45 UTC.
 
 Everything done up to 2026-12-26 counts as the preparatory stage. It gave the evidence this strategy rests on.
 
+**The full set of documents.** This one says why and what. The others fill it in; where a detail differs, the document
+named here counts.
+
+| Question | Document |
+| --- | --- |
+| In what order, step by step? | [Development plan](DEVELOPMENT_PLAN.md) |
+| How is the agent built? | [Architecture](UNITED_AGENT_ARCHITECTURE.md) |
+| What does it learn from? | [World specification](WORLD_SPECIFICATION.md) |
+| How is a result told from chance? | [Evaluation protocol](EVALUATION_PROTOCOL.md) |
+| How do own ideas and a self come about, and how are they tested? | [Autonomy and self](AUTONOMY_AND_SELF.md) |
+| How is it run, stopped and repaired? | [Operations](OPERATIONS.md) |
+| What is done and what is next? | [Execution register](../AETHER_EXECUTION_REGISTER.json) |
+
 ## 1. Goal
 
 One agent, Aether, made of two halves, Genesis and Reverse (section 4). It sets goals of its own, pursues them without being
@@ -124,6 +137,10 @@ a larger scale than planned here, so that number is not a promise.
 **Size, measured.** In a random sample of 600 entries the median length was 37 terms, and 50% passed the filter below. An
 entry of up to 40 terms takes about 155 bytes, so 20,000 sequences need roughly 3 MB.
 
+**Difficulty, measured.** A plain search through a million short programs matched 13 of 302 sampled sequences on all 24 terms.
+With 12 terms shown, 37 programs fitted and 24 of them were wrong further on. Success is rare and false matches are common,
+so doubt and questions matter from the first day.
+
 **Data pack.**
 
 - Filter: at least 24 terms, the first 24 below 10^12 in size, and none of the keywords `dead`, `word`, `cons`, `tabl`,
@@ -135,6 +152,8 @@ entry of up to 40 terms takes about 155 bytes, so 20,000 sequences need roughly 
 - Each sequence: 12 terms shown, up to 3 more on request (a question), the rest hidden.
 - Licence: CC BY-SA 4.0. The pack keeps its own folder with attribution, the licence and a note of what was changed.
   Whether anything else derived from it must carry the same licence is checked before publication.
+- Place: private `Aether-data`, because Shared Core lets the public Lab keep only its already documented data. The build script
+  and the manifest are public, so the pack can be rebuilt by anybody.
 
 **Limits of this check.** All terms are public, so "hidden" means only that the solving process never receives them. A
 rule that fits every known term can still be wrong further on: it is recorded as a *match*, never as a proof. Whoever
@@ -167,7 +186,7 @@ A program is a small expression tree for the term at position `n`.
 | **Explorer** | Reverse | Chooses what to study, rehearses it, states a forecast | `curiosity.py`, `rehearsal.py` |
 | **Solver** | Genesis | Searches for a program, asks for further terms when its own answers disagree | `habits.py` |
 | **Dreamer** | Genesis | Between sessions turns recurring parts of solutions into new pieces and looks for links between sequences | new; methods of [library learning](https://arxiv.org/abs/2310.19791) |
-| **Critic** | Reverse | Tries to refute a match: more terms, edge positions, a simpler rival program | new |
+| **Critic** | Reverse | Tries to refute an answer before the world does: too few informative terms, a simpler rival program | new |
 
 They exchange messages through a **board**, an append-only file. No chain calls another directly, so each can be
 switched off for a comparison.
@@ -176,16 +195,17 @@ switched off for a comparison.
 {"id": "m-000123", "session": 14, "from": "explorer", "kind": "goal",
  "sequence": "A000000", "family": "f07", "forecast": 0.42, "reason": "fastest progress"}
 {"id": "m-000124", "session": 14, "from": "solver", "kind": "answer", "to": "m-000123",
- "program": "(add (mul 2 (a 1)) 1)", "tries": 1840, "questions": 1}
-{"id": "m-000125", "session": 14, "from": "critic", "kind": "verdict", "to": "m-000124",
- "state": "match", "terms_checked": 21, "simpler_rival": null}
+ "program": "(add (mul 2 (a 1)) 1)", "steps": 1840}
+{"id": "m-000125", "session": 14, "from": "critic", "kind": "doubt", "to": "m-000124",
+ "chance_wrong": 0.35, "rival": "(sub (prod 2) 1)"}
 ```
 
 | `kind` | Written by | Meaning |
 | --- | --- | --- |
 | `goal` | Explorer | A sequence or family it chose, with a forecast |
 | `answer` | Solver | A program, or none, with its cost |
-| `verdict` | Critic | `match`, `refuted` or `open` |
+| `doubt` | Critic | How likely an answer is wrong, and a rival program |
+| `result` | Checker of the world | `match` or `refuted` |
 | `piece` | Dreamer | A new building block and the solutions it came from |
 | `link` | Dreamer | Two sequences whose programs are related, for the Critic to test |
 | `question` | any | A request to another chain |
@@ -199,7 +219,7 @@ Four values between 0 and 1, computed from the board after every session. They d
 
 | Value | Measured as | High value leads to |
 | --- | --- | --- |
-| Curiosity (per family) | Learning progress: change in the share solved between the last 20 and the previous 20 attempts | more goals from that family |
+| Curiosity (per family) | Learning progress: change in results between the last 100 and the previous 100 attempts, counted only when it exceeds its own noise | more goals from that family |
 | Boredom | 1 minus the best learning progress over all families, smoothed over sessions | unfamiliar families, longer sleep, in the end a request for help |
 | Tension | Forecast error beyond what chance explains: average of `(p - y)^2 - p(1 - p)`, scaled and cut to 0 to 1 (`p` forecast, `y` result) | rechecking recent matches, new forecast weights |
 | Energy | Share of the session's step budget still left | long searches early, cheap checks late |
@@ -207,12 +227,12 @@ Four values between 0 and 1, computed from the board after every session. They d
 Rules at the start, to be adjusted only on the tuning part of the data:
 
 1. Tension above 0.6: the Critic goes first.
-2. Boredom above 0.7: at least half of the goals come from families with fewer than 20 attempts.
+2. Boredom above 0.7: at least half of the goals come from families with fewer than 50 attempts.
 3. Boredom above 0.8 for three sessions in a row: the agent may ask an outside model (section 10).
 4. In every session 10% of goals are drawn at random. This keeps a fair measure of ability and prevents the agent from
    studying only what it already likes.
 
-The existing code for homeostasis, goals, motivation, self-model, sleep and the knowledge graph in Reverse is reviewed
+Exact formulas are in the [architecture](UNITED_AGENT_ARCHITECTURE.md), section 4. The existing code for homeostasis, goals, motivation, self-model, sleep and the knowledge graph in Reverse is reviewed
 first and reused where it fits. Each reused part passes the same comparison as new code.
 
 **Knowledge graph.** Nodes are sequences, families, programs and pieces. Links are only facts that were checked:
@@ -221,7 +241,7 @@ first and reused where it fits. Each reused part passes the same comparison as n
 
 ## 10. Outside models
 
-- **No schedule.** A model is called only after rule 3 above, at most twice a week per agent. The Owner can set this to
+- **No schedule.** A model is called only after rule 3 above, at most twice a week. The Owner can set this to
   zero.
 - **It gets** aggregated failures: families, kinds of programs tried, what the Critic refuted. No private data, no final
   test items, no secrets.
@@ -254,12 +274,12 @@ The number of sequences solved is not a sign of initiative by itself. Rows three
 | Place | Holds |
 | --- | --- |
 | `Aether` | This strategy, decisions, results, the message format of the board |
-| `Aether_Lab` | The world and the judge: data pack, interpreter, the checker that alone holds the hidden terms, comparisons of versions |
+| `Aether_Lab` | The world and the judge: interpreter, checker, build script of the data pack, sessions, comparisons of versions |
 | `Aether_Genesis`: `champion/`, `challenger/` | Solver and Dreamer with their memory |
 | `Aether_Reverse`: `champion/`, `challenger/` | Explorer, Critic and homeostat with their memory |
 | `journal/` in both agent repositories | One row per session, one entry per comparison |
 | The rest of both agent repositories | The frozen originals, a store of ready parts |
-| `Aether-data` | Full boards and long history, archived |
+| `Aether-data` | The data pack with the hidden terms, full boards and long history |
 | Cloudflare | Start signal, stop button, a copy of the current state for the Control Center |
 
 Rules:
@@ -292,12 +312,15 @@ into pieces. Checked facts are never dropped silently.
   the Lab's isolated exam.
 - The half-hourly rounds are stopped. The rule that one cycle in four stays the agent's own is
   replaced by the 10% random goals and the switch-off test.
+- From phase 5 the agent changes its own mechanisms without writing Python: decisions of the chains become small formulas in the
+  language of section 7, which it can search for like solutions ([architecture](UNITED_AGENT_ARCHITECTURE.md), section 8).
 - Moving anything into the originals needs a separate Owner decision.
 
 ## 14. Phases
 
 A phase closes when its gate is met, not on a date. If a gate is missed after the stated tries, work stops and the Owner
-gets a short report with options.
+gets a short report with options. Steps are in the [development plan](DEVELOPMENT_PLAN.md), exact gates in the
+[evaluation protocol](EVALUATION_PROTOCOL.md).
 
 | Phase | Content | Gate |
 | --- | --- | --- |
@@ -341,7 +364,8 @@ Phases 1 to 3 allow three serious attempts each. A serious attempt changes the m
 
 ## 17. What was taken from the Owner's concept
 
-The Owner's four concept papers of 2026-12-26 are the origin of this strategy.
+The Owner's four concept papers of 2026-12-26 are the origin of this strategy. They are kept in private `Aether-data` under
+`archive/new_concept/`.
 
 | Idea | Decision |
 | --- | --- |

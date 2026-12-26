@@ -18,7 +18,8 @@ A milestone is complete only when its acceptance criteria are satisfied by imple
 
 Owner decision, 2026-12-26: the only active program is the [agent development strategy](docs/AGENT_DEVELOPMENT_STRATEGY.md).
 Genesis and Reverse become the two halves of one agent, Aether, which learns from a world that answers. Versions of a half
-compete, not agents. Gates of the phases are in section 14 of the strategy.
+compete, not agents. Steps are in the [development plan](docs/DEVELOPMENT_PLAN.md), gates in the
+[evaluation protocol](docs/EVALUATION_PROTOCOL.md).
 
 | Order | Step (`RM-WORLD`) | Depends on |
 |---:|---|---|
