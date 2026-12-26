@@ -338,7 +338,8 @@ exists.
 
 ## 12. The guide: a small network of its own
 
-Decided by the Owner on 2026-12-26; not built yet (plan step 03.11).
+Decided by the Owner on 2026-12-26; being built (plan step 03.11). It is an integral part of the agent's Solver and is
+strengthened from round to round; it may be trained outside the session step budget (Development plan, Owner decisions of 26.12.2026).
 
 - **Division of work.** The network proposes: which moves and pieces to try first for the shown terms, and programs longer than the
   search can list, built part by part. Programs,

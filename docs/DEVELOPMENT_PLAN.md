@@ -185,6 +185,23 @@ instead of matches; steer by surprise alone.
 
 **Step 03.11, first trials (26.12.2026, practice tasks only, one seed).** A network that guesses moves solves 7 of 300 unsolved tasks, the same search without it 3, even with far more training than a session budget allows. It cannot reach the bar. In a trial world whose tasks share 120 hidden blocks, the Dreamer does accumulate (10 sessions: 1,054 matches against 880 without it, of 2,000), though growth again nearly stops after 10 sessions. Ladder tasks are made independently, so they give the library little to collect. A change of the learning ground or of the goal is the Owner's decision; both stand as written until then.
 
+### Owner decisions of 26.12.2026 (evening): a strong solver first, then free running
+
+- The network that guides the search is a part of the agent, not an outside helper: its weights are in the agent's memory, it belongs to the Solver, and it is trained again on the agent's own finds after every round.
+- It may be trained outside the session step budget, in a "school" job of the Lab. The cost of training is reported apart. Its use when solving is paid in steps: one step per 32 multiply-adds.
+- A new ladder whose tasks share hidden blocks (pack 4) is the test bench. The encyclopedia stays the place of free running and the outside exam; its exam sets stay closed.
+- Limit: 100 machine-hours of school. If the first gate is not passed within it, the approach is changed.
+
+Gates, fixed before any measurement on pack 4:
+
+| Stage | Passed when |
+|---|---|
+| 1. School | with the network, at least 10% more probe tasks are solved than by the same version without it, at the same step budget |
+| 2. Loop (search, train on the finds, search) | three rounds in a row each add at least 3% |
+| 3. Free running | it is stopped when three rounds in a row each add less than 2% |
+
+The goals above that were not met stay recorded as not met.
+
 
 ## 6. Phase 4 - Alone (`WORLD-04`)
 
