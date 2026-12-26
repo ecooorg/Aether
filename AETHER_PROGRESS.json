@@ -1,0 +1,70 @@
+{
+ "schema": "aether-progress@1",
+ "updated": "2026-12-26T08:15:07Z",
+ "question": null,
+ "phase": 2,
+ "title": "Dreamer and Critic",
+ "steps": [
+  {
+   "id": "02.1",
+   "title": "Reusable pieces from its own solutions",
+   "state": "now",
+   "text": "Finding parts that several solutions share",
+   "evidence": null
+  },
+  {
+   "id": "02.2",
+   "title": "Critic that doubts false answers",
+   "state": "next",
+   "text": "",
+   "evidence": null
+  },
+  {
+   "id": "02.3",
+   "title": "Doubt leads to a question or silence",
+   "state": "next",
+   "text": "",
+   "evidence": null
+  },
+  {
+   "id": "02.4",
+   "title": "Links between sequences, checked by the world",
+   "state": "next",
+   "text": "",
+   "evidence": null
+  },
+  {
+   "id": "02.5",
+   "title": "Tasks it sets itself",
+   "state": "next",
+   "text": "",
+   "evidence": null
+  },
+  {
+   "id": "02.6",
+   "title": "Tests with and without each new part",
+   "state": "next",
+   "text": "",
+   "evidence": null
+  },
+  {
+   "id": "02.7",
+   "title": "Clearing out the old copies",
+   "state": "next",
+   "text": "",
+   "evidence": null
+  }
+ ],
+ "past": [
+  {
+   "phase": 0,
+   "title": "The world and the judge",
+   "text": "60,000 sequences and a judge that made no mistake in 400 planted cases"
+  },
+  {
+   "phase": 1,
+   "title": "Solver and Explorer",
+   "text": "solves 63% more unseen sequences than the plain search and foretells its own success"
+  }
+ ]
+}

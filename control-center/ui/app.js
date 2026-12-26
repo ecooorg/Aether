@@ -150,6 +150,37 @@ function curve(sessions) {
   return svg;
 }
 
+function ago(iso) {
+  const minutes = Math.max(0, Math.round((Date.parse(data.now) - Date.parse(iso)) / 60e3));
+  if (minutes < 60) return `${minutes} min ago`;
+  return minutes < 48 * 60 ? `${Math.round(minutes / 60)} h ago` : `${Math.round(minutes / 1440)} days ago`;
+}
+
+// How far the building of the agent is; written by the assistant into AETHER_PROGRESS.json.
+function phase() {
+  const now = data.state?.progress;
+  if (!now) return [el('h2', 'Current phase'), el('p', 'No data yet.', { class: 'muted' })];
+  const done = now.steps.filter((s) => s.state === 'done' || s.state === 'dropped').length;
+  const head = el('div', null, { class: 'head' });
+  head.append(el('h2', `Phase ${now.phase}: ${now.title}`), el('span', `${done} of ${now.steps.length} steps done`, { class: 'badge' }));
+  const list = el('ul', null, { class: 'plan' });
+  for (const step of now.steps) {
+    const item = el('li', null, { class: step.state });
+    const text = el('div');
+    text.append(el('b', step.title));
+    if (step.text) {
+      const more = el('span', step.text);
+      if (step.state === 'now') more.append(` · updated ${ago(now.updated)}`);
+      text.append(more);
+    }
+    item.append(el('i', { done: '✓', dropped: '✕', now: '●', next: '○' }[step.state], { 'aria-hidden': 'true' }), text);
+    if (step.evidence) item.append(el('a', 'proof', { href: step.evidence, target: '_blank', rel: 'noopener' }));
+    list.append(item);
+  }
+  const past = [...now.past].reverse().map((p) => el('p', `Phase ${p.phase} ✓ ${p.text}`, { class: 'muted' }));
+  return [head, meter(done / now.steps.length), list, ...past];
+}
+
 function half(name) {
   const [title, role] = HALVES[name];
   const now = data.state?.halves?.[name];
@@ -205,13 +236,15 @@ function render() {
   const { control, state } = data;
   put('verdict', verdict());
   put('facts', facts());
-  $('attention').hidden = !state?.error;
-  put('problem', state?.error ? `${state.error.text}. Nothing starts by itself until you press a button.` : '');
+  const question = state?.progress?.question;
+  $('attention').hidden = !state?.error && !question;
+  put('problem', [state?.error && `${state.error.text}. No session starts by itself until you press a button.`, question].filter(Boolean).join(' '));
   renderState();
+  put('phase', ...phase());
   put('curve', curve(state?.sessions || []));
   for (const name of Object.keys(HALVES)) put(name, ...half(name));
   const tests = state?.comparisons || [];
-  put('comparisons', ...(tests.length ? tests.slice(0, 6).map(comparison) : [el('p', 'No tests yet.', { class: 'muted' })]));
+  put('comparisons', ...(tests.length ? tests.slice(0, 3).map(comparison) : [el('p', 'No tests yet.', { class: 'muted' })]));
   put('drives-note', 'These four values will decide what it does next. They are built in phase 3; until then its goals are drawn at random.');
   put('drives', ...DRIVES.map(([name, text]) => {
     const line = el('div', null, { class: 'compare drive' });
@@ -224,7 +257,7 @@ function render() {
   const events = [
     ...(state?.events || []),
     ...(control.history || []).map((h) => ({ at: h.at, text: `${pressed[h.action]}${h.value ? ` ${h.value === 1 ? 'one session' : `${h.value} sessions`}` : ''}` })),
-  ].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 12);
+  ].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 5);
   put('events', ...(events.length ? events.map((e) => el('li', `${when(e.at)} — ${e.text}`)) : [el('li', 'Nothing yet.')]));
 }
 

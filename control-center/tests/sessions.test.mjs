@@ -39,7 +39,7 @@ function fake({ ends = {}, appear = true, files = {} } = {}) {
       if (path.endsWith('/commits/main')) return { sha: 'x' };
       return Object.keys(files).filter((n) => n.startsWith('journal/')).map((n) => ({ name: n.slice(8) }));
     },
-    text: async (_repo, file) => files[file] ?? (file === 'champion/VERSION.json' ? '{"version":0,"note":"n","last_comparison":null}' : null),
+    text: async (_repo, file) => files[file] ?? (file === 'AETHER_PROGRESS.json' ? '{"phase":2}' : null) ?? (file === 'champion/VERSION.json' ? '{"version":0,"note":"n","last_comparison":null}' : null),
   };
   return gh;
 }
@@ -170,6 +170,7 @@ test('the page gets sessions, findings and comparisons from the halves', async (
   assert.equal(state.comparisons.length, Object.keys(HALVES).length);
   assert.equal(state.comparisons[0].challenger, 120);
   assert.equal(state.halves.genesis.challenger, true);
+  assert.equal(state.progress.phase, 2);
 });
 
 test('buttons', () => {

@@ -15,7 +15,7 @@ export const newState = () => ({
   closed: 0, // id of the last session run that was dealt with
   stopped: null, // the last stop that was carried out
   error: null,
-  comparing: null, heads: {}, halves: {}, sessions: [], findings: [], solved: 0, comparisons: [], events: [], tick_at: null,
+  comparing: null, heads: {}, halves: {}, sessions: [], findings: [], solved: 0, comparisons: [], progress: null, events: [], tick_at: null,
 });
 
 const ended = (run) => run.status === 'completed';
@@ -110,8 +110,13 @@ async function drive(gh, state, control, now) {
 
 const lines = (text) => (text || '').split('\n').filter(Boolean).map((line) => JSON.parse(line));
 
-// What the repositories of the halves say. Read only after a new commit.
+// What the repositories say. Read only after a new commit.
 async function look(gh, state) {
+  const main = (await gh.get('Aether/commits/main')).sha;
+  if (state.heads.aether !== main) {
+    state.progress = JSON.parse(await gh.text('Aether', 'AETHER_PROGRESS.json'));
+    state.heads.aether = main;
+  }
   for (const [half, repo] of Object.entries(HALVES)) {
     const head = (await gh.get(`${repo}/commits/main`)).sha;
     if (state.heads[half] === head) continue;

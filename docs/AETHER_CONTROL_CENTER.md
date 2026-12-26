@@ -20,16 +20,24 @@ Everything is open: no folded blocks and no drop-down lists. It is written in En
 Top to bottom:
 
 - One sentence: did Aether become better, by the newest won comparison of sequences solved.
-- "Needs your attention", only when a series ended with a problem.
+- "Needs your attention", only when a series ended with a problem or a decision of the Owner is needed.
 - Stopped or running, what it does now and why, progress of the series and of a comparison, the buttons.
+- The current phase: the steps of the [plan](DEVELOPMENT_PLAN.md) in one line each, with the result of finished steps, what is being
+  built now and when that was last updated; one line for every earlier phase.
 - The share of randomly drawn, still unsolved sequences that it solves, session by session.
 - The two halves: version in use, what it brought, whether a new version waits.
-- The newest six comparisons with their question, both values and the verdict.
+- The newest three comparisons with their question, both values and the verdict.
 - The four drives. Until the homeostat is built (phase 3) the bars are empty and the page says so.
 - The newest rules it found, written as formulas, with a link to the sequence.
 - The [ladder](AUTONOMY_AND_SELF.md) with the level reached and the next test, from `control-center/ui/ladder.json`. That file is
   changed only when a test of the ladder was passed or lost.
-- The log.
+- The newest five lines of the log.
+
+## Progress of the building
+
+`AETHER_PROGRESS.json` in the root of this repository is written by the assistant, not by the agent: at the start and end of every
+step, and during long ones. A step is `done` only with a result in plain words and a link to its proof; one that did not help
+is `dropped`. The page shows a change within two minutes. If work stops, the age of the last update shows it.
 
 ## Buttons
 

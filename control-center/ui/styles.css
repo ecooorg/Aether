@@ -36,3 +36,7 @@ svg text{fill:#8da1ba;font-size:13px}svg .last{fill:#edf4fc;font-weight:700;font
 .ladder li{background:#0c1522;border:1px solid #22344b;border-radius:10px;padding:8px 10px;font-size:13px;color:#8da1ba}
 .ladder b{display:block;font-size:14px}.ladder li.done{background:#1f5c46;border-color:#1f5c46;color:#edf4fc}.ladder li.next{border-color:#78d9d0;color:#edf4fc}
 [hidden]{display:none!important}
+#phase .bar{margin:10px 0}
+.plan{list-style:none;margin:0;padding:0;font-size:14px}.plan li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid #22344b}.plan li:first-child{border-top:0}
+.plan div{flex:1;min-width:0}.plan i{font-style:normal;width:16px;text-align:center;color:#8da1ba}.plan b{display:block}.plan span{color:#b9c9de}
+.plan .done i{color:#6fd3a8}.plan .dropped i{color:#e0a36b}.plan .now i,.plan .now b{color:#78d9d0}.plan .next b{font-weight:400;color:#8da1ba}
