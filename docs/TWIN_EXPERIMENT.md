@@ -160,8 +160,8 @@ Owner decision, 2026-12-26 (after check 12): twelve checks of small changes gave
 half uses strong, direct changes in the copies, made with the external model. The exam, the promotion rules and the
 originals stay as they are. Code placed directly in a copy is an injection, not a kept improvement.
 
-First direct change: Reverse's copy got `scripts/curiosity.py`, Genesis' copy got `scripts/habits.py` and
-`scripts/play_session.py`. Reverse invents tasks by building on earlier ones that proved interesting, forecasts whether
+First direct change: Reverse's copy got `curiosity.py`, Genesis' copy got `habits.py` and
+`play_session.py`. Reverse invents tasks by building on earlier ones that proved interesting, forecasts whether
 Genesis will solve them, and prefers tasks that are neither certain nor hopeless. Genesis sees only examples, solves
 within a fixed budget and learns from its own solutions which step to try after which. No language model is used. Both
 remember between sessions (`twin_generations/play/` in Aether_Genesis). Sessions are started at the checks, not by a
@@ -186,6 +186,17 @@ wrong; (2) Reverse forecasts better: its error in the game is 0.24, no better th
 sides invent and solve, with a score for each; (4) habits learned in the game go into Genesis' real solver and take the
 normal exam; (5) near misses of the exam become stepping stones for later ideas instead of being thrown away. A longer
 game session runs at each check and its row goes into the journal.
+
+Check 13 (03:40 UTC), step 1 done: Genesis asks. While its own answers disagree, it asks for the result on the input
+where they disagree most, at most three times per task. Over 8 games with 80 new tasks each: no questions 47.5%, as
+many extra examples on random inputs 53.6%, its own questions 60.2%, with 0.48 questions per task on average. Asking
+costs extra search time: four times the search budget without any question gives 62.2%. Now in Genesis' copy and used
+in every session. No round ran since check 12.
+
+Third session in the copies (400 tasks): tasks grew from 4.0 and 4.6 steps in the first two sessions to 5.9, close to
+the ceiling of 6 set by hand. On 100 new tasks Genesis solved 30% with habits, 17% without, 23% with shuffled ones, 42%
+with its own questions and 34% with random extra examples. On randomly drawn tasks habits did not help (54% and 55%).
+Next: Reverse forecasts by keeping its own picture of what Genesis has learned.
 
 ## Outside research
 
