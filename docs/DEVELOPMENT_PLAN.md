@@ -152,6 +152,22 @@ present kind of search ends near 234 matches on a development set where it has 2
 times the table. The guide of step 03.11 therefore has to compose longer programs than the search can list; reordering the search
 is not enough. Numbers: Genesis, `journal/dev-pieces-and-ceiling.json`.
 
+### Learning on made tasks (step 03.13)
+
+The Owner decided on 2026-12-26 that the agent learns on made tasks of rising difficulty, and the encyclopedia stays the outside
+exam. Reason: in two probes the guide network learned (135 of 300 made tasks solved with it, 22 without) but added nothing on
+unseen sequences of the encyclopedia, where almost nothing is left that the present language reaches.
+
+- **The ladder** is a pack made by the Lab: programs with one to five operations put on short programs, run by the interpreter.
+  A task stays only if its terms differ from all others and the plain search (B0) does not solve it on rungs two and higher.
+  Exam tasks are hidden and never practised. The same comparisons and rules apply as for any pack.
+- **Goal, fixed before any run on the ladder** (the probes used other tasks and far more calculation). From empty memory, five
+  pairs: after 30 sessions at least 15% more matches on the hidden ladder exam than the same version after 10, and at least 15%
+  more than the present version after 30, in all five pairs.
+- **Outside exam.** A version that reaches this is also examined on the encyclopedia and must not match fewer there.
+- The goal on the encyclopedia above stays as written and is not met.
+- **Order:** 03.13 (ladder, present version measured on it), then 03.11 (guide), then 03.12 (sleep).
+
 **Gate 3.** Main risk: progress per family is too noisy to steer by. Way out: fewer and larger families; closeness
 instead of matches; steer by surprise alone.
 

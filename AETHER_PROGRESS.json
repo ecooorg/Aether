@@ -1,7 +1,7 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T15:17:12Z",
- "question": "Should the agent learn on made tasks of rising difficulty, with the encyclopedia kept as the outside exam? Recommended: yes.",
+ "updated": "2026-12-26T15:26:03Z",
+ "question": null,
  "phase": 3,
  "title": "Homeostat (the agent chooses what to learn)",
  "steps": [
@@ -62,9 +62,16 @@
    "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/dev-pieces-and-ceiling.json"
   },
   {
+   "id": "03.13",
+   "title": "A ladder of made tasks to learn on",
+   "state": "now",
+   "text": "Tasks of rising difficulty; the encyclopedia stays the outside exam",
+   "evidence": null
+  },
+  {
    "id": "03.11",
    "title": "A small neural network of its own as a guide",
-   "state": "now",
+   "state": "next",
    "text": "The network learns: 135 of 300 made tasks against 22 without it. On real sequences it adds nothing yet",
    "evidence": null
   },
