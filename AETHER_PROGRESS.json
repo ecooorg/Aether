@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T10:36:10Z",
+ "updated": "2026-12-26T10:36:12Z",
  "question": null,
  "phase": 2,
  "title": "Dreamer and Critic",
@@ -43,8 +43,8 @@
   {
    "id": "02.6",
    "title": "Tests with and without each new part",
-   "state": "next",
-   "text": "",
+   "state": "now",
+   "text": "Each mechanism against the version without it; final gate measurements",
    "evidence": null
   },
   {
