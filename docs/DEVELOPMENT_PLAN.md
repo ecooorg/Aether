@@ -183,6 +183,8 @@ instead of matches; steer by surprise alone.
 - **The bar, from the goal as written:** after 30 sessions at least 2,011 to 2,020 matches, by seed, and at least 15% more than the new version itself after 10.
 - Probe tasks (400 per rung, one seed, 10 sessions): rung 1 to 5 solved 346, 291, 227, 178, 136. Plain search solves 135 on rung 1 and none above. The room is in rungs 3 to 5.
 
+**Step 03.11, first trials (26.12.2026, practice tasks only, one seed).** A network that guesses moves solves 7 of 300 unsolved tasks, the same search without it 3, even with far more training than a session budget allows. It cannot reach the bar. In a trial world whose tasks share 120 hidden blocks, the Dreamer does accumulate (10 sessions: 1,054 matches against 880 without it, of 2,000), though growth again nearly stops after 10 sessions. Ladder tasks are made independently, so they give the library little to collect. A change of the learning ground or of the goal is the Owner's decision; both stand as written until then.
+
 
 ## 6. Phase 4 - Alone (`WORLD-04`)
 
