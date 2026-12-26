@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T11:35:41Z",
+ "updated": "2026-12-26T11:57:53Z",
  "question": null,
  "phase": 3,
  "title": "Homeostat (the agent chooses what to learn)",
@@ -29,9 +29,9 @@
   {
    "id": "03.3",
    "title": "Chooses what to study by curiosity",
-   "state": "now",
-   "text": "Explorer chooses goals by progress (curiosity), one in ten blind; being tried on practice sequences",
-   "evidence": null
+   "state": "dropped",
+   "text": "Goals by curiosity: +0.4 matches, no difference from random goals. Random goals stay",
+   "evidence": "https://github.com/ecooorg/Aether_Reverse/blob/main/journal/cmp-0022.json"
   },
   {
    "id": "03.4",
