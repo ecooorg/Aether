@@ -148,6 +148,12 @@ made from a list (count of the largest, count of the smallest), for short deriva
 published tasks: 19 answers change, 1.12 times the running time, and no rise in held-out answers.
 Two wider sets took 1.26 and 1.25 times and were not queued.
 
+Check 12 (03:10 UTC), analysis: `inj-parts-2` waits for the round of 03:18; no round has ended since
+check 11. More parts now cost time, so the next step is speed. A profile on five made-up tasks shows
+that most of the search goes into building full programs that are then thrown away because their
+first answer is already wrong. Next for Genesis: test the first answer before building the program,
+and spend the time saved on more parts, still within 1.25 times.
+
 ## Outside research
 
 Methods worth testing here. An entry is a candidate, not a result of this project.
