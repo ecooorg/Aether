@@ -142,8 +142,8 @@ function checkNext(repo, text) {
   if (text.includes('Owner plan execution checklist')) {
     fail(`${repo}/NEXT.md: shared Owner Plan must live in Aether Development Roadmap, not a local queue`);
   }
-  for (const task of ['TWIN-01', 'TWIN-02', 'TWIN-03', 'TWIN-04']) {
-    if (!text.includes(task)) fail(`${repo}/NEXT.md: missing twin experiment task ${task}`);
+  for (const task of [0, 1, 2, 3, 4, 5, 6, 7].map((number) => `WORLD-0${number}`)) {
+    if (!text.includes(task)) fail(`${repo}/NEXT.md: missing strategy task ${task}`);
   }
 }
 
