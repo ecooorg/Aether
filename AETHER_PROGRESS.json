@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T10:35:04Z",
+ "updated": "2026-12-26T10:35:06Z",
  "question": null,
  "phase": 2,
  "title": "Dreamer and Critic",
@@ -36,9 +36,9 @@
   {
    "id": "02.5",
    "title": "Tasks it sets itself",
-   "state": "next",
-   "text": "",
-   "evidence": null
+   "state": "dropped",
+   "text": "Own tasks: built, but did not win on tuning A together with links; left out for now",
+   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0019.json"
   },
   {
    "id": "02.6",
