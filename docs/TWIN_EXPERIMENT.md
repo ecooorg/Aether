@@ -127,6 +127,10 @@ The latter changes answers on 22 published tasks at 1.22 times the running time,
 no more right answers there (161 of 210); the exam's unseen tasks decide. Fuller forms with more parts took 1.31 to
 1.38 times as long and were not queued.
 
+Check 8 (01:10 UTC): `inj-thompson-2` moved the choice score slightly down (0.2479 to 0.2458), so the wider draw is not
+better and this line is closed. `inj-parts-1` has not been examined yet. 57 rounds so far, none kept. Next for Reverse:
+the history score, by a form of the forecast that first passes a replay on own records.
+
 ## Outside research
 
 Methods worth testing here. An entry is a candidate, not a result of this project.
