@@ -30,10 +30,10 @@
   },
   "counts": {
     "queued": 6,
-    "in_progress": 1,
+    "in_progress": 0,
     "blocked": 0,
     "review_required": 0,
-    "completed": 13,
+    "completed": 14,
     "retired": 77,
     "total": 97
   },
@@ -2982,12 +2982,18 @@
         "Aether_Lab"
       ],
       "task": "Solver and Explorer on real sequences, sessions with memory.",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "WORLD-00"
       ],
-      "evidence": [],
-      "updated_at": "2026-12-26T06:05:00Z",
+      "evidence": [
+        "ecooorg/Aether_Genesis journal/cmp-0001.json, confirmed by cmp-0002 (new Solver against plain search)",
+        "ecooorg/Aether_Reverse journal/cmp-0003.json, confirmed by cmp-0004 (forecast skill of the Explorer)",
+        "ecooorg/Aether_Genesis journal/cmp-0005.json to cmp-0008.json (own questions, learned habits)",
+        "ecooorg/Aether_Reverse journal/cmp-0009.json, confirmed by cmp-0010 (picture of the Solver)",
+        "ecooorg/Aether_Lab actions run 51917115174 (stopped from the Control Center)"
+      ],
+      "updated_at": "2026-12-26T07:54:00Z",
       "updated_by": "assistant-2026-12-26",
       "initial_status_provenance": {
         "kind": "owner_decision",
