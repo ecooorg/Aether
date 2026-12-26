@@ -240,6 +240,15 @@ Steps 03.3 to 03.5 were measured on an agent that did not grow, so their results
 
 Looking again means a report with other approaches while the rest of the work goes on; it is not a stop.
 
+**Steps accepted under this rule (pack 4).**
+
+| Step | Comparisons | From empty memory | From the champion's memory |
+|---|---|---|---|
+| 1000 shortest programs as further bases of the meet search | cmp-0030, cmp-0031 | +54 and +45 of about 1,720 (3%) | +49 and +48 of about 1,540 (3%) |
+| The Solver's own network chooses further parts and operations | cmp-0032, cmp-0033 | +63 and +84 of about 1,760 (4 to 5%) | +11 and +6 of about 1,575 (under 1%, uneven) |
+
+The network's weights are data files of the Solver (`champion/solver/guide.f32`, `guide.json`), learned from practice tasks of pack 4 that the shortest programs do not solve. The parts it likes are kept in the agent's memory. Why it adds so little to a grown memory is open.
+
 ## 6. Phase 4 - Alone (`WORLD-04`)
 
 | Step | Where | Work | Done when |

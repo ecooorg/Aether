@@ -213,3 +213,13 @@ Pack 4 is built like pack 3 (`world/pack/ladder.py --shared`, manifest `world/pa
 - **Tasks**: a block with one or two operations put on it; the second operand may be another block. The bare blocks are practice tasks, so that they can be found.
 - **Sets**: 40,000 made practice tasks and the bare blocks, 2,000 probe tasks, 3,000 in each tuning set and 3,000 in the final test. Tasks with operations that the plain search solves are left out.
 - **What it is for**: a world in which finding a part pays off again. It is a test bench for learning; the encyclopedia stays the outside exam.
+
+## 15. Priced tools for a half's own network
+
+A half may carry weights of its own, trained outside the session in a school job. The Lab gives the arithmetic and prices it; the weights and what is read into them belong to the half.
+
+| Tool | What it does | Price in steps |
+|---|---|---|
+| `score(net, names, numbers)` | for every row: the sum of the vectors of its names beside its numbers, one hidden layer with GELU, one output | 1 per 32 multiply-adds; refused when the budget does not reach |
+| `best_pairs(first, second, keep)` | the `keep` pairs with the largest sum of the two values | 1 per pair kept |
+| `meet(..., extra, chosen)` | meeting around further parts with single chosen operations | every computed row costs its number of first terms |
