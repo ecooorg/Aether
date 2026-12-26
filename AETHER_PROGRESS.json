@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T11:06:31Z",
+ "updated": "2026-12-26T11:11:27Z",
  "question": "Gate 2 is short by little (false claims on part B 24.7%, limit 24.6%; 86% of planted false answers doubted, 90% needed). Accept it? Recommended: yes. Work goes on meanwhile.",
  "phase": 3,
  "title": "Homeostat (the agent chooses what to learn)",
@@ -22,9 +22,9 @@
   {
    "id": "03.2",
    "title": "Four inner values, computed and shown",
-   "state": "next",
-   "text": "",
-   "evidence": null
+   "state": "done",
+   "text": "Boredom, tension, curiosity and energy are computed and shown after each session; they decide nothing yet",
+   "evidence": "https://github.com/ecooorg/Aether_Reverse/blob/main/champion/homeostat/__init__.py"
   },
   {
    "id": "03.3",
