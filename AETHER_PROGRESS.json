@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T19:16:20Z",
+ "updated": "2026-12-26T20:26:48Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -51,21 +51,21 @@
    "id": "03.11",
    "title": "The Solver's own neural network",
    "state": "now",
-   "text": "Gate 1: 10% more with it than without. First try added nothing; next it learns to propose missing parts",
+   "text": "A step counts from 1%, on two task sets. Network-chosen parts: about +5% in trials; next, the official comparison",
    "evidence": null
   },
   {
    "id": "03.15",
    "title": "Growth over three rounds",
    "state": "next",
-   "text": "Gate 2: search, learn from the finds, search again; each of three rounds at least 3% more",
+   "text": "Search, learn from the finds, search again. A round counts from 1%; nothing waits for a number",
    "evidence": null
   },
   {
    "id": "03.16",
    "title": "Free running on the encyclopedia",
    "state": "next",
-   "text": "Gate 3: runs until three rounds in a row each add less than 2%",
+   "text": "On the encyclopedia; looked at again when three rounds in a row each add less than 0.5%",
    "evidence": null
   },
   {

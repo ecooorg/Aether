@@ -225,6 +225,21 @@ Steps 03.3 to 03.5 were measured on an agent that did not grow, so their results
 - **Room for spending steps more cleverly** (one seed, 2,000 probe tasks): 1,187 matches with the session budget, 1,242 with four times as much (+4.6%). A network that only reorders the search cannot pass gate 1; it has to propose parts the search does not reach.
 - **Missing parts** (one seed): the agent's memory held 638 of the 1,500 shared parts of the pack.
 
+### Owner decision of 26.12.2026 (night): gates move the work, they do not block it
+
+"Even a gain of one or two percent is good." This replaces the gate table above. The earlier gates were not met and stay recorded so; no earlier verdict is changed.
+
+- **A step is accepted** when a version is better in all five pairs on two different tuning sets, by at least 1% and at least the paired error ([Evaluation protocol](EVALUATION_PROTOCOL.md), section 4). It enters the agent at once.
+- **No stage waits for a number.**
+
+| Stage | It moves on when | It is looked at again when |
+|---|---|---|
+| 1. School (the network) | its first step is accepted; further steps are added one by one | three attempts in a row give no step, or after 100 machine-hours of school |
+| 2. Loop (search, train, search) | a round adds an accepted step; it may run beside stage 1 | three rounds in a row give no step |
+| 3. Free running | every round is kept that does not lose | three rounds in a row each add less than 0.5%, which cannot be told from chance |
+
+Looking again means a report with other approaches while the rest of the work goes on; it is not a stop.
+
 ## 6. Phase 4 - Alone (`WORLD-04`)
 
 | Step | Where | Work | Done when |

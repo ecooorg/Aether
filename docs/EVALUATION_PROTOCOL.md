@@ -71,14 +71,16 @@ matches the same 116 with all five seeds and 46 to 47% false. On tuning B (3,510
 | Change | Exactly one, described in one sentence |
 | Runs | Five pairs from a copy of the champion's memory and five from empty memory |
 | Length | Ten sessions each, then the tuning part is solved with learning switched off |
-| Win | Better in all five pairs of one kind, at least 5% more matches there, a mean gain of at least twice its paired error, not worse on average in the other kind, false share not higher by more than 2 points |
+| Win | Better in all five pairs of one kind, at least 1% more matches there, a mean gain of at least its paired error, not worse on average in the other kind, false share not higher by more than 2 points |
 | Paired error | Square root of the number of sequences matched by only one of the two versions, averaged over the pairs |
 | Confirmation | The same on tuning part B |
 | Small and useful | A challenger that keeps the matches and saves at least 20% of the steps also wins |
 | Loss | Anything else, including "nearly" |
 
 Five of five by pure chance happens in about 3% of cases for one kind, and there are two kinds; the confirmation on part B
-is what makes an accidental win unlikely. The same change is not sent again hoping for luck. It may return only with a
+is what makes an accidental win unlikely. The bar was 5% and twice the paired error until the evening of 2026-12-26; the
+Owner then decided that real steps of 1 to 2% count, so that the work moves instead of waiting. Comparisons judged before keep
+their verdicts. Both parts of a confirmation are needed, as the smaller bar makes a single lucky win more likely. The same change is not sent again hoping for luck. It may return only with a
 new reason.
 
 ## 5. With and without a mechanism
