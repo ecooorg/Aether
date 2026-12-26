@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T09:54:55Z",
+ "updated": "2026-12-26T10:14:12Z",
  "question": null,
  "phase": 2,
  "title": "Dreamer and Critic",
@@ -30,7 +30,7 @@
    "id": "02.4",
    "title": "Links between sequences, checked by the world",
    "state": "now",
-   "text": "It asks the world whether sequences belong together; in practice 4 of 10 guesses hold after ten sessions, 1 of 10 at first",
+   "text": "4 of 10 of its guesses about links now hold, 1 of 10 at first; the official test of links and own tasks is running",
    "evidence": null
   },
   {
