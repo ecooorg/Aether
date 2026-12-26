@@ -143,6 +143,11 @@ records did not carry over, as with the first Reverse injection. Reverse's histo
 each been tried; a further Reverse injection is queued only for an idea that is new in kind, otherwise its cycles stay
 its own. Next: more parts for Genesis within 1.25 times the running time.
 
+Check 11 (02:40 UTC): queued `inj-parts-2` for Genesis: `inj-parts-1` plus two more numbers
+made from a list (count of the largest, count of the smallest), for short derivations only. On the
+published tasks: 19 answers change, 1.12 times the running time, and no rise in held-out answers.
+Two wider sets took 1.26 and 1.25 times and were not queued.
+
 ## Outside research
 
 Methods worth testing here. An entry is a candidate, not a result of this project.
