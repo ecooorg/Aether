@@ -352,3 +352,7 @@ strengthened from round to round; it may be trained outside the session step bud
   comparison shows that a larger network pays for itself.
 - **Brain-like variants** (sparse activity, local learning rules, spiking units) are challengers of the ordinary network under
   the same budget, after that one works.
+- **Target (Owner, 2026-12-26): one network inside one mechanism.** A shared core reads the sequence; heads on it choose pieces
+  from the agent's library (first), order moves, write programs, and later take over the Explorer's forecast and the Critic's
+  doubt. It is sized in millions of weights from the start. Each head is switched on only when a comparison shows what it adds.
+  The interpreter and the checker stay exact and outside the network.
