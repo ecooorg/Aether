@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T15:26:03Z",
+ "updated": "2026-12-26T16:20:24Z",
  "question": null,
  "phase": 3,
  "title": "Homeostat (the agent chooses what to learn)",
@@ -64,9 +64,9 @@
   {
    "id": "03.13",
    "title": "A ladder of made tasks to learn on",
-   "state": "now",
-   "text": "Tasks of rising difficulty; the encyclopedia stays the outside exam",
-   "evidence": null
+   "state": "done",
+   "text": "Ladder built; present version solves 58% of its exam and grows 0.4% from 10 to 30 sessions",
+   "evidence": "https://github.com/ecooorg/Aether_Lab/actions/runs/51970455960"
   },
   {
    "id": "03.11",
