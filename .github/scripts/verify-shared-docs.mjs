@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 
 const CANONICAL_REPO = 'ecooorg/Aether';
 const NEXT_HEADINGS = [
-  '## Twin experiment',
+  '## Agent development strategy',
   '## Gates that stay',
 ];
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
