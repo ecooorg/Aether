@@ -93,6 +93,23 @@ The comparison tool planned here was built early, in step 01.7: a plain copy doe
 according to its use; pieces only inside the family they came from; fewer, larger pieces. Second risk: own tasks teach only
 own riddles. Way out: build them from solutions of real sequences only; if they still lose, take them out.
 
+**Outcome (2026-12-26). Gate 2 is not passed; two of its conditions are short by little.** Averages of five seeds, tuning parts of
+pack 1, records `cmp-0011` to `cmp-0020` in the journals of the halves:
+
+| Condition | Result | Met |
+| --- | --- | --- |
+| The Dreamer wins against without it (with the Critic present) | A about 183 matches against 169, B about 177 against 154 | yes |
+| False share at most half of phase 1 (A at most 27.9%, B at most 24.6%) | A 24.4%, B 24.7% | A yes, B short by 0.1 point |
+| At least 90% of planted false answers doubted, at most 20% of correct ones | about 86% and 14% on average over ten runs | first number short |
+| Own tasks and link checks win their own comparison | `cmp-0019` lost: taken out | does not close the gate |
+| Resting pieces win their own comparison | not measured: a piece rests only after 20 sessions, a comparison has 10 | open |
+
+`cmp-0020` (claims called sure more strictly) lowered false claims by about 5 points in all ten pairs with 2 to 3% fewer matches,
+and lost: its promise did not allow any loss, by a mistake of the outside author. The rule is not changed after the numbers. A
+second idea for the Critic (reasons read from how a program goes on past the shown terms) changed nothing on development data and
+was not sent to a comparison. The Owner told the assistant on 2026-12-26 to go on to the next phases and to set aside what needs
+his decision, so phase 3 starts while gate 2 stays open.
+
 ## 5. Phase 3 - Homeostat (`WORLD-03`)
 
 | Step | Where | Work | Done when |

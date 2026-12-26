@@ -1,55 +1,69 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T10:36:12Z",
- "question": null,
- "phase": 2,
- "title": "Dreamer and Critic",
+ "updated": "2026-12-26T11:05:56Z",
+ "question": "Gate 2 is short by little (false claims on part B 24.7%, limit 24.6%; 86% of planted false answers doubted, 90% needed). Accept it? Recommended: yes. Work goes on meanwhile.",
+ "phase": 3,
+ "title": "Homeostat (the agent chooses what to learn)",
  "steps": [
   {
-   "id": "02.1",
-   "title": "Reusable pieces from its own solutions",
-   "state": "done",
-   "text": "Builds with parts of its own solutions: 8 to 15% more unseen sequences solved",
-   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0017.json"
-  },
-  {
-   "id": "02.2",
-   "title": "Critic that doubts false answers",
-   "state": "done",
-   "text": "Cuts false claims from about 56 to 44 in 100 and loses only 1 right answer in 100",
-   "evidence": "https://github.com/ecooorg/Aether_Reverse/blob/main/journal/cmp-0015.json"
-  },
-  {
-   "id": "02.3",
-   "title": "Doubt leads to a question or silence",
-   "state": "next",
-   "text": "Critic and doubts: built and won; now reading official planted-case numbers",
-   "evidence": null
-  },
-  {
-   "id": "02.4",
-   "title": "Links between sequences, checked by the world",
-   "state": "dropped",
-   "text": "Links between sequences: built and checked by the world, but did not win on tuning A; left out",
-   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0019.json"
-  },
-  {
-   "id": "02.5",
-   "title": "Tasks it sets itself",
-   "state": "dropped",
-   "text": "Own tasks: built, but did not win on tuning A together with links; left out for now",
-   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0019.json"
-  },
-  {
-   "id": "02.6",
-   "title": "Tests with and without each new part",
+   "id": "03.0",
+   "title": "A larger set of tasks",
    "state": "now",
-   "text": "Each mechanism against the version without it; final gate measurements",
+   "text": "Twice as many practice sequences built; measuring the new bar",
    "evidence": null
   },
   {
-   "id": "02.7",
-   "title": "Clearing out the old copies",
+   "id": "03.1",
+   "title": "Review of the old code for drives and self-model",
+   "state": "next",
+   "text": "",
+   "evidence": null
+  },
+  {
+   "id": "03.2",
+   "title": "Four inner values, computed and shown",
+   "state": "next",
+   "text": "",
+   "evidence": null
+  },
+  {
+   "id": "03.3",
+   "title": "Chooses what to study by curiosity",
+   "state": "next",
+   "text": "",
+   "evidence": null
+  },
+  {
+   "id": "03.4",
+   "title": "Boredom, tension and energy divide the session",
+   "state": "next",
+   "text": "",
+   "evidence": null
+  },
+  {
+   "id": "03.5",
+   "title": "More effort where the outcome is open",
+   "state": "next",
+   "text": "",
+   "evidence": null
+  },
+  {
+   "id": "03.6",
+   "title": "Projects over several sessions",
+   "state": "next",
+   "text": "",
+   "evidence": null
+  },
+  {
+   "id": "03.7",
+   "title": "Sleep sessions",
+   "state": "next",
+   "text": "",
+   "evidence": null
+  },
+  {
+   "id": "03.8",
+   "title": "Outside help when bored",
    "state": "next",
    "text": "",
    "evidence": null
@@ -65,6 +79,11 @@
    "phase": 1,
    "title": "Solver and Explorer",
    "text": "solves 63% more unseen sequences than the plain search and foretells its own success"
+  },
+  {
+   "phase": 2,
+   "title": "Dreamer and Critic",
+   "text": "solves about 10% more with its own pieces and doubts itself; gate not passed: two numbers short by little"
   }
  ]
 }

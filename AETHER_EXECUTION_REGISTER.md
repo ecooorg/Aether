@@ -13,8 +13,8 @@
 | **R** | Aether_Reverse | 22 | 9 | 0 | 0 | 0 | 0 | 13 |
 | **L** | Aether_Lab | 26 | 0 | 0 | 0 | 0 | 0 | 26 |
 | **D** | Aether-data | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
-| **P** | Cross-project | 26 | 2 | 1 | 5 | 0 | 0 | 18 |
-| **Total** | **All repositories** | **97** | **14** | **1** | **5** | **0** | **0** | **77** |
+| **P** | Cross-project | 26 | 2 | 2 | 4 | 0 | 0 | 18 |
+| **Total** | **All repositories** | **97** | **14** | **2** | **4** | **0** | **0** | **77** |
 
 ## Task index standard
 
@@ -124,8 +124,8 @@ Indexes are permanent and are not derived from row numbers. Existing `id`, `proj
 | **P-018** | `TWIN-04` | `Aether` | Run 72 hours of twin evolution by both agents and compare the twins with the baseline. | **Retired** | `TWIN-03` | `RM-TWIN` |
 | **P-019** | `WORLD-00` | `Aether` | Foundation: data pack, split, interpreter, checker, message format, new folders, baseline. | **Completed** | — | `RM-WORLD` |
 | **P-020** | `WORLD-01` | `Aether` | Solver and Explorer on real sequences, sessions with memory. | **Completed** | `WORLD-00` | `RM-WORLD` |
-| **P-021** | `WORLD-02` | `Aether` | Dreamer and Critic, the board, first comparison; then the old copies are taken out. | **In progress** | `WORLD-01` | `RM-WORLD` |
-| **P-022** | `WORLD-03` | `Aether` | Homeostat decides what to do; every drive compared with and without. | **Queued** | `WORLD-02` | `RM-WORLD` |
+| **P-021** | `WORLD-02` | `Aether` | Dreamer and Critic, the board, first comparison; then the old copies are taken out. Built; gate 2 short by little, waiting for the Owner. | **In progress** | `WORLD-01` | `RM-WORLD` |
+| **P-022** | `WORLD-03` | `Aether` | Homeostat decides what to do; every drive compared with and without. | **In progress** | `WORLD-02` | `RM-WORLD` |
 | **P-023** | `WORLD-04` | `Aether` | Seven days alone, then the switch-off test. | **Queued** | `WORLD-03` | `RM-WORLD` |
 | **P-024** | `WORLD-05` | `Aether` | The agent proposes its own challengers. | **Queued** | `WORLD-04` | `RM-WORLD` |
 | **P-025** | `WORLD-06` | `Aether` | Second world: small open-source functions with tests. | **Queued** | `WORLD-04` | `RM-WORLD` |
