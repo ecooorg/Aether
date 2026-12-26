@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T08:56:32Z",
+ "updated": "2026-12-26T09:05:28Z",
  "question": null,
  "phase": 2,
  "title": "Dreamer and Critic",
@@ -8,8 +8,8 @@
   {
    "id": "02.1",
    "title": "Reusable pieces from its own solutions",
-   "state": "now",
-   "text": "Pieces solve about 15% more on practice data; the official test is running, the Critic is being built meanwhile",
+   "state": "next",
+   "text": "Solves 14 to 18% more, but with too many false answers; will be tested again together with the Critic",
    "evidence": null
   },
   {
