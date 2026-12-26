@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T12:24:40Z",
+ "updated": "2026-12-26T13:11:03Z",
  "question": null,
  "phase": 3,
  "title": "Homeostat (the agent chooses what to learn)",
@@ -43,9 +43,9 @@
   {
    "id": "03.5",
    "title": "More effort where the outcome is open",
-   "state": "now",
-   "text": "Steps per goal by forecast: few for hopeless and certain goals, many for open ones",
-   "evidence": null
+   "state": "dropped",
+   "text": "Steps by forecast: +1.5% to +3.6% matches, under the 5% needed. Equal steps stay",
+   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0023.json"
   },
   {
    "id": "03.9",
