@@ -97,6 +97,14 @@ When another measure than matches is compared, better in all five pairs of one k
 matches are lost. Better forecasts cost steps that the search then lacks; for them the loss must stay below the paired error,
 because a smaller one cannot be told from chance (rule added on 2026-12-26, before the first comparison of forecasts).
 
+A version that withholds doubtful answers loses some right ones with the false ones. Its promise names in `may_lose` how many; 5% of
+the champion's matches is the most (the limit of step 02.3, put into the rules on 2026-12-26 before the first comparison of the
+Critic). A withheld answer is a *guess*: the agent learns from its verdict in practice, but it is no claim and counts neither as a
+match nor as false. This holds in sessions and exams alike.
+
+A change that only prepares a mechanism and alters no result may enter `champion/` without a comparison, if several
+sessions and one exam give identical answers, steps and memory. The commit says so.
+
 While the champion's memory is still empty, both kinds of pairs are the same runs; then five pairs from empty memory are enough.
 
 ## 6. Gates of the phases
