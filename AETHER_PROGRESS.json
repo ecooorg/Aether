@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T16:20:26Z",
+ "updated": "2026-12-26T17:13:13Z",
  "question": null,
  "phase": 3,
  "title": "Homeostat (the agent chooses what to learn)",
@@ -72,7 +72,7 @@
    "id": "03.11",
    "title": "A small neural network of its own as a guide",
    "state": "now",
-   "text": "The guide: a small network of its own, to beat the ladder baseline by 15%",
+   "text": "First trials: a move-guessing network adds little; waiting for the Owner's choice of learning ground",
    "evidence": null
   },
   {
