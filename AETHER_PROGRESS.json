@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T17:33:59Z",
+ "updated": "2026-12-26T19:04:41Z",
  "question": null,
  "phase": 3,
  "title": "Homeostat (the agent chooses what to learn)",
@@ -72,7 +72,7 @@
    "id": "03.11",
    "title": "A small neural network of its own as a guide",
    "state": "now",
-   "text": "School for the Solver's own network; gate 1: 10% more probe tasks with it than without",
+   "text": "School for the Solver's network. New: meet search promoted (+17% on the ladder); gate 1 measured against it",
    "evidence": null
   },
   {
