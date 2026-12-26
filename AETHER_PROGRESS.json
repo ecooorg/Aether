@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T13:11:05Z",
+ "updated": "2026-12-26T13:40:27Z",
  "question": null,
  "phase": 3,
  "title": "Homeostat (the agent chooses what to learn)",
@@ -50,9 +50,9 @@
   {
    "id": "03.9",
    "title": "How much does more practice give today",
-   "state": "now",
-   "text": "Measuring the present version after 30 sessions against its 207-221 matches after 10 (empty memory)",
-   "evidence": null
+   "state": "done",
+   "text": "No growth with more practice: 211 matches on average after 10 sessions, 212 after 30",
+   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0024.json"
   },
   {
    "id": "03.10",
