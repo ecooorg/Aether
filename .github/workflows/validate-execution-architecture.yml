@@ -84,6 +84,10 @@ jobs:
           canonical/targets/Aether-data
       - name: Check that documents name files that exist
         run: python canonical/mirror-assets/doc_paths_check.py canonical
+      - name: Tests of the tools published to the other repositories
+        run: |
+          python -m pip install -q pytest==8.4.2
+          python -m pytest -q canonical/tests/aether/test_world_record.py canonical/tests/aether/test_doc_paths_check.py
       - name: Verify owner-facing Markdown projection
         run: python canonical/scripts/render_execution_register.py --check
       - name: Validate canonical register, indexes and local queue links
