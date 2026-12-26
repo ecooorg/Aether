@@ -116,6 +116,11 @@ first answers of 210 against 138), so nothing was queued for Genesis. R3 queued 
 replay of 40 choices on own records it picks another task in 39, over 33 different tasks instead of 13, at 1.03 times
 the running time. Whether that is better cannot be told from records; the exam decides.
 
+Check 6 (00:10 UTC): `inj-thompson-1` reached the examined choice: the choice score rose from 0.2588 to 0.2617, which the
+exam counts as no measurable gain, and nothing was kept. Choice is a place where a change does move a score. Next for
+Reverse: one more form of it (how wide the draw is). At most two such follow-ups, because picking variants by the
+exam's own numbers would fit the exam rather than improve the agent.
+
 ## Outside research
 
 Methods worth testing here. An entry is a candidate, not a result of this project.
