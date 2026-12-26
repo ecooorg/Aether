@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T09:05:29Z",
+ "updated": "2026-12-26T09:38:38Z",
  "question": null,
  "phase": 2,
  "title": "Dreamer and Critic",
@@ -15,9 +15,9 @@
   {
    "id": "02.2",
    "title": "Critic that doubts false answers",
-   "state": "now",
-   "text": "Halves the false answers on practice data; the official test is running",
-   "evidence": null
+   "state": "done",
+   "text": "Cuts false claims from about 56 to 44 in 100 and loses only 1 right answer in 100",
+   "evidence": "https://github.com/ecooorg/Aether_Reverse/blob/main/journal/cmp-0015.json"
   },
   {
    "id": "02.3",
