@@ -57,13 +57,13 @@ async function route(request,env){
  if(url.pathname==="/api/me"&&request.method==="GET"){const validation=await inspectSession(request,env);return json({authenticated:!!current,login:current?.login||null,session_validation:validation.status})}
  if(url.pathname==="/api/logout"&&request.method==="POST")return json({ok:true},200,{"Set-Cookie":secureCookie(COOKIE,"",0)});
  if(!current||current.login.toLowerCase()!==OWNER)return json({error:"authentication_required"},401);
- if(url.pathname==="/api/loop"){
-  const stored=await env.AETHER_CC.get("loop:control");
+ if(url.pathname==="/api/world"){
+  const stored=await env.AETHER_CC.get("world:control");
   const control=stored?JSON.parse(stored):defaultControl();
-  if(request.method==="GET")return json({control,state:JSON.parse(await env.AETHER_CC.get("loop:state")||"null"),now:new Date().toISOString()});
+  if(request.method==="GET")return json({control,state:JSON.parse(await env.AETHER_CC.get("world:state")||"null"),now:new Date().toISOString()});
   if(request.method==="POST"){
-   let next;try{next=applyAction(control,await boundedJson(request,20000),Date.now())}catch(error){return json({error:String(error.message||error)},400)}
-   await env.AETHER_CC.put("loop:control",JSON.stringify(next));
+   let next;try{next=applyAction(control,await boundedJson(request),Date.now())}catch(error){return json({error:String(error.message||error)},400)}
+   await env.AETHER_CC.put("world:control",JSON.stringify(next));
    return json({ok:true,control:next});
   }
  }

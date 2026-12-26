@@ -1,51 +1,54 @@
 # Aether Control Center — Architecture
 
-**State:** this describes the page as it is, made for the closed preparatory stage. Its replacement is step 01.6 of the
-[development plan](DEVELOPMENT_PLAN.md); what it will show is in [Operations](OPERATIONS.md), section 2.
-
-The Control Center is owned and deployed from `ecooorg/Aether`. It is the Owner's view of the twin
-experiment (`docs/TWIN_EXPERIMENT.md`) and the only place where the Owner starts and stops it.
+The Control Center is owned and deployed from `ecooorg/Aether`. It is the Owner's view of the agent Aether
+([strategy](AGENT_DEVELOPMENT_STRATEGY.md)) and the place where the Owner starts and stops its sessions. How sessions are run is
+in [Operations](OPERATIONS.md).
 
 | Part | File | Runs as |
 |---|---|---|
 | Page | `control-center/ui/` | assets of Worker `cc` |
 | Sign-in and button API | `control-center/worker.js`, `control-center/control.js` | Worker `cc` |
-| Experiment loop | `control-center/scheduler/` | Worker `ecooorg-scheduler`, every minute |
+| Series of sessions | `control-center/scheduler/` | Worker `ecooorg-scheduler`, every minute |
 | Tests | `control-center/tests/` | the deploy workflow |
+
+The page of the closed preparatory stage, its loop and its buttons were removed on 2026-12-26; they remain in the history of
+this repository.
 
 ## What the page shows
 
-Everything is open: no folded blocks and no drop-down lists. Dates are written in English. Top to bottom:
+Everything is open: no folded blocks and no drop-down lists. It is written in English and made for a width of 800 pixels.
+Top to bottom:
 
-- One sentence: are the copies better than the originals, and one coloured mark per skill.
-- "Needs your attention", only when the loop is silent, reports an error, keeps breaking, or a GitHub run
-  has been waiting for more than an hour.
-- The experiment: stopped, running (time left and end) or paused, its buttons and the attempt interval.
-- One card per agent: its buttons, what it does now or how long until its next attempt, every part of the
-  exam as two bars (original and copy, with the copy's earlier scores) and its attempts as squares.
-- Kept improvements, then the newest 20 attempts in full: idea, every score it moved, changed files.
-- What runs on GitHub, then the log.
+- One sentence: did Aether become better, by the newest won comparison of sequences solved.
+- "Needs your attention", only when a series ended with a problem.
+- Stopped or running, what it does now and why, progress of the series and of a comparison, the buttons.
+- The share of randomly drawn, still unsolved sequences that it solves, session by session.
+- The two halves: version in use, what it brought, whether a new version waits.
+- The newest six comparisons with their question, both values and the verdict.
+- The four drives. Until the homeostat is built (phase 3) the bars are empty and the page says so.
+- The newest rules it found, written as formulas, with a link to the sequence.
+- The [ladder](AUTONOMY_AND_SELF.md) with the level reached and the next test, from `control-center/ui/ladder.json`. That file is
+  changed only when a test of the ladder was passed or lost.
+- The log.
 
 ## Buttons
 
-A button only writes the desired state; the loop acts on it within a minute.
+A button only writes the wish; the scheduler acts on it within a minute.
 
-- Experiment: Start, Pause, Resume, Stop, Restart 72 h clock, Measure now, attempt interval.
-- Agent: One attempt, Cancel attempt, Switch off or on, Undo last change.
-- Outside ideas, per agent: Ask Gemini, Ask in chat, Copy brief, Add pasted ideas, Remove.
-- GitHub run: Cancel run, only for a run the page lists.
+| Button | Effect |
+|---|---|
+| One session, 10 sessions, 25 sessions | A series: each session starts when both halves have recorded the one before |
+| Stop | Cancels a running session and a running comparison; nothing new starts. A session that had already ended is still recorded, so both halves stay in step |
 
-Stop and Cancel attempt cancel running steps but let a promotion's second check finish.
+A session that fails is repeated once; a second failure in a row ends the series, and nothing starts until a button is pressed.
+The same holds for recording a session. If GitHub cannot be reached, the scheduler simply tries again a minute later.
+
+A session or comparison started by hand on GitHub appears on the page too, and its result is recorded in the same way.
 
 ## State and security
 
-The Workers share the KV namespace `AETHER_CONTROL_CENTER`: `loop:control` is written by `cc` after
-the owner GitHub sign-in (same-origin requests only), `loop:state` by the loop. If `loop:control`
-cannot be read, nothing is started. The loop's GitHub token is a secret of `ecooorg-scheduler` set by
-the Owner; the browser never receives tokens, candidate source or private ledger rows. The buttons
-grant no authority beyond the twin experiment: live agents and Stage B stay closed.
-
-`loop:state` is only a working copy. The loop sends every finished attempt and comparison to
-`twin-history.yml` in the Lab, which adds them to `lab/twin-history/history.jsonl` of the private
-`ecooorg/Aether-data`. A record counts as saved after that run succeeds; a failed save is tried again
-after 30 minutes.
+The Workers share the KV namespace `AETHER_CONTROL_CENTER`: `world:control` is written by `cc` after the owner GitHub
+sign-in (same-origin requests only), `world:state` by the scheduler. Both are only working copies: sessions, comparisons,
+versions and rules are read from the repositories of the two halves after every new commit there. The scheduler's GitHub token
+is a secret of `ecooorg-scheduler` set by the Owner; the browser never receives tokens. The buttons grant no authority beyond
+sessions of the agent: live agents of the earlier stage and Stage B stay closed.

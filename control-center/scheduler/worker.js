@@ -2,19 +2,16 @@
 // triggers mostly do not fire (C5.0: 1 of 96; Reverse pulse 5 of 48 a day). One cron trigger, every minute.
 // PLAN is looked at every fifth minute and decides by UTC minute and hour.
 // Secret GITHUB_TOKEN: fine-grained token with Actions read/write on the listed repositories (set by the owner).
-// The same worker drives the twin experiment loop (loop.js); the Control Center writes its buttons to the shared
-// KV namespace and only reads what the loop reports. Deployed by the Control Center deploy workflow.
-import { experimentActive, newState, tick } from './loop.js';
+// The same worker runs the sessions of the agent Aether (sessions.js); the Control Center writes its buttons to the
+// shared KV namespace and only reads what is reported here. Deployed by the Control Center deploy workflow.
+import { newState, tick } from './sessions.js';
 import { github } from './github.js';
 import { defaultControl } from '../control.js';
 const EVERY_TICK = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
 const EVERY_10 = [0, 10, 20, 30, 40, 50];
 export const PLAN = [
   // [minutes, hours (null = every hour), repository, workflow, inputs]
-  // Owner decision 2026-12-25: the old Aether_Genesis, Aether_Reverse and Aether_Lab processes are retired.
-  // Only the due-check of the weekly twin generation stays, as part of the twin experiment.
-  [[7], [3], 'Aether_Genesis', 'twin-pair-sync.yml', null],
-  [[7], [3], 'Aether_Reverse', 'twin-pair-sync.yml', null],
+  // The old processes of Aether_Genesis, Aether_Reverse and Aether_Lab are retired (owner decisions 2026-12-25 and 26).
   [[23], null, 'Aether', 'sync-execution-register.yml', null], // hourly register reconciliation; its GitHub schedule did not fire
   [[50], [5], 'JobSprache', 'monitor.yml', null],
   // Mosaic (public repository, no Actions-minutes cost). Its own GitHub cron fired about once in five hours (2026-12-19).
@@ -44,14 +41,14 @@ async function read(env, key) {
 
 // KV allows few writes a day on the free plan: write only when something changed, or every 15 minutes as a sign of life.
 export async function runLoop(env, now, gh = github(env.GITHUB_TOKEN)) {
-  // before the first button press nothing is started, but what is running is still reported
-  const control = (await read(env, 'loop:control')) || defaultControl();
-  const saved = await read(env, 'loop:state');
-  const before = JSON.stringify({ ...saved, tick_at: null });
+  // before the first button press no series is started, but what is running is still reported and recorded
+  const control = (await read(env, 'world:control')) || defaultControl();
+  const saved = await read(env, 'world:state');
+  const before = JSON.stringify({ ...newState(), ...saved, tick_at: null });
   const state = await tick(gh, control, saved || newState(), now);
   if (JSON.stringify({ ...state, tick_at: null }) !== before || now - Date.parse(state.tick_at || 0) >= 15 * 60e3) {
     state.tick_at = new Date(now).toISOString();
-    await env.AETHER_CC.put('loop:state', JSON.stringify(state));
+    await env.AETHER_CC.put('world:state', JSON.stringify(state));
   }
 }
 
@@ -59,12 +56,9 @@ export default {
   async scheduled(event, env) {
     if (!env.GITHUB_TOKEN) { console.log('GITHUB_TOKEN secret is not set'); return; }
     const when = new Date(event.scheduledTime);
-    await runLoop(env, when.getTime()).catch((error) => console.error(`loop: ${error.message || error}`));
+    await runLoop(env, when.getTime()).catch((error) => console.error(`sessions: ${error.message || error}`));
     if (when.getUTCMinutes() % 5 !== 0) return;
-    let list = due(when);
-    // a running experiment keeps its twins: no weekly re-sync in the middle of it
-    const control = await read(env, 'loop:control').catch(() => null);
-    if (experimentActive(control, when.getTime())) list = list.filter(([, , , w]) => w !== 'twin-pair-sync.yml');
+    const list = due(when);
     if (!list.length) return;
     const results = await Promise.all(list.map(([, , r, w, i]) => dispatch(env, r, w, i)));
     for (const line of results) (line.includes('-> 204') ? console.log : console.error)(line);

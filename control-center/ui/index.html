@@ -13,110 +13,61 @@
 <header>
   <h1 id="verdict" role="status">Loading…</h1>
   <p id="facts"></p>
-  <div id="scoremap"></div>
-  <p id="substatus" class="muted"></p>
 </header>
 
 <section id="signin" hidden>
-  <p>Only the owner can see and control the experiment.</p>
+  <p>Only the owner can see and control Aether.</p>
   <a class="button primary" href="/auth/login">Sign in with GitHub</a>
 </section>
 
 <div id="panel" hidden>
   <section id="attention" class="attention" hidden>
     <h2>Needs your attention</h2>
-    <ul id="problems" class="list"></ul>
+    <p id="problem"></p>
   </section>
 
   <section>
     <h2 id="status"></h2>
-    <p id="hint" class="muted"></p>
-    <div id="progress" class="bar" hidden><i></i></div>
-    <div class="controls">
-      <button class="primary" data-action="start" data-confirm="Start a new 72-hour run? Both switched-on agents will begin improving their copies.">Start 72 h</button>
-      <button class="primary" data-action="resume">Resume</button>
-      <button data-action="pause">Pause</button>
-      <button class="danger" data-action="stop" data-confirm="Stop now and cancel the running steps?">Stop</button>
-      <button id="restart" data-action="start" data-confirm="Restart the 72-hour clock from now? Both agents start a new attempt at once.">Restart 72 h clock</button>
-      <button data-action="compare">Measure now</button>
-    </div>
-    <h3>New attempt every</h3>
-    <div id="interval" class="controls"></div>
+    <p id="now"></p>
+    <div id="progress"></div>
+    <div id="buttons" class="controls"></div>
+    <p id="report" class="muted"></p>
   </section>
 
-  <div class="grid">
-    <section>
-      <div id="card-genesis"></div>
-      <textarea id="paste-genesis" rows="4" maxlength="4000" placeholder="Paste ideas for Genesis from any model, one per paragraph" aria-label="Ideas for Genesis"></textarea>
-      <div class="controls"><button type="button" data-paste="genesis">Add pasted ideas to the queue</button></div>
-    </section>
-    <section>
-      <div id="card-reverse"></div>
-      <textarea id="paste-reverse" rows="4" maxlength="4000" placeholder="Paste ideas for Reverse from any model, one per paragraph" aria-label="Ideas for Reverse"></textarea>
-      <div class="controls"><button type="button" data-paste="reverse">Add pasted ideas to the queue</button></div>
-    </section>
-  </div>
-
-  <div id="kept-box" hidden>
-  <h2 class="band">Kept improvements</h2>
-  <div class="grid">
-    <section>
-      <h3>Genesis</h3>
-      <ul id="kept-genesis" class="list"></ul>
-    </section>
-    <section>
-      <h3>Reverse</h3>
-      <ul id="kept-reverse" class="list"></ul>
-    </section>
-  </div>
-  </div>
-
-  <h2 class="band">Attempts</h2>
-  <div id="history"></div>
-  <div class="grid">
-    <section>
-      <h3>Genesis</h3>
-      <div id="rounds-genesis"></div>
-    </section>
-    <section>
-      <h3>Reverse</h3>
-      <div id="rounds-reverse"></div>
-    </section>
-  </div>
-
-  <h2 class="band">Running on GitHub</h2>
-  <div class="grid">
-    <section>
-      <h3>Genesis</h3>
-      <ul id="runs-genesis" class="list"></ul>
-    </section>
-    <section>
-      <h3>Reverse</h3>
-      <ul id="runs-reverse" class="list"></ul>
-    </section>
-  </div>
-  <section id="shared-box" hidden>
-    <h3>Shared by both</h3>
-    <ul id="runs-shared" class="list"></ul>
+  <section>
+    <h2>Does it learn?</h2>
+    <p class="muted">Share of randomly drawn, still unsolved sequences that Aether solves in each session.</p>
+    <div id="curve"></div>
   </section>
+
+  <h2 class="band">The two halves</h2>
+  <div class="grid">
+    <section id="genesis"></section>
+    <section id="reverse"></section>
+  </div>
+
+  <h2 class="band">Tests of new versions</h2>
+  <section id="comparisons"></section>
+
+  <h2 class="band">What drives it</h2>
+  <section>
+    <p class="muted" id="drives-note"></p>
+    <div id="drives"></div>
+  </section>
+
+  <h2 class="band">Latest rules it found</h2>
+  <section>
+    <p class="muted">Each rule was found from the first terms alone and then gave all further known terms correctly.</p>
+    <ul id="findings" class="list"></ul>
+  </section>
+
+  <h2 class="band">How far it has come</h2>
+  <section id="ladder"></section>
 
   <h2 class="band">Log</h2>
-  <div class="grid">
-    <section>
-      <h3>Genesis</h3>
-      <ul id="events-genesis" class="list muted"></ul>
-    </section>
-    <section>
-      <h3>Reverse</h3>
-      <ul id="events-reverse" class="list muted"></ul>
-    </section>
-  </div>
-  <section>
-    <p id="totals" class="muted"></p>
-    <ul id="events-shared" class="list muted"></ul>
-  </section>
+  <section><ul id="events" class="list muted"></ul></section>
 </div>
 </main>
-<script src="./app.js" defer></script>
+<script type="module" src="./app.js"></script>
 </body>
 </html>

@@ -1,0 +1,14 @@
+{
+  "passed": 0,
+  "levels": [
+    {"name": "Tool", "text": "solves what it is given"},
+    {"name": "Learner", "text": "gets better through its own experience"},
+    {"name": "Doubter", "text": "knows when it may be wrong and asks"},
+    {"name": "Chooser", "text": "picks goals that teach it something"},
+    {"name": "Persistent", "text": "keeps a goal through an interruption"},
+    {"name": "Self-knowing", "text": "predicts itself better than others can"},
+    {"name": "Self-changing", "text": "improves its own way of working"},
+    {"name": "Originator", "text": "asks fruitful questions nobody gave it"}
+  ],
+  "next": "Next test: after its own practice it must solve more than the same version with an empty memory, twice, at least a week apart."
+}

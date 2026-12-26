@@ -1,0 +1,167 @@
+// Runs series of sessions of the agent Aether and collects what the page shows.
+//
+// One session: world-session.yml in the Lab, then world-record.yml in both halves. The next session starts only
+// when both halves have recorded the last one. Rules for failures: docs/OPERATIONS.md, section 4.
+export const LAB = 'Aether_Lab';
+export const HALVES = { genesis: 'Aether_Genesis', reverse: 'Aether_Reverse' };
+const LOST_MS = 10 * 60e3; // a started workflow that does not appear within this time is an error
+const RETRY = 2; // a session or a record may fail once
+
+export const newState = () => ({
+  series: null, // { at, count, done, failed }
+  sent: null, // { at, after }: a session was asked for, runs up to id `after` were there before
+  run: null, // the session that runs now
+  record: null, // { id, half: { state, tries, at } }: the last successful session and its way into both halves
+  closed: 0, // id of the last session run that was dealt with
+  stopped: null, // the last stop that was carried out
+  error: null,
+  comparing: null, heads: {}, halves: {}, sessions: [], findings: [], solved: 0, comparisons: [], events: [], tick_at: null,
+});
+
+const ended = (run) => run.status === 'completed';
+
+function note(state, now, text) {
+  state.events = [{ at: new Date(now).toISOString(), text }, ...state.events].slice(0, 25);
+}
+
+async function progress(gh, run) {
+  const jobs = (await gh.get(`${LAB}/actions/runs/${run.id}/jobs?per_page=30`)).jobs;
+  return {
+    id: run.id, title: run.display_title, url: run.html_url, since: run.run_started_at,
+    done: jobs.filter((j) => j.conclusion === 'success').length, total: jobs.length,
+    step: jobs.find((j) => j.status === 'in_progress')?.name || 'waiting',
+  };
+}
+
+// Sees to it that both halves take over a successful session. True when both have.
+async function record(gh, state, now) {
+  const { id } = state.record;
+  for (const [half, repo] of Object.entries(HALVES)) {
+    const mine = state.record[half] ||= { state: 'none', tries: 0, at: 0 };
+    if (mine.state === 'done') continue;
+    const run = (await gh.runs(repo, 'world-record.yml', 10)).find((r) => r.display_title === `world-record ${id}` && Date.parse(r.created_at) >= mine.at - 60e3);
+    if (run && !ended(run)) { mine.state = 'running'; continue; }
+    if (run?.conclusion === 'success') { mine.state = 'done'; continue; }
+    if (!run && mine.state === 'sent') {
+      if (now - mine.at > LOST_MS) throw new Error(`recording the session in ${repo} did not start`);
+      continue;
+    }
+    if (mine.tries >= RETRY) throw new Error(`recording the session in ${repo} failed twice`);
+    await gh.dispatch(repo, 'world-record.yml', { lab_run_id: String(id) });
+    Object.assign(mine, { state: 'sent', tries: mine.tries + 1, at: now + 60e3 }); // an older failed run is not looked at again
+  }
+  return Object.keys(HALVES).every((half) => state.record[half].state === 'done');
+}
+
+async function carryOutStop(gh, state, control, now) {
+  for (const workflow of ['world-session.yml', 'world-compare.yml']) {
+    for (const run of (await gh.runs(LAB, workflow)).filter((r) => !ended(r))) {
+      await gh.cancel(LAB, run.id);
+      note(state, now, `Stopped: ${run.display_title}`);
+    }
+  }
+  // a session that was asked for may appear only now
+  if (state.sent && now - Date.parse(state.sent.at) < LOST_MS && !(await gh.runs(LAB, 'world-session.yml')).some((r) => r.id > state.sent.after)) return;
+  Object.assign(state, { stopped: control.stop, series: null, sent: null });
+  note(state, now, 'Stopped by the owner');
+}
+
+async function drive(gh, state, control, now) {
+  const latest = (await gh.runs(LAB, 'world-session.yml'))[0];
+  const stopping = control.stop && control.stop !== state.stopped;
+  if (stopping) await carryOutStop(gh, state, control, now);
+  const wanted = control.series;
+  if (wanted && wanted.at > (control.stop || '') && wanted.at !== state.series?.at) {
+    state.series = { ...wanted, done: 0, failed: 0 };
+    state.error = null;
+    if (state.record) for (const half of Object.keys(HALVES)) if (state.record[half]?.state !== 'done') state.record[half] = undefined;
+  }
+  state.run = latest && !ended(latest) ? await progress(gh, latest) : null;
+  if (state.sent && latest && latest.id > state.sent.after) state.sent = null;
+  if (state.run) return;
+  if (latest && latest.id !== state.closed) {
+    if (latest.conclusion === 'success') {
+      if (state.record?.id !== latest.id) state.record = { id: latest.id };
+      if (!(await record(gh, state, now))) return;
+      note(state, now, 'A session was finished and recorded in both halves');
+      if (state.series) Object.assign(state.series, { done: state.series.done + 1, failed: 0 });
+    } else {
+      note(state, now, `A session ended without a result (${latest.conclusion}); memory is unchanged`);
+      if (state.series) state.series.failed += 1;
+    }
+    state.closed = latest.id;
+  }
+  const { series } = state;
+  if (!series || stopping) return;
+  if (series.failed >= RETRY) throw new Error('two sessions in a row failed; the series has ended');
+  if (series.done >= series.count) {
+    note(state, now, `The series of ${series.count} is complete`);
+    state.series = { ...series, over: true };
+    return;
+  }
+  if (series.over) return;
+  if (state.sent) {
+    if (now - Date.parse(state.sent.at) > LOST_MS) throw new Error('a session was started but never appeared on GitHub');
+    return;
+  }
+  await gh.dispatch(LAB, 'world-session.yml', { note: `series ${series.done + 1} of ${series.count}` });
+  state.sent = { at: new Date(now).toISOString(), after: latest?.id || 0 };
+}
+
+const lines = (text) => (text || '').split('\n').filter(Boolean).map((line) => JSON.parse(line));
+
+// What the repositories of the halves say. Read only after a new commit.
+async function look(gh, state) {
+  for (const [half, repo] of Object.entries(HALVES)) {
+    const head = (await gh.get(`${repo}/commits/main`)).sha;
+    if (state.heads[half] === head) continue;
+    const version = JSON.parse(await gh.text(repo, 'champion/VERSION.json'));
+    const challenger = (await gh.text(repo, 'challenger/__init__.py')) !== null;
+    state.halves[half] = { version: version.version, note: version.note, comparison: version.last_comparison, challenger };
+    if (half === 'genesis') {
+      state.sessions = lines(await gh.text(repo, 'journal/sessions.jsonl')).slice(-200).map((row) => ({
+        number: row.session, goals: row.totals.goals, solved: row.totals.matches - row.totals.by_the_way,
+        by_the_way: row.totals.by_the_way, refuted: row.totals.refuted, questions: row.totals.questions,
+        forecast_error: row.forecast_error,
+      }));
+      const solutions = lines(await gh.text(repo, 'champion/memory/solutions.jsonl'));
+      state.solved = solutions.length;
+      state.findings = solutions.filter((row) => row.size >= 5).slice(-8).reverse().map(({ id, program }) => ({ id, program }));
+    }
+    const names = (await gh.get(`${repo}/contents/journal`)).map((f) => f.name).filter((n) => /^cmp-\d{4}\.json$/.test(n)).sort().slice(-10);
+    const read = await Promise.all(names.map(async (name) => {
+      const made = JSON.parse(await gh.text(repo, `journal/${name}`));
+      const mean = (side) => (made.pairs.length ? made.pairs.reduce((s, p) => s + p[side], 0) / made.pairs.length : null);
+      return {
+        half, id: made.id, question: made.question, measure: made.measure, set: made.set, verdict: made.verdict,
+        champion: mean('champion'), challenger: mean('challenger'), confirmation: made.confirmation, lesson: made.lesson,
+      };
+    }));
+    state.comparisons = [...state.comparisons.filter((c) => c.half !== half), ...read].sort((a, b) => b.id.localeCompare(a.id));
+    state.heads[half] = head;
+  }
+}
+
+export async function tick(gh, control, saved, now) {
+  const state = structuredClone({ ...newState(), ...saved });
+  const asked = `${control.series?.at}|${control.stop}`;
+  const failed = state.error?.asked === asked ? state.error : null;
+  try {
+    // after an error nothing goes on by itself: the owner presses a button first
+    if (!failed) {
+      await drive(gh, state, control, now);
+      state.trouble = null;
+    }
+    const compare = (await gh.runs(LAB, 'world-compare.yml', 1))[0];
+    state.comparing = compare && !ended(compare) ? await progress(gh, compare) : null;
+    await look(gh, state);
+  } catch (error) {
+    const text = String(error.message || error).slice(0, 200);
+    if (/: 5\d\d$|: 429$|fetch|network/i.test(text)) state.trouble = text; // GitHub is not reachable: try again next minute
+    else if (state.error?.text !== text) {
+      state.error = { text, asked, at: new Date(now).toISOString() };
+      note(state, now, `Problem: ${text}`);
+    }
+  }
+  return state;
+}

@@ -1,6 +1,6 @@
 # Aether Control Center
 
-The owner's page for the twin experiment: https://cc.ecooorg.workers.dev
+The owner's page for the agent Aether: https://cc.ecooorg.workers.dev
 
 Architecture, buttons and security: [docs/AETHER_CONTROL_CENTER.md](../docs/AETHER_CONTROL_CENTER.md).
 

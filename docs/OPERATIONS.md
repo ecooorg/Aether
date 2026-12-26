@@ -9,7 +9,7 @@ the half-hourly rounds of the preparatory stage were stopped on 2026-12-26.
 | Way | Phase | Started by | Frequency |
 | --- | --- | --- | --- |
 | By hand | 0 to 3 | The assistant during work | as needed |
-| Series | 1 to 3 | The assistant, a fixed number of sessions | up to 48 a day |
+| Series | 1 to 3 | The Owner's buttons or the assistant: 1, 10 or 25 sessions, one after another | up to 48 a day |
 | Comparison | from 2 | The assistant, later the agent's proposal | one at a time |
 | Alone | from 4 | Start button of the Owner | every 30 minutes for up to seven days |
 
@@ -17,7 +17,7 @@ A session has at most 20 minutes and a fixed step budget. Two sessions never ove
 
 ## 2. Control Center
 
-From step 01.6 the page shows, without folded blocks or drop-down lists:
+The page shows, without folded blocks or drop-down lists ([architecture](AETHER_CONTROL_CENTER.md)):
 
 1. One sentence: is Aether better than last week, and by what measure.
 2. State: stopped, running, waiting, with Start and Stop.
@@ -27,8 +27,6 @@ From step 01.6 the page shows, without folded blocks or drop-down lists:
 6. The latest confirmed findings, in readable form.
 7. Champion and challenger of each half, and the current comparison.
 8. Level on the [ladder](AUTONOMY_AND_SELF.md) and the next test.
-
-The old buttons and texts for the twin experiment are removed in the same step.
 
 ## 3. Stop and undo
 
