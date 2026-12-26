@@ -154,6 +154,32 @@ that most of the search goes into building full programs that are then thrown aw
 first answer is already wrong. Next for Genesis: test the first answer before building the program,
 and spend the time saved on more parts, still within 1.25 times.
 
+### Second half of the night: a game between the copies
+
+Owner decision, 2026-12-26 (after check 12): twelve checks of small changes gave no kept improvement, so the second
+half uses strong, direct changes in the copies, made with the external model. The exam, the promotion rules and the
+originals stay as they are. Code placed directly in a copy is an injection, not a kept improvement.
+
+First direct change: Reverse's copy got `scripts/curiosity.py`, Genesis' copy got `scripts/habits.py` and
+`scripts/play_session.py`. Reverse invents tasks by building on earlier ones that proved interesting, forecasts whether
+Genesis will solve them, and prefers tasks that are neither certain nor hopeless. Genesis sees only examples, solves
+within a fixed budget and learns from its own solutions which step to try after which. No language model is used. Both
+remember between sessions (`twin_generations/play/` in Aether_Genesis). Sessions are started at the checks, not by a
+workflow.
+
+Known ideas behind it: stepping stones kept in an archive ([Darwin Gödel Machine](https://arxiv.org/abs/2505.22954)),
+a proposer and a solver without outside data ([Absolute Zero](https://arxiv.org/abs/2505.03335)), learning from one's
+own solutions ([DreamCoder line of work](https://arxiv.org/abs/2310.19791)).
+
+Results on new tasks, same budget: over 8 separate games of 400 rounds, 47.1% solved with learned habits, 26.2%
+without, 25.8% with the same habits under shuffled names (8 x 60 tasks). On randomly drawn tasks 69.0%, 66.5% and
+67.9%, a small difference that may be chance. An earlier form, in which Genesis kept whole groups of steps as new
+steps, gave no gain and was dropped. Limits: the steps were chosen by hand, and Reverse shapes its tasks around the
+Genesis that has habits, which favours that side. Whether anything carries over to the exam is not known.
+
+`inj-parts-2` was not kept (03:18 UTC round): composed 0.3833 to 0.4167, solving 0.3792 to 0.3958, families and
+parents unchanged. Both forms of this change moved the same two scores up, each time within noise.
+
 ## Outside research
 
 Methods worth testing here. An entry is a candidate, not a result of this project.
