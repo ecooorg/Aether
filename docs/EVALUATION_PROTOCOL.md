@@ -78,9 +78,20 @@ new reason.
 
 ## 5. With and without a mechanism
 
-For chains, drives and pieces. The agent runs once complete and once with the stand-in, by the rules of section 4. A
-mechanism that does not help is taken out or changed. A mechanism needed only for safety or understanding, such as the
+For chains, drives, pieces and single mechanisms. The agent runs once complete and once with the stand-in, by the rules of
+section 4. The promise then names the same commit on both sides and lists in `without` what is switched off on the champion's
+side. A mechanism that does not help is taken out or changed. A mechanism needed only for safety or understanding, such as the
 journal, is exempt and named as such.
+
+| Switch | Half | Instead |
+| --- | --- | --- |
+| `solver`, `dreamer`, `explorer`, `critic`, `homeostat` | the chain's own | the plain stand-in |
+| `habits` | Genesis | the starting belief in moves, short ones first; nothing is learned |
+| `questions` | Genesis | questions about any goals that have an answer, at random |
+| `picture` | Reverse | the rehearsal does not learn how the Solver works |
+
+When another measure than matches is compared, better in all five pairs of one kind is enough, provided that on average no
+matches are lost.
 
 ## 6. Gates of the phases
 
@@ -97,18 +108,22 @@ journal, is exempt and named as such.
 
 ## 7. Record of one comparison
 
+The file is `journal/cmp-0007.json` in the half that is tested; the numbers run through both halves. Its form is
+[`schemas/world/comparison.schema.json`](../schemas/world/comparison.schema.json).
+
 ```json
-{"id": "cmp-0007", "written": "before the run", "question": "Do pieces help on the same budget?",
+{"schema": "world-comparison@1", "id": "cmp-0007", "question": "Do pieces help on the same budget?",
  "change": "Dreamer keeps repeated subtrees", "source": "outside",
- "champion": "<commit>", "challenger": "<commit>", "other_half": "<commit>",
+ "champion": "<commit>", "challenger": "<commit>", "other_half": "<commit>", "lab": "<commit>",
  "world": {"pack": "1", "language": "1", "board": "1"},
- "measure": "matches", "threshold": "5 of 5, +5%", "seeds": [1, 2, 3, 4, 5], "steps": 0,
- "pairs": [], "false_share": [], "confirmation": null,
- "verdict": "won | lost | inconclusive", "lesson": ""}
+ "measure": "matches", "threshold": "5 of 5, +5%", "set": "tuning-a", "seeds": [1, 2, 3, 4, 5],
+ "sessions": 10, "budget": 1000000000,
+ "pairs": [], "confirmation": null, "verdict": null, "lesson": ""}
 ```
 
-`pairs`, `false_share`, `confirmation`, `verdict` and `lesson` are filled in afterwards in a second commit. The first commit
-shows what was promised.
+`pairs`, `confirmation` (the comparison on part B), `verdict` and `lesson` are filled in afterwards in a second commit. The
+first commit shows what was promised. The Lab runs a promise with the workflow `world-compare.yml` in three separate jobs: one
+reads the private pack, one runs the versions without secret, network or the hidden terms, one judges.
 
 ## 8. Common ways to fool oneself
 
