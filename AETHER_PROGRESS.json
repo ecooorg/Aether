@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T20:26:48Z",
+ "updated": "2026-12-26T21:15:46Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -51,8 +51,8 @@
    "id": "03.11",
    "title": "The Solver's own neural network",
    "state": "now",
-   "text": "A step counts from 1%, on two task sets. Network-chosen parts: about +5% in trials; next, the official comparison",
-   "evidence": null
+   "text": "First step of the new gates is in: +3% from short bases, confirmed. Next: train the network to add only what they miss",
+   "evidence": "cmp-0031"
   },
   {
    "id": "03.15",
