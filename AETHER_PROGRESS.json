@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T09:38:38Z",
+ "updated": "2026-12-26T09:38:40Z",
  "question": null,
  "phase": 2,
  "title": "Dreamer and Critic",
@@ -22,9 +22,9 @@
   {
    "id": "02.3",
    "title": "Doubt leads to a question or silence",
-   "state": "next",
-   "text": "",
-   "evidence": null
+   "state": "done",
+   "text": "Doubtful answers are questioned first, then kept back as guesses",
+   "evidence": "https://github.com/ecooorg/Aether_Reverse/blob/main/journal/cmp-0016.json"
   },
   {
    "id": "02.4",
