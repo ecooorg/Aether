@@ -35,7 +35,7 @@ candidate digest, tests, independent Lab verdict and rollback receipt.
 Duplicate task IDs or unknown target values fail closed. A target-specific
 item may be run only against its named twin; a `both` item is run against both.
 
-The four-lane descriptor generator is `scripts/siie/target_matrix.py`; its
+The four-lane descriptor generator is the target matrix script (in the archive); its
 policy mirror is `config/siie-four-lane-matrix.json`. This creates deterministic work descriptors. Both agent intake workflows now
 consume the same 200-item package, generate multi-file candidate proposals for
 the target twin, materialize each proposal into a separate inert candidate

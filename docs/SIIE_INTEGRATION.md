@@ -7,7 +7,7 @@
 
 The access-event intake workflow was retired on 2026-12-25 together with the other old automatic
 processes; nothing emits or records access events. Its last version and the previous text of this
-contract are kept in the private archive. The validator in `scripts/siie/coordinator.py` and the
+contract are kept in the private archive. The validator in the coordinator script (in the archive) and the
 receipts already written to `state/siie/events.jsonl` remain. Research stays disabled in
 `config/siie-policy.json`.
 
