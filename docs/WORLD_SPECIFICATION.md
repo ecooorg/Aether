@@ -193,3 +193,14 @@ recorded seed `aether-world-2`.
 - The agent keeps its memory, and its version is measured on the new pack before anything else changes. The planted answers of
   the Critic stay those of pack 1.
 - Results of the two packs are never compared with each other.
+
+## 13. Pack 3: the ladder of made tasks
+
+The ladder is a second pack beside pack 2, for learning. Its sequences are not from the encyclopedia: the Lab computes each one by a program of the world's language (`world/pack/ladder.py` in `ecooorg/Aether_Lab`, manifest `world/pack/manifest-3.json`, data in `ecooorg/Aether-data` at `lab/world-pack/3/`). Numbers from `A900000` on mark made tasks.
+
+- **Rungs 1 to 5.** A task of rung k is a short program with k operations put on it. Terms are cut as in pack 2 (below 10^12, 24 to 40 terms), with at least five different values among the twelve shown.
+- **No repeats.** No task may equal, shifted, negated or multiplied, another task or a sequence of pack 2. So no exam task is ever practised.
+- **Above rung 1, beyond plain search.** A task on rungs 2 to 5 stays only if the plain search (B0) does not solve it.
+- **Sets per rung.** 8,000 practice, 400 probe, 600 in each of tuning A, B, C and the final test: 42,000 practice, 1,800 per tuning set and 3,000 final tasks in all.
+- **Same judge and rules.** Sessions, exams and comparisons work as on any pack. The ladder has no planted cases, so the Critic's doubts are not measured on it.
+- **The generator belongs to the world.** No version of the agent may contain it or read the exam sets.
