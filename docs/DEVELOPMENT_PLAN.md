@@ -147,6 +147,11 @@ Steps 03.6 (projects) and 03.8 (outside help) wait until the goal above is reach
 sequences after 10 sessions and 217, 205, 212, 216 and 211 after 30: 0.5% more on average. The goal therefore asks for at least
 239, 255, 239, 237 and 248 after 30 sessions, seed by seed.
 
+**Tried on practice sequences (2026-12-26).** Compounds of learned pieces gave nothing (step 03.10, not sent to a comparison). The
+present kind of search ends near 234 matches on a development set where it has 224, even with sixteen times the steps and eight
+times the table. The guide of step 03.11 therefore has to compose longer programs than the search can list; reordering the search
+is not enough. Numbers: Genesis, `journal/dev-pieces-and-ceiling.json`.
+
 **Gate 3.** Main risk: progress per family is too noisy to steer by. Way out: fewer and larger families; closeness
 instead of matches; steer by surprise alone.
 

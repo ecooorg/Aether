@@ -340,7 +340,8 @@ exists.
 
 Decided by the Owner on 2026-12-26; not built yet (plan step 03.11).
 
-- **Division of work.** The network only proposes an order: which moves and pieces to try first for the shown terms. Programs,
+- **Division of work.** The network proposes: which moves and pieces to try first for the shown terms, and programs longer than the
+  search can list, built part by part. Programs,
   the interpreter and the checker stay symbolic and decide what is true. A wrong proposal costs steps and nothing else.
 - **What it learns from.** The agent's own confirmed solutions, and examples it makes itself by composing programs and running
   them. No outside model and no outside data.
