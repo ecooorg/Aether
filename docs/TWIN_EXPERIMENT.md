@@ -138,6 +138,11 @@ again in the hope of a luckier draw. For Reverse, simple forms of the forecast g
 is left; queued `inj-trust-1` (fitness of a pair leans less on the average; replayed error 0.1180 to 0.1156 on the later
 half of 766 own attempts, within noise on the earlier half).
 
+Check 10 (02:10 UTC): `inj-trust-1` moved the archives score slightly down (-0.3664 to -0.3700): the gain replayed on own
+records did not carry over, as with the first Reverse injection. Reverse's history, archives and choice forms have now
+each been tried; a further Reverse injection is queued only for an idea that is new in kind, otherwise its cycles stay
+its own. Next: more parts for Genesis within 1.25 times the running time.
+
 ## Outside research
 
 Methods worth testing here. An entry is a candidate, not a result of this project.
