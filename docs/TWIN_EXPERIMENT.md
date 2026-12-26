@@ -1,11 +1,14 @@
-# Twin experiment — the only active program
+# Twin experiment — preparatory stage, closed
+
+**Closed on 2026-12-26 (Owner decision).** The rounds were stopped at 04:45 UTC after 71 rounds with no kept improvement.
+The current program is the [agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md); where the two differ, the strategy
+counts. This document stays as the record of what was tried and found. Until the old copies are taken out, its
+description of their exam, promotion and rollback stays correct.
 
 Owner decision, 2026-12-25. The development program of Aether_Genesis, Aether_Reverse and Aether_Lab consists of
 one thing: experiments on the isolated copies (twins) of the two agents with the mechanisms built on 2026-12-24.
 Every earlier research program and automatic process is retired.
 
-Owner, 2026-12-26: the work described here counts as the preparatory stage. The next program is the
-[agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md); until the Owner starts it, this document stays in force.
 
 ## What is researched
 

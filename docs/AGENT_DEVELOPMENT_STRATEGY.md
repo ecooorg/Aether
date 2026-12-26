@@ -1,19 +1,20 @@
 # Agent development strategy: agents that learn from a world that answers
 
-**Status:** direction approved by the Owner on 2026-12-26. Nothing in it has been started: the start is a separate word
-from the Owner (section 14).
-**Replaces on start:** the half-hourly rounds of small code changes described in [TWIN_EXPERIMENT.md](TWIN_EXPERIMENT.md).
-**Unchanged:** the originals of both agents, the exam, the promotion rules, Shared Core and Owner control.
+**Status:** the active program since 2026-12-26 (Owner decision). Phase 0 is next; nothing of it is built yet.
+**Replaces:** the half-hourly rounds of small code changes described in [TWIN_EXPERIMENT.md](TWIN_EXPERIMENT.md). They were
+stopped on 2026-12-26 at 04:45 UTC.
+**Unchanged:** the originals of both agents, Shared Core and Owner control.
 
 Everything done up to 2026-12-26 counts as the preparatory stage. It gave the evidence this strategy rests on.
 
 ## 1. Goal
 
-Two agents, Genesis and Reverse, that set goals of their own, pursue them without being asked, know what they can and
-cannot do, and improve through it. They do this locally, with their own algorithms and no large language model inside.
+One agent, Aether, made of two halves, Genesis and Reverse (section 4). It sets goals of its own, pursues them without being
+asked, knows what it can and cannot do, and improves through it. It does this locally, with its own algorithms and no large
+language model inside.
 Outside models are builders and, rarely, advisers.
 
-Feeling and consciousness cannot be measured here and are not claimed. What is measured is behaviour (section 9).
+Feeling and consciousness cannot be measured here and are not claimed. What is measured is behaviour (section 11).
 
 ## 2. What the preparatory stage showed
 
@@ -41,13 +42,76 @@ whether they are right. More code comes second.
 3. **New means new behaviour that passed a check**, not text that looks different.
 4. **The mind stays inside.** With every outside model switched off, the agents must go on working.
 5. **Every mechanism earns its place.** It is compared with the same agent without it, on the same budget. What gives
-   nothing is taken out of the copies.
+   nothing is taken out.
 6. **Findings are data, not code.** Agents write small programs in a closed language that our interpreter runs. No text
    produced by an agent or a model is executed as Python, shell or JavaScript.
 7. **GitHub `main` holds everything that matters.** Cloudflare holds only working copies.
 8. **Failures are recorded** as carefully as successes.
 
-## 4. First world: number sequences
+## 4. One agent with two halves
+
+Genesis and Reverse no longer compete, and neither has to leave. They are the two halves of one agent, **Aether**.
+
+| Half | Its question | Chains (section 8) |
+| --- | --- | --- |
+| **Reverse** | What is worth studying, and is this true? | Explorer, Critic |
+| **Genesis** | How is it done, and what does it teach? | Solver, Dreamer |
+
+- The productive dispute stays inside the agent: the Critic tries to refute what the Solver found.
+- Competition moves to versions: two versions of the same half are compared, and the weaker one goes.
+- A half is of little use alone. Its contribution is measured by putting a plain stand-in in its place: a random choice of
+  goals for Reverse, a plain search without memory for Genesis.
+- The halves share nothing but the board and its message format, which is kept in `Aether`. Either half can therefore be
+  replaced without touching the other.
+
+## 5. Champion and challenger
+
+The folders `twin_genesis/` and `twin_revers/` held whole copies of both old agents. They are replaced in each agent
+repository by two versions of its own half:
+
+| Folder | Holds |
+| --- | --- |
+| `champion/` | The best version so far. It works, learns and keeps its memory |
+| `challenger/` | The same half with one change that is being tested. Empty when nothing is tested |
+
+The other half is not copied. An experiment names it by repository and commit, so it can be repeated exactly. Each
+folder starts as small, clean code: parts of the old agents are brought in one at a time, each through a comparison.
+
+**What experiments are made on.**
+
+| Level | What changes | Who changes it | Judged by |
+| --- | --- | --- | --- |
+| **Experience** | Solutions, links, knowledge graph | The agent, in every session | The checker, per finding |
+| **Skills** | Pieces, habits, weights of the drives | The agent, between sessions | A comparison on practice sequences before the change is kept |
+| **Mechanisms** | Code of the chains | At first outside models with the Owner, later the agent itself | Champion against challenger |
+
+The first two levels let the agent act on its own from the start, long before it can write code.
+
+**One experiment.**
+
+1. The change, the measure and the threshold are written down.
+2. The whole agent runs twice: both champions, and the same with one half replaced by its challenger. Same sequences, same
+   seeds, same step budget, five pairs of runs.
+3. Each pair is run in two ways: from a copy of the champion's memory, and from empty memory. The first shows whether the
+   change helps now, the second whether it learns faster.
+4. The challenger wins if it is better in all five pairs of one way, not worse on average in the other, and the result
+   repeats on a part of the tuning sequences not used so far.
+5. A winner becomes the champion in one commit that also records the comparison. The previous champion stays in the Git
+   history, and going back to it is one step.
+6. A loser is removed from the folder. Its description and result stay in the journal, so it is not tried again unnoticed.
+
+Only one half has a challenger at a time, otherwise nobody knows which change helped.
+
+**The new exam.** This comparison replaces the present exam, which judges the old agents on the old tasks. The present exam
+is neither changed nor weakened: it stays as it is until the new one works and is then retired with the old copies. Two
+rules carry over: code of a challenger runs only in the Lab's isolation, and nobody who writes a challenger opens the final
+test.
+
+**Moving over.** The new folders are built beside the old ones. The old copies are used by 68 code and workflow files, so
+they are taken out together with those references after the first successful comparison, archived in `Aether-data`, and
+kept in Git history. The originals of both agents stay frozen as a store of ready parts.
+
+## 6. First world: number sequences
 
 **Source.** The On-Line Encyclopedia of Integer Sequences, through its [official GitHub export](https://github.com/oeis/oeisdata).
 The agent sees the start of a sequence, looks for a rule and is checked on the terms it has not seen.
@@ -77,7 +141,7 @@ rule that fits every known term can still be wrong further on: it is recorded as
 designs the language of steps knows many famous sequences; results on the final test and comparisons between versions
 therefore count more than the absolute number solved.
 
-## 5. The language of programs
+## 7. The language of programs
 
 A program is a small expression tree for the term at position `n`.
 
@@ -87,7 +151,7 @@ A program is a small expression tree for the term at position `n`.
 | Arithmetic | add, subtract, multiply, whole division, remainder |
 | Choice | if positive, then, else |
 | Repetition | bounded loop with one or two running values, sum or count over a range |
-| Learned pieces | named subtrees added by the Dreamer (section 6) |
+| Learned pieces | named subtrees added by the Dreamer (section 8) |
 
 - Every run has a limit on steps and on the size of numbers; exceeding it is a failed program, not an error.
 - Programs that behave alike on test inputs are kept once, the cheapest one.
@@ -96,7 +160,7 @@ A program is a small expression tree for the term at position `n`.
 - The interpreter is one small module with its own tests and the same behaviour in both agents. If Python proves too
   slow, its inner loop is moved to a compiled language without changing results.
 
-## 6. Four chains that work together
+## 8. Four chains that work together
 
 | Chain | Lives in | Does | Starts from |
 | --- | --- | --- | --- |
@@ -129,7 +193,7 @@ switched off for a comparison.
 A family is a group of sequences that behave alike by simple measured signs (growth, sign changes, remainders,
 differences). Families are computed, not taken from the names or descriptions in the encyclopedia.
 
-## 7. Homeostat
+## 9. Homeostat
 
 Four values between 0 and 1, computed from the board after every session. They decide what happens next.
 
@@ -144,7 +208,7 @@ Rules at the start, to be adjusted only on the tuning part of the data:
 
 1. Tension above 0.6: the Critic goes first.
 2. Boredom above 0.7: at least half of the goals come from families with fewer than 20 attempts.
-3. Boredom above 0.8 for three sessions in a row: the agent may ask an outside model (section 8).
+3. Boredom above 0.8 for three sessions in a row: the agent may ask an outside model (section 10).
 4. In every session 10% of goals are drawn at random. This keeps a fair measure of ability and prevents the agent from
    studying only what it already likes.
 
@@ -155,20 +219,20 @@ first and reused where it fits. Each reused part passes the same comparison as n
 `solved_by`, `uses_piece`, `shift_of`, `differs_by_program`. Guesses are kept apart as hypotheses with the classes of
 [EVOLUTION_MEMORY_AND_KNOWLEDGE.md](EVOLUTION_MEMORY_AND_KNOWLEDGE.md). Unused hypotheses fade; checked facts do not.
 
-## 8. Outside models
+## 10. Outside models
 
 - **No schedule.** A model is called only after rule 3 above, at most twice a week per agent. The Owner can set this to
   zero.
 - **It gets** aggregated failures: families, kinds of programs tried, what the Critic refuted. No private data, no final
   test items, no secrets.
-- **It returns** suggestions written in the language of section 5: new pieces or new kinds of steps. They enter the board
+- **It returns** suggestions written in the language of section 7: new pieces or new kinds of steps. They enter the board
   as hypotheses with the source `outside` and are judged by the world like anything else.
 - **It never** writes into memory, grades findings, changes goals or produces code that is run.
 - **Switch-off test.** Before each phase closes, the agents run seven sessions without any outside help.
 - Building the mechanisms themselves stays delegated to a strong model for now, as before, and is counted as outside
   work, not as the agents' own.
 
-## 9. What is measured
+## 11. What is measured
 
 | Question | Measure | Compared with |
 | --- | --- | --- |
@@ -185,15 +249,16 @@ the bad ones. A single good run is not a result.
 
 The number of sequences solved is not a sign of initiative by itself. Rows three, four and six are.
 
-## 10. Where things live
+## 12. Where things live
 
 | Place | Holds |
 | --- | --- |
-| `Aether` | This strategy, decisions, results |
-| `Aether_Lab` | Data pack, interpreter, the checker that alone holds the hidden terms, comparison reports |
-| `Aether_Genesis/twin_genesis` | Solver, Dreamer, their memory format |
-| `Aether_Reverse/twin_revers` | Explorer, Critic, homeostat |
-| `twin_generations/play/` in the agent repositories | Current state and a short journal, one row per session |
+| `Aether` | This strategy, decisions, results, the message format of the board |
+| `Aether_Lab` | The world and the judge: data pack, interpreter, the checker that alone holds the hidden terms, comparisons of versions |
+| `Aether_Genesis`: `champion/`, `challenger/` | Solver and Dreamer with their memory |
+| `Aether_Reverse`: `champion/`, `challenger/` | Explorer, Critic and homeostat with their memory |
+| `journal/` in both agent repositories | One row per session, one entry per comparison |
+| The rest of both agent repositories | The frozen originals, a store of ready parts |
 | `Aether-data` | Full boards and long history, archived |
 | Cloudflare | Start signal, stop button, a copy of the current state for the Control Center |
 
@@ -205,7 +270,7 @@ Rules:
 - State is written once at the end of a session. A broken session changes nothing and is reported.
 - Every session row names the commit, the data pack, the seed and the budget, so it can be repeated.
 
-**Size.** The Owner agreed to a ceiling of 20 MiB per agent, 60 MiB for a repository with both copies. The present limit of
+**Size.** The Owner agreed to a ceiling of 20 MiB per agent, 60 MiB for a repository with its two versions. The present limit of
 20 MiB per repository stays in force until it is actually needed; raising it is then one separate change in both size
 guards. The room is meant for experience and findings, not for code in reserve.
 
@@ -219,35 +284,35 @@ guards. The room is meant for experience and findings, not for code in reserve.
 When a part is full, long history goes to `Aether-data`, unused hypotheses are dropped, and similar solutions are merged
 into pieces. Checked facts are never dropped silently.
 
-## 11. Changes to the agents and the exam
+## 13. Changes to the agents and the exam
 
-- A new mechanism put directly into a copy is marked as outside work, as on 2026-12-26.
-- A copy keeps a mechanism only if it passed its comparison (section 9).
+- A mechanism written by an outside model is marked as outside work, in the code, the journal and every report.
+- A mechanism reaches `champion/` only by winning a comparison (section 5).
 - Programs found by the agents are data and need no code exam. Any code written by an agent or a model still runs only in
   the Lab's isolated exam.
-- The half-hourly rounds pause when this strategy starts. The rule that one cycle in four stays the agent's own is then
+- The half-hourly rounds are stopped. The rule that one cycle in four stays the agent's own is
   replaced by the 10% random goals and the switch-off test.
 - Moving anything into the originals needs a separate Owner decision.
 
-## 12. Phases
+## 14. Phases
 
 A phase closes when its gate is met, not on a date. If a gate is missed after the stated tries, work stops and the Owner
 gets a short report with options.
 
 | Phase | Content | Gate |
 | --- | --- | --- |
-| **0. Foundation** | Data pack, split, interpreter, checker, simple search as a baseline | Two runs with the same seed give identical results; the checker refuses planted wrong programs; the baseline is measured on the tuning part |
+| **0. Foundation** | Data pack, split, interpreter, checker, message format, the new folders, simple search as a baseline | Two runs with the same seed give identical results; the checker refuses planted wrong programs; the baseline is measured on the tuning part |
 | **1. Solver and Explorer** | Both existing mechanisms moved to real sequences, sessions with memory | Better than the baseline on the tuning part in all five runs, and forecasts better than the past average |
 | **2. Dreamer and Critic** | Pieces, links, refutation, the board | With pieces more sequences are matched than without them on the same budget; the Critic finds at least 90% of planted false matches |
 | **3. Homeostat** | The four values choose what to do | Chosen goals bring more learning per step than random ones; every drive compared with and without |
 | **4. Running alone** | Sessions every 30 minutes for seven days, then the switch-off test | The random goals show growth over the week; no manual repair; learning continues without outside help |
-| **5. Real competition** | Both agents get all four chains and develop them separately on the same data | Clear scores for each; at least one finding of one agent helps the other after a check |
+| **5. Own challengers** | The agent proposes changes to its own mechanisms and tests them as challengers | At least one challenger proposed by the agent, without an outside model, becomes champion |
 | **6. Second world** | Small open-source functions with their tests, run in the Lab's isolation | Written as a separate plan after phase 4 |
-| **7. Originals** | Whether proven mechanisms move into the live agents | Owner decision |
+| **7. Originals** | Whether the new Aether takes the place of the frozen originals | Owner decision |
 
 Phases 1 to 3 allow three serious attempts each. A serious attempt changes the method, not only a setting.
 
-## 13. Risks
+## 15. Risks
 
 | Risk | Answer |
 | --- | --- |
@@ -257,20 +322,24 @@ Phases 1 to 3 allow three serious attempts each. A serious attempt changes the m
 | Gains come from more computing | Fixed step budgets in every comparison |
 | Our own knowledge leaks in through the steps | Steps are fixed and dated before the final test; later additions are listed as outside work |
 | Search becomes too slow | Shared results for equal programs, compiled inner loop, smaller pack before smaller standards |
-| The look of a mind is taken for a mind | Agents left alone with memory [produce projects, self-study or philosophy](https://arxiv.org/abs/2509.21224), without proven value; only section 9 counts |
-| Too many mechanisms at once | One new mechanism per comparison |
+| The look of a mind is taken for a mind | Agents left alone with memory [produce projects, self-study or philosophy](https://arxiv.org/abs/2509.21224), without proven value; only section 11 counts |
+| Too many mechanisms at once | One change per comparison, one half at a time |
+| One half fails and stops the other | Plain stand-ins for both halves; the board keeps working with either |
+| The old structure breaks while the new one is built | New folders beside the old ones; the old ones go only after the first successful comparison |
 
-## 14. Owner decisions
+## 16. Owner decisions
 
 | Decision | State |
 | --- | --- |
 | Main direction: a real world and four chains in place of small code changes | Agreed 2026-12-26 |
-| Up to 20 MiB per agent, 60 MiB per repository with copies | Agreed 2026-12-26, applied when needed |
-| Start of phase 0 and pause of the half-hourly rounds | **Open** |
+| One agent with two halves; versions compete, not agents | Agreed 2026-12-26 |
+| `champion/` and `challenger/` in place of the twin folders, and a new exam on sequences | Agreed 2026-12-26 |
+| Up to 20 MiB per agent, 60 MiB per repository with its two versions | Agreed 2026-12-26, applied when needed |
+| End of the half-hourly rounds and move to the rebuild | Agreed 2026-12-26, rounds stopped |
 | Automatic sessions every 30 minutes (phase 4) | Open, asked when phase 3 closes |
 | Second world, transfer into the originals | Open, later |
 
-## 15. What was taken from the Owner's concept
+## 17. What was taken from the Owner's concept
 
 The Owner's four concept papers of 2026-12-26 are the origin of this strategy.
 
@@ -289,7 +358,7 @@ The Owner's four concept papers of 2026-12-26 are the origin of this strategy.
 | Hypotheses run in the same job as access keys | Not taken: separate jobs, no keys near agent output |
 | News feeds and articles as senses | Later: text does not answer the agent and cannot be checked cheaply |
 
-## 16. Sources
+## 18. Sources
 
 - [Alien Coding](https://arxiv.org/abs/2301.11479) and [Learning Program Synthesis for Integer Sequences from Scratch](https://arxiv.org/abs/2202.11908): self-learning on the same encyclopedia.
 - [Absolute Zero](https://arxiv.org/abs/2505.03335): inventing tasks for oneself, with an executor as judge.

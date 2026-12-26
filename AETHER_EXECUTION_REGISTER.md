@@ -2,7 +2,7 @@
 
 > **Live owner-facing view.** Generated from `AETHER_EXECUTION_REGISTER.json`; edit the JSON source, never this projection directly.
 
-**Snapshot:** 2026-12-25  |  **Tasks:** 89  |  **Register version:** 2.0.0
+**Snapshot:** 2026-12-26  |  **Tasks:** 97  |  **Register version:** 2.0.0
 
 ## Portfolio overview
 
@@ -13,8 +13,8 @@
 | **R** | Aether_Reverse | 22 | 9 | 0 | 0 | 0 | 0 | 13 |
 | **L** | Aether_Lab | 26 | 0 | 0 | 0 | 0 | 0 | 26 |
 | **D** | Aether-data | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
-| **P** | Cross-project | 18 | 0 | 0 | 4 | 0 | 0 | 14 |
-| **Total** | **All repositories** | **89** | **12** | **0** | **4** | **0** | **0** | **73** |
+| **P** | Cross-project | 26 | 0 | 0 | 8 | 0 | 0 | 18 |
+| **Total** | **All repositories** | **97** | **12** | **0** | **8** | **0** | **0** | **77** |
 
 ## Task index standard
 
@@ -118,10 +118,18 @@ Indexes are permanent and are not derived from row numbers. Existing `id`, `proj
 | **G-019** | `GEN-G4-01` | `Aether_Genesis` | Judge Genesis's idea search on Lab task families published after it was written, against a random control. | **Retired** | — | `RM-SIIE` |
 | **G-020** | `GEN-G4-02` | `Aether_Genesis` | Let Genesis notice by itself which part it is missing, from tasks where no combination passes the examples. | **Retired** | — | `RM-SIIE` |
 | **G-021** | `GEN-G4-03` | `Aether_Genesis` | Try the approved idea-generation design one step at a time (agent world model, idea population, widening options, sleep, invented task features, library learning), each only if the previous step shows something. | **Retired** | `GEN-G4-01` | `RM-SIIE` |
-| **P-015** | `TWIN-01` | `Aether` | Build the automatic loop (candidate, exam, promotion, post-check) for both agents on their twins. | **Queued** | — | `RM-TWIN` |
-| **P-016** | `TWIN-02` | `Aether` | Run one full round of the automatic loop. | **Queued** | `TWIN-01` | `RM-TWIN` |
-| **P-017** | `TWIN-03` | `Aether` | Fix the baseline tag (Owner authorization) and refresh the four twins. | **Queued** | `TWIN-02` | `RM-TWIN` |
-| **P-018** | `TWIN-04` | `Aether` | Run 72 hours of twin evolution by both agents and compare the twins with the baseline. | **Queued** | `TWIN-03` | `RM-TWIN` |
+| **P-015** | `TWIN-01` | `Aether` | Build the automatic loop (candidate, exam, promotion, post-check) for both agents on their twins. | **Retired** | — | `RM-TWIN` |
+| **P-016** | `TWIN-02` | `Aether` | Run one full round of the automatic loop. | **Retired** | `TWIN-01` | `RM-TWIN` |
+| **P-017** | `TWIN-03` | `Aether` | Fix the baseline tag (Owner authorization) and refresh the four twins. | **Retired** | `TWIN-02` | `RM-TWIN` |
+| **P-018** | `TWIN-04` | `Aether` | Run 72 hours of twin evolution by both agents and compare the twins with the baseline. | **Retired** | `TWIN-03` | `RM-TWIN` |
+| **P-019** | `WORLD-00` | `Aether` | Foundation: data pack, split, interpreter, checker, message format, new folders, baseline. | **Queued** | — | `RM-WORLD` |
+| **P-020** | `WORLD-01` | `Aether` | Solver and Explorer on real sequences, sessions with memory. | **Queued** | `WORLD-00` | `RM-WORLD` |
+| **P-021** | `WORLD-02` | `Aether` | Dreamer and Critic, the board, first comparison; then the old copies are taken out. | **Queued** | `WORLD-01` | `RM-WORLD` |
+| **P-022** | `WORLD-03` | `Aether` | Homeostat decides what to do; every drive compared with and without. | **Queued** | `WORLD-02` | `RM-WORLD` |
+| **P-023** | `WORLD-04` | `Aether` | Seven days alone, then the switch-off test. | **Queued** | `WORLD-03` | `RM-WORLD` |
+| **P-024** | `WORLD-05` | `Aether` | The agent proposes its own challengers. | **Queued** | `WORLD-04` | `RM-WORLD` |
+| **P-025** | `WORLD-06` | `Aether` | Second world: small open-source functions with tests. | **Queued** | `WORLD-04` | `RM-WORLD` |
+| **P-026** | `WORLD-07` | `Aether` | Owner decision: the new Aether in place of the frozen originals. | **Queued** | `WORLD-05` | `RM-WORLD` |
 
 ## Reading and maintenance
 

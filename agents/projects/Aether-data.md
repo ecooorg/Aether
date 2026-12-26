@@ -1,8 +1,8 @@
 ## Project rules — Aether-data
 
-### Current program (Owner decision, 2026-12-25)
+### Current program (Owner decision, 2026-12-26)
 
-The only active program is the twin experiment: [TWIN_EXPERIMENT.md](https://github.com/ecooorg/Aether/blob/main/docs/TWIN_EXPERIMENT.md). It overrides any older passage below. All earlier research programs and automatic processes are retired; their workflows and documents are archived in `ecooorg/Aether-data`. Do not restart them.
+The only active program is the agent development strategy: [AGENT_DEVELOPMENT_STRATEGY.md](https://github.com/ecooorg/Aether/blob/main/docs/AGENT_DEVELOPMENT_STRATEGY.md). Read it before planning any work. Genesis and Reverse are the two halves of one agent, Aether; versions of a half compete (`champion/`, `challenger/`), not the agents. This repository stores the full history and the archive. The strategy overrides any older passage below, including the shared competitive objective, the four lanes and the half-hourly rounds, which are stopped. The twin experiment is the closed preparatory stage; its files stay until the first successful comparison. Earlier research programs and automatic processes are retired and archived in `ecooorg/Aether-data`. Do not restart any of them.
 
 - `EXECUTION_REGISTER_VIEW.json` is a generated, read-only private operational summary from `ecooorg/Aether/AETHER_EXECUTION_REGISTER.json`. This repository MUST NOT maintain an execution queue or submit task-status proposals; it remains a data/archive store, not an execution host.
 - The canonical register publisher may materialize only `EXECUTION_REGISTER_VIEW.json` and update `MANIFEST.json` metadata for that file; it must not read, copy, or modify operational payloads.

@@ -10,7 +10,7 @@ This directory contains the canonical shared governance and self-improvement doc
 ## Strategy
 
 - [Aether Development Roadmap](../AETHER_DEVELOPMENT_ROADMAP.md) — cross-project milestones, dependencies and acceptance criteria. Project missions and authority remain in each project's `AGENTS.md`.
-- [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md) — next program: real worlds, four interacting chains, measured drives. Direction approved 2026-12-26, not started.
+- [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md) — **the current program** (Owner decision, 2026-12-26): one agent with two halves, a real world, four chains, measured drives, champion and challenger versions.
 
 ## Execution architecture
 
@@ -39,4 +39,4 @@ This directory contains the canonical shared governance and self-improvement doc
 - [Synchronization Manifest](SELF_IMPROVEMENT_SYNC.json)
 - [Publication Evidence](SYNC_EVIDENCE.json) — written only by the verification workflow.
 
-**Current program:** [TWIN_EXPERIMENT.md](TWIN_EXPERIMENT.md) (Owner decision, 2026-12-25).
+**Current program:** [AGENT_DEVELOPMENT_STRATEGY.md](AGENT_DEVELOPMENT_STRATEGY.md) (Owner decision, 2026-12-26). The preparatory stage before it: [TWIN_EXPERIMENT.md](TWIN_EXPERIMENT.md).
