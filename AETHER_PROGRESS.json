@@ -1,7 +1,7 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T11:11:27Z",
- "question": "Gate 2 is short by little (false claims on part B 24.7%, limit 24.6%; 86% of planted false answers doubted, 90% needed). Accept it? Recommended: yes. Work goes on meanwhile.",
+ "updated": "2026-12-26T11:13:39Z",
+ "question": null,
  "phase": 3,
  "title": "Homeostat (the agent chooses what to learn)",
  "steps": [
@@ -83,7 +83,7 @@
   {
    "phase": 2,
    "title": "Dreamer and Critic",
-   "text": "solves about 10% more with its own pieces and doubts itself; gate not passed: two numbers short by little"
+   "text": "solves about 10% more with its own pieces and doubts itself; accepted by the Owner with two numbers short by little"
   }
  ]
 }
