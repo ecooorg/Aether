@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T09:39:07Z",
+ "updated": "2026-12-26T09:54:53Z",
  "question": null,
  "phase": 2,
  "title": "Dreamer and Critic",
@@ -8,9 +8,9 @@
   {
    "id": "02.1",
    "title": "Reusable pieces from its own solutions",
-   "state": "now",
-   "text": "Second official test, now together with the Critic, is running",
-   "evidence": null
+   "state": "done",
+   "text": "Builds with parts of its own solutions: 8 to 15% more unseen sequences solved",
+   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0017.json"
   },
   {
    "id": "02.2",
