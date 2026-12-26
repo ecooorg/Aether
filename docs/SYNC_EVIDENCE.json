@@ -1,14 +1,14 @@
 {
   "schema_version": "2.0.0",
   "status": "verified",
-  "canonical_revision": "7609bc0ab1d2389ebb791105f70b7ce998f53a45",
+  "canonical_revision": "5606a059a38a6861bb7e62f9f97f7c9dec09faae",
   "shared_core": {
     "version": "v8",
     "sha256": "2464dfbdd8c65bb384f90728278bb1712d0a750bd7dbd77c2b45207cbd78ac82"
   },
   "mirrors": {
     "ecooorg/Aether_Genesis": {
-      "revision": "c79c68c76332caeb0fe2d4d6a2900bf2d78b45d5",
+      "revision": "c5c76efd3778501c9b9680a74ea3f9d0ecd270d3",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         ".github/scripts/doc_paths_check.py": "85c3eaca180784b3be16f9ca350a94636861b34fe4de5e8a8576592d57f902c1",
@@ -26,11 +26,12 @@
         "docs/SELF_IMPROVEMENT_SYSTEM_SPECIFICATION.md": "1c5003e4e3a882a0e0d0c3b523d4e7f12a15ffb72d2052fc5505a6ea0d702c14",
         "docs/SELF_IMPROVEMENT_TRACEABILITY_MATRIX.md": "801b2d7613ec5cf6f4a9440337c7990c1a658df883fa23c3dea89b0f78ae6ea4",
         "scripts/health_check.py": "91e3cf785ab0bb827f14ee01f477ec3482f0257581f22bc7615e098f4af26eda",
+        "scripts/world_record.py": "c889e14ee2b28be326c919c31099979d4bd78f4b5a085d873e9147f151ac0ac4",
         "src/aether_genesis/self_improvement_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d"
       }
     },
     "ecooorg/Aether_Reverse": {
-      "revision": "be2ae67a4515b317f4a66f191ece23155dcfd6fa",
+      "revision": "26610222d03ed62c7baf8e178dc0217c31f97539",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         ".github/scripts/doc_paths_check.py": "85c3eaca180784b3be16f9ca350a94636861b34fe4de5e8a8576592d57f902c1",
@@ -48,11 +49,12 @@
         "docs/SELF_IMPROVEMENT_SYNC.md": "4719a55c2a76d4a8d4320337ce90daf110aa0ef45ac124523d5bca3ba41a5d53",
         "docs/SELF_IMPROVEMENT_SYSTEM_SPECIFICATION.md": "1c5003e4e3a882a0e0d0c3b523d4e7f12a15ffb72d2052fc5505a6ea0d702c14",
         "docs/SELF_IMPROVEMENT_TRACEABILITY_MATRIX.md": "801b2d7613ec5cf6f4a9440337c7990c1a658df883fa23c3dea89b0f78ae6ea4",
-        "scripts/health_check.py": "91e3cf785ab0bb827f14ee01f477ec3482f0257581f22bc7615e098f4af26eda"
+        "scripts/health_check.py": "91e3cf785ab0bb827f14ee01f477ec3482f0257581f22bc7615e098f4af26eda",
+        "scripts/world_record.py": "c889e14ee2b28be326c919c31099979d4bd78f4b5a085d873e9147f151ac0ac4"
       }
     },
     "ecooorg/Aether_Lab": {
-      "revision": "d317b4ffc2d466edafcb5b78de21862f16dd73bc",
+      "revision": "88ae2d31adff2e8addf8ceb879bab34539ef6a52",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         ".github/scripts/doc_paths_check.py": "85c3eaca180784b3be16f9ca350a94636861b34fe4de5e8a8576592d57f902c1",
@@ -78,7 +80,7 @@
       }
     },
     "ecooorg/Aether-data": {
-      "revision": "1e7e1940b6fe883b2e4e2a6b7477cebabbd3a637",
+      "revision": "e6b5c176b2479be421ecb9052b9c7fa91a95db54",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         "AGENTS.md": "c2e5ce5711062f7153946e49796c2d6b1b420c0d5a4637ac60fb8019eaceccfc",
@@ -97,5 +99,5 @@
       }
     }
   },
-  "workflow_run_id": "51903750440"
+  "workflow_run_id": "51904978428"
 }
