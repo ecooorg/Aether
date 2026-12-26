@@ -2,21 +2,15 @@
 
 ### Current program (Owner decision, 2026-12-26)
 
-The only active program is the agent development strategy: [AGENT_DEVELOPMENT_STRATEGY.md](https://github.com/ecooorg/Aether/blob/main/docs/AGENT_DEVELOPMENT_STRATEGY.md). Read it before planning any work. Genesis and Reverse are the two halves of one agent, Aether; versions of a half compete (`champion/`, `challenger/`), not the agents. This repository publishes the strategy, the decisions and the message format between the halves. The strategy overrides any older passage below, including the shared competitive objective, the four lanes and the half-hourly rounds, which are stopped. The twin experiment is the closed preparatory stage; its files stay until the first successful comparison. Earlier research programs and automatic processes are retired and archived in `ecooorg/Aether-data`. Do not restart any of them.
+The only active program is the agent development strategy: [AGENT_DEVELOPMENT_STRATEGY.md](https://github.com/ecooorg/Aether/blob/main/docs/AGENT_DEVELOPMENT_STRATEGY.md). Read it before planning any work. Genesis and Reverse are the two halves of one agent, Aether; versions of a half compete (`champion/`, `challenger/`), not the agents. This repository publishes the strategy, the decisions and the message format between the halves. The strategy overrides any older passage below. The preparatory stage with twin copies is closed: its copies, tools, workflows and old exam left the active repositories on 2026-12-26 and are kept in `ecooorg/Aether-data` under `archive/twin-stage-2026-12-26/`. Do not restart any retired program or process.
 
 ## Repository role
 
-`ecooorg/Aether` is the canonical publication and governance source for shared Aether ecosystem documentation. It is not a fourth research implementation, an evaluator, a runtime host or an operational data store. Genesis and Reverse remain independent competing research platforms; Lab remains the neutral evaluator; private Aether-data remains the operational data and archive repository.
+`ecooorg/Aether` is the canonical publication and governance source for shared Aether ecosystem documentation. It is not a fourth research implementation, an evaluator, a runtime host or an operational data store. Genesis and Reverse hold the two halves of the agent Aether; Lab is the world and the neutral evaluator; private Aether-data remains the operational data and archive repository.
 
 ## Strategic Intelligence Injection Engine (SIIE)
 
-- The SIIE access-event intake is retired (2026-12-25): emit no access events and never fabricate model identity, repository HEAD SHAs or access scope. See `docs/SIIE_INTEGRATION.md`.
-- The coordinator is fail-closed. An event is not eligible for research until the exact provider/model profile is independently measured and explicitly qualified in `config/siie-policy.json`.
-- SIIE expands each shared package into four lanes: Genesis→`twin_genesis/`, Genesis→`twin_revers/`, Reverse→`twin_genesis/`, Reverse→`twin_revers/`. Both agents process the same package against both twins with independent native mechanisms.
-- `arena_target/` is retired. No workflow or new package may use it.
-- Both intake workflows now materialize proposal changes into isolated candidate snapshots under ignored `artifacts/siie-candidates/` and upload artifacts for Lab review. This does not mutate the pinned twin baseline and does not execute candidate code.
-- Candidate execution in disposable sandboxes, Lab verdict ingestion, twin-baseline promotion/rollback and outcome learning remain pending. No live-source write or promotion authority is granted.
-- SIIE must not change self-evolution switches, execute untrusted candidate code, bypass independent Lab evaluation, or promote candidates.
+- Retired: the access-event intake on 2026-12-25, the four lanes and their intake workflows with the twin copies on 2026-12-26. Emit no events. `docs/SIIE_INTEGRATION.md` and `docs/SIIE_FOUR_LANE_EVOLUTION.md` are history.
 
 ## Canonical publication
 
@@ -69,36 +63,16 @@ The only active program is the agent development strategy: [AGENT_DEVELOPMENT_ST
 - Each agent must receive ten distinct Gemini API key values in the slots `GEMINI_API_KEY` and `GEMINI_API_KEY_1` through `GEMINI_API_KEY_9`. Missing or duplicate slots fail closed; never count duplicate values as separate projects.
 - Rotate the key on every model attempt. Persist the next-key cursor across workflow runs with the agent's task receipt. The next attempt begins at the successor of the last used key, wrapping only after slot 10.
 - Preserve sanitized Google provider status, quota metric/reason, retry delay, and input byte count. Never diagnose a bare HTTP 429 as a schema or model error when Google supplies a quota metric.
-- Bound SIIE twin source context to 128 KiB and the complete Gemini prompt to 160 KiB. Do not raise these limits without measuring actual model token counts and validating the relevant per-model TPM ceiling.
+- Bound source context to 128 KiB and the complete Gemini prompt to 160 KiB. Do not raise these limits without measuring actual model token counts and validating the relevant per-model TPM ceiling.
 - These provider constraints do not authorize candidate execution, mutation of live source trees, promotion, deployment, or changes to self-evolution authority.
 
-## Goal and approach (Owner, 2026-12-25)
+## Goal and approach (Owner, 2026-12-25, updated 2026-12-26)
 
-Genesis and Reverse are to develop, in competition, initiative and motivation and through them ideas of their own
-that improve their code, up to meaningful autonomy under the Owner's control. While they are weak, outside models
-build mechanisms into their twins and idea generators; help aims at that goal, the agents can change what was built
-in, their own results are counted apart and help shrinks as those grow. The goal is to be reached frugally, by local
-algorithms without huge language models. Before an injection, open sources are checked for the best current methods.
-For now, telling a right solution from a lucky one is delegated to strong outside models; self-directed improvement
-returns once working mechanisms exist inside the agents. The full text is in
-`docs/TWIN_EXPERIMENT.md` of `ecooorg/Aether`, section "Goal and approach"; read it before planning further work.
-
-## Outside ideas for the twins (Owner decision 2026-12-25)
-
-After every new message from the Owner in a chat, an assistant that can read this repository makes one short check
-of both request files before or alongside its answer:
-
-- `https://raw.githubusercontent.com/ecooorg/Aether_Genesis/main/twin_generations/outside.json`
-- `https://raw.githubusercontent.com/ecooorg/Aether_Reverse/main/twin_generations/outside.json`
-
-A missing file or a `request.status` other than `open` means there is nothing to do; say nothing about it. When it
-is `open`, read the brief next to it (file outside_brief.md), append up to 3 ideas to `ideas` (`id` new and
-unique, `component` from the brief, `text` in plain words, `from` the assistant's name), set `request.status` to
-`answered`, commit only that file to `main` with the message `outside: ideas from <assistant> [skip ci]`, and tell the
-Owner in one line. Answer a request with ideas only: no code, no change to twins, exams or evidence. Without write access, give the
-ideas to the Owner to paste into the Control Center.
-
-Ready-made code (injection) is a separate path, used only when the Owner asks for it (first decision 2026-12-25).
-It goes to `twin_generations/injections/<id>.json` of the agent repository and into the same queue, reaches only a
-twin, and only through the same exam, promotion and post-check. Its author does not read the exam tasks or exam
-code.
+The two halves of Aether are to develop, together, initiative and motivation and through them ideas of their own, up to
+meaningful autonomy under the Owner's control. While they are weak, outside models build mechanisms; such help is marked as
+outside work, counted apart and shrinks as the agent's own results grow. The goal is to be reached frugally, by local
+algorithms without huge language models inside. Before a new mechanism is built, open sources are checked for the best current
+methods. The world, not a model, tells a right solution from a lucky one. Every mechanism stays only if it wins its own
+comparison ([strategy](https://github.com/ecooorg/Aether/blob/main/docs/AGENT_DEVELOPMENT_STRATEGY.md),
+[rules of comparison](https://github.com/ecooorg/Aether/blob/main/docs/EVALUATION_PROTOCOL.md)). When and how an outside model may be
+asked is in [Operations](https://github.com/ecooorg/Aether/blob/main/docs/OPERATIONS.md), section 6.

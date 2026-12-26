@@ -1,5 +1,8 @@
 # Twin experiment — preparatory stage, closed
 
+> **History.** Retired on 2026-12-26: the twin experiment no longer exists. Its code is kept in `ecooorg/Aether-data` under
+> `archive/twin-stage-2026-12-26/`. Current: [agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md).
+
 **Closed on 2026-12-26 (Owner decision).** The rounds were stopped at 04:45 UTC after 71 rounds with no kept improvement.
 The current program is the [agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md); where the two differ, the strategy
 counts. This document stays as the record of what was tried and found. Until the old copies are taken out, its

@@ -31,9 +31,9 @@ Read in this order.
 
 They describe files that still exist and are archived with them in step 02.7 of the development plan.
 
-- [Twin experiment](TWIN_EXPERIMENT.md)
-- [SIIE Four-Lane Evolution](SIIE_FOUR_LANE_EVOLUTION.md)
-- [SIIE Integration](SIIE_INTEGRATION.md)
+- [Twin experiment](TWIN_EXPERIMENT.md) (history)
+- [SIIE Four-Lane Evolution](SIIE_FOUR_LANE_EVOLUTION.md) (history)
+- [SIIE Integration](SIIE_INTEGRATION.md) (history)
 
 ## Shared normative specifications
 

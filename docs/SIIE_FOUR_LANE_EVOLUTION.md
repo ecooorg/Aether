@@ -1,5 +1,8 @@
 # Four-lane twin evolution contract
 
+> **History.** Retired on 2026-12-26: the four lanes of SIIE no longer exists. Its code is kept in `ecooorg/Aether-data` under
+> `archive/twin-stage-2026-12-26/`. Current: [agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md).
+
 ## Canonical target model
 
 `arena_target/` is a retired legacy target layout. It is not an active evolution

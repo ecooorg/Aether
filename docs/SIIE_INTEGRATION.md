@@ -1,5 +1,8 @@
 # Strategic Intelligence Injection Engine — integration contract
 
+> **History.** Retired on 2026-12-26: the SIIE intake and coordinator no longer exists. Its code is kept in `ecooorg/Aether-data` under
+> `archive/twin-stage-2026-12-26/`. Current: [agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md).
+
 ## Current implementation boundary
 
 The access-event intake workflow was retired on 2026-12-25 together with the other old automatic
