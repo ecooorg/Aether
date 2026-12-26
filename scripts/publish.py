@@ -35,6 +35,7 @@ HEALTH_CHECK = {
 }
 DOC_PATHS = ".github/scripts/doc_paths_check.py"  # code repositories only: Aether-data runs no checks
 WORLD_SCHEMAS = "schemas/world"  # formats of the united agent; the Lab checks messages against its mirror of them
+HALVES = {"ecooorg/Aether_Genesis", "ecooorg/Aether_Reverse"}  # both record sessions with the same tool
 INPUTS = ["agents", "docs", "mirror-assets", WORLD_SCHEMAS, "aether_shared_outcomes.py", "scripts/publish.py", ":!docs/SYNC_EVIDENCE.json"]
 CORE_RE = re.compile(r"<!-- BEGIN SHARED CORE (v\d+) -->.*?<!-- END SHARED CORE \1 -->\n", re.S)
 ATTEMPTS = 5
@@ -90,6 +91,8 @@ def managed_files(repository: str) -> dict[str, bytes]:
         files[DOC_PATHS] = (ROOT / "mirror-assets" / "doc_paths_check.py").read_bytes()
     for path in HEALTH_CHECK.get(repository, ()):
         files[path] = (ROOT / "mirror-assets" / "health_check.py").read_bytes()
+    if repository in HALVES:
+        files["scripts/world_record.py"] = (ROOT / "mirror-assets" / "world_record.py").read_bytes()
     if repository == "ecooorg/Aether_Lab":
         for path in sorted((ROOT / WORLD_SCHEMAS).glob("*.schema.json")):
             files[f"world/schemas/{path.name}"] = path.read_bytes()
