@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T11:05:56Z",
+ "updated": "2026-12-26T11:06:31Z",
  "question": "Gate 2 is short by little (false claims on part B 24.7%, limit 24.6%; 86% of planted false answers doubted, 90% needed). Accept it? Recommended: yes. Work goes on meanwhile.",
  "phase": 3,
  "title": "Homeostat (the agent chooses what to learn)",
@@ -15,9 +15,9 @@
   {
    "id": "03.1",
    "title": "Review of the old code for drives and self-model",
-   "state": "next",
-   "text": "",
-   "evidence": null
+   "state": "done",
+   "text": "Old code reviewed: ideas of boredom, surprise and information gain are reused; the rest is left",
+   "evidence": "https://github.com/ecooorg/Aether_Reverse/blob/main/journal/review-old-code.json"
   },
   {
    "id": "03.2",
