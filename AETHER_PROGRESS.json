@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T14:00:00Z",
+ "updated": "2026-12-26T14:00:01Z",
  "question": null,
  "phase": 3,
  "title": "Homeostat (the agent chooses what to learn)",
@@ -64,8 +64,8 @@
   {
    "id": "03.11",
    "title": "A small neural network of its own as a guide",
-   "state": "next",
-   "text": "It proposes what to try first; the interpreter checks every answer",
+   "state": "now",
+   "text": "The network must write longer programs itself: the present search is used up",
    "evidence": null
   },
   {
