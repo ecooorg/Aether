@@ -143,6 +143,10 @@ in all five pairs. Every step of calculation of the network, learning included, 
 
 Steps 03.6 (projects) and 03.8 (outside help) wait until the goal above is reached or given up.
 
+**Measured (step 03.9, 2026-12-26, tuning A, empty memory, cmp-0024).** The present version matches 207, 221, 207, 206 and 215
+sequences after 10 sessions and 217, 205, 212, 216 and 211 after 30: 0.5% more on average. The goal therefore asks for at least
+239, 255, 239, 237 and 248 after 30 sessions, seed by seed.
+
 **Gate 3.** Main risk: progress per family is too noisy to steer by. Way out: fewer and larger families; closeness
 instead of matches; steer by surprise alone.
 
