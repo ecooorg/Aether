@@ -204,3 +204,12 @@ The ladder is a second pack beside pack 2, for learning. Its sequences are not f
 - **Sets per rung.** 8,000 practice, 400 probe, 600 in each of tuning A, B, C and the final test. In all: 40,000 practice and 2,000 probe tasks, 3,000 tasks in each tuning set and 3,000 in the final test.
 - **Same judge and rules.** Sessions, exams and comparisons work as on any pack. The ladder has no planted cases, so the Critic's doubts are not measured on it.
 - **The generator belongs to the world.** No version of the agent may contain it or read the exam sets.
+
+## 14. Pack 4: the ladder with shared blocks
+
+Pack 4 is built like pack 3 (`world/pack/ladder.py --shared`, manifest `world/pack/manifest-4.json`, data at `lab/world-pack/4/`), with one difference: its tasks are made from parts that they share.
+
+- **1,500 hidden blocks**: programs of two operations that do not read earlier terms, so that they compute the same inside any task.
+- **Tasks**: a block with one or two operations put on it; the second operand may be another block. The bare blocks are practice tasks, so that they can be found.
+- **Sets**: 40,000 made practice tasks and the bare blocks, 2,000 probe tasks, 3,000 in each tuning set and 3,000 in the final test. Tasks with operations that the plain search solves are left out.
+- **What it is for**: a world in which finding a part pays off again. It is a test bench for learning; the encyclopedia stays the outside exam.
