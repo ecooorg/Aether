@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T10:35:06Z",
+ "updated": "2026-12-26T10:36:10Z",
  "question": null,
  "phase": 2,
  "title": "Dreamer and Critic",
@@ -23,7 +23,7 @@
    "id": "02.3",
    "title": "Doubt leads to a question or silence",
    "state": "next",
-   "text": "Doubt already leads to questions and withheld answers; still missing: foretelling the doubt before the work",
+   "text": "Critic and doubts: built and won; now reading official planted-case numbers",
    "evidence": null
   },
   {
