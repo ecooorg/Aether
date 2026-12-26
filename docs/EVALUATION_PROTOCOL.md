@@ -91,7 +91,10 @@ journal, is exempt and named as such.
 | `picture` | Reverse | the rehearsal does not learn how the Solver works |
 
 When another measure than matches is compared, better in all five pairs of one kind is enough, provided that on average no
-matches are lost.
+matches are lost. Better forecasts cost steps that the search then lacks; for them the loss must stay below the paired error,
+because a smaller one cannot be told from chance (rule added on 2026-12-26, before the first comparison of forecasts).
+
+While the champion's memory is still empty, both kinds of pairs are the same runs; then five pairs from empty memory are enough.
 
 ## 6. Gates of the phases
 
