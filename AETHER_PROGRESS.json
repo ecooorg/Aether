@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T23:02:53Z",
+ "updated": "2026-12-26T23:03:09Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -57,8 +57,8 @@
   {
    "id": "03.15",
    "title": "Growth over three rounds",
-   "state": "next",
-   "text": "Search, learn from the finds, search again. A round counts from 1%; nothing waits for a number",
+   "state": "now",
+   "text": "Rounds: retrain the network on what the new version still misses; a round counts from 1%",
    "evidence": null
   },
   {
