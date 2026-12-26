@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T09:05:28Z",
+ "updated": "2026-12-26T09:05:29Z",
  "question": null,
  "phase": 2,
  "title": "Dreamer and Critic",
@@ -15,8 +15,8 @@
   {
    "id": "02.2",
    "title": "Critic that doubts false answers",
-   "state": "next",
-   "text": "",
+   "state": "now",
+   "text": "Halves the false answers on practice data; the official test is running",
    "evidence": null
   },
   {
