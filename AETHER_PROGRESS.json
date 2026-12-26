@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T11:57:53Z",
+ "updated": "2026-12-26T11:57:55Z",
  "question": null,
  "phase": 3,
  "title": "Homeostat (the agent chooses what to learn)",
@@ -36,9 +36,9 @@
   {
    "id": "03.4",
    "title": "Boredom, tension and energy divide the session",
-   "state": "next",
-   "text": "",
-   "evidence": null
+   "state": "dropped",
+   "text": "Boredom and tension never reach their thresholds in 30 sessions, so a session split would change nothing",
+   "evidence": "https://github.com/ecooorg/Aether_Reverse/blob/main/journal/drives-30-sessions.json"
   },
   {
    "id": "03.5",
