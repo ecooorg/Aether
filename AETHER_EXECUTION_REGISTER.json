@@ -29,8 +29,8 @@
     "Aether-data": "Private operational data and archive"
   },
   "counts": {
-    "queued": 6,
-    "in_progress": 0,
+    "queued": 5,
+    "in_progress": 1,
     "blocked": 0,
     "review_required": 0,
     "completed": 14,
@@ -3018,13 +3018,13 @@
         "Aether_Lab"
       ],
       "task": "Dreamer and Critic, the board, first comparison; then the old copies are taken out.",
-      "status": "queued",
+      "status": "in_progress",
       "depends_on": [
         "WORLD-01"
       ],
       "evidence": [],
-      "updated_at": "2026-12-26T04:45:00Z",
-      "updated_by": "owner-decision-2026-12-26",
+      "updated_at": "2026-12-26T08:15:29Z",
+      "updated_by": "assistant-2026-12-26",
       "initial_status_provenance": {
         "kind": "owner_decision",
         "decided_at": "2026-12-26",
