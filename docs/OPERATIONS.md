@@ -60,7 +60,7 @@ something pass.
 
 | Item | Limit |
 | --- | --- |
-| Session | 20 minutes, fixed steps (set in step 00.7) |
+| Session | 20 minutes, 1,000,000,000 steps |
 | Actions runs of the program | one session or one comparison at a time |
 | Outside model | at most 2 requests a week, only under the boredom rule; 0 on the Owner's word |
 | Repository | 20 MiB now; up to 20 MiB per version and 60 MiB in total by a separate change when needed |

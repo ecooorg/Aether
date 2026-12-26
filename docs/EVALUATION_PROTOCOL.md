@@ -3,7 +3,8 @@
 **Topic owner:** this document. **Parent:** [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md), sections 5 and 11.
 It fills in [Capability evaluation](CAPABILITY_EVALUATION.md) for the united agent; where they differ, this document counts
 for the current program.
-**Status:** target contract. Thresholds marked *first setting* are fixed for good in step 00.7.
+**Status:** in force since 2026-12-26. All settings were fixed in step 00.7, after the baselines were measured and before any
+mechanism was tried.
 
 ## 1. Rules that always hold
 
@@ -42,6 +43,22 @@ A single mixed score is not used. It would hide which part changed.
 After 20 comparisons on the same tuning part it is worn out by repeated choice, and the reserve takes its place. When all
 are used, a new pack version is made.
 
+### Fixed settings
+
+| Setting | Value | Reason |
+| --- | --- | --- |
+| Steps of a session and of an exam | 1,000,000,000 | About 10 seconds of calculation. Four times as many steps give the plain search only 4 more matches of 105 |
+| Goals of a session | 1,000 | About 30 attempts per family |
+| Questions of a session and of an exam | 1,000 | The plain search with questions uses about 130 in an exam |
+
+**The bar, measured on tuning A (2,969 sequences).** B0 matches 105 with 62.5% of its answers false. B1 matches the same 105 with
+all five seeds and 59 to 60% false. The number of matches would vary by about 10 if other sequences had been drawn. Different
+versions are therefore compared on the same sequences, and the error of the difference is counted from the sequences that only
+one of them matched. All values are in the Lab, `world/baseline/results-1.json`.
+
+B0 shows that random questions add no matches: the cheapest fitting program was already the right one whenever a right one was
+found. Questions can lower the false share, and add matches only once the search itself finds more. They are judged accordingly.
+
 ## 4. Champion against challenger
 
 | Item | Rule |
@@ -49,7 +66,8 @@ are used, a new pack version is made.
 | Change | Exactly one, described in one sentence |
 | Runs | Five pairs from a copy of the champion's memory and five from empty memory |
 | Length | Ten sessions each, then the tuning part is solved with learning switched off |
-| Win | Better in all five pairs of one kind, at least 5% more matches there (*first setting*), not worse on average in the other kind, false share not higher by more than 2 points |
+| Win | Better in all five pairs of one kind, at least 5% more matches there, a mean gain of at least twice its paired error, not worse on average in the other kind, false share not higher by more than 2 points |
+| Paired error | Square root of the number of sequences matched by only one of the two versions, averaged over the pairs |
 | Confirmation | The same on tuning part B |
 | Small and useful | A challenger that keeps the matches and saves at least 20% of the steps also wins |
 | Loss | Anything else, including "nearly" |
@@ -69,7 +87,7 @@ journal, is exempt and named as such.
 | Phase | Passed when |
 | --- | --- |
 | 0 | Two runs with the same seed give identical files; all 400 planted cases judged correctly; B0 and B1 measured with their spread |
-| 1 | On tuning A and B at least 10% more matches than B0 in all five pairs; forecast skill above 0 in all five; own questions better than random ones |
+| 1 | On tuning A and B at least 10% more matches than B0 in all five pairs; forecast skill above 0 in all five; own questions give a lower false share than as many random ones, without fewer matches |
 | 2 | Win with the Dreamer against without; at least 90% of planted false answers doubted while at most 20% of correct ones are; false share at most half of phase 1 |
 | 3 | Learning per step on chosen goals above random goals in all five pairs; each drive that stays has won its own comparison |
 | 4 | Random-goal success in the last two days above the first two days, by more than its spread; no manual repair; learning continues in the switch-off test at no less than half the earlier speed |

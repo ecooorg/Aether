@@ -1,8 +1,8 @@
 # Architecture of the united agent Aether
 
 **Topic owner:** this document. **Parent:** [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md), sections 4, 5, 8, 9 and 12.
-**Status:** target architecture. Nothing described here is built yet; what is built is recorded in the
-[execution register](../AETHER_EXECUTION_REGISTER.json).
+**Status:** the session frame, board, folders, recording and archive are built (phase 0, 2026-12-26). The chains are plain
+stand-ins until their steps are done; see the [execution register](../AETHER_EXECUTION_REGISTER.json).
 
 ## 1. Overview
 
@@ -162,12 +162,14 @@ Aether_Lab; sessions load both halves and the interpreter from exact commits, so
 | 1 | `prepare` in Aether_Lab | reads `Aether-data` | Picks exact commits and seed, takes practice sequences from the pack, writes one input bundle |
 | 2 | `run` in Aether_Lab | no secrets, no write access, no network after set-up | Runs explorer, solver, critic, then dreamer; the checker answers practice sequences |
 | 3 | `verify` in Aether_Lab | no agent code | Checks the format, runs every claimed solution again, computes totals |
-| 4 | `record` in each agent repository | writes its own repository only | Takes its own memory from the verified bundle and commits it with a journal row |
+| 4 | `world-record.yml` in each agent repository | writes its own repository only | Takes its own memory from the verified bundle and commits it with a journal row |
 | 5 | `archive` | writes `Aether-data` | Stores the full board |
 
 - The two halves must show the same last session number; otherwise the next session does not start and the missing record is
   repeated from the bundle.
-- The bundle is kept as a workflow artifact until both records exist.
+- The bundle is passed on as a workflow artifact with one day of life; it holds practice sequences with their licence notice.
+  The verified result is kept for 30 days, so an interrupted record can be repeated. Session 1 was a test before the archive
+  existed; full boards are kept from session 2 on.
 - Tuning and final-test sequences never enter step 2 of a normal session. Comparisons use their own run (see
   [Evaluation protocol](EVALUATION_PROTOCOL.md)).
 

@@ -1,6 +1,6 @@
 # Agent development strategy: agents that learn from a world that answers
 
-**Status:** the active program since 2026-12-26 (Owner decision). Phase 0 is next; nothing of it is built yet.
+**Status:** the active program since 2026-12-26 (Owner decision). Phase 0 is finished (2026-12-26); phase 1 is running.
 **Replaces:** the half-hourly rounds of small code changes described in [TWIN_EXPERIMENT.md](TWIN_EXPERIMENT.md). They were
 stopped on 2026-12-26 at 04:45 UTC.
 **Unchanged:** the originals of both agents, Shared Core and Owner control.

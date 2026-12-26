@@ -1,8 +1,7 @@
 # World specification: number sequences and the language of programs
 
 **Topic owner:** this document. **Parent:** [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md), sections 6 and 7.
-**Status:** contract of phase 0. Language version 1 and data pack version 1 are built (2026-12-26); the checker and the baselines
-follow. Progress is in the [execution register](../AETHER_EXECUTION_REGISTER.json).
+**Status:** contract of phase 0. Everything in it is built and tested (2026-12-26). Progress of the program is in the [execution register](../AETHER_EXECUTION_REGISTER.json).
 
 ## 1. What was measured before writing this
 
@@ -131,12 +130,13 @@ best program found. It is used for learning progress, never as a success in a re
 
 | Name | What it does | Used for |
 | --- | --- | --- |
-| **B0** | Shared table filled by size, then short linear recurrences, no memory, no questions | The bar for every later version |
+| **B0** | Short linear recurrences and a shared table filled by size, no memory, no questions | The bar for every later version |
 | **B1** | B0 with questions on random positions | The bar for asking |
 | **Random goals** | Sequences drawn at random in place of the Explorer | The bar for choosing |
 | **Plain solver** | B0 on the goals of the Explorer, in place of the Solver | The bar for solving |
 
-All get the same step budget as the version they are compared with.
+All get the same step budget as the version they are compared with. Measured values are in the
+[evaluation protocol](EVALUATION_PROTOCOL.md), section 3.
 
 ## 10. What this world cannot show
 
