@@ -176,13 +176,20 @@ for a real sequence, because nobody could say whether it is right.
 **Danger and guard.** An agent that sets its own tasks can grow good at its own riddles and at nothing else. Only comparisons on real
 tuning sequences decide whether own tasks stay.
 
-## 12. Next version of the pack
+## 12. Pack 2
 
 With pack 1 all practice sequences have been tried once after about 38 sessions, and second tries solve almost nothing. The Owner
-decided on 2026-12-26 to enlarge the pack after phase 2, because the Dreamer may first make old sequences worth another try.
+decided on 2026-12-26 to enlarge the pack after phase 2; pack 2 was built the same day, from the same source commit, with the
+recorded seed `aether-world-2`.
 
-- The source holds many more sequences than the 60,000 drawn. How many pass the filter and are not yet used is counted first.
-- Practice grows. Tuning and final test of pack 1 stay closed to practice, whole groups included.
-- New tuning parts come from new sequences, because parts A and B are partly used up.
-- B0 and B1 are measured again. Results of the two packs are never compared with each other.
-- The agent keeps its memory; its version is measured on the new pack before anything else changes.
+| Set | Pack 1 | Pack 2 |
+| --- | --- | --- |
+| Practice, of these 2,000 probe | 42,352 | 88,357 |
+| Tuning A, B, C | 2,969 / 2,834 / 2,931 | 3,480 / 3,510 / 3,383, all new |
+| Final test | 8,914 | 8,914, unchanged |
+
+- 60,000 more sequences were drawn. 3,622 of them fall into a group that is closed to practice in pack 1 and were left out.
+- Tuning and final test of pack 1 stay closed to practice, whole groups included.
+- The agent keeps its memory, and its version is measured on the new pack before anything else changes. The planted answers of
+  the Critic stay those of pack 1.
+- Results of the two packs are never compared with each other.

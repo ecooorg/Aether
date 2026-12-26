@@ -38,7 +38,7 @@ A single mixed score is not used. It would hide which part changed.
 | --- | --- | --- |
 | Practice | Learning, daily numbers | always |
 | Probe | 2,000 practice sequences set aside for learning per step; the agent never gets them as goals | automatically |
-| Tuning A, B, C | Three parts of the tuning set with 2,969, 2,834 and 2,931 sequences. A decides, B confirms, C is a reserve | one comparison at a time |
+| Tuning A, B, C | Three parts of the tuning set with 2,969, 2,834 and 2,931 sequences (pack 2: 3,480, 3,510 and 3,383 new ones). A decides, B confirms, C is a reserve | one comparison at a time |
 | Final test | State of the agent when a phase closes | at gates only, with a log entry; totals only |
 
 After 20 comparisons on the same tuning part it is worn out by repeated choice, and the reserve takes its place. When all
@@ -59,6 +59,10 @@ one of them matched. All values are in the Lab, `world/baseline/results-1.json`.
 
 B0 shows that random questions add no matches: the cheapest fitting program was already the right one whenever a right one was
 found. Questions can lower the false share, and add matches only once the search itself finds more. They are judged accordingly.
+
+**The bar of pack 2** (used from phase 3 on). On tuning A (3,480 sequences) B0 matches 116 with 50.9% of its answers false; B1
+matches the same 116 with all five seeds and 46 to 47% false. On tuning B (3,510) B0 matches 103 with 53.4% false, B1 the same
+103 with 49 to 51%. Numbers of the two packs are never compared. All values are in the Lab, `world/baseline/results-2.json`.
 
 ## 4. Champion against challenger
 
