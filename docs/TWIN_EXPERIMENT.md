@@ -4,6 +4,9 @@ Owner decision, 2026-12-25. The development program of Aether_Genesis, Aether_Re
 one thing: experiments on the isolated copies (twins) of the two agents with the mechanisms built on 2026-12-24.
 Every earlier research program and automatic process is retired.
 
+Owner, 2026-12-26: the work described here counts as the preparatory stage. The next program is the
+[agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md); until the Owner starts it, this document stays in force.
+
 ## What is researched
 
 Motivation, initiative and pseudo-consciousness inside the agents: an idea generator that notices, asks and

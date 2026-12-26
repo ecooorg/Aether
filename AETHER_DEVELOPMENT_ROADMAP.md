@@ -27,6 +27,9 @@ retired; its text is in `ecooorg/Aether-data` under `archive/superseded-docs/Aet
 | 3 | TWIN-03: baseline tag (Owner authorization) and fresh twins | TWIN-02 |
 | 4 | TWIN-04: 72 hours of twin evolution by both agents, then comparison with the baseline | TWIN-03 |
 
+Next program, not started: the [agent development strategy](docs/AGENT_DEVELOPMENT_STRATEGY.md) (direction approved by
+the Owner on 2026-12-26). Its phases enter this roadmap and the register when the Owner starts it.
+
 Before the 72-hour run the health check and the data and log archives are turned on again (Core C2).
 
 ## 3. Gates

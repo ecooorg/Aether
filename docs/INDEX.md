@@ -10,6 +10,7 @@ This directory contains the canonical shared governance and self-improvement doc
 ## Strategy
 
 - [Aether Development Roadmap](../AETHER_DEVELOPMENT_ROADMAP.md) — cross-project milestones, dependencies and acceptance criteria. Project missions and authority remain in each project's `AGENTS.md`.
+- [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md) — next program: real worlds, four interacting chains, measured drives. Direction approved 2026-12-26, not started.
 
 ## Execution architecture
 
