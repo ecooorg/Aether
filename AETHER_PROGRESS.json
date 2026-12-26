@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T11:57:57Z",
+ "updated": "2026-12-26T12:24:40Z",
  "question": null,
  "phase": 3,
  "title": "Homeostat (the agent chooses what to learn)",
@@ -48,24 +48,52 @@
    "evidence": null
   },
   {
+   "id": "03.9",
+   "title": "How much does more practice give today",
+   "state": "next",
+   "text": "Exam after 10 and after 30 sessions, before anything is changed",
+   "evidence": null
+  },
+  {
+   "id": "03.10",
+   "title": "Skills built from earlier skills",
+   "state": "next",
+   "text": "",
+   "evidence": null
+  },
+  {
+   "id": "03.11",
+   "title": "A small neural network of its own as a guide",
+   "state": "next",
+   "text": "It proposes what to try first; the interpreter checks every answer",
+   "evidence": null
+  },
+  {
+   "id": "03.12",
+   "title": "Sleep sessions that train both",
+   "state": "next",
+   "text": "",
+   "evidence": null
+  },
+  {
    "id": "03.6",
    "title": "Projects over several sessions",
    "state": "next",
-   "text": "",
+   "text": "Waits for cumulative learning (steps 03.9-03.12)",
    "evidence": null
   },
   {
    "id": "03.7",
    "title": "Sleep sessions",
-   "state": "next",
-   "text": "",
-   "evidence": null
+   "state": "dropped",
+   "text": "Merged into step 03.12",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md"
   },
   {
    "id": "03.8",
    "title": "Outside help when bored",
    "state": "next",
-   "text": "",
+   "text": "Waits for cumulative learning (steps 03.9-03.12)",
    "evidence": null
   }
  ],

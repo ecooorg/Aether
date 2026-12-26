@@ -124,6 +124,25 @@ short conditions are not counted as met and are measured again whenever a compar
 | 03.7 | G, R | Sleep sessions without new goals | Learning per step in the sessions after sleep, compared with the same steps without sleep |
 | 03.8 | G, R | Outside help under the boredom rule, template and limits | One full pass on a planted standstill; then switched off again |
 
+### Learning that accumulates (steps 03.9 to 03.12)
+
+The Owner decided on 2026-12-26 that this comes before the remaining steps of motivation. Comparisons cmp-0022 and the 30-session
+run showed why: drives only share out effort, and after the first sessions there is little left to share it over. In one
+development run on practice sequences the exam rose from 217-220 matches after 10 sessions to 226 after 30.
+
+**Goal, fixed before any comparison** (after that one development run). Exams after 30 sessions from empty memory, five pairs:
+at least 15% more matches than the same version after 10 sessions, and at least 15% more than the present version after 30,
+in all five pairs. Every step of calculation of the network, learning included, is paid from the session budget.
+
+| Step | Where | Work | Done when |
+| --- | --- | --- | --- |
+| 03.9 | L | Measure the learning curve of the present version: exam after 10 and after 30 sessions | Five seeds recorded on tuning A |
+| 03.10 | G | Pieces built from learned pieces, not only from basic operations | Compared with pieces from basic operations |
+| 03.11 | L, G | A guide: a small neural network that proposes which moves and pieces to try first. The interpreter checks every program | Compared with the present fixed beliefs about moves |
+| 03.12 | G | Sleep sessions without new goals, where pieces and the guide learn (replaces 03.7) | Compared with the same steps without sleep |
+
+Steps 03.6 (projects) and 03.8 (outside help) wait until the goal above is reached or given up.
+
 **Gate 3.** Main risk: progress per family is too noisy to steer by. Way out: fewer and larger families; closeness
 instead of matches; steer by surprise alone.
 
@@ -196,3 +215,6 @@ Running foreign code needs stronger isolation than the interpreter of phase 0. T
 Phases 0 and 1 are finished. Phase 2 follows in this order: 02.1 (pieces) and 02.2 (Critic) do not depend on each other; then
 02.3, 02.4, 02.5, the comparisons of 02.6 and the clearing of 02.7. The agent lacks abilities and new tasks rather than motivation:
 stronger drives would now only choose among sequences it cannot solve. This is why pieces and own tasks come before the homeostat.
+
+Phase 3: 03.0 to 03.5 first, then 03.9 to 03.12, then 03.6 and 03.8. Gate 3 counts only what has won a comparison; a condition
+that is not met is reported as not met.

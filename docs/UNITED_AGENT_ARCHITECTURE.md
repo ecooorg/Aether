@@ -335,3 +335,18 @@ exists.
 | Session | One run with a fixed budget |
 | Idea | A proposed change or claim with a prediction that can fail |
 | Outside work | Anything made by a person or a language model |
+
+## 12. The guide: a small network of its own
+
+Decided by the Owner on 2026-12-26; not built yet (plan step 03.11).
+
+- **Division of work.** The network only proposes an order: which moves and pieces to try first for the shown terms. Programs,
+  the interpreter and the checker stay symbolic and decide what is true. A wrong proposal costs steps and nothing else.
+- **What it learns from.** The agent's own confirmed solutions, and examples it makes itself by composing programs and running
+  them. No outside model and no outside data.
+- **Where it lives.** The weights are part of the agent's memory. The arithmetic is a deterministic tool of the Lab, so that a run
+  can be repeated; its price in steps is fixed before the first comparison.
+- **Size.** Starts at a few MiB. The Owner allows up to 1,000 MiB more and a separate repository; neither is used until a
+  comparison shows that a larger network pays for itself.
+- **Brain-like variants** (sparse activity, local learning rules, spiking units) are challengers of the ordinary network under
+  the same budget, after that one works.
