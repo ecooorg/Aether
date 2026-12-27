@@ -248,6 +248,12 @@ practise. It is a development run: no tuning part is opened, the agent's kept me
 - **Otherwise** the report says what stopped the growth (share of sequences never tried, finds per session, what is remembered),
   and that place is strengthened first.
 
+**Result (27.12.2026).** Genesis version 7. The exam matched 166, 166, 174 (seed 1) and 172, 168, 178 (seed 2) of 2,000 after
+10, 20 and 30 sessions: +4.8% and +3.5%, under the 15% asked. **The agent does not yet grow by itself.** It does not run out of
+work: 30 sessions touch at most 30,000 of 82,000 practice sequences, and every session after the first still finds about 40
+new programs. These finds barely raise the exam. The false share after 30 sessions was higher than after 10 (0.24 and 0.26).
+Next, as a hypothesis to test: the Solver's network, whose weights are fixed during a run, learns from the agent's own finds.
+
 **When it is run again (Owner, 27.12.2026):** after every accepted change of a champion, and once a day when nothing has
 changed, then with more sessions. Same conditions and seeds each time, so the numbers can be compared.
 
