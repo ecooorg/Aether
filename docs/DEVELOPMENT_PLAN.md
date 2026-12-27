@@ -52,7 +52,7 @@ tests exist, the step does not count until its turn comes and its *done when* ho
 | 03.12 sleep sessions | Merged into 03.15 |
 | 04.1 start signal, daily message, stop rules (written, not switched on) | Not started |
 | 04.2 restore rehearsed | **Written ahead**: `world/session/restore.py` in the Lab seals and restores a memory; rehearsed once by hand on the champion memory, the agent did the same. Not yet rehearsed from the state kept in `Aether-data` |
-| 04.6 interruption and damage tests | **In progress**: damaged snapshots and a cut restore are refused (tests); interrupted sessions and writes to `Aether-data` are not covered yet |
+| 04.6 interruption and damage tests | **Written ahead**: in the Lab a half-written or incomplete session is never sealed, a damaged snapshot, a cut restore and a changed archived board are refused, unequal journals of the halves stop the next session (tests with controls). Not yet rehearsed in the live workflows |
 | 05.1 decisions moved into slots | Not started |
 | 05.3 the Lab takes a challenger from the agent | **Written ahead**: rules and tests in the Lab (`world/compare/submit.py`, format `schemas/world/proposal.schema.json`); not yet started by any workflow, and the agent does not write proposals |
 | 04.3-04.5, 04.7, 05.2, 05.4-05.7 | Not started (need an agent that runs on its own, or earlier steps) |
