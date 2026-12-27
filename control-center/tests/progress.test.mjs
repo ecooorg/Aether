@@ -16,3 +16,12 @@ test('the progress file is honest: a finished step has a result and a proof, onl
     }
   }
 });
+
+test('the progress file covers every phase, the subtasks and the work written ahead', () => {
+  const file = JSON.parse(readFileSync(new URL('../../AETHER_PROGRESS.json', import.meta.url)));
+  assert.deepEqual(file.overview.map((p) => p.phase), [0, 1, 2, 3, 4, 5, 6, 7]);
+  for (const step of [...file.steps, ...file.ahead]) {
+    for (const part of step.sub || []) assert.ok(['done', 'now', 'later'].includes(part.state) && part.text, step.id);
+  }
+  for (const step of file.ahead) assert.ok(['written', 'progress'].includes(step.state) && step.text.length <= 140, step.id);
+});

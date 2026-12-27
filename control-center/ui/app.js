@@ -165,22 +165,41 @@ function phase() {
   const open = now.steps.length - count('dropped');
   const head = el('div', null, { class: 'head' });
   head.append(el('h2', `Phase ${now.phase}: ${now.title}`), el('span', `${done} of ${open} steps done · ${count('later')} come back later`, { class: 'badge' }));
-  const list = el('ul', null, { class: 'plan' });
-  for (const step of now.steps) {
-    const item = el('li', null, { class: step.state });
-    const text = el('div');
-    text.append(el('b', step.title));
-    if (step.text) {
-      const more = el('span', step.text);
-      if (step.state === 'now') more.append(` · updated ${ago(now.updated)}`);
-      text.append(more);
-    }
-    item.append(el('i', { done: '✓', dropped: '✕', now: '●', next: '○', later: '↻' }[step.state], { 'aria-hidden': 'true' }), text);
-    if (step.evidence) item.append(el('a', 'proof', { href: step.evidence, target: '_blank', rel: 'noopener' }));
-    list.append(item);
-  }
+  const phases = (now.overview || []).map((p) => row(PHASES[p.state], `Phase ${p.phase}: ${p.title}`, p.text));
   const past = [...now.past].reverse().map((p) => el('p', `Phase ${p.phase} ✓ ${p.text}`, { class: 'muted' }));
-  return [head, meter(done / open), list, ...past];
+  const ahead = (now.ahead || []).map((step) => row(step.state, `${step.id} ${step.title}`, step.text, step));
+  return [
+    ...(phases.length ? [el('h2', 'All phases'), plan(phases)] : []),
+    head, meter(done / open), plan(now.steps.map((step) => row(step.state, `${step.id} ${step.title}`, step.text, step, now.updated))),
+    ...(ahead.length ? [el('h2', 'Parallel work written ahead'), el('p', 'Code is ready early; these steps do not count yet.', { class: 'muted' }), plan(ahead)] : []),
+    ...past,
+  ];
+}
+
+const PHASES = { finished: 'done', progress: 'now', ahead: 'written', not_started: 'next' };
+const MARKS = { done: ['✓', 'Finished'], dropped: ['✕', 'Dropped'], now: ['●', 'In progress'], next: ['○', 'Open'], later: ['↻', 'Not yet'], written: ['✎', 'Written ahead'], progress: ['●', 'In progress'] };
+
+function plan(rows) {
+  const list = el('ul', null, { class: 'plan' });
+  list.append(...rows);
+  return list;
+}
+
+// One line of the plan: state in words, title, note and, under it, the subtasks.
+function row(state, title, note, step = {}, updated) {
+  const [mark, word] = MARKS[state];
+  const item = el('li', null, { class: state });
+  const text = el('div');
+  text.append(el('b', title), el('em', word));
+  if (note) {
+    const more = el('span', note);
+    if (state === 'now' && updated) more.append(` · updated ${ago(updated)}`);
+    text.append(more);
+  }
+  if (step.sub) text.append(plan(step.sub.map((x) => row(x.state, x.text))));
+  item.append(el('i', mark, { 'aria-hidden': 'true' }), text);
+  if (step.evidence) item.append(el('a', 'proof', { href: step.evidence, target: '_blank', rel: 'noopener' }));
+  return item;
 }
 
 function half(name) {

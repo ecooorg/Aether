@@ -40,3 +40,4 @@ svg text{fill:#8da1ba;font-size:13px}svg .last{fill:#edf4fc;font-weight:700;font
 .plan{list-style:none;margin:0;padding:0;font-size:14px}.plan li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid #22344b}.plan li:first-child{border-top:0}
 .plan div{flex:1;min-width:0}.plan i{font-style:normal;width:16px;text-align:center;color:#8da1ba}.plan b{display:block}.plan span{color:#b9c9de}
 .plan .done i{color:#6fd3a8}.plan .dropped i{color:#e0a36b}.plan .now i,.plan .now b{color:#78d9d0}.plan .next b,.plan .later b{font-weight:400;color:#8da1ba}
+.plan em{display:block;font-style:normal;font-size:12px;color:#8da1ba}.plan .done em{color:#6fd3a8}.plan .now em,.plan .progress em{color:#78d9d0}.plan .progress i{color:#78d9d0}.plan .written i,.plan .written em{color:#b3a4e8}.plan .plan{margin-top:4px}.plan .plan b{font-weight:400}

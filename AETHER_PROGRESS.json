@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-27T09:25:18Z",
+ "updated": "2026-12-27T10:50:24Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -59,14 +59,58 @@
    "title": "Growth over three rounds",
    "state": "next",
    "text": "Longer rules accepted (strict form): about 28% more encyclopedia matches, Genesis version 7",
-   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0040.json"
+   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0040.json",
+   "sub": [
+    {
+     "state": "done",
+     "text": "Rules over up to six earlier terms accepted (Genesis version 7)"
+    },
+    {
+     "state": "done",
+     "text": "Polynomial-coefficient rules: measured, small gain, kept for study"
+    },
+    {
+     "state": "done",
+     "text": "Two rules taking turns: measured, no gain, kept for study"
+    },
+    {
+     "state": "done",
+     "text": "Outside programs (QSynt) in the network school: no clear gain, kept for study"
+    },
+    {
+     "state": "now",
+     "text": "Larger share of steps for the table: +5% found, but too many new false answers"
+    },
+    {
+     "state": "later",
+     "text": "Growth shown over three rounds: not yet"
+    }
+   ]
   },
   {
    "id": "03.16",
    "title": "Free running on the encyclopedia",
    "state": "now",
    "text": "No self-growth: learning from own finds changes nothing (175 vs 174); looking for another source of growth",
-   "evidence": null
+   "evidence": null,
+   "sub": [
+    {
+     "state": "done",
+     "text": "Trial of 30 sessions on practice sequences: no self-growth"
+    },
+    {
+     "state": "done",
+     "text": "Network learning from its own finds: no change"
+    },
+    {
+     "state": "now",
+     "text": "Looking for another source of growth"
+    },
+    {
+     "state": "later",
+     "text": "Repeat the trial after each accepted change, else once a day (next: 28.12)"
+    }
+   ]
   },
   {
    "id": "03.3",
@@ -133,6 +177,88 @@
    "phase": 2,
    "title": "Dreamer and Critic",
    "text": "solves about 10% more with its own pieces and doubts itself; accepted by the Owner with two numbers short by little"
+  }
+ ],
+ "ahead": [
+  {
+   "id": "04.1",
+   "title": "Start signal, daily message, stop rules",
+   "state": "written",
+   "text": "Code and tests in the Lab; not switched on, the Stop button does not reach it"
+  },
+  {
+   "id": "04.2",
+   "title": "Restore rehearsed",
+   "state": "written",
+   "text": "Rehearsed once by hand on the champion memory; not yet from the state in Aether-data"
+  },
+  {
+   "id": "04.6",
+   "title": "Interruption and damage tests",
+   "state": "written",
+   "text": "Tests in the Lab; not yet rehearsed in the live workflows"
+  },
+  {
+   "id": "05.1",
+   "title": "Decisions moved into slots",
+   "state": "progress",
+   "text": "Formulas are read and computed; no decision of the agent has been moved into them yet"
+  },
+  {
+   "id": "05.3",
+   "title": "The Lab takes a challenger from the agent",
+   "state": "written",
+   "text": "Rules and tests in the Lab; no workflow starts it and the agent writes no proposals yet"
+  }
+ ],
+ "overview": [
+  {
+   "phase": 0,
+   "title": "Foundation",
+   "state": "finished",
+   "text": "All steps"
+  },
+  {
+   "phase": 1,
+   "title": "Solver and Explorer",
+   "state": "finished",
+   "text": "All steps, gate 1 passed"
+  },
+  {
+   "phase": 2,
+   "title": "Dreamer and Critic",
+   "state": "finished",
+   "text": "All steps, gate 2 accepted by the Owner"
+  },
+  {
+   "phase": 3,
+   "title": "Homeostat",
+   "state": "progress",
+   "text": "Current phase, steps below"
+  },
+  {
+   "phase": 4,
+   "title": "Alone",
+   "state": "ahead",
+   "text": "Not counted; 04.1, 04.2, 04.6 written ahead; 04.3-04.5, 04.7 not started"
+  },
+  {
+   "phase": 5,
+   "title": "The agent changes itself",
+   "state": "ahead",
+   "text": "Not counted; 05.1 and 05.3 written ahead; 05.2, 05.4-05.7 not started"
+  },
+  {
+   "phase": 6,
+   "title": "Second world",
+   "state": "not_started",
+   "text": "Needs gate 4 and the Owner's approval"
+  },
+  {
+   "phase": 7,
+   "title": "The originals",
+   "state": "not_started",
+   "text": "Not started"
   }
  ]
 }

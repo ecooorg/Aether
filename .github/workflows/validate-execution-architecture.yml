@@ -7,6 +7,7 @@ on:
       - AETHER_DEVELOPMENT_ROADMAP.md
       - AETHER_EXECUTION_REGISTER.json
       - AETHER_EXECUTION_REGISTER.md
+      - AETHER_PROGRESS.json
       - '**/*.json'
       - '**/*.jsonl'
       - scripts/audit_repository_json.py

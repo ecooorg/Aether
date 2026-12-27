@@ -2,7 +2,8 @@
 
 **Topic owner:** this document. **Parent:** [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md), section 14.
 **Use:** the order and content of the work, and in section 1a the state of every phase and step (Owner, 27.12.2026).
-The panel reads the same state of the current phase from [AETHER_PROGRESS.json](../AETHER_PROGRESS.json).
+The Control Center and the [Execution register](../AETHER_EXECUTION_REGISTER.md) show the same state, with subtasks, from
+[AETHER_PROGRESS.json](../AETHER_PROGRESS.json).
 
 ## 1. How to read it
 

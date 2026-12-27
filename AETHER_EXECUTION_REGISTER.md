@@ -1,6 +1,64 @@
 # Aether Ecosystem Execution Register
 
-> **Live owner-facing view.** Generated from `AETHER_EXECUTION_REGISTER.json`; edit the JSON source, never this projection directly.
+> **Live owner-facing view.** Generated from `AETHER_PROGRESS.json` (current program) and `AETHER_EXECUTION_REGISTER.json` (older register); never edit this projection directly.
+
+## Current program: state of phases, steps and subtasks
+
+Updated 2026-12-27T10:50:24Z (UTC). Source: `AETHER_PROGRESS.json`; the Control Center shows the same.
+
+| Phase | State | Note |
+|---|---|---|
+| 0. Foundation | **Finished** | All steps |
+| 1. Solver and Explorer | **Finished** | All steps, gate 1 passed |
+| 2. Dreamer and Critic | **Finished** | All steps, gate 2 accepted by the Owner |
+| 3. Homeostat | **In progress** | Current phase, steps below |
+| 4. Alone | **Parts written ahead** | Not counted; 04.1, 04.2, 04.6 written ahead; 04.3-04.5, 04.7 not started |
+| 5. The agent changes itself | **Parts written ahead** | Not counted; 05.1 and 05.3 written ahead; 05.2, 05.4-05.7 not started |
+| 6. Second world | **Not started** | Needs gate 4 and the Owner's approval |
+| 7. The originals | **Not started** | Not started |
+
+### Phase 3: steps and subtasks
+
+| Step | State | What |
+|---|---|---|
+| **03.0** A larger set of tasks | **Finished** | Encyclopedia pack 2, first measurement: 218-224 matches of 3,480 (plain search 116) |
+| **03.1** Review of the old code for drives and self-model | **Finished** | Old code reviewed: ideas of boredom, surprise and information gain are reused; the rest is left |
+| **03.2** Four inner values, computed and shown | **Finished** | Boredom, tension, curiosity and energy are computed and shown after each session; they decide nothing yet |
+| **03.9** How much does more practice give today | **Finished** | Measured then, on the encyclopedia: no growth with more practice (211 after 10 sessions, 212 after 30) |
+| **03.13** Ladders of made tasks to learn on | **Finished** | Built; the second one has shared parts. It is the test bench for the next steps |
+| **03.14** The search meets its own finds half way | **Finished** | Confirmed on two sets: about 17% more on the ladder from empty memory; no change on the encyclopedia |
+| **03.11** The Solver's own neural network | **Finished** | The Solver has its own small network: from empty memory 4-5% more matches, from the champion's memory almost none yet |
+| **03.15** Growth over three rounds | **In progress** | Longer rules accepted (strict form): about 28% more encyclopedia matches, Genesis version 7 |
+| &nbsp;&nbsp;- subtask | Finished | Rules over up to six earlier terms accepted (Genesis version 7) |
+| &nbsp;&nbsp;- subtask | Finished | Polynomial-coefficient rules: measured, small gain, kept for study |
+| &nbsp;&nbsp;- subtask | Finished | Two rules taking turns: measured, no gain, kept for study |
+| &nbsp;&nbsp;- subtask | Finished | Outside programs (QSynt) in the network school: no clear gain, kept for study |
+| &nbsp;&nbsp;- subtask | In progress (current focus) | Larger share of steps for the table: +5% found, but too many new false answers |
+| &nbsp;&nbsp;- subtask | Not yet | Growth shown over three rounds: not yet |
+| **03.16** Free running on the encyclopedia | **In progress (current focus)** | No self-growth: learning from own finds changes nothing (175 vs 174); looking for another source of growth |
+| &nbsp;&nbsp;- subtask | Finished | Trial of 30 sessions on practice sequences: no self-growth |
+| &nbsp;&nbsp;- subtask | Finished | Network learning from its own finds: no change |
+| &nbsp;&nbsp;- subtask | In progress (current focus) | Looking for another source of growth |
+| &nbsp;&nbsp;- subtask | Not yet | Repeat the trial after each accepted change, else once a day (next: 28.12) |
+| **03.3** Chooses what to study by curiosity | **Not yet** | No gain while the agent did not grow (+0.4 matches). Tested again after gate 2 |
+| **03.4** Boredom, tension and energy divide the session | **Not yet** | Thresholds were never reached while the agent did not grow. Tested again after gate 2 |
+| **03.5** More effort where the outcome is open | **Not yet** | +1.5% to +3.6% then, under the 5% needed. Tested again after gate 2 |
+| **03.10** Skills built from earlier skills | **Not yet** | Gave nothing with the old search. Tested again with the meet search and the network |
+| **03.6** Projects over several sessions | **Not yet** | After the growing solver |
+| **03.8** Outside help when bored | **Not yet** | After the growing solver |
+| **03.12** Sleep sessions | **Dropped** | Merged into 03.15: learning between rounds is the agent's sleep |
+
+### Parallel work written ahead (passes no gate)
+
+| Step | State | What |
+|---|---|---|
+| **04.1** Start signal, daily message, stop rules | **Written ahead** | Code and tests in the Lab; not switched on, the Stop button does not reach it |
+| **04.2** Restore rehearsed | **Written ahead** | Rehearsed once by hand on the champion memory; not yet from the state in Aether-data |
+| **04.6** Interruption and damage tests | **Written ahead** | Tests in the Lab; not yet rehearsed in the live workflows |
+| **05.1** Decisions moved into slots | **In progress (written ahead)** | Formulas are read and computed; no decision of the agent has been moved into them yet |
+| **05.3** The Lab takes a challenger from the agent | **Written ahead** | Rules and tests in the Lab; no workflow starts it and the agent writes no proposals yet |
+
+## Register of the earlier program (retired work and older tasks)
 
 **Snapshot:** 2026-12-26  |  **Tasks:** 97  |  **Register version:** 2.0.0
 
