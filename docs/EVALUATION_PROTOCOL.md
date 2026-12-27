@@ -90,6 +90,13 @@ least twice its new wrong ones. The rule was chosen after the numbers of cmp-003
 version is judged again on tuning parts it has not met (B, confirmed on C). Replayed over all earlier comparisons the new rule
 changes no verdict but that one. A limit that blocks something that helps the project is put before the Owner.
 
+**Small gains are kept (Owner's decision of 27.12.2026).** A version that does not reach the win rule only because its gain is
+below 1% or below the paired error, with nothing else worse beyond the rules above, is not thrown away. Its record says `lost`
+and its lesson says `kept for study`: the version stays in history, the tasks it won are examined, it is developed further,
+alone or together with other small gains. It may be measured again with ten paired runs on a fresh tuning part and is then
+accepted if the mean gain is more than twice its paired error and no kind of memory or false-answer rule speaks against it.
+This rule was fixed before any version it applies to was measured.
+
 ## 5. With and without a mechanism
 
 For chains, drives, pieces and single mechanisms. The agent runs once complete and once with the stand-in, by the rules of
