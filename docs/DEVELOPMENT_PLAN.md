@@ -45,8 +45,8 @@ tests exist, the step does not count until its turn comes and its *done when* ho
 | Step | State |
 | --- | --- |
 | 03.0, 03.1, 03.2, 03.9, 03.11, 03.13, 03.14 | Finished |
-| 03.15 rounds: search, learn, search | **In progress** (solver: rules over more earlier terms, world language 2) |
-| 03.16 free running on the encyclopedia | Not started |
+| 03.15 rounds: search, learn, search | **In progress** (rules over more earlier terms accepted: Genesis version 7) |
+| 03.16 free running on the encyclopedia | **In progress**: a trial of 30 sessions on practice sequences (Owner's decision of 27.12.2026) |
 | 03.3, 03.4, 03.5, 03.10 | Measured once, no gain then; to be tested again |
 | 03.6, 03.8 | Not started |
 | 03.12 sleep sessions | Merged into 03.15 |
@@ -281,6 +281,7 @@ Looking again means a report with other approaches while the rest of the work go
 | 1000 shortest programs as further bases of the meet search | cmp-0030, cmp-0031 | +54 and +45 of about 1,720 (3%) | +49 and +48 of about 1,540 (3%) |
 | The Solver's own network chooses further parts and operations | cmp-0032, cmp-0033 | +63 and +84 of about 1,760 (4 to 5%) | +11 and +6 of about 1,575 (under 1%, uneven) |
 | The network judges its parts from a table without pieces | cmp-0034, cmp-0035 | unchanged | +87 and +103 of about 1,580 (5.5 and 6.5%) |
+| Linear rules over up to six earlier terms, two spare equations (language 2) | cmp-0037, cmp-0040 (encyclopedia, tuning A and B) | +66 and +63 of about 215 (30%) on the encyclopedia | +60 and +63 of about 220 (28%); false share +2 to +3 points |
 
 The network's weights are data files of the Solver (`champion/solver/guide.f32`, `guide.json`), learned from practice tasks of pack 4 that the shortest programs do not solve. The parts it likes are kept in the agent's memory. It added little to a grown memory because it judged from a table full of pieces, which school never showed it; the third step put that right. Retraining on the same school data (bigger, smaller and shorter-trained networks) gave no step on 27.12.2026.
 
