@@ -4,7 +4,7 @@
 
 ## Current program: state of phases, steps and subtasks
 
-Updated 2026-12-27T10:55:29Z (UTC). Source: `AETHER_PROGRESS.json`; the Control Center shows the same.
+Updated 2026-12-27T11:19:20Z (UTC). Source: `AETHER_PROGRESS.json`; the Control Center shows the same.
 
 | Phase | State | Note |
 |---|---|---|
@@ -33,7 +33,7 @@ Updated 2026-12-27T10:55:29Z (UTC). Source: `AETHER_PROGRESS.json`; the Control 
 | &nbsp;&nbsp;- subtask | Finished | Polynomial-coefficient rules: measured, small gain, kept for study |
 | &nbsp;&nbsp;- subtask | Finished | Two rules taking turns: measured, no gain, kept for study |
 | &nbsp;&nbsp;- subtask | Finished | Outside programs (QSynt) in the network school: no clear gain, kept for study |
-| &nbsp;&nbsp;- subtask | In progress (current focus) | Larger share of steps for the table: +5% found, but too many new false answers |
+| &nbsp;&nbsp;- subtask | Finished | Larger table share of the budget: the gain is in weak answers only, kept for study |
 | &nbsp;&nbsp;- subtask | Not yet | Growth shown over three rounds: not yet |
 | **03.16** Free running on the encyclopedia | **In progress (current focus)** | No self-growth: learning from own finds changes nothing (175 vs 174); looking for another source of growth |
 | &nbsp;&nbsp;- subtask | Finished | Trial of 30 sessions on practice sequences: no self-growth |

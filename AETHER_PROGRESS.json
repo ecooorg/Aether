@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-27T10:55:29Z",
+ "updated": "2026-12-27T11:19:20Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -78,8 +78,8 @@
      "text": "Outside programs (QSynt) in the network school: no clear gain, kept for study"
     },
     {
-     "state": "now",
-     "text": "Larger share of steps for the table: +5% found, but too many new false answers"
+     "state": "done",
+     "text": "Larger table share of the budget: the gain is in weak answers only, kept for study"
     },
     {
      "state": "later",
