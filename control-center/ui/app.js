@@ -164,7 +164,7 @@ function phase() {
   const done = count('done');
   const open = now.steps.length - count('dropped');
   const head = el('div', null, { class: 'head' });
-  head.append(el('h2', `Phase ${now.phase}: ${now.title}`), el('span', `${done} of ${open} steps done · ${count('later')} come back later`, { class: 'badge' }));
+  head.append(el('h2', `Phase ${now.phase}: ${now.title}`), el('span', `${done} of ${open} steps done · ${count('later')} still to come`, { class: 'badge' }));
   const phases = (now.overview || []).map((p) => row(PHASES[p.state], `Phase ${p.phase}: ${p.title}`, p.text));
   const past = [...now.past].reverse().map((p) => el('p', `Phase ${p.phase} ✓ ${p.text}`, { class: 'muted' }));
   const ahead = (now.ahead || []).map((step) => row(step.state, `${step.id} ${step.title}`, step.text, step));
@@ -177,7 +177,7 @@ function phase() {
 }
 
 const PHASES = { finished: 'done', progress: 'now', ahead: 'written', not_started: 'next' };
-const MARKS = { done: ['✓', 'Finished'], dropped: ['✕', 'Dropped'], now: ['●', 'In progress'], next: ['○', 'Open'], later: ['↻', 'Not yet'], written: ['✎', 'Written ahead'], progress: ['●', 'In progress'] };
+const MARKS = { done: ['✓', 'Finished'], dropped: ['✕', 'Dropped'], now: ['●', 'In progress'], next: ['○', 'In progress'], later: ['↻', 'Not yet'], written: ['✎', 'Written ahead'], progress: ['●', 'In progress'] };
 
 function plan(rows) {
   const list = el('ul', null, { class: 'plan' });

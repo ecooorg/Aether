@@ -51,6 +51,8 @@ tests exist, the step does not count until its turn comes and its *done when* ho
 | 03.3, 03.4, 03.5, 03.10 | Measured once, no gain then; to be tested again |
 | 03.6, 03.8 | Not started |
 | 03.12 sleep sessions | Merged into 03.15 |
+| 03.17 outside adviser: a small open model in GitHub Actions | **Not started** (added by the Owner on 27.12.2026) |
+| 03.18 a tiny router that divides the step budget | **Not started** (added by the Owner on 27.12.2026) |
 | 04.1 start signal, daily message, stop rules (written, not switched on) | **Written ahead**: the rules of [Operations](OPERATIONS.md) and the daily message in the Lab (`world/session/control.py`), three-day rehearsal with planted failures as tests. No schedule exists, nothing sends the message, the Stop button does not reach it |
 | 04.2 restore rehearsed | **Written ahead**: `world/session/restore.py` in the Lab seals and restores a memory; rehearsed once by hand on the champion memory, the agent did the same. Not yet rehearsed from the state kept in `Aether-data` |
 | 04.6 interruption and damage tests | **Written ahead**: in the Lab a half-written or incomplete session is never sealed, a damaged snapshot, a cut restore and a changed archived board are refused, unequal journals of the halves stop the next session (tests with controls). Not yet rehearsed in the live workflows |
@@ -175,6 +177,8 @@ in all five pairs. Every step of calculation of the network, learning included, 
 | 03.10 | G | Pieces built from learned pieces, not only from basic operations | Compared with pieces from basic operations |
 | 03.11 | L, G | A guide: a small neural network that proposes which moves and pieces to try first. The interpreter checks every program | Compared with the present fixed beliefs about moves |
 | 03.12 | G | Sleep sessions without new goals, where pieces and the guide learn (replaces 03.7) | Compared with the same steps without sleep |
+| 03.17 | L | Outside adviser: a small open model run in a GitHub Actions job, without secrets, proposes programs for unsolved practice sequences; the world checks each. Its work is marked as outside work and counted apart; no model enters the agent | A trial on practice sequences says how many unsolved ones it solves, at what running time; kept or dropped on that number |
+| 03.18 | G | A tiny router: a very small network in the agent that decides how the step budget is divided between the ways of searching | Compared with the fixed split: more matches, false answers within the two-right-per-wrong rule |
 
 Steps 03.6 (projects) and 03.8 (outside help) wait until the goal above is reached or given up.
 

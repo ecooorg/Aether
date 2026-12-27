@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-27T10:50:24Z",
+ "updated": "2026-12-27T10:55:29Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -111,6 +111,20 @@
      "text": "Repeat the trial after each accepted change, else once a day (next: 28.12)"
     }
    ]
+  },
+  {
+   "id": "03.17",
+   "title": "Outside adviser: a small open model in GitHub Actions",
+   "state": "later",
+   "text": "Planned: it proposes programs, the world checks them; a trial first, counted as outside work",
+   "evidence": null
+  },
+  {
+   "id": "03.18",
+   "title": "A tiny router that divides the step budget",
+   "state": "later",
+   "text": "Planned: follows the finding that the split of steps changes how much is solved",
+   "evidence": null
   },
   {
    "id": "03.3",
