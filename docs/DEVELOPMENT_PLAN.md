@@ -182,6 +182,8 @@ in all five pairs. Every step of calculation of the network, learning included, 
 
 Tested (27.12.2026), step 03.17: Qwen2.5-Coder 1.5B without training, language shown by nine examples, 100 practice rows of the development probe, 6 tries each: 0 rows solved (525 proposals did not fit the shown terms, 75 were not programs), 823 seconds. Next: fine-tune a small model on programs the world has checked (not on probe rows) on a free GPU, then repeat the same 100 rows.
 
+Measured (27.12.2026), before step 03.18: fixed changes of the champion's step split on the 2000-row development probe, five sessions each, matches and share of false claims: as now 170 and 0.25; shortest-program table 40% instead of 20%, 174 and 0.26; rules over earlier terms 15% instead of 5%, 156 and 0.13; 30%, 143 and 0.05. A single first session had favoured the larger rule share (183 against 176); five sessions reversed it. No split shows a gain beyond run-to-run noise, so the router is not built on this ground; a split that differs by kind of sequence has not been measured.
+
 Steps 03.6 (projects) and 03.8 (outside help) wait until the goal above is reached or given up.
 
 **Measured (step 03.9, 2026-12-26, tuning A, empty memory, cmp-0024).** The present version matches 207, 221, 207, 206 and 215
