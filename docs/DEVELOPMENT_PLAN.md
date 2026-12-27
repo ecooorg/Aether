@@ -62,7 +62,10 @@ tests exist, the step does not count until its turn comes and its *done when* ho
 | 04.4 switch-off test, 05.6 stranger and continuity | **In progress** (written ahead): scoring rules with controls in `world/compare/selftests.py` of the Lab. No records exist yet: the agent has no self-model and does not run alone |
 | 03.17 own network (Owner request of 27.12.2026) | **Written ahead**: `mini/` in Aether_Train, a network trained from nothing (about 25 million weights) so that nothing depends on an outside model. Rehearsed on CPU only; not yet trained on a GPU and not part of the agent |
 | 04.5 self-model and mirror test | **In progress** (written ahead): `champion/selfmodel.py` in Reverse holds expected success and steps per family and corrects them by its errors. Not called by sessions; the mirror test scoring with an outside forecaster is in `world/compare/selftests.py` of the Lab; no repetition has been run |
-| 04.3, 04.7, 05.4, 05.5, 05.7 | Not started (need an agent that runs on its own, or earlier steps) |
+| 04.7 weekly message | **In progress** (written ahead): fixed templates, a random control message and the six-week verdict in `world/compare/weekly.py` of the Lab; nothing sends a message |
+| 05.4 own challengers | **In progress** (written ahead): the two-a-week limit is in `world/compare/submit.py`, scoring of win forecasts in `weekly.py`; the agent writes no proposals |
+| 05.5 reasons from the self-model | **In progress** (written ahead): weakest families first, with a random control, in the self-model of Reverse; no change uses it |
+| 04.3, 05.7 | Not started (04.3 only the Owner starts; 05.7 needs earlier steps) |
 
 Owner decision of 27.12.2026: 05.3, then 04.2 and 04.6, are written alongside the work of phase 3; 04.1 and 05.1 may follow.
 Writing ahead passes no gate.
