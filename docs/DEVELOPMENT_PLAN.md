@@ -260,6 +260,11 @@ sessions: exam 175 and 176 against 174 with the old weights (seed 1), 178 agains
 sum or product of two), would reach only 12 of the 1,826 missed rows. Neither is a source of growth. In the trial the agent
 checked no links and posed no tasks of its own: those mechanisms are not in the accepted version.
 
+**Tested (27.12.2026), kept for study.** Two short rules taking turns (one for the even places, one for the odd), on the
+development probe only. The loose form found more (175 against 166 matches of 2,000) with too many new false answers (share
+0.22 against 0.18). The strict form (both halves of the second order) had fewer false answers but no gain in matches on three
+seeds (164, 167, 163 against 166, 172, 167). No official comparison was promised.
+
 **When it is run again (Owner, 27.12.2026):** after every accepted change of a champion, and once a day when nothing has
 changed, then with more sessions. Same conditions and seeds each time, so the numbers can be compared.
 
