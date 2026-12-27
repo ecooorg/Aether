@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-27T09:06:54Z",
+ "updated": "2026-12-27T09:25:18Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -65,7 +65,7 @@
    "id": "03.16",
    "title": "Free running on the encyclopedia",
    "state": "now",
-   "text": "First trial: no self-growth yet (+4% from 10 to 30 sessions, 15% needed). Next: learning from own finds",
+   "text": "No self-growth: learning from own finds changes nothing (175 vs 174); looking for another source of growth",
    "evidence": null
   },
   {
