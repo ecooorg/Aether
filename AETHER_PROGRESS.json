@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-27T08:53:42Z",
+ "updated": "2026-12-27T08:53:44Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -64,8 +64,8 @@
   {
    "id": "03.16",
    "title": "Free running on the encyclopedia",
-   "state": "next",
-   "text": "On the encyclopedia; looked at again when three rounds in a row each add less than 0.5%",
+   "state": "now",
+   "text": "Trial running: 30 sessions from empty memory, two seeds, exam after 10, 20 and 30",
    "evidence": null
   },
   {
