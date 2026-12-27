@@ -180,6 +180,8 @@ in all five pairs. Every step of calculation of the network, learning included, 
 | 03.17 | L | Outside adviser: a small open model run in a GitHub Actions job, without secrets, proposes programs for unsolved practice sequences; the world checks each. Its work is marked as outside work and counted apart; no model enters the agent | A trial on practice sequences says how many unsolved ones it solves, at what running time; kept or dropped on that number |
 | 03.18 | G | A tiny router: a very small network in the agent that decides how the step budget is divided between the ways of searching | Compared with the fixed split: more matches, false answers within the two-right-per-wrong rule |
 
+Tested (27.12.2026), step 03.17: Qwen2.5-Coder 1.5B without training, language shown by nine examples, 100 practice rows of the development probe, 6 tries each: 0 rows solved (525 proposals did not fit the shown terms, 75 were not programs), 823 seconds. Next: fine-tune a small model on programs the world has checked (not on probe rows) on a free GPU, then repeat the same 100 rows.
+
 Steps 03.6 (projects) and 03.8 (outside help) wait until the goal above is reached or given up.
 
 **Measured (step 03.9, 2026-12-26, tuning A, empty memory, cmp-0024).** The present version matches 207, 221, 207, 206 and 215
