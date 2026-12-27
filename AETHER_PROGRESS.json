@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-27T05:14:45Z",
+ "updated": "2026-12-27T07:32:33Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -58,7 +58,7 @@
    "id": "03.15",
    "title": "Growth over three rounds",
    "state": "now",
-   "text": "Language 2 is in the Lab (rules over up to six earlier terms). Next: teach the Solver to use it and compare officially.",
+   "text": "Longer rules solve about 40% more real rows; a stricter version with fewer wrong answers is in official comparison.",
    "evidence": "cmp-0035"
   },
   {
