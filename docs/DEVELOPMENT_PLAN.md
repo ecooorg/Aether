@@ -1,8 +1,8 @@
 # Development plan: from today to an agent with ideas of its own
 
 **Topic owner:** this document. **Parent:** [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md), section 14.
-**Use:** the order and content of the work. Status is not kept here: it is in the
-[execution register](../AETHER_EXECUTION_REGISTER.json) and in the `NEXT.md` of each project.
+**Use:** the order and content of the work, and in section 1a the state of every phase and step (Owner, 27.12.2026).
+The panel reads the same state of the current phase from [AETHER_PROGRESS.json](../AETHER_PROGRESS.json).
 
 ## 1. How to read it
 
@@ -25,6 +25,40 @@
 | 7 | Decision about the originals | - |
 
 Levels are explained in [Autonomy and self](AUTONOMY_AND_SELF.md).
+
+## 1a. State of the work (27.12.2026)
+
+Kept up to date with the work. **Finished**: the *done when* holds. **In progress**: being worked on. **Written ahead**: code and
+tests exist, the step does not count until its turn comes and its *done when* holds. **Not started**: neither.
+
+| Phase | State | Steps |
+| --- | --- | --- |
+| 0 Foundation | Finished | all |
+| 1 Solver and Explorer | Finished (gate 1 passed) | all |
+| 2 Dreamer and Critic | Finished (gate 2 accepted by the Owner, two numbers short by little) | all |
+| 3 Homeostat | **In progress** | see below |
+| 4 Alone | Not counted; parts are being written ahead | see below |
+| 5 The agent changes itself | Not counted; parts are being written ahead | see below |
+| 6 Second world | Not started (needs gate 4 and the Owner's approval) | - |
+| 7 The originals | Not started | - |
+
+| Step | State |
+| --- | --- |
+| 03.0, 03.1, 03.2, 03.9, 03.11, 03.13, 03.14 | Finished |
+| 03.15 rounds: search, learn, search | **In progress** (solver: rules over more earlier terms, world language 2) |
+| 03.16 free running on the encyclopedia | Not started |
+| 03.3, 03.4, 03.5, 03.10 | Measured once, no gain then; to be tested again |
+| 03.6, 03.8 | Not started |
+| 03.12 sleep sessions | Merged into 03.15 |
+| 04.1 start signal, daily message, stop rules (written, not switched on) | Not started |
+| 04.2 restore rehearsed | Not started |
+| 04.6 interruption and damage tests | Not started |
+| 05.1 decisions moved into slots | Not started |
+| 05.3 the Lab takes a challenger from the agent | **In progress** |
+| 04.3-04.5, 04.7, 05.2, 05.4-05.7 | Not started (need an agent that runs on its own, or earlier steps) |
+
+Owner decision of 27.12.2026: 05.3, then 04.2 and 04.6, are written alongside the work of phase 3; 04.1 and 05.1 may follow.
+Writing ahead passes no gate.
 
 ## 2. Phase 0 - Foundation (`WORLD-00`)
 
