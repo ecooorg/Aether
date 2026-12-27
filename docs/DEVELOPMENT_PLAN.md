@@ -248,6 +248,9 @@ practise. It is a development run: no tuning part is opened, the agent's kept me
 - **Otherwise** the report says what stopped the growth (share of sequences never tried, finds per session, what is remembered),
   and that place is strengthened first.
 
+**When it is run again (Owner, 27.12.2026):** after every accepted change of a champion, and once a day when nothing has
+changed, then with more sessions. Same conditions and seeds each time, so the numbers can be compared.
+
 ### The plan of phase 3 from the evening of 26.12.2026
 
 Accepted by the Assistant under the Owner's standing instruction of that evening to take obvious decisions without asking. The gates above are unchanged.
