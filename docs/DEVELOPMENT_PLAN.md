@@ -265,6 +265,11 @@ development probe only. The loose form found more (175 against 166 matches of 2,
 0.22 against 0.18). The strict form (both halves of the second order) had fewer false answers but no gain in matches on three
 seeds (164, 167, 163 against 166, 172, 167). No official comparison was promised.
 
+**Tested (27.12.2026), kept for study.** Development probe, three seeds, champion 166, 172, 167 matches. (1) Programs
+published by QSynt (outside work), translated to the world language and used in the network's school: 167, 171, 174. The same
+school without them: 178, 172, 165. (2) A table share of 0.4 instead of 0.2 of the step budget: 180, 176, 173, but the share
+of false answers rose from about 0.20 to 0.26. No official comparison was promised.
+
 **When it is run again (Owner, 27.12.2026):** after every accepted change of a champion, and once a day when nothing has
 changed, then with more sessions. Same conditions and seeds each time, so the numbers can be compared.
 
