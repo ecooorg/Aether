@@ -261,7 +261,7 @@
    "phase": 5,
    "title": "The agent changes itself",
    "state": "ahead",
-   "text": "Not counted; 05.1 and 05.3 written ahead; 05.2, 05.4-05.7 not started"
+   "text": "Not counted; 05.1-05.6 written ahead or in progress; 05.7 not started"
   },
   {
    "phase": 6,
