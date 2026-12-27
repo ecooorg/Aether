@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-27T02:28:20Z",
+ "updated": "2026-12-27T05:14:45Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -58,7 +58,7 @@
    "id": "03.15",
    "title": "Growth over three rounds",
    "state": "now",
-   "text": "Real rows: longer recurrences would add about 60% more solved rows. Needs a language change; waiting for the Owner's yes.",
+   "text": "Language 2 is in the Lab (rules over up to six earlier terms). Next: teach the Solver to use it and compare officially.",
    "evidence": "cmp-0035"
   },
   {
