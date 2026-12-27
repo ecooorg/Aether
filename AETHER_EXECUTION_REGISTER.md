@@ -4,7 +4,7 @@
 
 ## Current program: state of phases, steps and subtasks
 
-Updated 2026-12-27T12:13:27Z (UTC). Source: `AETHER_PROGRESS.json`; the Control Center shows the same.
+Updated 2026-12-27T16:11:04Z (UTC). Source: `AETHER_PROGRESS.json`; the Control Center shows the same.
 
 | Phase | State | Note |
 |---|---|---|
@@ -57,7 +57,7 @@ Updated 2026-12-27T12:13:27Z (UTC). Source: `AETHER_PROGRESS.json`; the Control 
 | **04.1** Start signal, daily message, stop rules | **Written ahead** | Code and tests in the Lab; not switched on, the Stop button does not reach it |
 | **04.2** Restore rehearsed | **Written ahead** | Rehearsed once by hand on the champion memory; not yet from the state in Aether-data |
 | **04.6** Interruption and damage tests | **Written ahead** | Tests in the Lab; not yet rehearsed in the live workflows |
-| **05.1** Decisions moved into slots | **In progress (written ahead)** | Formulas are read and computed; no decision of the agent has been moved into them yet |
+| **05.1** Decisions moved into slots | **Finished** | Decisions read from slot formulas in both champions; identical sessions and probe sheet |
 | **05.3** The Lab takes a challenger from the agent | **Written ahead** | Rules and tests in the Lab; no workflow starts it and the agent writes no proposals yet |
 
 ## Register of the earlier program (retired work and older tasks)

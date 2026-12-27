@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-27T12:13:27Z",
+ "updated": "2026-12-27T16:11:04Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -215,8 +215,9 @@
   {
    "id": "05.1",
    "title": "Decisions moved into slots",
-   "state": "progress",
-   "text": "Formulas are read and computed; no decision of the agent has been moved into them yet"
+   "state": "done",
+   "text": "Decisions read from slot formulas in both champions; identical sessions and probe sheet",
+   "evidence": "https://github.com/ecooorg/Aether_Genesis/commit/ebd6eca"
   },
   {
    "id": "05.3",
