@@ -51,10 +51,10 @@ tests exist, the step does not count until its turn comes and its *done when* ho
 | 03.6, 03.8 | Not started |
 | 03.12 sleep sessions | Merged into 03.15 |
 | 04.1 start signal, daily message, stop rules (written, not switched on) | Not started |
-| 04.2 restore rehearsed | Not started |
+| 04.2 restore rehearsed | **In progress** |
 | 04.6 interruption and damage tests | Not started |
 | 05.1 decisions moved into slots | Not started |
-| 05.3 the Lab takes a challenger from the agent | **In progress** |
+| 05.3 the Lab takes a challenger from the agent | **Written ahead**: rules and tests in the Lab (`world/compare/submit.py`, format `schemas/world/proposal.schema.json`); not yet started by any workflow, and the agent does not write proposals |
 | 04.3-04.5, 04.7, 05.2, 05.4-05.7 | Not started (need an agent that runs on its own, or earlier steps) |
 
 Owner decision of 27.12.2026: 05.3, then 04.2 and 04.6, are written alongside the work of phase 3; 04.1 and 05.1 may follow.
