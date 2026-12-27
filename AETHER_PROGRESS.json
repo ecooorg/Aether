@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-26T23:03:09Z",
+ "updated": "2026-12-27T00:24:53Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -58,8 +58,8 @@
    "id": "03.15",
    "title": "Growth over three rounds",
    "state": "now",
-   "text": "Rounds: retrain the network on what the new version still misses; a round counts from 1%",
-   "evidence": null
+   "text": "Third step: the network now helps a grown memory too, +6%. Next: a network that reads the task itself",
+   "evidence": "cmp-0035"
   },
   {
    "id": "03.16",
