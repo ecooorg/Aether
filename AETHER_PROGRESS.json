@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-27T02:00:02Z",
+ "updated": "2026-12-27T02:28:20Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -58,7 +58,7 @@
    "id": "03.15",
    "title": "Growth over three rounds",
    "state": "now",
-   "text": "Real rows: better search and a retrained network add nothing (143 vs 136). The limit looks to be the program language; measuring.",
+   "text": "Real rows: longer recurrences would add about 60% more solved rows. Needs a language change; waiting for the Owner's yes.",
    "evidence": "cmp-0035"
   },
   {
