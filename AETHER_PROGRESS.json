@@ -52,7 +52,7 @@
    "title": "The Solver's own neural network",
    "state": "done",
    "text": "The Solver has its own small network: from empty memory 4-5% more matches, from the champion's memory almost none yet",
-   "evidence": "cmp-0033"
+   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0033.json"
   },
   {
    "id": "03.15",

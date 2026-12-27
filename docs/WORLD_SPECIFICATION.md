@@ -67,8 +67,8 @@ A program gives the term at position `n`, where `n` starts at 0. It is written a
 | `(div x y)`, `(mod x y)` | whole division rounded down and its remainder; division by 0 fails |
 | `(if x y z)` | `y` when `x` is greater than 0, otherwise `z` |
 | `(sum x)`, `(prod x)` | sum or product of `x` over all positions from 0 to `n` |
-| `(a 1)`, `(a 2)` | the term one or two positions earlier |
-| `(first k)` | shown term number `k`, for `k` below 2: starting values of a rule that uses earlier terms |
+| `(a k)` | the term `k` positions earlier, for `k` from 1 to 6 (language 1: 1 or 2) |
+| `(first k)` | shown term number `k`, for `k` below 6 (language 1: below 2): starting values of a rule that uses earlier terms |
 | `(loop x y z)` | start with `z`, apply `x` as often as `y` says; inside `x`, `s` is the running value and `i` the round, counted from 1. `x` may not contain `sum`, `prod`, `loop`, `(a k)` or `(first k)` |
 | `(piece name x ...)` | a learned piece with up to two inputs, called `p` and `q` in its definition |
 
@@ -93,6 +93,13 @@ Example: `(if n (add (mul 2 (a 1)) 1) (first 0))`.
 **Fixing the language.** The list above is frozen, dated and tested before the final test exists. A later addition is a
 change of the world: it needs a new version number, a new baseline and is listed as outside work, unless the agent itself
 proposed it.
+
+**Language 2 (Owner decision of 27.12.2026).** Earlier terms reach back six positions instead of two. Measured beforehand on
+practice rows of pack 2: 4,061 of 84,357 rows (4.8%) that neither the school nor a rule over two earlier terms reached follow
+a linear rule over three to six earlier terms, found from the 12 shown terms and confirmed by 3 more. The addition was chosen
+outside the agent and is listed as outside work. The Lab offers a priced tool that solves such a rule from the shown terms
+(`longer_recurrences`: at most one rule for a row, whole weights up to 20 in size, a constant allowed). B0 does not use it
+and measures as before; thresholds are unchanged. Earlier results were measured in language 1 and stay as recorded.
 
 ## 5. Two ways to search
 
