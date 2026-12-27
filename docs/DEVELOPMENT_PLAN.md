@@ -254,6 +254,12 @@ work: 30 sessions touch at most 30,000 of 82,000 practice sequences, and every s
 new programs. These finds barely raise the exam. The false share after 30 sessions was higher than after 10 (0.24 and 0.26).
 Next, as a hypothesis to test: the Solver's network, whose weights are fixed during a run, learns from the agent's own finds.
 
+**Tested (27.12.2026), rejected.** The network retrained on the finds of the trial, from the same memory, with five more
+sessions: exam 175 and 176 against 174 with the old weights (seed 1), 178 against 178 (seed 2), and 168 to 177 against 170 to
+176 after the further sessions. A second idea, reuse of solved sequences by simple transforms (shift, difference, sum, multiple,
+sum or product of two), would reach only 12 of the 1,826 missed rows. Neither is a source of growth. In the trial the agent
+checked no links and posed no tasks of its own: those mechanisms are not in the accepted version.
+
 **When it is run again (Owner, 27.12.2026):** after every accepted change of a champion, and once a day when nothing has
 changed, then with more sessions. Same conditions and seeds each time, so the numbers can be compared.
 
