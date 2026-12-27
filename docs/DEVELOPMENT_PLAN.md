@@ -60,6 +60,7 @@ tests exist, the step does not count until its turn comes and its *done when* ho
 | 05.3 the Lab takes a challenger from the agent | **Written ahead**: rules and tests in the Lab (`world/compare/submit.py`, format `schemas/world/proposal.schema.json`); not yet started by any workflow, and the agent does not write proposals |
 | 05.2 search for better slot formulas | **In progress** (written ahead): `champion/dreamer/search.py` in Genesis finds a planted better formula and refuses a planted one that fits only the searched families. Not yet scored on real practice sessions and not called by any session |
 | 04.4 switch-off test, 05.6 stranger and continuity | **In progress** (written ahead): scoring rules with controls in `world/compare/selftests.py` of the Lab. No records exist yet: the agent has no self-model and does not run alone |
+| 03.17 own network (Owner request of 27.12.2026) | **Written ahead**: `mini/` in Aether_Train, a network trained from nothing (about 25 million weights) so that nothing depends on an outside model. Rehearsed on CPU only; not yet trained on a GPU and not part of the agent |
 | 04.3, 04.5, 04.7, 05.4, 05.5, 05.7 | Not started (need an agent that runs on its own, or earlier steps) |
 
 Owner decision of 27.12.2026: 05.3, then 04.2 and 04.6, are written alongside the work of phase 3; 04.1 and 05.1 may follow.
