@@ -237,6 +237,17 @@ Gates, fixed before any measurement on pack 4:
 The goals above that were not met stay recorded as not met.
 
 
+### Trial of free running (27.12.2026, fixed before the run)
+
+The Owner decided not to wait for a stronger Solver. Champion versions, from empty memory, 30 sessions one after another on
+practice sequences of pack 2, two seeds; after sessions 10, 20 and 30 an exam on 2,000 practice sequences that the runs never
+practise. It is a development run: no tuning part is opened, the agent's kept memory is not changed, nothing is accepted by it.
+
+- **The agent grows by itself** if in both seeds the exam after 30 sessions is at least 15% above the exam after 10 (the goal
+  of steps 03.9 to 03.12). Then motivation (03.3 to 03.5) is tested again on it.
+- **Otherwise** the report says what stopped the growth (share of sequences never tried, finds per session, what is remembered),
+  and that place is strengthened first.
+
 ### The plan of phase 3 from the evening of 26.12.2026
 
 Accepted by the Assistant under the Owner's standing instruction of that evening to take obvious decisions without asking. The gates above are unchanged.
