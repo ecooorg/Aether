@@ -4,7 +4,7 @@
 
 ## Current program: state of phases, steps and subtasks
 
-Updated 2026-12-27T12:08:21Z (UTC). Source: `AETHER_PROGRESS.json`; the Control Center shows the same.
+Updated 2026-12-27T12:13:27Z (UTC). Source: `AETHER_PROGRESS.json`; the Control Center shows the same.
 
 | Phase | State | Note |
 |---|---|---|
@@ -40,7 +40,7 @@ Updated 2026-12-27T12:08:21Z (UTC). Source: `AETHER_PROGRESS.json`; the Control 
 | &nbsp;&nbsp;- subtask | Finished | Network learning from its own finds: no change |
 | &nbsp;&nbsp;- subtask | In progress (current focus) | Looking for another source of growth |
 | &nbsp;&nbsp;- subtask | Not yet | Repeat the trial after each accepted change, else once a day (next: 28.12) |
-| **03.17** Outside adviser: a small open model in GitHub Actions | **In progress** | Trial without training: 0 of 100 rows solved (600 proposals). Next: train the small model on checked programs |
+| **03.17** Outside adviser: a small open model in GitHub Actions | **In progress** | Training notebook ready (private repo); waiting for a run on a free GPU |
 | **03.18** A tiny router that divides the step budget | **Not yet** | Planned: follows the finding that the split of steps changes how much is solved |
 | **03.3** Chooses what to study by curiosity | **Not yet** | No gain while the agent did not grow (+0.4 matches). Tested again after gate 2 |
 | **03.4** Boredom, tension and energy divide the session | **Not yet** | Thresholds were never reached while the agent did not grow. Tested again after gate 2 |

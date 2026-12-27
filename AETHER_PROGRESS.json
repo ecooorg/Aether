@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-27T12:08:21Z",
+ "updated": "2026-12-27T12:13:27Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -116,7 +116,7 @@
    "id": "03.17",
    "title": "Outside adviser: a small open model in GitHub Actions",
    "state": "next",
-   "text": "Trial without training: 0 of 100 rows solved (600 proposals). Next: train the small model on checked programs",
+   "text": "Training notebook ready (private repo); waiting for a run on a free GPU",
    "evidence": "https://github.com/ecooorg/Aether_Lab/actions/runs/52102742126"
   },
   {
