@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-27T07:32:33Z",
+ "updated": "2026-12-27T08:53:42Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -57,9 +57,9 @@
   {
    "id": "03.15",
    "title": "Growth over three rounds",
-   "state": "now",
-   "text": "Longer rules solve about 40% more real rows; a stricter version with fewer wrong answers is in official comparison.",
-   "evidence": "cmp-0035"
+   "state": "next",
+   "text": "Longer rules accepted (strict form): about 28% more encyclopedia matches, Genesis version 7",
+   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0040.json"
   },
   {
    "id": "03.16",
