@@ -58,7 +58,8 @@ tests exist, the step does not count until its turn comes and its *done when* ho
 | 04.6 interruption and damage tests | **Written ahead**: in the Lab a half-written or incomplete session is never sealed, a damaged snapshot, a cut restore and a changed archived board are refused, unequal journals of the halves stop the next session (tests with controls). Not yet rehearsed in the live workflows |
 | 05.1 decisions moved into slots | **Written ahead**, in both champions: step limit shares, piece order, question order, step price (Genesis) and step limit shares, goal order (Reverse) are slot formulas. Four sessions and a 2,000-sequence probe: identical answers and memories. Not yet fed: boredom, tension and curiosity for shares (given as 0), closeness for step price (0); no decision uses another formula than before |
 | 05.3 the Lab takes a challenger from the agent | **Written ahead**: rules and tests in the Lab (`world/compare/submit.py`, format `schemas/world/proposal.schema.json`); not yet started by any workflow, and the agent does not write proposals |
-| 04.3-04.5, 04.7, 05.2, 05.4-05.7 | Not started (need an agent that runs on its own, or earlier steps) |
+| 05.2 search for better slot formulas | **In progress** (written ahead): `champion/dreamer/search.py` in Genesis finds a planted better formula and refuses a planted one that fits only the searched families. Not yet scored on real practice sessions and not called by any session |
+| 04.3-04.5, 04.7, 05.4-05.7 | Not started (need an agent that runs on its own, or earlier steps) |
 
 Owner decision of 27.12.2026: 05.3, then 04.2 and 04.6, are written alongside the work of phase 3; 04.1 and 05.1 may follow.
 Writing ahead passes no gate.
