@@ -13,7 +13,7 @@ Updated 2026-12-27T16:28:59Z (UTC). Source: `AETHER_PROGRESS.json`; the Control 
 | 2. Dreamer and Critic | **Finished** | All steps, gate 2 accepted by the Owner |
 | 3. Homeostat | **In progress** | Current phase, steps below |
 | 4. Alone | **Parts written ahead** | Not counted; 04.1, 04.2, 04.6 written ahead; 04.3-04.5, 04.7 not started |
-| 5. The agent changes itself | **Parts written ahead** | Not counted; 05.1 and 05.3 written ahead; 05.2, 05.4-05.7 not started |
+| 5. The agent changes itself | **Parts written ahead** | Not counted; 05.1-05.6 written ahead or in progress; 05.7 not started |
 | 6. Second world | **Not started** | Needs gate 4 and the Owner's approval |
 | 7. The originals | **Not started** | Not started |
 
