@@ -1,14 +1,14 @@
 {
   "schema_version": "2.0.0",
   "status": "verified",
-  "canonical_revision": "9d7bf71663204ef69826e8b6f8921b120bfc1cd6",
+  "canonical_revision": "be75a76137a6905a56dc8619dfbb19ced5e8527b",
   "shared_core": {
     "version": "v8",
     "sha256": "2464dfbdd8c65bb384f90728278bb1712d0a750bd7dbd77c2b45207cbd78ac82"
   },
   "mirrors": {
     "ecooorg/Aether_Genesis": {
-      "revision": "2472fad6a85401dd9f1ef4daf6245f6651fadbca",
+      "revision": "95728c40dffd5aeeb2fbc0a64a7db0de89622b06",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         ".github/scripts/doc_paths_check.py": "85c3eaca180784b3be16f9ca350a94636861b34fe4de5e8a8576592d57f902c1",
@@ -31,7 +31,7 @@
       }
     },
     "ecooorg/Aether_Reverse": {
-      "revision": "fefb99ec63cdff5e57e5466bb4f37bc40d0db04d",
+      "revision": "5cdaf3099821947b067f2d3d2fe70dbb740002d0",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         ".github/scripts/doc_paths_check.py": "85c3eaca180784b3be16f9ca350a94636861b34fe4de5e8a8576592d57f902c1",
@@ -54,7 +54,7 @@
       }
     },
     "ecooorg/Aether_Lab": {
-      "revision": "298c2c63093a39c0d50eddfdffbd20acb05c2209",
+      "revision": "b42a00b62eea2edf7e4d31f5c56075cd22ef445b",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         ".github/scripts/doc_paths_check.py": "85c3eaca180784b3be16f9ca350a94636861b34fe4de5e8a8576592d57f902c1",
@@ -81,7 +81,7 @@
       }
     },
     "ecooorg/Aether-data": {
-      "revision": "cd8415be94f234c9166de55d65646499b203203e",
+      "revision": "c472187f6b2ff8b89c43a149a844bdeb5444f4fd",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         "AGENTS.md": "6c762c7d624f92315b7a1512eea8716dde12f01c5ce17e5d09ac7747ab1dbcbd",
@@ -100,5 +100,5 @@
       }
     }
   },
-  "workflow_run_id": "52250243052"
+  "workflow_run_id": "52250798087"
 }
