@@ -407,6 +407,12 @@ and common parts; a simple form of the idea, not a full library learner):
 **Not built:** the ceiling, about 1% more solved rows, is far under the wave's, which was not accepted. 03.21
 (own guesses about links) is next. 03.28 waits: its condition, shortening shown by 03.24, was not measured.
 
+Measure of step 03.21, fixed before its first run: a guess "sequence B is transformation T of sequence A" is made
+from the first 12 terms only and counts as true when every further term the world holds agrees. It is compared with
+the same transformations applied to as many randomly chosen pairs. Reported beside it: how many practice rows the
+true guesses solve that the solver does not solve itself, the same on unseen rows with the number of false ones,
+and, once built, the cost in matches.
+
 ## 6. Phase 4 - Alone (`WORLD-04`)
 
 | Step | Where | Work | Done when |
