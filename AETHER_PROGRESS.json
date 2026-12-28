@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-28T12:47:14Z",
+ "updated": "2026-12-28T14:19:26Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -140,7 +140,7 @@
    "id": "03.30",
    "title": "Tournament of nine new ideas, each against itself without the idea",
    "state": "now",
-   "text": "Round 1: 129 lives of 15 minutes. The best four go on to lives ten times longer",
+   "text": "Round 1: three of eight ideas proved themselves; best 67 right, champion 171. One prototype is repeated after a fault",
    "evidence": "https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md"
   },
   {

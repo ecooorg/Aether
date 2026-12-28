@@ -50,6 +50,19 @@ class ScoreboardTest(unittest.TestCase):
         self.assertEqual((row["seeds"], row["failed"]), (2, 1))
         self.assertEqual(self.build(lives)["points"][-1]["who"], "champion")
 
+    def test_repeated_lives_of_a_participant_replace_the_first_ones(self):
+        first = [life("repair", "full", 1, [0], failed="crash"), *self.lives()]
+        again = [life("repair", "full", s, [2, 20, 30, 40, 50]) for s in (1, 2, 3)]
+        with tempfile.TemporaryDirectory() as folder:
+            for label, lives in (("round-1-77", first), ("round-1-again-78", again)):
+                place = Path(folder) / "lab" / "tournament" / label
+                place.mkdir(parents=True)
+                (place / "outcome.json").write_text(json.dumps(lives), encoding="utf-8")
+            made = scoreboard.build(Path(folder), None, "2026-12-28T12:00:00Z")
+        self.assertEqual([r["label"] for r in made["rounds"]], ["round-1"])
+        rows = {r["name"]: r for r in made["rounds"][0]["rows"]}
+        self.assertEqual((rows["repair"]["failed"], rows["repair"]["right"][-1], rows["laws"]["seeds"]), (0, 50, 3))
+
     def test_trials_are_left_out_and_the_time_of_a_round_stays(self):
         self.assertEqual(self.build(self.lives(), label="trial-5")["rounds"], [])
         old = {"rounds": [{"run": 77, "at": "2026-12-01T00:00:00Z"}]}

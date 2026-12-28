@@ -38,9 +38,17 @@ def stays(full: dict[int, dict], without: dict[int, dict], seeds: int) -> bool:
     return True
 
 
-def one_round(folder: Path) -> dict:
+def corrected(lives: list[dict], again: list[dict]) -> list[dict]:
+    """Rule 5: after a mistake in its code all lives of a participant are repeated, and the new ones count."""
+    names = {life["participant"] for life in again}
+    return [life for life in lives if life["participant"] not in names] + again
+
+
+def one_round(folder: Path, repeats: list[Path] = ()) -> dict:
     lives = json.loads((folder / "outcome.json").read_text(encoding="utf-8"))
     label, _, run = folder.name.rpartition("-")
+    for other in repeats:
+        lives = corrected(lives, json.loads((other / "outcome.json").read_text(encoding="utf-8")))
     groups: dict[tuple[str, str], dict[str, dict[int, dict]]] = defaultdict(lambda: defaultdict(dict))
     for life in lives:
         groups[life["participant"], life["world"]][life["arm"]][life["seed"]] = life
@@ -68,9 +76,11 @@ def build(data: Path, old: dict | None, now: str) -> dict:
     known = {r["run"]: r["at"] for r in (old or {}).get("rounds", [])}
     rounds = []
     for path in (data / "lab" / "tournament").glob("*/outcome.json"):
-        made = one_round(path.parent)
-        if made["label"].startswith("trial"):
+        label = path.parent.name.rpartition("-")[0]
+        if label.startswith("trial") or label.endswith("-again"):
             continue
+        repeats = [p.parent for p in path.parents[1].glob(f"{label}-again-*/outcome.json")]
+        made = one_round(path.parent, sorted(repeats, key=lambda p: int(p.name.rpartition("-")[2])))
         made["at"] = made["at"] or known.get(made["run"]) or now
         rounds.append(made)
     rounds.sort(key=lambda r: r["run"])

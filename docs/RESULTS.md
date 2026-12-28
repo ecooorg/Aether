@@ -402,3 +402,28 @@ search, holds the champion back. All are lower bounds; method and limits:
 
 **All development is paused by the Owner (28.12.2026).** Released since: the measurement above and the bench of a tournament of prototypes. No step is started and no run or daily watch is scheduled
 until the Owner chooses a direction. (Later the same day the Owner chose the tournament: [plan](DEVELOPMENT_PLAN.md), section 3.)
+
+## 6. Tournament, round 1 (28.12.2026)
+
+129 lives of 15 minutes, run 52291236428. Mean of three seeds; "without" is the same prototype with its idea switched off. Champion on the same
+2,000 unseen sequences: 171 right, 33 false.
+
+| Prototype | `sequences`: before life, after, without, false | `blocks`: after, without | Rule 2 |
+| --- | --- | --- | --- |
+| `laws` | 7, 50, 2, 15 | 182, 0 | **Stays in** |
+| `archive` | 6, 27, 4, 12 | 8, 2 | **Stays in** |
+| `experimenter` | own world `devices`: 43, 73, 43, 26 | - | **Stays in** |
+| `rules` | 44, 67, 73, 14 | 118, 122 | Out: better without its idea |
+| `analogy` | 7, 36, 41, 10 | 0, 23 | Out: better without its idea |
+| `language` | 8, 28, 28, 10 | 9, 11 | Out: no gain from its idea |
+| `play` | 7, 27, 47, 11 | 17, 56 | Out: better without its idea |
+| `network` | 7, 25, 31, 3 | 12, 13 | Out: no gain from its idea |
+| `repair` | five of six full lives broke off | - | Open: mistake in the code, repeated |
+
+- **No prototype comes near the champion.** The best has 67 right answers against 171.
+- **Nearly all learning happens in the first quarter of a life.** `laws` has 45 after the first quarter and 50 at the end; `experimenter` does not move after it.
+- **Own choice of what to study brought nothing clear:** `laws` 50 against 45 when chance chooses, `play` 27 against 27, `archive` 27 against 38,
+  `experimenter` 73 against 67.
+- **Mistake of the assistant.** `repair` read the values of its starting points from memory already given back. Rule 5 applies: corrected, with
+  a test, and all its lives repeated as `round-1-again`. The jobs of the broken lives had been shown as successful; since then a failed life is a
+  failed job.
