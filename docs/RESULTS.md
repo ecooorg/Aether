@@ -510,3 +510,18 @@ Same exam and rules; `breeding` 12 lives (run 52364329347), `chooser` 12 lives (
 - **Three times the life** adds little to `library` (100 to 104, 467 to 488): more time alone is not the way.
 - **The team of six, rows new to the champion** (`sequences`, overlap of run 52364325509): 5 on average among the claimed answers,
   about 20 with those it was not sure of.
+
+## 11. Knowing what it can: `knower` (28.12.2026)
+
+6 lives (run 52376230774), none failed. Before any sequence of an exam is tried the participant says which it expects to solve. The mark
+is how likely a solved sequence was ranked above an unsolved one (0.5 is a coin). Last exam, mean of three seeds.
+
+| World | Forecast | Simplicity alone |
+| --- | --- | --- |
+| `sequences` | 0.64 | 0.41 |
+| `blocks` | 0.62 | 0.52 |
+
+**It passes the rule fixed before the run:** at least 0.05 above simplicity in all three seeds of both worlds. Caveats: in `sequences`
+simplicity is worse than a coin, so the fair reading there is 0.64 against 0.5; the forecast is real but weak, and it did not grow
+between the first and the last part of a life. Nothing yet uses it to decide what to work on.
+

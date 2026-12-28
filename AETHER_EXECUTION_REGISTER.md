@@ -43,7 +43,7 @@ Updated 2026-12-28T16:50:24Z (UTC). Source: `AETHER_PROGRESS.json`; the Control 
 | **03.18** A tiny router that divides the step budget | **Dropped** | Measured: no division of the steps solves more, so not built |
 | **03.19** Own network as a teacher outside the session | **Not yet** | Stop rule: fewer than 6 probe rows beyond champion 7 after all rounds |
 | **03.20** Map of what is missed | **Finished** | The language can write about 12% of unseen rows, the champion solves 8.8%; a richer one at least 22% |
-| **03.30** Tournament of nine new ideas, each against itself without the idea | **In progress (current focus)** | Team of six: 113 right, champion 171. Own choice of work counts. Now: a prototype that forecasts what it can solve |
+| **03.30** Tournament of nine new ideas, each against itself without the idea | **In progress (current focus)** | Team of six: 113 right, champion 171. It forecasts what it can solve. Now: goals of its own, running by itself for a day |
 | **03.21** Own ideas with their own measure | **Dropped** | Measured: links add 54 practice rows; exact rules +20% in practice, too many false on unseen; off |
 | **03.22** Every program against every sequence | **Dropped** | Ceiling measured: small on rows tried in vain (about 50) |
 | **03.23** Wave: variants of every find | **Dropped** | Built and compared: +4-6% solved in practice, fails two right per wrong on unseen rows; off |
