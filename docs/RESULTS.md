@@ -471,3 +471,21 @@ three seeds, right answers after a life; "without" is the prototype with its ide
   after the first quarter holds for the earlier ideas, not for this one.
 - **Next:** a team of six (`combination-2`), `breeding` (a library that also takes in joined programs) and `library` alone with a life three times
   as long (`trial-long-library`). Rules in [tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md).
+
+## 9. A team of six (28.12.2026)
+
+`team2`: the three of the first team with `library`, `descent` and `lists`, 12 lives of 15 minutes, run 52364325509, none failed. Rules fixed
+before the start. Mean of three seeds.
+
+| Right (false) | `sequences` | `blocks` |
+| --- | --- | --- |
+| Team of six, shared memory | 113 (16) | 512 (10) |
+| Same six, nothing shared | 113 | 412 |
+| `library` alone | 100 (18) | 467 (7) |
+| Team of three | 97 (11) | 335 (16) |
+| Champion, for comparison | 171 (33) | 1,135 (54) |
+
+- **It beats the team of three and, narrowly, meets the bar against its best member:** 113 against at least 110 asked.
+- **Sharing pays** on `blocks` (above for every seed), not on `sequences`.
+- **On `sequences` it is level after the second quarter of a life; on `blocks` it still rises** (412, 463, 493, 512 on average).
+- **Still 58 rows behind the champion** on `sequences`.
