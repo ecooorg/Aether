@@ -37,3 +37,12 @@ counts as growth and on which rows it is measured.
 
 The one-off scripts, the starting memory and the logs are in private `ecooorg/Aether-data`,
 `archive/handover-2026-12-28/` (see its README).
+
+## Proposals and decisions of 28.12.2026
+
+The Owner's review document and Architecture B specification are in private `ecooorg/Aether-data`,
+`archive/proposals-2026-12-28/` (see its README for the comparison with the code). Owner decisions:
+
+- The specification is an idea store, not a work plan.
+- Growth of the agent means right answers on unseen rows, with false answers counted.
+- Development stays paused.
