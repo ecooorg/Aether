@@ -31,8 +31,344 @@
    "note": "version 7, two new runs after 30 sessions, 176 and 166",
    "source": "https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md",
    "who": "champion"
+  },
+  {
+   "at": "2026-12-28T14:03:33Z",
+   "right": 66.7,
+   "false": 14.0,
+   "who": "Rules that spare work",
+   "note": "best of round-1, mean of 3 lives",
+   "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52291236428"
   }
  ],
- "rounds": [],
- "updated": "2026-12-28T12:22:24Z"
+ "rounds": [
+  {
+   "label": "round-1",
+   "run": 52291236428,
+   "at": "2026-12-28T14:03:33Z",
+   "life": 900.0,
+   "lives": 129,
+   "rows": [
+    {
+     "name": "analogy",
+     "title": "Analogy",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      0.3,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false": 0.0,
+     "stays": false,
+     "without": 22.7
+    },
+    {
+     "name": "analogy",
+     "title": "Analogy",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      7.3,
+      28.7,
+      34.3,
+      36.0,
+      35.7
+     ],
+     "false": 10.0,
+     "stays": false,
+     "without": 40.7
+    },
+    {
+     "name": "archive",
+     "title": "Archive of the unlike",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      0.0,
+      8.7,
+      8.3,
+      8.3,
+      7.7
+     ],
+     "false": 0.0,
+     "stays": true,
+     "without": 1.7,
+     "chance": 14.3
+    },
+    {
+     "name": "archive",
+     "title": "Archive of the unlike",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      6.3,
+      22.3,
+      23.3,
+      27.0,
+      27.3
+     ],
+     "false": 12.0,
+     "stays": true,
+     "without": 3.7,
+     "chance": 37.7
+    },
+    {
+     "name": "chance",
+     "title": "Chance (control)",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      0.0,
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ],
+     "false": 0.0,
+     "stays": false
+    },
+    {
+     "name": "chance",
+     "title": "Chance (control)",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      8.0,
+      2.0,
+      3.0,
+      3.3,
+      3.0
+     ],
+     "false": 1.0,
+     "stays": false
+    },
+    {
+     "name": "experimenter",
+     "title": "Experimenter",
+     "world": "devices",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      43.0,
+      72.7,
+      72.7,
+      72.7,
+      72.7
+     ],
+     "false": 26.0,
+     "stays": true,
+     "without": 43.0,
+     "chance": 67.3
+    },
+    {
+     "name": "language",
+     "title": "Growing language",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      0.0,
+      11.3,
+      9.0,
+      11.3,
+      9.0
+     ],
+     "false": 0.0,
+     "stays": false,
+     "without": 11.3
+    },
+    {
+     "name": "language",
+     "title": "Growing language",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      7.7,
+      24.0,
+      28.0,
+      29.7,
+      28.0
+     ],
+     "false": 9.7,
+     "stays": false,
+     "without": 27.7
+    },
+    {
+     "name": "laws",
+     "title": "Conjecture and sceptic",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      0.0,
+      173.3,
+      178.3,
+      178.0,
+      182.3
+     ],
+     "false": 5.7,
+     "stays": true,
+     "without": 0.3,
+     "chance": 131.7
+    },
+    {
+     "name": "laws",
+     "title": "Conjecture and sceptic",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      7.0,
+      44.7,
+      50.7,
+      50.0,
+      50.3
+     ],
+     "false": 15.0,
+     "stays": true,
+     "without": 1.7,
+     "chance": 45.3
+    },
+    {
+     "name": "network",
+     "title": "Small quick network",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      0.3,
+      10.7,
+      12.7,
+      15.0,
+      11.7
+     ],
+     "false": 0.0,
+     "stays": false,
+     "without": 13.0
+    },
+    {
+     "name": "network",
+     "title": "Small quick network",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      7.3,
+      17.3,
+      20.3,
+      21.3,
+      25.3
+     ],
+     "false": 2.7,
+     "stays": false,
+     "without": 30.7
+    },
+    {
+     "name": "play",
+     "title": "Teacher and pupil",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      0.3,
+      7.7,
+      10.3,
+      14.0,
+      16.7
+     ],
+     "false": 0.7,
+     "stays": false,
+     "without": 55.7,
+     "chance": 14.3
+    },
+    {
+     "name": "play",
+     "title": "Teacher and pupil",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      7.3,
+      17.7,
+      22.7,
+      24.3,
+      27.3
+     ],
+     "false": 10.7,
+     "stays": false,
+     "without": 47.3,
+     "chance": 27.0
+    },
+    {
+     "name": "repair",
+     "title": "Repair by the error",
+     "world": "blocks",
+     "seeds": 1,
+     "failed": 2,
+     "right": [
+      26.0,
+      83.0,
+      83.0,
+      83.0,
+      81.0
+     ],
+     "false": 3.0,
+     "stays": false,
+     "without": 82.3
+    },
+    {
+     "name": "repair",
+     "title": "Repair by the error",
+     "world": "sequences",
+     "seeds": 0,
+     "failed": 3
+    },
+    {
+     "name": "rules",
+     "title": "Rules that spare work",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      22.0,
+      117.3,
+      117.3,
+      117.3,
+      117.7
+     ],
+     "false": 4.0,
+     "stays": false,
+     "without": 122.0
+    },
+    {
+     "name": "rules",
+     "title": "Rules that spare work",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      44.0,
+      58.0,
+      62.3,
+      66.7,
+      66.7
+     ],
+     "false": 14.0,
+     "stays": false,
+     "without": 73.0
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-28T14:03:33Z"
 }
