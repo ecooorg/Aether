@@ -376,6 +376,16 @@ Accepted only by a won comparison.
 
 Steps 03.19 (own network as teacher) and 03.20 (map of the missed, measured together with 03.22) run beside them.
 
+Measured on 28.12.2026 (champion 7, memory after 30 sessions, probe kept out of the finds):
+
+| Step | Ceiling on practice rows | On 2,000 unseen probe rows |
+|---|---|---|
+| 03.22, only rows tried in vain against all solved programs | 5 of 3,000 sampled, about 50 in all: small | not measured |
+| 03.23, variants of closed-formula solutions against all unsolved rows | 523 rows hit over six waves, 285 the solver does not find by itself (about +5% on 5,894 solutions) | the wave used as a solver: 10 rows more, 28 false, which fails two right per wrong. Finds kept and learned from (34 new pieces): 179 solved against 177 |
+
+So the wave multiplies what the agent has solved and barely moves what it can solve on new rows. It is built
+as a challenger next and accepted only by a won comparison.
+
 ## 6. Phase 4 - Alone (`WORLD-04`)
 
 | Step | Where | Work | Done when |

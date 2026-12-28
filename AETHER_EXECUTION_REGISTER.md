@@ -44,8 +44,8 @@ Updated 2026-12-28T06:45:21Z (UTC). Source: `AETHER_PROGRESS.json`; the Control 
 | **03.19** Own network as a teacher outside the session | **In progress** | Stop rule: fewer than 6 probe rows beyond champion 7 after all rounds |
 | **03.20** Map of what is missed | **In progress** | What the language cannot express, what the search does not find |
 | **03.21** Own ideas with their own measure | **In progress** | Guesses that the world confirms, against random ones |
-| **03.22** Every program against every sequence | **In progress (current focus)** | Idea of 28.12.2026: ceiling measured first |
-| **03.23** Wave: variants of every find | **In progress (current focus)** | Idea of 28.12.2026: ceiling measured first |
+| **03.22** Every program against every sequence | **In progress (current focus)** | Ceiling measured: small on rows tried in vain (about 50); joins 03.23 |
+| **03.23** Wave: variants of every find | **In progress (current focus)** | Ceiling measured: 285 practice rows more, 2 unseen of 2,000; challenger next |
 | **03.24** Patterns with holes | **In progress** | Idea of 28.12.2026: ceiling measured first |
 | **03.25** Near misses as stepping stones | **In progress** | Idea of 28.12.2026: ceiling measured first |
 | **03.26** Learn from all that was built | **Not yet** | Idea of 28.12.2026: ceiling measured first |
