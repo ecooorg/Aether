@@ -49,7 +49,7 @@ tests exist, the step does not count until its turn comes and its *done when* ho
 | 03.15 rounds: search, learn, search | **In progress** (rules over more earlier terms accepted: Genesis version 7) |
 | 03.16 free running on the encyclopedia | **Measured, no self-growth** (27.12.2026): after 30 sessions the exam was 4.8% and 3.5% above the exam after 10, under the 15% asked. Waits for a new source of growth |
 | 03.3, 03.4, 03.5, 03.8, 03.10, 05.4, 04.3 | **Frozen** until the agent grows by itself (Owner, 28.12.2026) |
-| 03.19 to 03.29 | Added on 28.12.2026; 03.23 built and compared, not accepted; 03.24 measured, not built; 03.21 **in progress**; 03.29 follows it |
+| 03.19 to 03.29 | Added on 28.12.2026; 03.23 built and compared, not accepted; 03.24 measured, not built; 03.21 measured, not accepted; **all work paused** by the Owner |
 | 03.6 projects over several sessions | **Built and compared, switched off** (28.12.2026). Two seeds, 30 sessions each. Projects were finished or given up and none was forgotten (9 per run: 1 and 4 reached, 5 and 2 given up, 3 open). On the 2000-row development probe after the sessions: matches 183 against 176 and 184 against 166 without projects, but false answers 63 against 30 and 66 against 36, which fails the two-right-per-wrong rule. The forecast skill that the projects aim at did not rise in their families. Code: `champion/projects.py` in Aether_Reverse, `PROJECTS = False` |
 | 03.12 sleep sessions | Merged into 03.15 |
 | 03.18 a tiny router that divides the step budget | **Measured, not built** (added by the Owner on 27.12.2026). 28.12.2026, 990 practice rows: eight divisions of the step budget (table 10/20/50%, rules 0/5/25%, meeting search 0/20/60/100%) were tried; none solved a single row beyond the 53 that champion 7 solves, and four times the budget gives 54. A router therefore has no example on which to choose differently. To be looked at again when a different division starts to solve different rows |
@@ -413,6 +413,23 @@ from the first 12 terms only and counts as true when every further term the worl
 the same transformations applied to as many randomly chosen pairs. Reported beside it: how many practice rows the
 true guesses solve that the solver does not solve itself, the same on unseen rows with the number of false ones,
 and, once built, the cost in matches.
+
+Step 03.21 measured the same day. Guesses "B is a transformation of a solved A" hold far more often than between
+random pairs (899 true by terms against 4 in a million random tries), but the language can write only those made
+from closed formulas: 54 practice rows the solver does not find, 4 of 2,000 unseen rows with 49 false. The other
+true guesses pointed to a gap: linear rules with larger whole weights. Fitted exactly (switch `exact` in Genesis,
+off by default) and compared over 2 seeds of 30 sessions:
+
+| Seed | Practice matches, without / with | Unseen probe right, without / with | False, without / with |
+|---|---|---|---|
+| 1 | 1,248 / 1,484 | 176 / 184 | 30 / 68 |
+| 2 | 1,198 / 1,441 | 166 / 171 | 36 / 38 |
+
+**Not accepted as it is:** +19% and +20% solved in practice, but over both seeds 13 more right against 40 more
+false on unseen rows. A stricter claim rule for these answers is the obvious next try; it was not made.
+
+**All development is paused by the Owner (28.12.2026).** No step is started and no run or daily watch is scheduled
+until the Owner chooses a direction.
 
 ## 6. Phase 4 - Alone (`WORLD-04`)
 

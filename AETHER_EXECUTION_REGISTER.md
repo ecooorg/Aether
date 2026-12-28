@@ -39,11 +39,11 @@ Updated 2026-12-28T06:45:21Z (UTC). Source: `AETHER_PROGRESS.json`; the Control 
 | &nbsp;&nbsp;- subtask | Finished | Trial of 30 sessions on practice sequences: no self-growth |
 | &nbsp;&nbsp;- subtask | Finished | Network learning from its own finds: no change |
 | &nbsp;&nbsp;- subtask | Not yet | Looking for another source of growth |
-| **03.17** Own small network proposes programs (not yet part of the agent) | **In progress (current focus)** | Outside model stopped (3 of 200); own network of 25 million weights in training on a free GPU |
+| **03.17** Own small network proposes programs (not yet part of the agent) | **Not yet** | Paused by the Owner on 28.12.2026 after round 4; the stored state resumes it |
 | **03.18** A tiny router that divides the step budget | **Not yet** | Measured: no division of the steps solves more, so not built |
 | **03.19** Own network as a teacher outside the session | **In progress** | Stop rule: fewer than 6 probe rows beyond champion 7 after all rounds |
 | **03.20** Map of what is missed | **In progress** | What the language cannot express, what the search does not find |
-| **03.21** Own ideas with their own measure | **In progress (current focus)** | Next by the order of ideas; measure to be fixed before the first run |
+| **03.21** Own ideas with their own measure | **Not yet** | Measured: links add 54 practice rows; exact rules +20% in practice but too many false on unseen; paused |
 | **03.22** Every program against every sequence | **Not yet** | Ceiling measured: small on rows tried in vain (about 50) |
 | **03.23** Wave: variants of every find | **Not yet** | Built and compared: +4-6% solved in practice, fails two right per wrong on unseen rows; off |
 | **03.24** Patterns with holes | **Not yet** | Ceiling measured: about 1% more practice rows; not built |

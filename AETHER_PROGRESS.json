@@ -111,8 +111,8 @@
   {
    "id": "03.17",
    "title": "Own small network proposes programs (not yet part of the agent)",
-   "state": "now",
-   "text": "Outside model stopped (3 of 200); own network of 25 million weights in training on a free GPU",
+   "state": "later",
+   "text": "Paused by the Owner on 28.12.2026 after round 4; the stored state resumes it",
    "evidence": "https://github.com/ecooorg/Aether_Lab/actions/runs/52102742126"
   },
   {
@@ -139,8 +139,8 @@
   {
    "id": "03.21",
    "title": "Own ideas with their own measure",
-   "state": "now",
-   "text": "Next by the order of ideas; measure to be fixed before the first run",
+   "state": "later",
+   "text": "Measured: links add 54 practice rows; exact rules +20% in practice but too many false on unseen; paused",
    "evidence": null
   },
   {
