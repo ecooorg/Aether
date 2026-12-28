@@ -418,7 +418,7 @@ until the Owner chooses a direction. (Later the same day the Owner chose the tou
 | `language` | 8, 28, 28, 10 | 9, 11 | Out: no gain from its idea |
 | `play` | 7, 27, 47, 11 | 17, 56 | Out: better without its idea |
 | `network` | 7, 25, 31, 3 | 12, 13 | Out: no gain from its idea |
-| `repair` | five of six full lives broke off | - | Open: mistake in the code, repeated |
+| `repair` (repeated) | 36, 63, 46, 16 | 206, 82 | **Stays in** |
 
 - **No prototype comes near the champion.** The best has 67 right answers against 171.
 - **Nearly all learning happens in the first quarter of a life.** `laws` has 45 after the first quarter and 50 at the end; `experimenter` does not move after it.
@@ -427,3 +427,9 @@ until the Owner chooses a direction. (Later the same day the Owner chose the tou
 - **Mistake of the assistant.** `repair` read the values of its starting points from memory already given back. Rule 5 applies: corrected, with
   a test, and all its lives repeated as `round-1-again`. The jobs of the broken lives had been shown as successful; since then a failed life is a
   failed job.
+- **Half of what was found was not claimed.** Counted afterwards: `laws` had 100 right answers and claimed 50, `repair` 101 and 63, `archive` 43
+  and 27. Trust was learned in practice, where the easy sequences are closed early. Corrected for all later lives by exams the participants give
+  themselves. What was found also stops growing after the first quarter, so this explains the low level, not the flat curves.
+- **Together the lives of round 1 found 142 different rows,** 29 of them not solved by the champion (166 of its own).
+
+A trial of a combination (`team`: `laws`, `repair`, `archive` on one memory) started on 28.12.2026; its rules are in `tournament/README.md` of the Lab.
