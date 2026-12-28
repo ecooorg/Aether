@@ -547,7 +547,7 @@
    "run": 52345482458,
    "at": "2026-12-28T18:35:35Z",
    "life": 900.0,
-   "lives": 138,
+   "lives": 150,
    "rows": [
     {
      "name": "aimer",
@@ -954,6 +954,40 @@
      "false": 10.3,
      "stays": false,
      "without": 50.7
+    },
+    {
+     "name": "sifter",
+     "title": "Leaving the hopeless",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      11.3,
+      342.3,
+      422.7,
+      450.7,
+      460.0
+     ],
+     "false": 7.3,
+     "stays": false,
+     "without": 493.3
+    },
+    {
+     "name": "sifter",
+     "title": "Leaving the hopeless",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.0,
+      97.3,
+      100.7,
+      103.3,
+      103.7
+     ],
+     "false": 18.3,
+     "stays": false,
+     "without": 100.0
     }
    ]
   },
@@ -1001,5 +1035,5 @@
    ]
   }
  ],
- "updated": "2026-12-28T22:20:30Z"
+ "updated": "2026-12-28T23:23:34Z"
 }
