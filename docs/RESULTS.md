@@ -489,3 +489,24 @@ before the start. Mean of three seeds.
 - **Sharing pays** on `blocks` (above for every seed), not on `sequences`.
 - **On `sequences` it is level after the second quarter of a life; on `blocks` it still rises** (412, 463, 493, 512 on average).
 - **Still 58 rows behind the champion** on `sequences`.
+
+## 10. Tournament, breeding, own choice and a longer life (28.12.2026)
+
+Same exam and rules; `breeding` 12 lives (run 52364329347), `chooser` 12 lives (run 52368032194), `library` with three times the life
+6 lives (run 52364023394); none failed. Right answers at the last exam, mean of three seeds.
+
+| Participant | `sequences` | `blocks` |
+| --- | --- | --- |
+| `breeding`, full | 101 | 430 |
+| `breeding`, without | 104 | 453 |
+| `chooser`, own choice | 104 | 477 |
+| `chooser`, choice by chance | 101 | 457 |
+| `library`, three times the life (decides nothing) | 104 | 488 |
+
+- **`breeding` is out:** without its idea it does better in both worlds.
+- **`chooser`: its own choice counts** by the rule fixed before the run: above chance in all three seeds in `blocks`, above on average
+  in `sequences` (not in every seed). The difference is small (about 4%). This is the first measured gain from a choice the agent makes
+  itself; it is not yet a goal of its own.
+- **Three times the life** adds little to `library` (100 to 104, 467 to 488): more time alone is not the way.
+- **The team of six, rows new to the champion** (`sequences`, overlap of run 52364325509): 5 on average among the claimed answers,
+  about 20 with those it was not sure of.
