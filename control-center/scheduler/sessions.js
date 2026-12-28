@@ -167,7 +167,7 @@ const lines = (text) => (text || '').split('\n').filter(Boolean).map((line) => J
 // What the repositories say. Read only after a new commit.
 async function look(gh, state) {
   const main = (await gh.get('Aether/commits/main')).sha;
-  if (state.heads.aether !== main) {
+  if (state.heads.aether !== main || !state.scoreboard) {
     state.progress = JSON.parse(await gh.text('Aether', 'AETHER_PROGRESS.json'));
     state.scoreboard = JSON.parse((await gh.text('Aether', 'AETHER_SCOREBOARD.json')) || 'null');
     state.heads.aether = main;
