@@ -449,3 +449,25 @@ until the Owner chooses a direction. (Later the same day the Owner chose the tou
 - **The new way to trust helped as much:** `laws` 50 to 81, `repair` 63 to 81, with a smaller share of false answers.
 - **Still behind the champion.** Of the team's rows on `sequences` 5 or 6 are new to the champion; with those it was not sure of, 18.
 - **Still flat** after the first quarter of a life. Four times the exam changes almost nothing (97.3 and 342.7), so time in an exam is not what is missing. Lives three times as long give 97.3 and 338.3: more life is not what is missing either.
+
+## 8. Tournament, second queue and the first prototype beside it (28.12.2026)
+
+Seven prototypes, 84 lives (run 52345482458), and `compose`, 12 lives (run 52351937274), none failed. Same exam and rules as before. Mean of
+three seeds, right answers after a life; "without" is the prototype with its idea switched off.
+
+| Prototype | `sequences`: right, without, false | `blocks`: right, without | Rule 2 | Joins the team |
+| --- | --- | --- | --- | --- |
+| `library`: the table itself is learned | 100, 80, 18 | 467, 221 | **Stays in** | Yes |
+| `descent`: goes by way of the simplest remainder | 69, 63, 9 | 193, 129 | **Stays in** (`blocks`) | Yes |
+| `lists`: language with lists | 76, 67, 17 | 56, 55 | **Stays in** (`sequences`) | Yes |
+| `double` | 80, 80, 8 | 202, 203 | Out | No |
+| `neighbours` | 71, 77, 15 | 58, 58 | Out | No |
+| `rewrite` | 50, 51, 10 | 0, 0 | Out | No |
+| `networks` | 46, 45, 10 | 13, 15 | Out | No |
+| `compose`: one program read at the places another names | 19, 8, 9 | 2, 2 | Out | No |
+
+- **`library` alone is above the team of three** (97 and 335) and still far from the champion on the same rows (171 and 1,135).
+- **Its curve on `blocks` still rises at the end of a life:** 331, 402, 432, 457 after the four quarters (first seed). The finding that curves stop
+  after the first quarter holds for the earlier ideas, not for this one.
+- **Next:** a team of six (`combination-2`), `breeding` (a library that also takes in joined programs) and `library` alone with a life three times
+  as long (`trial-long-library`). Rules in [tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md).
