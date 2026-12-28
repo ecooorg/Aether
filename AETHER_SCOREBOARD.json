@@ -814,7 +814,30 @@
      "without": 50.7
     }
    ]
+  },
+  {
+   "label": "combination-2",
+   "run": 52364016236,
+   "at": "2026-12-28T19:15:19Z",
+   "life": 900.0,
+   "lives": 12,
+   "rows": [
+    {
+     "name": "team2",
+     "title": "Team of six ideas",
+     "world": "blocks",
+     "seeds": 0,
+     "failed": 6
+    },
+    {
+     "name": "team2",
+     "title": "Team of six ideas",
+     "world": "sequences",
+     "seeds": 0,
+     "failed": 6
+    }
+   ]
   }
  ],
- "updated": "2026-12-28T18:43:31Z"
+ "updated": "2026-12-28T19:15:19Z"
 }
