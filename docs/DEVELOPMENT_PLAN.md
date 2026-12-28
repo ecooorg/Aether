@@ -43,6 +43,21 @@ Levels are explained in [Autonomy and self](AUTONOMY_AND_SELF.md). The levels na
 - Gates are defined in the [Evaluation protocol](EVALUATION_PROTOCOL.md), section 6. At each gate the Owner gets a report. Gates
   move the work, they do not block it; phases 4, 6 and 7 also need the Owner's word.
 
+## 2a. All parts of the goal at once (Owner decision, 28.12.2026)
+
+The parts of the [goal](AGENT_DEVELOPMENT_STRATEGY.md) are developed side by side, not one after another. Most effort goes to the first,
+and the shares are planned to even out step by step.
+
+| Part of the goal | Effort now | Measured by | Running now |
+| --- | --- | --- | --- |
+| 1. Grows from its own experience | Most | Right answers on unseen sequences, with and without its memory | Prototypes and teams of the tournament |
+| 2. Knows what it can and cannot do | Medium | A forecast made before trying ranks held-out sequences by being solved better than simplicity does | Forecast of `chooser`; a prototype of its own comes next |
+| 3. Sets its own goals and acts without being asked | Least | Its own choice of work beats the same work chosen by chance | `chooser` |
+
+Shares are of new prototypes and lives, as a guide: about 70, 20 and 10 in a hundred now; then 60, 25, 15; then 50, 30, 20; then even.
+The assistant proposed the numbers. A step is taken at the report after a finished round or queue, when the part that receives more has
+a measure that can fail and an idea worth a life; the Owner can change the numbers at any time.
+
 ## 3. Now: the tournament (step 03.30)
 
 Bench, participants, measures and rules: [tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md) in Aether_Lab. The
