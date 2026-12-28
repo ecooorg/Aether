@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TITLES = {
-    "team": "Team of three ideas", "team2": "Team of six ideas", "compose": "Composed programs", "breeding": "Breeding library",
+    "team": "Team of three ideas", "team2": "Team of six ideas", "compose": "Composed programs", "breeding": "Breeding library", "chooser": "Own choice",
     "library": "Library from experience", "neighbours": "Experience that resembles", "descent": "Descent to the simpler",
     "lists": "Language with lists", "networks": "Three networks", "rewrite": "Learns to rewrite", "double": "Two solutions",
     "laws": "Conjecture and sceptic", "rules": "Rules that spare work", "language": "Growing language",
