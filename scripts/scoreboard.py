@@ -78,8 +78,11 @@ def build(data: Path, old: dict | None, now: str) -> dict:
     fixed = json.loads((ROOT / "control-center" / "measurements.json").read_text(encoding="utf-8"))
     known = {r["run"]: r["at"] for r in (old or {}).get("rounds", [])}
     rounds = []
-    for path in (data / "lab" / "tournament").glob("*/outcome.json"):
-        label = path.parent.name.rpartition("-")[0]
+    # a run that was stopped and started again under the same name is replaced by the later one
+    newest: dict[str, Path] = {}
+    for path in sorted((data / "lab" / "tournament").glob("*/outcome.json"), key=lambda p: int(p.parent.name.rpartition("-")[2])):
+        newest[path.parent.name.rpartition("-")[0]] = path
+    for label, path in newest.items():
         if label.startswith("trial") or label.endswith("-again") or "-plus-" in label:
             continue
         # prototypes of the line beside a round, and repeats, are shown with that round

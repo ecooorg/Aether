@@ -74,6 +74,15 @@ class ScoreboardTest(unittest.TestCase):
         self.assertEqual([r["label"] for r in made["rounds"]], ["round-1"])
         self.assertEqual({r["name"] for r in made["rounds"][0]["rows"]}, {"compose", "laws"})
 
+    def test_a_run_started_again_under_the_same_name_replaces_the_stopped_one(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for label, lives in (("round-1-70", [life("laws", "full", 1, [0], failed="stopped")]), ("round-1-77", self.lives())):
+                place = Path(folder) / "lab" / "tournament" / label
+                place.mkdir(parents=True)
+                (place / "outcome.json").write_text(json.dumps(lives), encoding="utf-8")
+            made = scoreboard.build(Path(folder), None, "2026-12-28T12:00:00Z")
+        self.assertEqual([r["run"] for r in made["rounds"]], [77])
+
     def test_trials_are_left_out_and_the_time_of_a_round_stays(self):
         self.assertEqual(self.build(self.lives(), label="trial-5")["rounds"], [])
         old = {"rounds": [{"run": 77, "at": "2026-12-01T00:00:00Z"}]}
