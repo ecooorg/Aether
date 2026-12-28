@@ -547,8 +547,42 @@
    "run": 52345482458,
    "at": "2026-12-28T18:35:35Z",
    "life": 900.0,
-   "lives": 126,
+   "lives": 138,
    "rows": [
+    {
+     "name": "aimer",
+     "title": "Goals by its forecast",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      11.3,
+      335.3,
+      425.0,
+      456.0,
+      465.0
+     ],
+     "false": 7.7,
+     "stays": false,
+     "without": 459.0
+    },
+    {
+     "name": "aimer",
+     "title": "Goals by its forecast",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.0,
+      96.3,
+      97.7,
+      98.3,
+      100.3
+     ],
+     "false": 18.0,
+     "stays": false,
+     "without": 104.3
+    },
     {
      "name": "breeding",
      "title": "Breeding library",
@@ -967,5 +1001,5 @@
    ]
   }
  ],
- "updated": "2026-12-28T20:32:32Z"
+ "updated": "2026-12-28T22:20:30Z"
 }
