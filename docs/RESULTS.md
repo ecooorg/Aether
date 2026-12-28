@@ -525,3 +525,16 @@ is how likely a solved sequence was ranked above an unsolved one (0.5 is a coin)
 simplicity is worse than a coin, so the fair reading there is 0.64 against 0.5; the forecast is real but weak, and it did not grow
 between the first and the last part of a life. Nothing yet uses it to decide what to work on.
 
+## 12. Steering goals by the forecast: `aimer` (28.12.2026)
+
+12 lives (run 52393605305), none failed. `seeker` whose goals go where its forecast of itself is highest, against `seeker` as it is.
+Right answers at the last exam, mean of three seeds.
+
+| World | With steering | Without |
+| --- | --- | --- |
+| `sequences` | 100 | 104 |
+| `blocks` | 465 | 459 |
+
+**Steering by the forecast does not count:** not above in all three seeds in either world. A forecast that passes as a forecast is not
+yet a good guide to what to work on.
+
