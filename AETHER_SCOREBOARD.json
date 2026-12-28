@@ -47,6 +47,14 @@
    "who": "Team of three ideas",
    "note": "best of combination-1, mean of 3 lives",
    "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52325510369"
+  },
+  {
+   "at": "2026-12-28T18:35:35Z",
+   "right": 100.3,
+   "false": 18.3,
+   "who": "Library from experience",
+   "note": "best of second-queue-1, mean of 3 lives",
+   "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52345482458"
   }
  ],
  "rounds": [
@@ -525,7 +533,254 @@
      "without": 96.0
     }
    ]
+  },
+  {
+   "label": "second-queue-1",
+   "run": 52345482458,
+   "at": "2026-12-28T18:35:35Z",
+   "life": 900.0,
+   "lives": 84,
+   "rows": [
+    {
+     "name": "descent",
+     "title": "Descent to the simpler",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      17.0,
+      180.3,
+      191.7,
+      187.3,
+      193.0
+     ],
+     "false": 2.3,
+     "stays": true,
+     "without": 128.7
+    },
+    {
+     "name": "descent",
+     "title": "Descent to the simpler",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      32.0,
+      66.0,
+      69.0,
+      71.0,
+      68.7
+     ],
+     "false": 8.7,
+     "stays": false,
+     "without": 63.0
+    },
+    {
+     "name": "double",
+     "title": "Two solutions",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      26.0,
+      202.3,
+      203.3,
+      203.3,
+      202.3
+     ],
+     "false": 3.3,
+     "stays": false,
+     "without": 203.0
+    },
+    {
+     "name": "double",
+     "title": "Two solutions",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      36.0,
+      79.7,
+      81.0,
+      81.7,
+      80.0
+     ],
+     "false": 8.0,
+     "stays": false,
+     "without": 80.0
+    },
+    {
+     "name": "library",
+     "title": "Library from experience",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      11.3,
+      342.0,
+      417.3,
+      455.3,
+      467.3
+     ],
+     "false": 6.7,
+     "stays": true,
+     "without": 220.7
+    },
+    {
+     "name": "library",
+     "title": "Library from experience",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.0,
+      95.3,
+      98.7,
+      100.7,
+      100.3
+     ],
+     "false": 18.3,
+     "stays": true,
+     "without": 80.3
+    },
+    {
+     "name": "lists",
+     "title": "Language with lists",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      0.0,
+      42.7,
+      47.3,
+      54.0,
+      56.0
+     ],
+     "false": 0.0,
+     "stays": false,
+     "without": 55.0
+    },
+    {
+     "name": "lists",
+     "title": "Language with lists",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      6.3,
+      60.0,
+      70.3,
+      73.0,
+      75.7
+     ],
+     "false": 17.3,
+     "stays": true,
+     "without": 67.0
+    },
+    {
+     "name": "neighbours",
+     "title": "Experience that resembles",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      0.3,
+      0.3,
+      11.0,
+      43.7,
+      58.3
+     ],
+     "false": 0.3,
+     "stays": false,
+     "without": 58.3
+    },
+    {
+     "name": "neighbours",
+     "title": "Experience that resembles",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      7.3,
+      62.3,
+      63.3,
+      68.3,
+      71.3
+     ],
+     "false": 15.0,
+     "stays": false,
+     "without": 76.7
+    },
+    {
+     "name": "networks",
+     "title": "Three networks",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      0.3,
+      12.3,
+      13.0,
+      12.3,
+      13.0
+     ],
+     "false": 0.7,
+     "stays": false,
+     "without": 15.0
+    },
+    {
+     "name": "networks",
+     "title": "Three networks",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      7.3,
+      39.7,
+      44.0,
+      42.3,
+      46.3
+     ],
+     "false": 10.0,
+     "stays": false,
+     "without": 45.3
+    },
+    {
+     "name": "rewrite",
+     "title": "Learns to rewrite",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      0.3,
+      0.3,
+      0.3,
+      0.0,
+      0.0
+     ],
+     "false": 0.0,
+     "stays": false,
+     "without": 0.0
+    },
+    {
+     "name": "rewrite",
+     "title": "Learns to rewrite",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      7.3,
+      46.0,
+      49.7,
+      52.3,
+      50.3
+     ],
+     "false": 10.3,
+     "stays": false,
+     "without": 50.7
+    }
+   ]
   }
  ],
- "updated": "2026-12-28T16:02:04Z"
+ "updated": "2026-12-28T18:35:35Z"
 }
