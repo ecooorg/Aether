@@ -39,6 +39,14 @@
    "who": "Rules that spare work",
    "note": "best of round-1, mean of 3 lives",
    "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52291236428"
+  },
+  {
+   "at": "2026-12-28T16:00:43Z",
+   "right": 96.7,
+   "false": 10.7,
+   "who": "team",
+   "note": "best of combination-1, mean of 3 lives",
+   "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52325510369"
   }
  ],
  "rounds": [
@@ -378,7 +386,146 @@
      "without": 73.0
     }
    ]
+  },
+  {
+   "label": "combination-1",
+   "run": 52325510369,
+   "at": "2026-12-28T16:00:43Z",
+   "life": 900.0,
+   "lives": 30,
+   "rows": [
+    {
+     "name": "archive",
+     "title": "Archive of the unlike",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      0.0,
+      9.7,
+      8.7,
+      7.3,
+      9.0
+     ],
+     "false": 0.0,
+     "stays": false
+    },
+    {
+     "name": "archive",
+     "title": "Archive of the unlike",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      6.3,
+      29.0,
+      32.3,
+      34.0,
+      32.3
+     ],
+     "false": 8.3,
+     "stays": false
+    },
+    {
+     "name": "laws",
+     "title": "Conjecture and sceptic",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      0.0,
+      171.3,
+      173.3,
+      175.7,
+      178.7
+     ],
+     "false": 5.7,
+     "stays": false
+    },
+    {
+     "name": "laws",
+     "title": "Conjecture and sceptic",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      7.0,
+      81.0,
+      82.3,
+      82.7,
+      81.3
+     ],
+     "false": 11.7,
+     "stays": false
+    },
+    {
+     "name": "repair",
+     "title": "Repair by the error",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      26.0,
+      199.0,
+      201.3,
+      201.3,
+      201.3
+     ],
+     "false": 3.7,
+     "stays": false
+    },
+    {
+     "name": "repair",
+     "title": "Repair by the error",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      36.0,
+      81.0,
+      82.3,
+      81.3,
+      81.3
+     ],
+     "false": 8.7,
+     "stays": false
+    },
+    {
+     "name": "team",
+     "title": "team",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      17.0,
+      314.3,
+      330.7,
+      334.7,
+      334.7
+     ],
+     "false": 15.7,
+     "stays": true,
+     "without": 286.7
+    },
+    {
+     "name": "team",
+     "title": "team",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      31.0,
+      93.7,
+      95.3,
+      96.7,
+      96.7
+     ],
+     "false": 10.7,
+     "stays": false,
+     "without": 96.0
+    }
+   ]
   }
  ],
- "updated": "2026-12-28T14:39:32Z"
+ "updated": "2026-12-28T16:00:43Z"
 }
