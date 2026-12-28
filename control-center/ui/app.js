@@ -88,7 +88,7 @@ function renderTop() {
   const running = state?.tournament ? ` ${state.tournament.total} lives of new prototypes are running now to change that.` : '';
   const said = {
     progress: () => `New record: ${Math.round(now.record.right)} right answers by ${now.record.who}, ${ago(now.record.at)}`,
-    still: () => `No measurable gain since ${when(now.since)}: ${Math.round(now.last.right)} right, the best is ${Math.round(now.best.right)}.${running}`,
+    still: () => `No measurable gain since ${new Date(now.since).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}: ${Math.round(now.last.right)} right, the best is ${Math.round(now.best.right)}.${running}`,
     regress: () => `The champion fell to ${Math.round(newest('champion').right)} right answers; its best was ${Math.round(Math.max(...board().points.filter((p) => p.who === 'champion').map((p) => p.right)))}`,
     silent: () => `The scheduler has been silent since ${when(state.tick_at)}; the numbers below may be old`,
     unknown: () => 'Nothing has been measured yet',
@@ -153,7 +153,7 @@ function renderState() {
   put('buttons', stop);
   const old = state?.tick_at && Date.parse(data.now) - Date.parse(state.tick_at) > SILENT;
   $('report').className = old ? 'stale' : 'muted';
-  put('report', state?.tick_at ? `Data from ${ago(state.tick_at)}. The page renews itself every 15 seconds; running work is read from GitHub every minute.` : 'Waiting for the first report');
+  put('report', state?.tick_at ? `Data from ${ago(state.tick_at).replace(/^0 min ago/, 'just now')}. The page renews itself every 15 seconds; running work is read from GitHub every minute.` : 'Waiting for the first report');
 }
 
 // The exam over time, with what the languages could write as dashed lines.
