@@ -52,7 +52,7 @@ tests exist, the step does not count until its turn comes and its *done when* ho
 | 03.6, 03.8 | Not started |
 | 03.12 sleep sessions | Merged into 03.15 |
 | 03.17 outside adviser: a small open model in GitHub Actions | **In progress**: tried without training (0 of 100 rows); fine-tuning next |
-| 03.18 a tiny router that divides the step budget | **Not started** (added by the Owner on 27.12.2026) |
+| 03.18 a tiny router that divides the step budget | **Not built, measured first** (added by the Owner on 27.12.2026). Upper bound on 990 practice sequences, 28.12.2026: champion 7 solves 53 with the usual step limit and 54 with four times as much, so a better division of the same budget has at most about one match to gain. To be looked at again when a larger budget starts to pay |
 | 04.1 start signal, daily message, stop rules (written, not switched on) | **Written ahead**: the rules of [Operations](OPERATIONS.md) and the daily message in the Lab (`world/session/control.py`), three-day rehearsal with planted failures as tests. No schedule exists, nothing sends the message, the Stop button does not reach it |
 | 04.2 restore rehearsed | **Written ahead**: `world/session/restore.py` in the Lab seals and restores a memory; rehearsed once by hand on the champion memory, the agent did the same. Not yet rehearsed from the state kept in `Aether-data` |
 | 04.6 interruption and damage tests | **Written ahead**: in the Lab a half-written or incomplete session is never sealed, a damaged snapshot, a cut restore and a changed archived board are refused, unequal journals of the halves stop the next session (tests with controls). Not yet rehearsed in the live workflows |
