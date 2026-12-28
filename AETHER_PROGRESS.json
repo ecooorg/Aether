@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-28T06:27:02Z",
+ "updated": "2026-12-28T06:39:59Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -91,7 +91,7 @@
    "id": "03.16",
    "title": "Free running on the encyclopedia",
    "state": "later",
-   "text": "No self-growth in 30 sessions; waits for a new source of growth",
+   "text": "No self-growth in 30 sessions; repeated only after an accepted change",
    "evidence": null,
    "sub": [
     {
@@ -105,10 +105,6 @@
     {
      "state": "later",
      "text": "Looking for another source of growth"
-    },
-    {
-     "state": "later",
-     "text": "Repeat the trial after each accepted change, else once a day (next: 28.12)"
     }
    ]
   },
@@ -127,31 +123,52 @@
    "evidence": "docs/DEVELOPMENT_PLAN.md"
   },
   {
+   "id": "03.19",
+   "title": "Own network as a teacher outside the session",
+   "state": "next",
+   "text": "Stop rule: fewer than 6 probe rows beyond champion 7 after all rounds",
+   "evidence": null
+  },
+  {
+   "id": "03.20",
+   "title": "Map of what is missed",
+   "state": "next",
+   "text": "What the language cannot express, what the search does not find",
+   "evidence": null
+  },
+  {
+   "id": "03.21",
+   "title": "Own ideas with their own measure",
+   "state": "next",
+   "text": "Guesses that the world confirms, against random ones",
+   "evidence": null
+  },
+  {
    "id": "03.3",
    "title": "Chooses what to study by curiosity",
    "state": "later",
-   "text": "No gain while the agent did not grow (+0.4 matches). Tested again after gate 2",
+   "text": "Frozen until the agent grows by itself (Owner, 28.12.2026)",
    "evidence": "https://github.com/ecooorg/Aether_Reverse/blob/main/journal/cmp-0022.json"
   },
   {
    "id": "03.4",
    "title": "Boredom, tension and energy divide the session",
    "state": "later",
-   "text": "Thresholds were never reached while the agent did not grow. Tested again after gate 2",
+   "text": "Frozen until the agent grows by itself (Owner, 28.12.2026)",
    "evidence": "https://github.com/ecooorg/Aether_Reverse/blob/main/journal/drives-30-sessions.json"
   },
   {
    "id": "03.5",
    "title": "More effort where the outcome is open",
    "state": "later",
-   "text": "+1.5% to +3.6% then, under the 5% needed. Tested again after gate 2",
+   "text": "Frozen until the agent grows by itself (Owner, 28.12.2026)",
    "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0023.json"
   },
   {
    "id": "03.10",
    "title": "Skills built from earlier skills",
    "state": "later",
-   "text": "Gave nothing with the old search. Tested again with the meet search and the network",
+   "text": "Frozen until the agent grows by itself (Owner, 28.12.2026)",
    "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/dev-pieces-and-ceiling.json"
   },
   {
@@ -165,7 +182,7 @@
    "id": "03.8",
    "title": "Outside help when bored",
    "state": "later",
-   "text": "After the growing solver",
+   "text": "Frozen until the agent grows by itself (Owner, 28.12.2026)",
    "evidence": null
   },
   {

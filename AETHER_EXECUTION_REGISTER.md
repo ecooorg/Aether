@@ -4,7 +4,7 @@
 
 ## Current program: state of phases, steps and subtasks
 
-Updated 2026-12-28T06:27:02Z (UTC). Source: `AETHER_PROGRESS.json`; the Control Center shows the same.
+Updated 2026-12-28T06:39:59Z (UTC). Source: `AETHER_PROGRESS.json`; the Control Center shows the same.
 
 | Phase | State | Note |
 |---|---|---|
@@ -35,19 +35,21 @@ Updated 2026-12-28T06:27:02Z (UTC). Source: `AETHER_PROGRESS.json`; the Control 
 | &nbsp;&nbsp;- subtask | Finished | Outside programs (QSynt) in the network school: no clear gain, kept for study |
 | &nbsp;&nbsp;- subtask | Finished | Larger table share of the budget: the gain is in weak answers only, kept for study |
 | &nbsp;&nbsp;- subtask | Not yet | Growth shown over three rounds: not yet |
-| **03.16** Free running on the encyclopedia | **Not yet** | No self-growth in 30 sessions; waits for a new source of growth |
+| **03.16** Free running on the encyclopedia | **Not yet** | No self-growth in 30 sessions; repeated only after an accepted change |
 | &nbsp;&nbsp;- subtask | Finished | Trial of 30 sessions on practice sequences: no self-growth |
 | &nbsp;&nbsp;- subtask | Finished | Network learning from its own finds: no change |
 | &nbsp;&nbsp;- subtask | Not yet | Looking for another source of growth |
-| &nbsp;&nbsp;- subtask | Not yet | Repeat the trial after each accepted change, else once a day (next: 28.12) |
 | **03.17** Own small network proposes programs (not yet part of the agent) | **In progress (current focus)** | Outside model stopped (3 of 200); own network of 25 million weights in training on a free GPU |
 | **03.18** A tiny router that divides the step budget | **Not yet** | Measured: no division of the steps solves more, so not built |
-| **03.3** Chooses what to study by curiosity | **Not yet** | No gain while the agent did not grow (+0.4 matches). Tested again after gate 2 |
-| **03.4** Boredom, tension and energy divide the session | **Not yet** | Thresholds were never reached while the agent did not grow. Tested again after gate 2 |
-| **03.5** More effort where the outcome is open | **Not yet** | +1.5% to +3.6% then, under the 5% needed. Tested again after gate 2 |
-| **03.10** Skills built from earlier skills | **Not yet** | Gave nothing with the old search. Tested again with the meet search and the network |
+| **03.19** Own network as a teacher outside the session | **In progress** | Stop rule: fewer than 6 probe rows beyond champion 7 after all rounds |
+| **03.20** Map of what is missed | **In progress** | What the language cannot express, what the search does not find |
+| **03.21** Own ideas with their own measure | **In progress** | Guesses that the world confirms, against random ones |
+| **03.3** Chooses what to study by curiosity | **Not yet** | Frozen until the agent grows by itself (Owner, 28.12.2026) |
+| **03.4** Boredom, tension and energy divide the session | **Not yet** | Frozen until the agent grows by itself (Owner, 28.12.2026) |
+| **03.5** More effort where the outcome is open | **Not yet** | Frozen until the agent grows by itself (Owner, 28.12.2026) |
+| **03.10** Skills built from earlier skills | **Not yet** | Frozen until the agent grows by itself (Owner, 28.12.2026) |
 | **03.6** Projects over several sessions | **Finished** | Built and compared; stays switched off: more false answers |
-| **03.8** Outside help when bored | **Not yet** | After the growing solver |
+| **03.8** Outside help when bored | **Not yet** | Frozen until the agent grows by itself (Owner, 28.12.2026) |
 | **03.12** Sleep sessions | **Dropped** | Merged into 03.15: learning between rounds is the agent's sleep |
 
 ### Parallel work written ahead (passes no gate)

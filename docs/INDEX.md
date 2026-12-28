@@ -22,6 +22,7 @@ Read in this order.
 5. [Evaluation protocol](EVALUATION_PROTOCOL.md) — measures, comparisons, gates.
 6. [Autonomy and self](AUTONOMY_AND_SELF.md) — what an own idea is, the ladder of levels, tests of a self.
 7. [Operations](OPERATIONS.md) — running, stopping, repairing, reporting.
+8. [Ideas that do not buy results with size](ASYMMETRIC_IDEAS.md) — untested ideas and the daily watch for new methods.
 
 ## Execution architecture
 

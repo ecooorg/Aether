@@ -48,9 +48,9 @@ tests exist, the step does not count until its turn comes and its *done when* ho
 | 03.0, 03.1, 03.2, 03.9, 03.11, 03.13, 03.14 | Finished |
 | 03.15 rounds: search, learn, search | **In progress** (rules over more earlier terms accepted: Genesis version 7) |
 | 03.16 free running on the encyclopedia | **Measured, no self-growth** (27.12.2026): after 30 sessions the exam was 4.8% and 3.5% above the exam after 10, under the 15% asked. Waits for a new source of growth |
-| 03.3, 03.4, 03.5, 03.10 | Measured once, no gain then; to be tested again |
+| 03.3, 03.4, 03.5, 03.8, 03.10, 05.4, 04.3 | **Frozen** until the agent grows by itself (Owner, 28.12.2026) |
+| 03.19, 03.20, 03.21 | Added on 28.12.2026, not started |
 | 03.6 projects over several sessions | **Built and compared, switched off** (28.12.2026). Two seeds, 30 sessions each. Projects were finished or given up and none was forgotten (9 per run: 1 and 4 reached, 5 and 2 given up, 3 open). On the 2000-row development probe after the sessions: matches 183 against 176 and 184 against 166 without projects, but false answers 63 against 30 and 66 against 36, which fails the two-right-per-wrong rule. The forecast skill that the projects aim at did not rise in their families. Code: `champion/projects.py` in Aether_Reverse, `PROJECTS = False` |
-| 03.8 | Not started |
 | 03.12 sleep sessions | Merged into 03.15 |
 | 03.18 a tiny router that divides the step budget | **Measured, not built** (added by the Owner on 27.12.2026). 28.12.2026, 990 practice rows: eight divisions of the step budget (table 10/20/50%, rules 0/5/25%, meeting search 0/20/60/100%) were tried; none solved a single row beyond the 53 that champion 7 solves, and four times the budget gives 54. A router therefore has no example on which to choose differently. To be looked at again when a different division starts to solve different rows |
 | 04.1 start signal, daily message, stop rules (written, not switched on) | **Written ahead**: the rules of [Operations](OPERATIONS.md) and the daily message in the Lab (`world/session/control.py`), three-day rehearsal with planted failures as tests. No schedule exists, nothing sends the message, the Stop button does not reach it |
@@ -58,7 +58,7 @@ tests exist, the step does not count until its turn comes and its *done when* ho
 | 04.6 interruption and damage tests | **Written ahead**: in the Lab a half-written or incomplete session is never sealed, a damaged snapshot, a cut restore and a changed archived board are refused, unequal journals of the halves stop the next session (tests with controls). Not yet rehearsed in the live workflows |
 | 05.1 decisions moved into slots | **Written ahead**, in both champions: step limit shares, piece order, question order, step price (Genesis) and step limit shares, goal order (Reverse) are slot formulas. Four sessions and a 2,000-sequence probe: identical answers and memories. Not yet fed: boredom, tension and curiosity for shares (given as 0), closeness for step price (0); no decision uses another formula than before |
 | 05.3 the Lab takes a challenger from the agent | **Written ahead**: rules and tests in the Lab (`world/compare/submit.py`, format `schemas/world/proposal.schema.json`); not yet started by any workflow, and the agent does not write proposals |
-| 05.2 search for better slot formulas | **In progress** (written ahead): `champion/dreamer/search.py` in Genesis finds a planted better formula and refuses a planted one that fits only the searched families. First scoring on practice sequences (27.12.2026, 660 sequences of 22 families, scratch run): 24 formulas for the step price gave 49 to 52 matches (built-in 50), 28 for the share of the meet search 48 to 50 (built-in 50), 22 for the order of remembered pieces 48 to 50 (built-in 50; the memory used holds only 3 pieces), 32 for the share of the table of short programs 48 to 50 and 24 for the share of the two kinds of rules 38 to 50 (built-in 50; without the rules 12 matches are lost): no real gain. Not called by any session |
+| 05.2 search for better slot formulas | **Closed without gain** (Owner, 28.12.2026): `champion/dreamer/search.py` in Genesis finds a planted better formula and refuses a planted one that fits only the searched families. First scoring on practice sequences (27.12.2026, 660 sequences of 22 families, scratch run): 24 formulas for the step price gave 49 to 52 matches (built-in 50), 28 for the share of the meet search 48 to 50 (built-in 50), 22 for the order of remembered pieces 48 to 50 (built-in 50; the memory used holds only 3 pieces), 32 for the share of the table of short programs 48 to 50 and 24 for the share of the two kinds of rules 38 to 50 (built-in 50; without the rules 12 matches are lost): no real gain. Not called by any session |
 | 04.4 switch-off test, 05.6 stranger and continuity | **In progress** (written ahead): scoring rules with controls in `world/compare/selftests.py` of the Lab. No records exist yet: the agent has no self-model and does not run alone |
 | 03.17 outside model fine-tuned | **Measured and stopped** by the Owner on 27.12.2026: after one round Qwen2.5-Coder 0.5B solved 0 of 100 sequences with 6 tries and 3 of 200 with 32 tries, no false answers; champion 7 solves 13 of those 200, two of the three it does not. The weights are kept in Aether_Train |
 | 03.17 own network (Owner request of 27.12.2026) | **In progress**: `mini/` in Aether_Train, a network trained from nothing (about 25 million weights), in GPU runs since 27.12.2026; not part of the agent. After round 1 of 3 (run `mini-20261227-1947`): 27 open practice sequences newly solved while exploring 2633; 4 of 200 probe sequences solved (64 tries, 1 false), 2 of them not solved by champion 7 (13 of 200; together 15). After round 2: 54 newly solved in all (27 more); probe again 4 of 200 (1 false), together with champion 7 again 15. Weights saved part way through round 3 (step 20770, checked on a processor after the Colab runtime vanished): 7 of 200, no false, 3 not solved by champion 7 (together 16). An earlier run was lost with its Colab runtime before the first save |
@@ -66,7 +66,7 @@ tests exist, the step does not count until its turn comes and its *done when* ho
 | 04.7 weekly message | **In progress** (written ahead): fixed templates, a random control message and the six-week verdict in `world/compare/weekly.py` of the Lab; nothing sends a message |
 | 05.4 own challengers | **In progress** (written ahead): the two-a-week limit is in `world/compare/submit.py`, scoring of win forecasts in `weekly.py`; the agent writes no proposals |
 | 05.5 reasons from the self-model | **In progress** (written ahead): weakest families first, with a random control, in the self-model of Reverse; no change uses it |
-| 04.3, 05.7 | Not started (04.3 only the Owner starts; 05.7 needs earlier steps) |
+| 05.7 | Not started (needs earlier steps) |
 
 Owner decision of 27.12.2026: 05.3, then 04.2 and 04.6, are written alongside the work of phase 3; 04.1 and 05.1 may follow.
 Writing ahead passes no gate.
@@ -339,6 +339,24 @@ Looking again means a report with other approaches while the rest of the work go
 | Linear rules over up to six earlier terms, two spare equations (language 2) | cmp-0037, cmp-0040 (encyclopedia, tuning A and B) | +66 and +63 of about 215 (30%) on the encyclopedia | +60 and +63 of about 220 (28%); false share +2 to +3 points |
 
 The network's weights are data files of the Solver (`champion/solver/guide.f32`, `guide.json`), learned from practice tasks of pack 4 that the shortest programs do not solve. The parts it likes are kept in the agent's memory. It added little to a grown memory because it judged from a table full of pieces, which school never showed it; the third step put that right. Retraining on the same school data (bigger, smaller and shorter-trained networks) gave no step on 27.12.2026.
+
+### Owner decisions of 28.12.2026: freeze what only shares out effort, look for new sources of growth
+
+Measured before the decision: eight divisions of the step budget solve no row more than the present one, projects doubled the
+false answers, slot formulas gave no gain. So:
+
+- **Frozen until the agent grows by itself** (the measure of the trial of free running): 03.3, 03.4, 03.5, 03.8, 03.10, 05.4
+  and the week alone (04.3). **05.2 is closed** without gain. The trial is repeated only after an accepted change, no longer daily.
+- **Rule "ceiling first":** before a mechanism is built, it is measured whether it can give anything.
+
+| Step | Where | Work | Done when |
+| --- | --- | --- | --- |
+| 03.19 | G, L | Path of the own network into the agent as a **teacher outside the session**: its finds on practice rows, checked by the world, go into the agent's memory; the price of steps stays as it is | Compared with and without. Stop rule, fixed before the final round of training was seen: the network is dropped if after all its rounds it solves fewer than 6 of the 200 probe rows that champion 7 does not |
+| 03.20 | L | Map of the missed: which practice rows the language cannot express, which the search only does not find | Shares reported from a sample, with how they were found |
+| 03.21 | G, R, L | Own ideas with their own measure: guesses of the agent that the world confirms, against random guesses | Measure fixed before the first run; its cost in matches reported |
+| 04.5 (earlier) | R, L | Mirror test of the self-model; needs no growth | As in phase 4 |
+
+Ideas that do not buy results with size, and the daily watch for new methods: [ideas](ASYMMETRIC_IDEAS.md).
 
 ## 6. Phase 4 - Alone (`WORLD-04`)
 
