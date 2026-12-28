@@ -41,12 +41,12 @@ Updated 2026-12-27T16:28:59Z (UTC). Source: `AETHER_PROGRESS.json`; the Control 
 | &nbsp;&nbsp;- subtask | In progress (current focus) | Looking for another source of growth |
 | &nbsp;&nbsp;- subtask | Not yet | Repeat the trial after each accepted change, else once a day (next: 28.12) |
 | **03.17** Outside adviser: a small open model in GitHub Actions | **In progress** | Training notebook ready (private repo); waiting for a run on a free GPU |
-| **03.18** A tiny router that divides the step budget | **Not yet** | Planned: follows the finding that the split of steps changes how much is solved |
+| **03.18** A tiny router that divides the step budget | **Not yet** | Measured: no division of the steps solves more, so not built |
 | **03.3** Chooses what to study by curiosity | **Not yet** | No gain while the agent did not grow (+0.4 matches). Tested again after gate 2 |
 | **03.4** Boredom, tension and energy divide the session | **Not yet** | Thresholds were never reached while the agent did not grow. Tested again after gate 2 |
 | **03.5** More effort where the outcome is open | **Not yet** | +1.5% to +3.6% then, under the 5% needed. Tested again after gate 2 |
 | **03.10** Skills built from earlier skills | **Not yet** | Gave nothing with the old search. Tested again with the meet search and the network |
-| **03.6** Projects over several sessions | **Not yet** | After the growing solver |
+| **03.6** Projects over several sessions | **Finished** | Built and compared; stays switched off: more false answers |
 | **03.8** Outside help when bored | **Not yet** | After the growing solver |
 | **03.12** Sleep sessions | **Dropped** | Merged into 03.15: learning between rounds is the agent's sleep |
 
