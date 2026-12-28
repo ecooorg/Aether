@@ -24,6 +24,8 @@ Read in this order.
 7. [Operations](OPERATIONS.md) — running, stopping, repairing, reporting.
 8. [Ideas that do not buy results with size](ASYMMETRIC_IDEAS.md) — untested ideas and the daily watch for new methods.
 
+Continuing in a new conversation: [handover of 28.12.2026](HANDOVER.md).
+
 ## Execution architecture
 
 - [Execution Architecture](EXECUTION_ARCHITECTURE.md) — ownership, traceability, stable task indexes and the relationship between Roadmap, JSON register, owner-facing Markdown and local NEXT queues.
