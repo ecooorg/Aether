@@ -142,17 +142,13 @@ The Owner communicates requirements and decisions only through AI chat. AI agent
 
 ## Project rules — Aether
 
-### Current program (Owner decision, 2026-12-26)
+### Current program (Owner decisions, 2026-12-26 and 2026-12-28)
 
-The only active program is the agent development strategy: [AGENT_DEVELOPMENT_STRATEGY.md](https://github.com/ecooorg/Aether/blob/main/docs/AGENT_DEVELOPMENT_STRATEGY.md). Read it before planning any work. Genesis and Reverse are the two halves of one agent, Aether; versions of a half compete (`champion/`, `challenger/`), not the agents. This repository publishes the strategy, the decisions and the message format between the halves. The strategy overrides any older passage below. The preparatory stage with twin copies is closed: its copies, tools, workflows and old exam left the active repositories on 2026-12-26 and are kept in `ecooorg/Aether-data` under `archive/twin-stage-2026-12-26/`. Do not restart any retired program or process.
+The only active program is the [agent development strategy](https://github.com/ecooorg/Aether/blob/main/docs/AGENT_DEVELOPMENT_STRATEGY.md). Genesis and Reverse are the two halves of one agent, Aether; versions of a half compete (`champion/`, `challenger/`), not the agents. This repository publishes the strategy, the decisions, the message format between the halves and the Control Center. Since 2026-12-28 development of the champion is paused: it is the yardstick, and its code and memory stay as they are. New concepts compete as prototypes in the [tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md) of Aether_Lab. What is under way and next is in the [development plan](https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md); read it before planning any work. The strategy overrides any older passage below. The preparatory stage with twin copies is closed and kept in `ecooorg/Aether-data` under `archive/twin-stage-2026-12-26/`. Do not restart any retired program or process.
 
 ## Repository role
 
 `ecooorg/Aether` is the canonical publication and governance source for shared Aether ecosystem documentation. It is not a fourth research implementation, an evaluator, a runtime host or an operational data store. Genesis and Reverse hold the two halves of the agent Aether; Lab is the world and the neutral evaluator; private Aether-data remains the operational data and archive repository.
-
-## Strategic Intelligence Injection Engine (SIIE)
-
-- Retired: the access-event intake on 2026-12-25, the four lanes and their intake workflows with the twin copies on 2026-12-26. Emit no events. `docs/SIIE_INTEGRATION.md` and `docs/SIIE_FOUR_LANE_EVOLUTION.md` are history.
 
 ## Canonical publication
 
@@ -165,11 +161,9 @@ The only active program is the agent development strategy: [AGENT_DEVELOPMENT_ST
 
 ## Ecosystem architecture
 
-- Genesis and Reverse have the same strategic objective: independently develop and improve mechanisms for AI-system self-improvement from different architectural foundations.
-- Their competition is intentional and must preserve architectural diversity, freedom to explore alternative mechanisms and the possibility of discovering fundamentally new approaches.
-- Reverse's additional program/code-analysis capabilities do not constitute a different strategic mission.
-- Lab evaluates both competitors under neutral, comparable conditions. It does not dictate, merge, standardize, promote or terminate either internal mechanism.
-- Evidence-backed mechanisms may inform the wider ecosystem only through explicit governance and receiver-side validation. A comparative win does not end the losing platform's independent development.
+- Genesis and Reverse hold the two halves of the agent Aether in `champion/`, `challenger/` and `journal/`; everything else there is the frozen original of the earlier agents.
+- Lab is the world and the neutral judge. It runs sessions, comparisons and the tournament and never makes a version the champion itself.
+- A mechanism enters the champion only by a promised, won and confirmed comparison, or after the tournament by an Owner decision.
 
 ## Change and verification rules
 
@@ -180,6 +174,7 @@ The only active program is the agent development strategy: [AGENT_DEVELOPMENT_ST
 - Preserve provenance: every generated register projection records the exact canonical commit SHA; every accepted status update records source repository, source SHA, proposal digest, successful exact-SHA workflow run and independent validation report where completion is requested.
 - `.github/workflows/sync-execution-register.yml` runs `scripts/sync_execution_register.py` hourly and after canonical register changes. It reads project proposals from `.execution-register/updates/*.json`, validates source ownership and evidence, updates the canonical JSON only when checks pass, and publishes read-only local projections to Genesis, Reverse, Lab and private Aether-data. Aether-data receives only its infrastructure summary and never gains an execution queue.
 - `completed` proposals require a successful GitHub Actions run on the exact source SHA on `main`, plus a digest-verified `accepted` independent validation report from a different repository. Invalid proposals fail closed and are retained as rejected intake receipts; they never change task status.
+- `docs/INDEX.md` lists every document. A document that no longer holds is moved to private Aether-data under `archive/documentation-cleanup/<date>/<repository>/` in the change that makes it obsolete; its unique facts go into the document that stays.
 - Never claim synchronization until all required mirrors have been checked byte-for-byte.
 - Never copy private Aether-data contents, secrets, credentials, tokens or protected evaluation material into this public repository.
 - Do not weaken or bypass security, evaluation, privacy or promotion gates.
@@ -192,6 +187,10 @@ The only active program is the agent development strategy: [AGENT_DEVELOPMENT_ST
 |---|---|
 | `AGENTS.md` | Generated canonical-publication repository rules and ecosystem-level document boundaries |
 | `AETHER_DEVELOPMENT_ROADMAP.md` | Cross-project development sequence, milestones and dependencies |
+| `docs/DEVELOPMENT_PLAN.md` | What is under way, next and waiting |
+| `docs/RESULTS.md` | What was built, measured and decided |
+| `AETHER_PROGRESS.json` | State of every step with its proof; shown by the register and the Control Center |
+| `AETHER_SCOREBOARD.json` | Exams and rounds, written only by `scoreboard.yml` |
 | `docs/` shared normative documents | Canonical shared contracts and requirements |
 | Project `AGENTS.md` | Project mission, architecture, authority, safety and local development rules |
 | Project `NEXT.md` | Project-local execution queue and evidence-backed task status |

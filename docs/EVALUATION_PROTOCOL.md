@@ -3,7 +3,10 @@
 **Topic owner:** this document. **Parent:** [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md), sections 5 and 11.
 It fills in [Capability evaluation](CAPABILITY_EVALUATION.md) for the united agent; where they differ, this document counts
 for the current program.
-**Status:** in force since 2026-12-26. All settings were fixed in step 00.7, after the baselines were measured and before any
+**Applies to:** versions of the champion. The [tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md) has its
+own exam and rules, fixed there before each round; sections 1 and 8 hold for both.
+**Status:** in force since 2026-12-26. Owner decision of 28.12.2026: growth means right answers on unseen sequences with false answers
+counted; solved practice sequences alone are no proof. All settings were fixed in step 00.7, after the baselines were measured and before any
 mechanism was tried.
 
 ## 1. Rules that always hold

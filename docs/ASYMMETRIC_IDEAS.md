@@ -4,6 +4,9 @@
 **Use:** ideas that could bring the agent closer to the goal through method, not through a larger agent or network
 (Owner, 28.12.2026), and the log of the daily watch for new methods. Nothing here is accepted or built until it has a
 step in the plan. Each idea is first measured for its ceiling: can it give anything at all?
+**State (28.12.2026):** ideas 1 to 4 were measured and not taken up ([Results](RESULTS.md)). Ideas 5 to 9 wait for the outcome of the
+[tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md), where 5, 7 and 9 live in another form
+(`archive`, `repair`, `language`). The daily watch is switched off since 28.12.2026.
 
 ## Ideas, in the order to measure them
 

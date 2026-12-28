@@ -1,7 +1,9 @@
 # World specification: number sequences and the language of programs
 
 **Topic owner:** this document. **Parent:** [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md), sections 6 and 7.
-**Status:** contract of phase 0. Everything in it is built and tested (2026-12-26). Progress of the program is in the [execution register](../AETHER_EXECUTION_REGISTER.json).
+**Status:** contract of the world. Everything in it is built and tested. In use: pack 2 (section 12) and pack 4 (section 14),
+language 2 (section 4). Language 3 belongs to the [tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md)
+and is described there; the champion does not know it.
 
 ## 1. What was measured before writing this
 
@@ -152,7 +154,7 @@ because it answers quickly and cannot be persuaded. The second world (phase 6) t
 
 ## 11. Experiments asked for by the agent
 
-Agreed on 2026-12-26, built in steps 02.4 and 02.5. The world still answers only what it can know: it never invents an example
+Agreed on 2026-12-26, built in steps 02.4 and 02.5; the accepted champion does not use it, since `cmp-0019` was lost. The world still answers only what it can know: it never invents an example
 for a real sequence, because nobody could say whether it is right.
 
 **Check of a link.**

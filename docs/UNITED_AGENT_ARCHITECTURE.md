@@ -1,9 +1,12 @@
 # Architecture of the united agent Aether
 
 **Topic owner:** this document. **Parent:** [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md), sections 4, 5, 8, 9 and 12.
-**Status:** built are the session frame, board, folders, recording and archive (phase 0) and the first form of Solver and
-Explorer (phase 1). Critic, Dreamer and homeostat are plain stand-ins until their steps are done; see the
-[execution register](../AETHER_EXECUTION_REGISTER.json). What is described here for them is the plan, with the step that builds it.
+**Applies to:** the champion (Genesis version 7, Reverse version 2), paused since 28.12.2026. The prototypes of the
+[tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md) are built differently and are described there.
+**Status:** built and in use are the session frame, board, recording, archive, Solver with its own network, Explorer, Dreamer
+with pieces, and Critic. The homeostat computes the four values and decides nothing. Built but switched off: projects, wave, exact rules,
+the self-model (called by nothing). Not in the accepted version: link checks and own tasks (`cmp-0019` lost). Not built: sleep sessions,
+goals chosen by drives, steps by forecast. Results: [Results](RESULTS.md).
 
 ## 1. Overview
 
@@ -99,8 +102,8 @@ One text file per session, one JSON message per line, only ever extended.
 | `result` | answer, verdict of the checker; written by the world |
 | `piece` | name, program, solutions it came from, size saved |
 | `link` | two sequences, the difference, expected consequence that can be checked |
-| `task` | a program of the agent's own as a riddle for the Solver, with a forecast (planned, step 02.5) |
-| `check` | a link the agent wants tested by the world (planned, step 02.4) |
+| `task` | a program of the agent's own as a riddle for the Solver, with a forecast (not in the accepted version) |
+| `check` | a link the agent wants tested by the world (not in the accepted version) |
 | `drive` | the four values and what they were computed from |
 | `idea` | proposed change of the agent, predicted effect (see [Autonomy and self](AUTONOMY_AND_SELF.md)) |
 
@@ -155,8 +158,8 @@ sessions: that would teach the agent to avoid bold ideas and give it a reason to
 
 ## 4a. Experiments the agent asks for
 
-Agreed by the Owner on 2026-12-26. Until now the agent only answers. From phase 2 it may also ask the world and set itself
-tasks. Exact rules and limits are in the [World specification](WORLD_SPECIFICATION.md), section 11.
+Agreed by the Owner on 2026-12-26: the agent may also ask the world and set itself tasks. Built and compared in phase 2; the
+comparison was lost (`cmp-0019`), so the accepted version does not use them. Exact rules and limits are in the [World specification](WORLD_SPECIFICATION.md), section 11.
 
 | Kind | Who asks | The world answers |
 | --- | --- | --- |
@@ -188,8 +191,7 @@ Each half owns its memory in `champion/memory/`.
 | `doubts.jsonl` | Reverse | what the Critic doubted, why, and what came of it | rejected or verified |
 | `self.json` | Reverse | what the agent predicts about itself, and its projects | hypothesis until tested |
 
-Files of chains that are not built yet are planned: `pieces.json`, `own_tasks.jsonl`, `graph.jsonl`, `hypotheses.jsonl`,
-`drives.json`, `doubts.jsonl`, `self.json`.
+Not written by the accepted version: `own_tasks.jsonl`, `graph.jsonl`, `hypotheses.jsonl` and `self.json`.
 
 **Projects (step 03.6).** A goal lasts one session, a project several. `projects.json` holds at most three open ones (built in step 03.6, switched off):
 
@@ -338,8 +340,8 @@ exists.
 
 ## 12. The guide: a small network of its own
 
-Decided by the Owner on 2026-12-26; being built (plan step 03.11). It is an integral part of the agent's Solver and is
-strengthened from round to round; it may be trained outside the session step budget (Development plan, Owner decisions of 26.12.2026).
+Decided by the Owner on 2026-12-26; built in step 03.11 and in use since `cmp-0033`. It is an integral part of the agent's Solver and is
+strengthened from round to round; it may be trained outside the session step budget ([Results](RESULTS.md), Owner decisions of 26.12.2026).
 
 - **Division of work.** The network proposes: which moves and pieces to try first for the shown terms, and programs longer than the
   search can list, built part by part. Programs,

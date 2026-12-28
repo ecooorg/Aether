@@ -1,7 +1,7 @@
 # Aether Development Roadmap
 
-**Document version:** 3.0.0  
-**Baseline date:** 2026-12-26  
+**Document version:** 3.1.0  
+**Baseline date:** 2026-12-28  
 **Status:** Canonical cross-project strategic plan
 
 ## 1. Document contract
@@ -16,31 +16,34 @@ A milestone is complete only when its acceptance criteria are satisfied by imple
 
 ## 2. Current program
 
-Owner decision, 2026-12-26: the only active program is the [agent development strategy](docs/AGENT_DEVELOPMENT_STRATEGY.md).
+Owner decisions, 2026-12-26 and 2026-12-28: the only active program is the [agent development strategy](docs/AGENT_DEVELOPMENT_STRATEGY.md).
 Genesis and Reverse become the two halves of one agent, Aether, which learns from a world that answers. Versions of a half
 compete, not agents. Steps are in the [development plan](docs/DEVELOPMENT_PLAN.md), gates in the
 [evaluation protocol](docs/EVALUATION_PROTOCOL.md).
+
+Since 2026-12-28 the present agent is the paused yardstick, and new concepts compete in a tournament of prototypes inside
+WORLD-03. State on that day: WORLD-00 to WORLD-02 finished, WORLD-03 in progress, the rest not started. The current state is in the
+[execution register](AETHER_EXECUTION_REGISTER.md).
 
 | Order | Step (`RM-WORLD`) | Depends on |
 |---:|---|---|
 | 0 | WORLD-00: Foundation: data pack, split, interpreter, checker, message format, new folders, baseline | the strategy |
 | 1 | WORLD-01: Solver and Explorer on real sequences, sessions with memory | WORLD-00 |
 | 2 | WORLD-02: Dreamer and Critic, the board, first comparison; then the old copies are taken out | WORLD-01 |
-| 3 | WORLD-03: Homeostat decides what to do; every drive compared with and without | WORLD-02 |
+| 3 | WORLD-03: First a source of growth, sought by the tournament; then a homeostat that decides what to do, every drive compared with and without | WORLD-02 |
 | 4 | WORLD-04: Seven days alone, then the switch-off test | WORLD-03 |
 | 5 | WORLD-05: The agent proposes its own challengers | WORLD-04 |
 | 6 | WORLD-06: Second world: small open-source functions with tests | WORLD-04 |
 | 7 | WORLD-07: Owner decision: the new Aether in place of the frozen originals | WORLD-05 |
 
-The twin experiment (`RM-TWIN`) was the preparatory stage and closed on 2026-12-26; its record is
-[TWIN_EXPERIMENT.md](docs/TWIN_EXPERIMENT.md). Every earlier milestone is retired; its text is in `ecooorg/Aether-data` under
-`archive/superseded-docs/Aether/`.
+The twin experiment (`RM-TWIN`) was the preparatory stage and closed on 2026-12-26; its record and the text of every earlier,
+retired milestone are in `ecooorg/Aether-data` under `archive/`.
 
 ## 3. Gates
 
 - Live agent sources are not changed; self-evolution of the live agents needs a later Owner decision.
 - Code of a candidate or challenger runs only in Aether_Lab's isolation. Stage B stays NO-GO.
-- A challenger becomes champion only by a recorded comparison (strategy, section 5).
+- A challenger becomes champion only by a recorded comparison (strategy, section 5); what the winner of the tournament changes is decided by the Owner.
 - No check is weakened to get a result.
 
 ## 4. Project-local execution
@@ -48,8 +51,7 @@ The twin experiment (`RM-TWIN`) was the preparatory stage and closed on 2026-12-
 Each agent and Lab keeps its work queue in its root `NEXT.md`; the consolidated status is
 `AETHER_EXECUTION_REGISTER.json`.
 
-
-## 15. Stable roadmap milestone identifiers
+## 5. Stable roadmap milestone identifiers
 
 These identifiers are the canonical parent references used by the execution register. They are stable interfaces; changing their meaning requires an explicit Roadmap change and migration of affected register references.
 

@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-28T12:22:24Z",
+ "updated": "2026-12-28T12:47:14Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -118,9 +118,9 @@
   {
    "id": "03.18",
    "title": "A tiny router that divides the step budget",
-   "state": "later",
+   "state": "dropped",
    "text": "Measured: no division of the steps solves more, so not built",
-   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md"
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
   },
   {
    "id": "03.19",
@@ -137,66 +137,73 @@
    "evidence": "https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md"
   },
   {
-   "id": "03.29",
+   "id": "03.30",
    "title": "Tournament of nine new ideas, each against itself without the idea",
    "state": "now",
    "text": "Round 1: 129 lives of 15 minutes. The best four go on to lives ten times longer",
-   "evidence": null
+   "evidence": "https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md"
   },
   {
    "id": "03.21",
    "title": "Own ideas with their own measure",
-   "state": "later",
-   "text": "Measured: links add 54 practice rows; exact rules +20% in practice but too many false on unseen; paused",
-   "evidence": null
+   "state": "dropped",
+   "text": "Measured: links add 54 practice rows; exact rules +20% in practice, too many false on unseen; off",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
   },
   {
    "id": "03.22",
    "title": "Every program against every sequence",
-   "state": "later",
+   "state": "dropped",
    "text": "Ceiling measured: small on rows tried in vain (about 50)",
-   "evidence": null
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
   },
   {
    "id": "03.23",
    "title": "Wave: variants of every find",
-   "state": "later",
+   "state": "dropped",
    "text": "Built and compared: +4-6% solved in practice, fails two right per wrong on unseen rows; off",
-   "evidence": null
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
   },
   {
    "id": "03.24",
    "title": "Patterns with holes",
-   "state": "later",
+   "state": "dropped",
    "text": "Ceiling measured: about 1% more practice rows; not built",
-   "evidence": null
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
   },
   {
    "id": "03.25",
    "title": "Near misses as stepping stones",
    "state": "later",
-   "text": "Idea of 28.12.2026: ceiling measured first",
+   "text": "Idea of 28.12.2026: waits for the outcome of the tournament",
    "evidence": null
   },
   {
    "id": "03.26",
    "title": "Learn from all that was built",
    "state": "later",
-   "text": "Idea of 28.12.2026: ceiling measured first",
+   "text": "Idea of 28.12.2026: waits for the outcome of the tournament",
    "evidence": null
   },
   {
    "id": "03.27",
    "title": "Guess, run, repair",
    "state": "later",
-   "text": "Idea of 28.12.2026: ceiling measured first",
+   "text": "Idea of 28.12.2026: waits for the outcome of the tournament",
    "evidence": null
   },
   {
    "id": "03.28",
    "title": "Curiosity by compression",
    "state": "later",
-   "text": "Idea of 28.12.2026: ceiling measured first",
+   "text": "Idea of 28.12.2026: waits for the outcome of the tournament",
+   "evidence": null
+  },
+  {
+   "id": "03.29",
+   "title": "Pieces for what stays unsolved",
+   "state": "later",
+   "text": "Idea of 28.12.2026: waits for the outcome of the tournament",
    "evidence": null
   },
   {
@@ -232,7 +239,7 @@
    "title": "Projects over several sessions",
    "state": "done",
    "text": "Built and compared; stays switched off: more false answers",
-   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md"
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
   },
   {
    "id": "03.8",
@@ -246,7 +253,7 @@
    "title": "Sleep sessions",
    "state": "dropped",
    "text": "Merged into 03.15: learning between rounds is the agent's sleep",
-   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md"
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
   }
  ],
  "past": [
@@ -280,10 +287,31 @@
    "text": "Rehearsed once by hand on the champion memory; not yet from the state in Aether-data"
   },
   {
+   "id": "04.4",
+   "title": "Switch-off test",
+   "state": "written",
+   "text": "Scoring rules with controls in the Lab; no records exist yet",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
+  },
+  {
+   "id": "04.5",
+   "title": "Self-model and mirror test",
+   "state": "written",
+   "text": "Self-model in Reverse, scoring in the Lab; not called by sessions, no repetition run",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
+  },
+  {
    "id": "04.6",
    "title": "Interruption and damage tests",
    "state": "written",
    "text": "Tests in the Lab; not yet rehearsed in the live workflows"
+  },
+  {
+   "id": "04.7",
+   "title": "Weekly message",
+   "state": "written",
+   "text": "Templates, random control and verdict in the Lab; nothing sends a message",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
   },
   {
    "id": "05.1",
@@ -297,6 +325,27 @@
    "title": "The Lab takes a challenger from the agent",
    "state": "written",
    "text": "Rules and tests in the Lab; no workflow starts it and the agent writes no proposals yet"
+  },
+  {
+   "id": "05.4",
+   "title": "Own challengers",
+   "state": "written",
+   "text": "Limits and scoring in the Lab; the agent writes no proposals",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
+  },
+  {
+   "id": "05.5",
+   "title": "Reasons from the self-model",
+   "state": "written",
+   "text": "Weakest families first, with a random control; no change uses it",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
+  },
+  {
+   "id": "05.6",
+   "title": "Stranger and continuity tests",
+   "state": "written",
+   "text": "Scoring rules with controls in the Lab; no records exist yet",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
   }
  ],
  "overview": [
@@ -322,19 +371,19 @@
    "phase": 3,
    "title": "Homeostat",
    "state": "progress",
-   "text": "Current phase, steps below"
+   "text": "The tournament of prototypes; other steps wait for it"
   },
   {
    "phase": 4,
    "title": "Alone",
    "state": "ahead",
-   "text": "Not counted; 04.1, 04.2, 04.6 written ahead; 04.3-04.5, 04.7 not started"
+   "text": "Not counted; all but 04.3 written ahead, nothing switched on"
   },
   {
    "phase": 5,
    "title": "The agent changes itself",
    "state": "ahead",
-   "text": "Not counted; 05.1-05.6 written ahead or in progress; 05.7 not started"
+   "text": "Not counted; all but 05.7 written ahead, 05.2 closed without gain"
   },
   {
    "phase": 6,

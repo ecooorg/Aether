@@ -1,15 +1,16 @@
 # Operations: running, watching, stopping and repairing
 
 **Topic owner:** this document. **Parent:** [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md), sections 10 and 12.
-**Status:** target procedures; each becomes valid when the step that builds it is finished. Until then nothing runs by itself:
-the half-hourly rounds of the preparatory stage were stopped on 2026-12-26.
+**Status:** sections 1 to 4 and 7 describe what works today unless a phase is named. No session starts by itself. What runs without
+a hand: publication, register, scoreboard and archive check in Aether, and the scheduler that reads the state every minute.
 
 ## 1. Ways of running
 
 | Way | Phase | Started by | Frequency |
 | --- | --- | --- | --- |
+| Round of the tournament | 3 | The Owner's button for a prepared round, or the assistant (`tournament.yml` in Aether_Lab) | one at a time |
 | By hand | 0 to 3 | The assistant during work | as needed |
-| Series | 1 to 3 | The Owner's buttons or the assistant: 1, 10 or 25 sessions, one after another | up to 48 a day |
+| Series of the champion | 1 to 3, now paused | The Owner's buttons: 1 or 10 sessions, one after another | up to 48 a day |
 | Comparison | from 2 | The assistant, later the agent's proposal | one at a time |
 | Alone | from 4 | Start button of the Owner | every 30 minutes for up to seven days |
 
@@ -25,7 +26,7 @@ described in one place: [architecture](AETHER_CONTROL_CENTER.md).
 
 | Need | Way |
 | --- | --- |
-| Stop everything | Stop button; the next session does not start and a running one is cancelled |
+| Stop everything | Stop button; a running round, session or comparison is cancelled and nothing new starts |
 | Undo a session | Return both memories to the commit before it; both halves together |
 | Undo a champion | Return `champion/` to the commit named in the last comparison |
 | Doubt about the world | Freeze: no comparison counts until the planted cases pass again |
@@ -53,7 +54,7 @@ something pass.
 | Item | Limit |
 | --- | --- |
 | Session | 20 minutes, 1,000,000,000 steps |
-| Actions runs of the program | one session or one comparison at a time |
+| Actions runs of the program | one session or one comparison at a time; a round of the tournament up to 256 lives, about 18 side by side |
 | Outside model | at most 2 requests a week, only under the boredom rule; 0 on the Owner's word |
 | Repository | 20 MiB now; up to 20 MiB per version and 60 MiB in total by a separate change when needed |
 | `Aether-data` | the ceiling set in Shared Core |

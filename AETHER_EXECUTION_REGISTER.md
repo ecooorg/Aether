@@ -4,16 +4,16 @@
 
 ## Current program: state of phases, steps and subtasks
 
-Updated 2026-12-28T12:22:24Z (UTC). Source: `AETHER_PROGRESS.json`; the Control Center shows the same.
+Updated 2026-12-28T12:47:14Z (UTC). Source: `AETHER_PROGRESS.json`; the Control Center shows the same.
 
 | Phase | State | Note |
 |---|---|---|
 | 0. Foundation | **Finished** | All steps |
 | 1. Solver and Explorer | **Finished** | All steps, gate 1 passed |
 | 2. Dreamer and Critic | **Finished** | All steps, gate 2 accepted by the Owner |
-| 3. Homeostat | **In progress** | Current phase, steps below |
-| 4. Alone | **Parts written ahead** | Not counted; 04.1, 04.2, 04.6 written ahead; 04.3-04.5, 04.7 not started |
-| 5. The agent changes itself | **Parts written ahead** | Not counted; 05.1-05.6 written ahead or in progress; 05.7 not started |
+| 3. Homeostat | **In progress** | The tournament of prototypes; other steps wait for it |
+| 4. Alone | **Parts written ahead** | Not counted; all but 04.3 written ahead, nothing switched on |
+| 5. The agent changes itself | **Parts written ahead** | Not counted; all but 05.7 written ahead, 05.2 closed without gain |
 | 6. Second world | **Not started** | Needs gate 4 and the Owner's approval |
 | 7. The originals | **Not started** | Not started |
 
@@ -40,18 +40,19 @@ Updated 2026-12-28T12:22:24Z (UTC). Source: `AETHER_PROGRESS.json`; the Control 
 | &nbsp;&nbsp;- subtask | Finished | Network learning from its own finds: no change |
 | &nbsp;&nbsp;- subtask | Not yet | Looking for another source of growth |
 | **03.17** Own small network proposes programs (not yet part of the agent) | **Not yet** | Paused by the Owner on 28.12.2026 after round 4; the stored state resumes it |
-| **03.18** A tiny router that divides the step budget | **Not yet** | Measured: no division of the steps solves more, so not built |
+| **03.18** A tiny router that divides the step budget | **Dropped** | Measured: no division of the steps solves more, so not built |
 | **03.19** Own network as a teacher outside the session | **Not yet** | Stop rule: fewer than 6 probe rows beyond champion 7 after all rounds |
 | **03.20** Map of what is missed | **Finished** | The language can write about 12% of unseen rows, the champion solves 8.8%; a richer one at least 22% |
-| **03.29** Tournament of nine new ideas, each against itself without the idea | **In progress (current focus)** | Round 1: 129 lives of 15 minutes. The best four go on to lives ten times longer |
-| **03.21** Own ideas with their own measure | **Not yet** | Measured: links add 54 practice rows; exact rules +20% in practice but too many false on unseen; paused |
-| **03.22** Every program against every sequence | **Not yet** | Ceiling measured: small on rows tried in vain (about 50) |
-| **03.23** Wave: variants of every find | **Not yet** | Built and compared: +4-6% solved in practice, fails two right per wrong on unseen rows; off |
-| **03.24** Patterns with holes | **Not yet** | Ceiling measured: about 1% more practice rows; not built |
-| **03.25** Near misses as stepping stones | **Not yet** | Idea of 28.12.2026: ceiling measured first |
-| **03.26** Learn from all that was built | **Not yet** | Idea of 28.12.2026: ceiling measured first |
-| **03.27** Guess, run, repair | **Not yet** | Idea of 28.12.2026: ceiling measured first |
-| **03.28** Curiosity by compression | **Not yet** | Idea of 28.12.2026: ceiling measured first |
+| **03.30** Tournament of nine new ideas, each against itself without the idea | **In progress (current focus)** | Round 1: 129 lives of 15 minutes. The best four go on to lives ten times longer |
+| **03.21** Own ideas with their own measure | **Dropped** | Measured: links add 54 practice rows; exact rules +20% in practice, too many false on unseen; off |
+| **03.22** Every program against every sequence | **Dropped** | Ceiling measured: small on rows tried in vain (about 50) |
+| **03.23** Wave: variants of every find | **Dropped** | Built and compared: +4-6% solved in practice, fails two right per wrong on unseen rows; off |
+| **03.24** Patterns with holes | **Dropped** | Ceiling measured: about 1% more practice rows; not built |
+| **03.25** Near misses as stepping stones | **Not yet** | Idea of 28.12.2026: waits for the outcome of the tournament |
+| **03.26** Learn from all that was built | **Not yet** | Idea of 28.12.2026: waits for the outcome of the tournament |
+| **03.27** Guess, run, repair | **Not yet** | Idea of 28.12.2026: waits for the outcome of the tournament |
+| **03.28** Curiosity by compression | **Not yet** | Idea of 28.12.2026: waits for the outcome of the tournament |
+| **03.29** Pieces for what stays unsolved | **Not yet** | Idea of 28.12.2026: waits for the outcome of the tournament |
 | **03.3** Chooses what to study by curiosity | **Not yet** | Frozen until the agent grows by itself (Owner, 28.12.2026) |
 | **03.4** Boredom, tension and energy divide the session | **Not yet** | Frozen until the agent grows by itself (Owner, 28.12.2026) |
 | **03.5** More effort where the outcome is open | **Not yet** | Frozen until the agent grows by itself (Owner, 28.12.2026) |
@@ -66,9 +67,15 @@ Updated 2026-12-28T12:22:24Z (UTC). Source: `AETHER_PROGRESS.json`; the Control 
 |---|---|---|
 | **04.1** Start signal, daily message, stop rules | **Written ahead** | Code and tests in the Lab; not switched on, the Stop button does not reach it |
 | **04.2** Restore rehearsed | **Written ahead** | Rehearsed once by hand on the champion memory; not yet from the state in Aether-data |
+| **04.4** Switch-off test | **Written ahead** | Scoring rules with controls in the Lab; no records exist yet |
+| **04.5** Self-model and mirror test | **Written ahead** | Self-model in Reverse, scoring in the Lab; not called by sessions, no repetition run |
 | **04.6** Interruption and damage tests | **Written ahead** | Tests in the Lab; not yet rehearsed in the live workflows |
+| **04.7** Weekly message | **Written ahead** | Templates, random control and verdict in the Lab; nothing sends a message |
 | **05.1** Decisions moved into slots | **Written ahead** | Decisions read from slot formulas in both champions; identical sessions and probe sheet |
 | **05.3** The Lab takes a challenger from the agent | **Written ahead** | Rules and tests in the Lab; no workflow starts it and the agent writes no proposals yet |
+| **05.4** Own challengers | **Written ahead** | Limits and scoring in the Lab; the agent writes no proposals |
+| **05.5** Reasons from the self-model | **Written ahead** | Weakest families first, with a random control; no change uses it |
+| **05.6** Stranger and continuity tests | **Written ahead** | Scoring rules with controls in the Lab; no records exist yet |
 
 ## Register of the earlier program (retired work and older tasks)
 

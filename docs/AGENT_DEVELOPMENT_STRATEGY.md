@@ -1,8 +1,9 @@
 # Agent development strategy: agents that learn from a world that answers
 
-**Status:** the active program since 2026-12-26 (Owner decision). Phase 0 is finished (2026-12-26); phase 1 is running.
-**Replaces:** the half-hourly rounds of small code changes described in [TWIN_EXPERIMENT.md](TWIN_EXPERIMENT.md). They were
-stopped on 2026-12-26 at 04:45 UTC.
+**Status:** the active program since 2026-12-26 (Owner decision). Phases 0 to 2 are finished, phase 3 is under way as a
+tournament of prototypes (section 1a). The state is kept in the [plan](DEVELOPMENT_PLAN.md) only.
+**Replaces:** the preparatory stage with twin copies, stopped on 2026-12-26 at 04:45 UTC and archived in private `Aether-data`
+under `archive/twin-stage-2026-12-26/`.
 **Unchanged:** the originals of both agents, Shared Core and Owner control.
 
 Everything done up to 2026-12-26 counts as the preparatory stage. It gave the evidence this strategy rests on.
@@ -18,7 +19,9 @@ named here counts.
 | How is a result told from chance? | [Evaluation protocol](EVALUATION_PROTOCOL.md) |
 | How do own ideas and a self come about, and how are they tested? | [Autonomy and self](AUTONOMY_AND_SELF.md) |
 | How is it run, stopped and repaired? | [Operations](OPERATIONS.md) |
-| What is done and what is next? | [Execution register](../AETHER_EXECUTION_REGISTER.json) |
+| What was measured and decided so far? | [Results](RESULTS.md) |
+| Which untested ideas are there? | [Ideas](ASYMMETRIC_IDEAS.md) |
+| How far is every step? | [Execution register](../AETHER_EXECUTION_REGISTER.md) |
 
 ## 1. Goal
 
@@ -28,6 +31,18 @@ language model inside.
 Outside models are builders and, rarely, advisers.
 
 Feeling and consciousness cannot be measured here and are not claimed. What is measured is behaviour (section 11).
+
+## 1a. Change of course, 28.12.2026 (Owner decision)
+
+Sections 4 to 9 describe the agent as it was built. It learned to solve, to doubt and to ask, and then stopped growing: more
+practice and better sharing of effort hardly raise the number of right answers on sequences it has never seen. So the
+question is no longer how to steer this agent better, but which idea makes knowledge accumulate at all.
+
+- **Goal and principles stay** (sections 1 and 3). Growth is measured as right answers on unseen sequences, with false ones counted.
+- **The present agent is the yardstick.** Its development is paused; its code and memory do not change.
+- **Several concepts compete** as small prototypes on one bench, each also against itself without its idea. This is the
+  [tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md).
+- **The outcome decides** which parts of sections 4 to 9 remain. Until then they hold for the champion, not for the prototypes.
 
 ## 2. What the preparatory stage showed
 
@@ -115,14 +130,12 @@ The first two levels let the agent act on its own from the start, long before it
 
 Only one half has a challenger at a time, otherwise nobody knows which change helped.
 
-**The new exam.** This comparison replaces the present exam, which judges the old agents on the old tasks. The present exam
-is neither changed nor weakened: it stays as it is until the new one works and is then retired with the old copies. Two
-rules carry over: code of a challenger runs only in the Lab's isolation, and nobody who writes a challenger opens the final
+**The exam.** This comparison replaced the exam of the old agents, which was retired with the old copies on 2026-12-26. Two
+rules carried over: code of a challenger runs only in the Lab's isolation, and nobody who writes a challenger opens the final
 test.
 
-**Moving over.** The new folders are built beside the old ones. The old copies are used by 68 code and workflow files, so
-they are taken out together with those references after the first successful comparison, archived in `Aether-data`, and
-kept in Git history. The originals of both agents stay frozen as a store of ready parts.
+**Moving over.** Done on 2026-12-26: the old copies and all references to them were taken out after the first successful
+comparison and archived in `Aether-data`. The originals of both agents stay frozen as a store of ready parts.
 
 ## 6. First world: number sequences
 
@@ -145,7 +158,7 @@ so doubt and questions matter from the first day.
 
 - Filter: at least 24 terms, the first 24 below 10^12 in size, and none of the keywords `dead`, `word`, `cons`, `tabl`,
   `tabf`, `dumb`, `less`, `fini`.
-- One frozen pack of 60,000 sequences, made by a script from a named commit of the export, with a SHA-256 of the result.
+- One frozen pack of 60,000 sequences (pack 2 since 2026-12-26: 88,357 for practice, [World specification](WORLD_SPECIFICATION.md), section 12), made by a script from a named commit of the export, with a SHA-256 of the result.
 - Split by a hash of the sequence number: 70% practice, 15% tuning, 15% final test. The final test is not opened for
   tuning; every use of it is logged.
 - Duplicates and plain shifts of one sequence stay in the same part of the split.
@@ -166,7 +179,7 @@ A program is a small expression tree for the term at position `n`.
 
 | Group | Elements |
 | --- | --- |
-| Values | `n`, small constants 0, 1, 2, earlier terms `a(n-1)`, `a(n-2)` |
+| Values | `n`, small constants 0, 1, 2, earlier terms up to six places back (two in language 1) |
 | Arithmetic | add, subtract, multiply, whole division, remainder |
 | Choice | if positive, then, else |
 | Repetition | bounded loop with one or two running values, sum or count over a range |
@@ -335,7 +348,7 @@ gets a short report with options. Steps are in the [development plan](DEVELOPMEN
 | **0. Foundation** | Data pack, split, interpreter, checker, message format, the new folders, simple search as a baseline | Two runs with the same seed give identical results; the checker refuses planted wrong programs; the baseline is measured on the tuning part |
 | **1. Solver and Explorer** | Both existing mechanisms moved to real sequences, sessions with memory | Better than the baseline on the tuning part in all five runs, and forecasts better than the past average |
 | **2. Dreamer and Critic** | Pieces that can rest, links checked by the world, own tasks, refutation, the board | With pieces more sequences are matched than without them on the same budget; the Critic finds at least 90% of planted false matches |
-| **3. Homeostat** | A larger pack first; then the four values choose what to do, steps follow forecasts, projects and sleep | Chosen goals bring more learning per step than random ones; every drive compared with and without |
+| **3. Homeostat** | A larger pack first; then the four values choose what to do, steps follow forecasts, projects and sleep. Since 28.12.2026: first a source of growth, by the tournament | Chosen goals bring more learning per step than random ones; every drive compared with and without |
 | **4. Running alone** | Sessions every 30 minutes for seven days, then the switch-off test | The random goals show growth over the week; no manual repair; learning continues without outside help |
 | **5. Own challengers** | The agent proposes changes to its own mechanisms and tests them as challengers | At least one challenger proposed by the agent, without an outside model, becomes champion |
 | **6. Second world** | Small open-source functions with their tests, run in the Lab's isolation | Written as a separate plan after phase 4 |
@@ -371,8 +384,10 @@ Phases 1 to 3 allow three serious attempts each. A serious attempt changes the m
 | Up to 20 MiB per agent, 60 MiB per repository with its two versions | Agreed 2026-12-26, applied when needed |
 | End of the half-hourly rounds and move to the rebuild | Agreed 2026-12-26, rounds stopped |
 | The agent may have links checked by the world and set itself tasks, without network and without running foreign code | Agreed 2026-12-26 |
-| Larger pack of sequences | Agreed 2026-12-26, after phase 2 |
+| Larger pack of sequences | Agreed 2026-12-26; pack 2 in use |
 | Order: Dreamer, Critic and own tasks first, then motivation, projects and sleep, limits for own challengers in phase 5 | Agreed 2026-12-26 |
+| What only shares out effort is frozen until the agent grows by itself; ceilings are measured first | Decided 28.12.2026 |
+| Champion paused; tournament of nine prototypes with a richer language, own tasks by the rule of PowerPlay and a measure of initiative | Decided 28.12.2026 |
 | Automatic sessions every 30 minutes (phase 4) | Open, asked when phase 3 closes |
 | Second world, transfer into the originals | Open, later |
 

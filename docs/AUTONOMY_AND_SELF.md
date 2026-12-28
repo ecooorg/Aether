@@ -1,7 +1,8 @@
 # Autonomy and self: from a solver to an agent with ideas of its own
 
 **Topic owner:** this document. **Parent:** [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md), section 1.
-**Status:** target ladder and tests. No level has been reached by the united agent yet.
+**Status:** target ladder and tests. L0 is reached. No higher level is counted: its test has not been passed twice, a week apart,
+and after three to ten sessions the champion stops getting better through its own practice ([Results](RESULTS.md)).
 
 ## 1. What is meant, and what is not claimed
 
