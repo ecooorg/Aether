@@ -50,9 +50,9 @@
   },
   {
    "at": "2026-12-28T18:35:35Z",
-   "right": 103.7,
-   "false": 19.7,
-   "who": "Own choice",
+   "right": 104.3,
+   "false": 18.0,
+   "who": "Knows what it can",
    "note": "best of second-queue-1, mean of 3 lives",
    "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52345482458"
   },
@@ -547,7 +547,7 @@
    "run": 52345482458,
    "at": "2026-12-28T18:35:35Z",
    "life": 900.0,
-   "lives": 120,
+   "lives": 126,
    "rows": [
     {
      "name": "breeding",
@@ -718,6 +718,38 @@
      "false": 8.0,
      "stays": false,
      "without": 80.0
+    },
+    {
+     "name": "knower",
+     "title": "Knows what it can",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      11.3,
+      339.7,
+      412.3,
+      451.3,
+      463.0
+     ],
+     "false": 7.3,
+     "stays": false
+    },
+    {
+     "name": "knower",
+     "title": "Knows what it can",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.0,
+      96.3,
+      100.3,
+      102.3,
+      104.3
+     ],
+     "false": 18.0,
+     "stays": false
     },
     {
      "name": "library",
@@ -935,5 +967,5 @@
    ]
   }
  ],
- "updated": "2026-12-28T19:56:33Z"
+ "updated": "2026-12-28T20:32:32Z"
 }
