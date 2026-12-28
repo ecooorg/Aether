@@ -49,7 +49,7 @@ tests exist, the step does not count until its turn comes and its *done when* ho
 | 03.15 rounds: search, learn, search | **In progress** (rules over more earlier terms accepted: Genesis version 7) |
 | 03.16 free running on the encyclopedia | **Measured, no self-growth** (27.12.2026): after 30 sessions the exam was 4.8% and 3.5% above the exam after 10, under the 15% asked. Waits for a new source of growth |
 | 03.3, 03.4, 03.5, 03.8, 03.10, 05.4, 04.3 | **Frozen** until the agent grows by itself (Owner, 28.12.2026) |
-| 03.19 to 03.28 | Added on 28.12.2026; 03.22 and 03.23 **in progress** |
+| 03.19 to 03.28 | Added on 28.12.2026; 03.23 built and compared, not accepted; 03.24 **in progress** |
 | 03.6 projects over several sessions | **Built and compared, switched off** (28.12.2026). Two seeds, 30 sessions each. Projects were finished or given up and none was forgotten (9 per run: 1 and 4 reached, 5 and 2 given up, 3 open). On the 2000-row development probe after the sessions: matches 183 against 176 and 184 against 166 without projects, but false answers 63 against 30 and 66 against 36, which fails the two-right-per-wrong rule. The forecast skill that the projects aim at did not rise in their families. Code: `champion/projects.py` in Aether_Reverse, `PROJECTS = False` |
 | 03.12 sleep sessions | Merged into 03.15 |
 | 03.18 a tiny router that divides the step budget | **Measured, not built** (added by the Owner on 27.12.2026). 28.12.2026, 990 practice rows: eight divisions of the step budget (table 10/20/50%, rules 0/5/25%, meeting search 0/20/60/100%) were tried; none solved a single row beyond the 53 that champion 7 solves, and four times the budget gives 54. A router therefore has no example on which to choose differently. To be looked at again when a different division starts to solve different rows |
@@ -383,8 +383,18 @@ Measured on 28.12.2026 (champion 7, memory after 30 sessions, probe kept out of 
 | 03.22, only rows tried in vain against all solved programs | 5 of 3,000 sampled, about 50 in all: small | not measured |
 | 03.23, variants of closed-formula solutions against all unsolved rows | 523 rows hit over six waves, 285 the solver does not find by itself (about +5% on 5,894 solutions) | the wave used as a solver: 10 rows more, 28 false, which fails two right per wrong. Finds kept and learned from (34 new pieces): 179 solved against 177 |
 
-So the wave multiplies what the agent has solved and barely moves what it can solve on new rows. It is built
-as a challenger next and accepted only by a won comparison.
+So the wave multiplies what the agent has solved and barely moves what it can solve on new rows.
+
+Compared on 28.12.2026 (built into Genesis, off by default; 2 seeds of 30 sessions with and without it):
+
+| Seed | Practice matches, without / with | Unseen probe right, without / with | False, without / with |
+|---|---|---|---|
+| 1 | 1,248 / 1,298 | 176 / 169 | 30 / 36 |
+| 2 | 1,198 / 1,269 | 166 / 179 | 36 / 58 |
+
+**Not accepted:** more is solved in practice (+4% and +6%), but on unseen rows the change fails two right per
+wrong. The switch stays off. Step 03.24 goes next, before 03.21: more finds of the same kind did not carry
+over to new rows, so the next try is at more general forms learned from them.
 
 ## 6. Phase 4 - Alone (`WORLD-04`)
 

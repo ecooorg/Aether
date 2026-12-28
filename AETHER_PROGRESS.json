@@ -146,21 +146,21 @@
   {
    "id": "03.22",
    "title": "Every program against every sequence",
-   "state": "now",
-   "text": "Ceiling measured: small on rows tried in vain (about 50); joins 03.23",
+   "state": "later",
+   "text": "Ceiling measured: small on rows tried in vain (about 50)",
    "evidence": null
   },
   {
    "id": "03.23",
    "title": "Wave: variants of every find",
-   "state": "now",
-   "text": "Ceiling measured: 285 practice rows more, 2 unseen of 2,000; challenger next",
+   "state": "later",
+   "text": "Built and compared: +4-6% solved in practice, fails two right per wrong on unseen rows; off",
    "evidence": null
   },
   {
    "id": "03.24",
    "title": "Patterns with holes",
-   "state": "next",
+   "state": "now",
    "text": "Idea of 28.12.2026: ceiling measured first",
    "evidence": null
   },
