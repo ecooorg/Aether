@@ -50,9 +50,9 @@
   },
   {
    "at": "2026-12-28T18:35:35Z",
-   "right": 100.3,
-   "false": 18.3,
-   "who": "Library from experience",
+   "right": 103.7,
+   "false": 19.7,
+   "who": "Own choice",
    "note": "best of second-queue-1, mean of 3 lives",
    "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52345482458"
   },
@@ -547,8 +547,76 @@
    "run": 52345482458,
    "at": "2026-12-28T18:35:35Z",
    "life": 900.0,
-   "lives": 96,
+   "lives": 120,
    "rows": [
+    {
+     "name": "breeding",
+     "title": "Breeding library",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      11.3,
+      334.3,
+      392.3,
+      419.0,
+      429.7
+     ],
+     "false": 9.0,
+     "stays": false,
+     "without": 452.7
+    },
+    {
+     "name": "breeding",
+     "title": "Breeding library",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.0,
+      96.7,
+      103.0,
+      103.0,
+      101.0
+     ],
+     "false": 24.7,
+     "stays": false,
+     "without": 104.3
+    },
+    {
+     "name": "chooser",
+     "title": "Own choice",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      11.3,
+      354.7,
+      444.7,
+      473.7,
+      477.3
+     ],
+     "false": 9.7,
+     "stays": false,
+     "chance": 457.0
+    },
+    {
+     "name": "chooser",
+     "title": "Own choice",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.0,
+      97.7,
+      101.7,
+      104.0,
+      103.7
+     ],
+     "false": 19.7,
+     "stays": false,
+     "chance": 101.0
+    },
     {
      "name": "compose",
      "title": "Composed programs",
@@ -867,5 +935,5 @@
    ]
   }
  ],
- "updated": "2026-12-28T19:28:09Z"
+ "updated": "2026-12-28T19:56:33Z"
 }
