@@ -83,7 +83,7 @@ def build(data: Path, old: dict | None, now: str) -> dict:
     for path in sorted((data / "lab" / "tournament").glob("*/outcome.json"), key=lambda p: int(p.parent.name.rpartition("-")[2])):
         newest[path.parent.name.rpartition("-")[0]] = path
     for label, path in newest.items():
-        if label.startswith("trial") or label.endswith("-again") or "-plus-" in label:
+        if label.startswith(("trial", "relay")) or label.endswith("-again") or "-plus-" in label:
             continue
         # prototypes of the line beside a round, and repeats, are shown with that round
         repeats = [p.parent for kind in ("again", "plus") for p in path.parents[1].glob(f"{label}-{kind}-*/outcome.json")]
