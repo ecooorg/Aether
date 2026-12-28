@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-27T16:28:59Z",
+ "updated": "2026-12-28T06:27:02Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -90,8 +90,8 @@
   {
    "id": "03.16",
    "title": "Free running on the encyclopedia",
-   "state": "now",
-   "text": "No self-growth: learning from own finds changes nothing (175 vs 174); looking for another source of growth",
+   "state": "later",
+   "text": "No self-growth in 30 sessions; waits for a new source of growth",
    "evidence": null,
    "sub": [
     {
@@ -103,7 +103,7 @@
      "text": "Network learning from its own finds: no change"
     },
     {
-     "state": "now",
+     "state": "later",
      "text": "Looking for another source of growth"
     },
     {
@@ -114,9 +114,9 @@
   },
   {
    "id": "03.17",
-   "title": "Outside adviser: a small open model in GitHub Actions",
-   "state": "next",
-   "text": "Training notebook ready (private repo); waiting for a run on a free GPU",
+   "title": "Own small network proposes programs (not yet part of the agent)",
+   "state": "now",
+   "text": "Outside model stopped (3 of 200); own network of 25 million weights in training on a free GPU",
    "evidence": "https://github.com/ecooorg/Aether_Lab/actions/runs/52102742126"
   },
   {

@@ -27,7 +27,7 @@ The Control Center and the [Execution register](../AETHER_EXECUTION_REGISTER.md)
 
 Levels are explained in [Autonomy and self](AUTONOMY_AND_SELF.md).
 
-## 1a. State of the work (27.12.2026)
+## 1a. State of the work (28.12.2026)
 
 Kept up to date with the work. **Finished**: the *done when* holds. **In progress**: being worked on. **Written ahead**: code and
 tests exist, the step does not count until its turn comes and its *done when* holds. **Not started**: neither.
@@ -47,12 +47,11 @@ tests exist, the step does not count until its turn comes and its *done when* ho
 | --- | --- |
 | 03.0, 03.1, 03.2, 03.9, 03.11, 03.13, 03.14 | Finished |
 | 03.15 rounds: search, learn, search | **In progress** (rules over more earlier terms accepted: Genesis version 7) |
-| 03.16 free running on the encyclopedia | **In progress**: a trial of 30 sessions on practice sequences (Owner's decision of 27.12.2026) |
+| 03.16 free running on the encyclopedia | **Measured, no self-growth** (27.12.2026): after 30 sessions the exam was 4.8% and 3.5% above the exam after 10, under the 15% asked. Waits for a new source of growth |
 | 03.3, 03.4, 03.5, 03.10 | Measured once, no gain then; to be tested again |
 | 03.6 projects over several sessions | **Built and compared, switched off** (28.12.2026). Two seeds, 30 sessions each. Projects were finished or given up and none was forgotten (9 per run: 1 and 4 reached, 5 and 2 given up, 3 open). On the 2000-row development probe after the sessions: matches 183 against 176 and 184 against 166 without projects, but false answers 63 against 30 and 66 against 36, which fails the two-right-per-wrong rule. The forecast skill that the projects aim at did not rise in their families. Code: `champion/projects.py` in Aether_Reverse, `PROJECTS = False` |
 | 03.8 | Not started |
 | 03.12 sleep sessions | Merged into 03.15 |
-| 03.17 outside adviser: a small open model in GitHub Actions | **In progress**: tried without training (0 of 100 rows); fine-tuning next |
 | 03.18 a tiny router that divides the step budget | **Measured, not built** (added by the Owner on 27.12.2026). 28.12.2026, 990 practice rows: eight divisions of the step budget (table 10/20/50%, rules 0/5/25%, meeting search 0/20/60/100%) were tried; none solved a single row beyond the 53 that champion 7 solves, and four times the budget gives 54. A router therefore has no example on which to choose differently. To be looked at again when a different division starts to solve different rows |
 | 04.1 start signal, daily message, stop rules (written, not switched on) | **Written ahead**: the rules of [Operations](OPERATIONS.md) and the daily message in the Lab (`world/session/control.py`), three-day rehearsal with planted failures as tests. No schedule exists, nothing sends the message, the Stop button does not reach it |
 | 04.2 restore rehearsed | **Written ahead**: `world/session/restore.py` in the Lab seals and restores a memory; rehearsed once by hand on the champion memory, the agent did the same. Not yet rehearsed from the state kept in `Aether-data` |
@@ -407,9 +406,7 @@ Running foreign code needs stronger isolation than the interpreter of phase 0. T
 
 ## 11. Order of the next work
 
-Phases 0 and 1 are finished. Phase 2 follows in this order: 02.1 (pieces) and 02.2 (Critic) do not depend on each other; then
-02.3, 02.4, 02.5, the comparisons of 02.6 and the clearing of 02.7. The agent lacks abilities and new tasks rather than motivation:
-stronger drives would now only choose among sequences it cannot solve. This is why pieces and own tasks come before the homeostat.
+Phases 0 to 2 are finished; phase 3 is in progress. The state of every step is in section 1a.
 
 Phase 3: the order is the table "The plan of phase 3 from the evening of 26.12.2026" in section 5. Gate 3 counts only what has won a comparison; a condition
 that is not met is reported as not met.

@@ -4,7 +4,7 @@
 
 ## Current program: state of phases, steps and subtasks
 
-Updated 2026-12-27T16:28:59Z (UTC). Source: `AETHER_PROGRESS.json`; the Control Center shows the same.
+Updated 2026-12-28T06:27:02Z (UTC). Source: `AETHER_PROGRESS.json`; the Control Center shows the same.
 
 | Phase | State | Note |
 |---|---|---|
@@ -35,12 +35,12 @@ Updated 2026-12-27T16:28:59Z (UTC). Source: `AETHER_PROGRESS.json`; the Control 
 | &nbsp;&nbsp;- subtask | Finished | Outside programs (QSynt) in the network school: no clear gain, kept for study |
 | &nbsp;&nbsp;- subtask | Finished | Larger table share of the budget: the gain is in weak answers only, kept for study |
 | &nbsp;&nbsp;- subtask | Not yet | Growth shown over three rounds: not yet |
-| **03.16** Free running on the encyclopedia | **In progress (current focus)** | No self-growth: learning from own finds changes nothing (175 vs 174); looking for another source of growth |
+| **03.16** Free running on the encyclopedia | **Not yet** | No self-growth in 30 sessions; waits for a new source of growth |
 | &nbsp;&nbsp;- subtask | Finished | Trial of 30 sessions on practice sequences: no self-growth |
 | &nbsp;&nbsp;- subtask | Finished | Network learning from its own finds: no change |
-| &nbsp;&nbsp;- subtask | In progress (current focus) | Looking for another source of growth |
+| &nbsp;&nbsp;- subtask | Not yet | Looking for another source of growth |
 | &nbsp;&nbsp;- subtask | Not yet | Repeat the trial after each accepted change, else once a day (next: 28.12) |
-| **03.17** Outside adviser: a small open model in GitHub Actions | **In progress** | Training notebook ready (private repo); waiting for a run on a free GPU |
+| **03.17** Own small network proposes programs (not yet part of the agent) | **In progress (current focus)** | Outside model stopped (3 of 200); own network of 25 million weights in training on a free GPU |
 | **03.18** A tiny router that divides the step budget | **Not yet** | Measured: no division of the steps solves more, so not built |
 | **03.3** Chooses what to study by curiosity | **Not yet** | No gain while the agent did not grow (+0.4 matches). Tested again after gate 2 |
 | **03.4** Boredom, tension and energy divide the session | **Not yet** | Thresholds were never reached while the agent did not grow. Tested again after gate 2 |
