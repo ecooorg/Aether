@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TITLES = {
-    "team": "Team of three ideas",
+    "team": "Team of three ideas", "compose": "Composed programs",
     "library": "Library from experience", "neighbours": "Experience that resembles", "descent": "Descent to the simpler",
     "lists": "Language with lists", "networks": "Three networks", "rewrite": "Learns to rewrite", "double": "Two solutions",
     "laws": "Conjecture and sceptic", "rules": "Rules that spare work", "language": "Growing language",
@@ -80,9 +80,10 @@ def build(data: Path, old: dict | None, now: str) -> dict:
     rounds = []
     for path in (data / "lab" / "tournament").glob("*/outcome.json"):
         label = path.parent.name.rpartition("-")[0]
-        if label.startswith("trial") or label.endswith("-again"):
+        if label.startswith("trial") or label.endswith("-again") or "-plus-" in label:
             continue
-        repeats = [p.parent for p in path.parents[1].glob(f"{label}-again-*/outcome.json")]
+        # prototypes of the line beside a round, and repeats, are shown with that round
+        repeats = [p.parent for kind in ("again", "plus") for p in path.parents[1].glob(f"{label}-{kind}-*/outcome.json")]
         made = one_round(path.parent, sorted(repeats, key=lambda p: int(p.name.rpartition("-")[2])))
         made["at"] = made["at"] or known.get(made["run"]) or now
         rounds.append(made)

@@ -63,6 +63,17 @@ class ScoreboardTest(unittest.TestCase):
         rows = {r["name"]: r for r in made["rounds"][0]["rows"]}
         self.assertEqual((rows["repair"]["failed"], rows["repair"]["right"][-1], rows["laws"]["seeds"]), (0, 50, 3))
 
+    def test_a_prototype_of_the_line_beside_is_shown_with_its_round(self):
+        beside = [life("compose", arm, s, [2, 3, 4, 5, 6]) for arm in ("full", "without") for s in (1, 2, 3)]
+        with tempfile.TemporaryDirectory() as folder:
+            for label, lives in (("round-1-77", self.lives()), ("round-1-plus-1-79", beside)):
+                place = Path(folder) / "lab" / "tournament" / label
+                place.mkdir(parents=True)
+                (place / "outcome.json").write_text(json.dumps(lives), encoding="utf-8")
+            made = scoreboard.build(Path(folder), None, "2026-12-28T12:00:00Z")
+        self.assertEqual([r["label"] for r in made["rounds"]], ["round-1"])
+        self.assertEqual({r["name"] for r in made["rounds"][0]["rows"]}, {"compose", "laws"})
+
     def test_trials_are_left_out_and_the_time_of_a_round_stays(self):
         self.assertEqual(self.build(self.lives(), label="trial-5")["rounds"], [])
         old = {"rounds": [{"run": 77, "at": "2026-12-01T00:00:00Z"}]}
