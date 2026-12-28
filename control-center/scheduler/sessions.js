@@ -1,4 +1,4 @@
-// Runs series of sessions of the agent Aether and collects what the page shows.
+// Runs series of sessions of the agent Aether, rounds of the tournament, and collects what the page shows.
 //
 // One session: world-session.yml in the Lab, then world-record.yml in both halves. The next session starts only
 // when both halves have recorded the last one. Rules for failures: docs/OPERATIONS.md, section 4.
@@ -15,6 +15,11 @@ export const newState = () => ({
   closed: 0, // id of the last session run that was dealt with
   stopped: null, // the last stop that was carried out
   error: null,
+  tournament: null, // the round of the tournament that runs now, with its finished lives
+  scored: 0, // id of the last finished round whose numbers were asked for
+  asked: null, // { at, label, after }: a round started by the owner's button, until it appears
+  rounded: null, // the last press of that button that was dealt with
+  next: null, scoreboard: null,
   comparing: null, heads: {}, halves: {}, sessions: [], findings: [], solved: 0, comparisons: [], progress: null, events: [], tick_at: null,
 });
 
@@ -31,6 +36,55 @@ async function progress(gh, run) {
     done: jobs.filter((j) => j.conclusion === 'success').length, total: jobs.length,
     step: jobs.find((j) => j.status === 'in_progress')?.name || 'waiting',
   };
+}
+
+// A round has more jobs than one answer holds.
+async function lives(gh, run, now) {
+  let done = 0, failed = 0, total = 0, seen = 0;
+  for (let page = 1; page <= 4; page += 1) {
+    const answer = await gh.get(`${LAB}/actions/runs/${run.id}/jobs?per_page=100&page=${page}`);
+    for (const job of answer.jobs) {
+      seen += 1;
+      if (!job.name.startsWith('live')) continue;
+      total += 1;
+      if (job.conclusion === 'success') done += 1;
+      else if (job.conclusion) failed += 1;
+    }
+    if (!answer.jobs.length || seen >= (answer.total_count || 0)) break;
+  }
+  const gone = now - Date.parse(run.run_started_at);
+  const share = (done + failed) / Math.max(1, total);
+  return {
+    id: run.id, title: run.display_title.replace('tournament ', ''), url: run.html_url, since: run.run_started_at, done, failed, total,
+    // a guess only once a tenth is over; rounded, so that the state does not change every minute
+    left: share >= 0.1 && share < 1 ? Math.ceil((gone / share - gone) / 600e3) * 10 : null,
+  };
+}
+
+// The tournament: what runs, the owner's button for the next round, and new numbers after a round has ended.
+async function rounds(gh, state, control, now) {
+  const latest = (await gh.runs(LAB, 'tournament.yml'))[0];
+  state.tournament = latest && !ended(latest) ? await lives(gh, latest, now) : null;
+  if (state.asked && latest && latest.id > state.asked.after) state.asked = null;
+  if (latest && ended(latest) && latest.id !== state.scored) {
+    await gh.dispatch('Aether', 'scoreboard.yml');
+    state.scored = latest.id;
+    note(state, now, `Round ${latest.display_title.replace('tournament ', '')} ended (${latest.conclusion})`);
+  }
+  if (state.asked && now - Date.parse(state.asked.at) > LOST_MS) {
+    note(state, now, `Round ${state.asked.label} was started but never appeared on GitHub`);
+    state.asked = null;
+  }
+  const wanted = control.round;
+  if (!wanted || wanted.at === state.rounded || wanted.at <= (control.stop || '')) return;
+  state.rounded = wanted.at;
+  if (state.tournament || state.asked) return note(state, now, 'A round is already running; the button was not carried out');
+  const text = await gh.text(LAB, 'tournament/next-round.json');
+  const plan = text && JSON.parse(text);
+  if (!plan || plan.label !== wanted.label) return note(state, now, `Round ${wanted.label} is no longer the next one; nothing was started`);
+  await gh.dispatch(LAB, 'tournament.yml', { label: plan.label, life: String(plan.life), sitting: String(plan.sitting), lives: JSON.stringify(plan.lives) });
+  state.asked = { at: new Date(now).toISOString(), label: plan.label, after: latest?.id || 0 };
+  note(state, now, `Round ${plan.label} was started`);
 }
 
 // Sees to it that both halves take over a successful session. True when both have.
@@ -54,7 +108,7 @@ async function record(gh, state, now) {
 }
 
 async function carryOutStop(gh, state, control, now) {
-  for (const workflow of ['world-session.yml', 'world-compare.yml']) {
+  for (const workflow of ['world-session.yml', 'world-compare.yml', 'tournament.yml']) {
     for (const run of (await gh.runs(LAB, workflow)).filter((r) => !ended(r))) {
       await gh.cancel(LAB, run.id);
       note(state, now, `Stopped: ${run.display_title}`);
@@ -115,7 +169,14 @@ async function look(gh, state) {
   const main = (await gh.get('Aether/commits/main')).sha;
   if (state.heads.aether !== main) {
     state.progress = JSON.parse(await gh.text('Aether', 'AETHER_PROGRESS.json'));
+    state.scoreboard = JSON.parse((await gh.text('Aether', 'AETHER_SCOREBOARD.json')) || 'null');
     state.heads.aether = main;
+  }
+  const lab = (await gh.get(`${LAB}/commits/main`)).sha;
+  if (state.heads.lab !== lab) {
+    const plan = JSON.parse((await gh.text(LAB, 'tournament/next-round.json')) || 'null');
+    state.next = plan && { label: plan.label, title: plan.title, why: plan.why, lives: plan.lives.length, hours: plan.hours };
+    state.heads.lab = lab;
   }
   for (const [half, repo] of Object.entries(HALVES)) {
     const head = (await gh.get(`${repo}/commits/main`)).sha;
@@ -144,19 +205,22 @@ async function look(gh, state) {
     }));
     state.comparisons = [...state.comparisons.filter((c) => c.half !== half), ...read].sort((a, b) => b.id.localeCompare(a.id));
     state.heads[half] = head;
+    return; // the other half a minute later: a Worker may make only 50 requests in one go
   }
 }
 
 export async function tick(gh, control, saved, now) {
   const state = structuredClone({ ...newState(), ...saved });
-  const asked = `${control.series?.at}|${control.stop}`;
+  const asked = `${control.series?.at}|${control.stop}|${control.round?.at}`;
   const failed = state.error?.asked === asked ? state.error : null;
+  if (!failed) state.error = null; // a button was pressed since
   try {
     // after an error nothing goes on by itself: the owner presses a button first
     if (!failed) {
       await drive(gh, state, control, now);
       state.trouble = null;
     }
+    await rounds(gh, state, control, now);
     const compare = (await gh.runs(LAB, 'world-compare.yml', 1))[0];
     state.comparing = compare && !ended(compare) ? await progress(gh, compare) : null;
     await look(gh, state);

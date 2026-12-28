@@ -4,7 +4,7 @@
 
 ## Current program: state of phases, steps and subtasks
 
-Updated 2026-12-28T11:05:32Z (UTC). Source: `AETHER_PROGRESS.json`; the Control Center shows the same.
+Updated 2026-12-28T12:22:24Z (UTC). Source: `AETHER_PROGRESS.json`; the Control Center shows the same.
 
 | Phase | State | Note |
 |---|---|---|
@@ -28,7 +28,7 @@ Updated 2026-12-28T11:05:32Z (UTC). Source: `AETHER_PROGRESS.json`; the Control 
 | **03.13** Ladders of made tasks to learn on | **Finished** | Built; the second one has shared parts. It is the test bench for the next steps |
 | **03.14** The search meets its own finds half way | **Finished** | Confirmed on two sets: about 17% more on the ladder from empty memory; no change on the encyclopedia |
 | **03.11** The Solver's own neural network | **Finished** | The Solver has its own small network: from empty memory 4-5% more matches, from the champion's memory almost none yet |
-| **03.15** Growth over three rounds | **In progress** | Longer rules accepted (strict form): about 28% more encyclopedia matches, Genesis version 7 |
+| **03.15** Growth over three rounds | **Not yet** | Longer rules accepted (strict form): about 28% more encyclopedia matches, Genesis version 7 |
 | &nbsp;&nbsp;- subtask | Finished | Rules over up to six earlier terms accepted (Genesis version 7) |
 | &nbsp;&nbsp;- subtask | Finished | Polynomial-coefficient rules: measured, small gain, kept for study |
 | &nbsp;&nbsp;- subtask | Finished | Two rules taking turns: measured, no gain, kept for study |
@@ -41,13 +41,14 @@ Updated 2026-12-28T11:05:32Z (UTC). Source: `AETHER_PROGRESS.json`; the Control 
 | &nbsp;&nbsp;- subtask | Not yet | Looking for another source of growth |
 | **03.17** Own small network proposes programs (not yet part of the agent) | **Not yet** | Paused by the Owner on 28.12.2026 after round 4; the stored state resumes it |
 | **03.18** A tiny router that divides the step budget | **Not yet** | Measured: no division of the steps solves more, so not built |
-| **03.19** Own network as a teacher outside the session | **In progress** | Stop rule: fewer than 6 probe rows beyond champion 7 after all rounds |
+| **03.19** Own network as a teacher outside the session | **Not yet** | Stop rule: fewer than 6 probe rows beyond champion 7 after all rounds |
 | **03.20** Map of what is missed | **Finished** | The language can write about 12% of unseen rows, the champion solves 8.8%; a richer one at least 22% |
+| **03.29** Tournament of nine new ideas, each against itself without the idea | **In progress (current focus)** | Round 1: 129 lives of 15 minutes. The best four go on to lives ten times longer |
 | **03.21** Own ideas with their own measure | **Not yet** | Measured: links add 54 practice rows; exact rules +20% in practice but too many false on unseen; paused |
 | **03.22** Every program against every sequence | **Not yet** | Ceiling measured: small on rows tried in vain (about 50) |
 | **03.23** Wave: variants of every find | **Not yet** | Built and compared: +4-6% solved in practice, fails two right per wrong on unseen rows; off |
 | **03.24** Patterns with holes | **Not yet** | Ceiling measured: about 1% more practice rows; not built |
-| **03.25** Near misses as stepping stones | **In progress** | Idea of 28.12.2026: ceiling measured first |
+| **03.25** Near misses as stepping stones | **Not yet** | Idea of 28.12.2026: ceiling measured first |
 | **03.26** Learn from all that was built | **Not yet** | Idea of 28.12.2026: ceiling measured first |
 | **03.27** Guess, run, repair | **Not yet** | Idea of 28.12.2026: ceiling measured first |
 | **03.28** Curiosity by compression | **Not yet** | Idea of 28.12.2026: ceiling measured first |
@@ -66,7 +67,7 @@ Updated 2026-12-28T11:05:32Z (UTC). Source: `AETHER_PROGRESS.json`; the Control 
 | **04.1** Start signal, daily message, stop rules | **Written ahead** | Code and tests in the Lab; not switched on, the Stop button does not reach it |
 | **04.2** Restore rehearsed | **Written ahead** | Rehearsed once by hand on the champion memory; not yet from the state in Aether-data |
 | **04.6** Interruption and damage tests | **Written ahead** | Tests in the Lab; not yet rehearsed in the live workflows |
-| **05.1** Decisions moved into slots | **Finished** | Decisions read from slot formulas in both champions; identical sessions and probe sheet |
+| **05.1** Decisions moved into slots | **Written ahead** | Decisions read from slot formulas in both champions; identical sessions and probe sheet |
 | **05.3** The Lab takes a challenger from the agent | **Written ahead** | Rules and tests in the Lab; no workflow starts it and the agent writes no proposals yet |
 
 ## Register of the earlier program (retired work and older tasks)

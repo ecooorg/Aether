@@ -17,16 +17,9 @@ A session has at most 20 minutes and a fixed step budget. Two sessions never ove
 
 ## 2. Control Center
 
-The page shows, without folded blocks or drop-down lists ([architecture](AETHER_CONTROL_CENTER.md)):
-
-1. One sentence: is Aether better than last week, and by what measure.
-2. State: stopped, running, waiting, with Start and Stop.
-3. The four drives as bars, each with a one-line meaning.
-4. Curve of random-goal success over sessions.
-5. What it is working on now and why.
-6. The latest confirmed findings, in readable form.
-7. Champion and challenger of each half, and the current comparison.
-8. Level on the [ladder](AUTONOMY_AND_SELF.md) and the next test.
+The page opens with one word – progress, standstill, regress or no signal – decided by exams alone, then shows what needs the
+Owner, what runs now and which idea learns best. What it shows, where each number comes from and what the buttons do is
+described in one place: [architecture](AETHER_CONTROL_CENTER.md).
 
 ## 3. Stop and undo
 

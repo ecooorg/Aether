@@ -1,0 +1,60 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import scoreboard
+
+
+def life(name, arm, seed, rights, false=1, world="sequences", failed=None):
+    right = rights[-1]
+    exams = [{"right": r, "false": false} for r in rights]
+    measures = None if failed else {"right": right, "value_of_memory": right - rights[0], "false_share": false / max(1, right + false)}
+    return {"world": world, "participant": name, "arm": arm, "seed": seed, "life": 900.0, "exams": exams, "failed": failed, "measures": measures}
+
+
+class ScoreboardTest(unittest.TestCase):
+    def build(self, lives, label="round-1-77", old=None):
+        with tempfile.TemporaryDirectory() as folder:
+            place = Path(folder) / "lab" / "tournament" / label
+            place.mkdir(parents=True)
+            (place / "outcome.json").write_text(json.dumps(lives), encoding="utf-8")
+            return scoreboard.build(Path(folder), old, "2026-12-28T12:00:00Z")
+
+    def lives(self, **change):
+        full = [life("laws", "full", s, [2, 50, 90, 150, 200 + s], **change) for s in (1, 2, 3)]
+        return full + [life("laws", "without", s, [2, 10, 20, 30, 40]) for s in (1, 2, 3)]
+
+    def test_a_prototype_that_proved_itself(self):
+        made = self.build(self.lives())
+        row = made["rounds"][0]["rows"][0]
+        self.assertTrue(row["stays"])
+        self.assertEqual((row["right"][-1], row["without"], row["seeds"]), (202, 40, 3))
+        self.assertEqual(made["points"][-1]["right"], 202)
+        self.assertEqual((made["rounds"][0]["label"], made["rounds"][0]["run"]), ("round-1", 77))
+
+    def test_one_seed_that_does_not_need_the_idea_is_enough_to_go_out(self):
+        lives = self.lives()
+        lives[-1] = life("laws", "without", 3, [2, 10, 20, 30, 400])
+        self.assertFalse(self.build(lives)["rounds"][0]["rows"][0]["stays"])
+
+    def test_too_many_false_answers_are_neither_kept_nor_a_record(self):
+        made = self.build(self.lives(false=150))
+        self.assertFalse(made["rounds"][0]["rows"][0]["stays"])
+        self.assertEqual(made["points"][-1]["who"], "champion")
+
+    def test_a_failed_life_is_shown_and_does_not_count(self):
+        lives = self.lives()
+        lives[0] = life("laws", "full", 1, [0], failed="crash")
+        row = self.build(lives)["rounds"][0]["rows"][0]
+        self.assertEqual((row["seeds"], row["failed"]), (2, 1))
+        self.assertEqual(self.build(lives)["points"][-1]["who"], "champion")
+
+    def test_trials_are_left_out_and_the_time_of_a_round_stays(self):
+        self.assertEqual(self.build(self.lives(), label="trial-5")["rounds"], [])
+        old = {"rounds": [{"run": 77, "at": "2026-12-01T00:00:00Z"}]}
+        self.assertEqual(self.build(self.lives(), old=old)["rounds"][0]["at"], "2026-12-01T00:00:00Z")
+
+
+if __name__ == "__main__":
+    unittest.main()

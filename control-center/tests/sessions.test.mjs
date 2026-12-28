@@ -28,7 +28,7 @@ function fake({ ends = {}, appear = true, files = {} } = {}) {
     runs: async (repo, workflow) => runs.filter((r) => r.repo === repo && r.workflow === workflow).reverse(),
     dispatch: async (repo, workflow, inputs) => {
       calls.push([repo, workflow, inputs]);
-      if (appear) gh.add(repo, workflow, workflow === 'world-record.yml' ? `world-record ${inputs.lab_run_id}` : inputs.note);
+      if (appear) gh.add(repo, workflow, workflow === 'world-record.yml' ? `world-record ${inputs.lab_run_id}` : inputs?.note || `tournament ${inputs?.label}`);
     },
     cancel: async (_repo, wanted) => {
       calls.push(['cancel', wanted]);
@@ -163,7 +163,9 @@ test('the page gets sessions, findings and comparisons from the halves', async (
     'champion/memory/solutions.jsonl': '{"id":"A000001","program":"n","size":1}\n{"id":"A000002","program":"(add n (mul n 2))","size":5}\n',
     'challenger/__init__.py': 'x',
   };
-  const state = await tick(fake({ files }), defaultControl(), newState(), T0);
+  const gh = fake({ files });
+  // one half a minute, so that a Worker stays under its limit of requests
+  const state = await tick(gh, defaultControl(), await tick(gh, defaultControl(), newState(), T0), T0 + 60e3);
   assert.equal(state.sessions[0].solved, 2);
   assert.deepEqual(state.findings, [{ id: 'A000002', program: '(add n (mul n 2))' }]);
   assert.equal(state.solved, 2);
@@ -177,6 +179,56 @@ test('buttons', () => {
   assert.throws(() => press('start', 1000), /length/);
   assert.throws(() => press('pause'), /unknown action/);
   assert.equal(press('stop').history[0].action, 'stop');
+  assert.equal(press('round', 'round-2').round.label, 'round-2');
+  for (const bad of ['', 'Round 2', '../x', 7, undefined]) assert.throws(() => press('round', bad), /unknown round/);
+});
+
+const PLANNED = { 'tournament/next-round.json': JSON.stringify({ label: 'round-2', title: 't', why: 'w', life: 9000, sitting: 60, hours: 3, lives: [{ world: 'sequences', participant: 'laws', arm: 'full', seed: 1 }] }) };
+const of = (gh, workflow) => gh.calls.filter((c) => c[1] === workflow);
+
+test('the round button starts exactly the prepared round, once', async () => {
+  const gh = fake({ files: PLANNED });
+  const state = await pass(gh, press('round', 'round-2'), newState(), 6, false);
+  assert.equal(of(gh, 'tournament.yml').length, 1);
+  assert.deepEqual(of(gh, 'tournament.yml')[0][2], { label: 'round-2', life: '9000', sitting: '60', lives: JSON.stringify(JSON.parse(PLANNED['tournament/next-round.json']).lives) });
+  assert.equal(state.tournament.total, 0); // the pretend jobs are no lives
+  assert.equal(state.next.lives, 1);
+  assert.equal(state.asked, null);
+});
+
+test('a round that is not the prepared one, or a stop after the button, starts nothing', async () => {
+  const other = fake({ files: PLANNED });
+  await pass(other, press('round', 'round-3'), newState(), 3);
+  assert.equal(of(other, 'tournament.yml').length, 0);
+  const stopped = fake({ files: PLANNED });
+  await pass(stopped, press('stop', undefined, T0 + 1000, press('round', 'round-2')), newState(), 3);
+  assert.equal(of(stopped, 'tournament.yml').length, 0);
+});
+
+test('a finished round asks once for new numbers; stop cancels a running one', async () => {
+  const gh = fake();
+  gh.add('Aether_Lab', 'tournament.yml', 'tournament round-1');
+  const state = await pass(gh, defaultControl(), newState(), 5);
+  assert.equal(of(gh, 'scoreboard.yml').length, 1);
+  assert.equal(state.tournament, null);
+  const running = fake();
+  running.add('Aether_Lab', 'tournament.yml', 'tournament round-1');
+  await pass(running, press('stop'), newState(), 3, false);
+  assert.equal(cancels(running), 1);
+});
+
+test('the lives of a round are counted over all pages, with a guess of the time left', async () => {
+  const gh = fake();
+  gh.add('Aether_Lab', 'tournament.yml', 'tournament round-1');
+  const get = gh.get;
+  const jobs = [{ name: 'prepare', status: 'completed', conclusion: 'success' },
+    ...Array.from({ length: 129 }, (_, k) => ({ name: `live (${k})`, status: 'x', conclusion: k < 60 ? 'success' : k < 64 ? 'failure' : null }))];
+  gh.get = async (path) => {
+    const page = /jobs\?per_page=100&page=(\d)/.exec(path);
+    return page ? { total_count: jobs.length, jobs: jobs.slice(100 * (page[1] - 1), 100 * page[1]) } : get(path);
+  };
+  const { tournament } = await tick(gh, defaultControl(), newState(), T0 + 64 * 60e3);
+  assert.deepEqual([tournament.done, tournament.failed, tournament.total, tournament.left], [60, 4, 129, 70]);
 });
 
 test('the plan keeps the other projects and starts nothing of the retired stage', () => {
@@ -190,8 +242,9 @@ test('the state is written only when it changes, or as a sign of life', async ()
   let writes = 0;
   const env = { AETHER_CC: { get: async (k) => store[k] ?? null, put: async (k, v) => { store[k] = v; writes += 1; } } };
   const gh = fake();
-  for (let k = 0; k < 14; k += 1) await runLoop(env, T0 + k * 60e3, gh);
-  assert.equal(writes, 1);
-  await runLoop(env, T0 + 15 * 60e3, gh);
+  // the two halves are read in the first two minutes
+  for (let k = 0; k < 15; k += 1) await runLoop(env, T0 + k * 60e3, gh);
   assert.equal(writes, 2);
+  await runLoop(env, T0 + 16 * 60e3, gh);
+  assert.equal(writes, 3);
 });

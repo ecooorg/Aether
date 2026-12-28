@@ -10,7 +10,8 @@
 </head>
 <body>
 <main>
-<header>
+<header id="top" data-state="unknown">
+  <p id="word" class="word"></p>
   <h1 id="verdict" role="status">Loading…</h1>
   <p id="facts"></p>
 </header>
@@ -21,53 +22,40 @@
 </section>
 
 <div id="panel" hidden>
+  <div id="tiles" class="tiles"></div>
+
   <section id="attention" class="attention" hidden>
-    <h2>Needs your attention</h2>
-    <p id="problem"></p>
+    <h2>Needs your decision</h2>
+    <div id="problem"></div>
   </section>
 
   <section>
     <h2 id="status"></h2>
-    <p id="now"></p>
-    <div id="progress"></div>
+    <div id="now"></div>
     <div id="buttons" class="controls"></div>
     <p id="report" class="muted"></p>
+  </section>
+
+  <section>
+    <h2>Right answers on 2,000 sequences it has never seen</h2>
+    <p class="muted">Always the same exam. This line decides the word at the top.</p>
+    <div id="curve"></div>
+  </section>
+
+  <section>
+    <h2>Which idea learns best</h2>
+    <div id="round"></div>
   </section>
 
   <section id="phase"></section>
 
   <section>
-    <h2>Does it learn?</h2>
-    <p class="muted">Share of randomly drawn, still unsolved sequences that Aether solves in each session.</p>
-    <div id="curve"></div>
+    <h2>The champion</h2>
+    <div id="champion"></div>
+    <div id="practice" class="controls"></div>
   </section>
 
-  <h2 class="band">The two halves</h2>
-  <div class="grid">
-    <section id="genesis"></section>
-    <section id="reverse"></section>
-  </div>
-
-  <h2 class="band">Tests of new versions</h2>
-  <section id="comparisons"></section>
-
-  <h2 class="band">What drives it</h2>
-  <section>
-    <p class="muted" id="drives-note"></p>
-    <div id="drives"></div>
-  </section>
-
-  <h2 class="band">Latest rules it found</h2>
-  <section>
-    <p class="muted">Each rule was found from the first terms alone and then gave all further known terms correctly.</p>
-    <ul id="findings" class="list"></ul>
-  </section>
-
-  <h2 class="band">How far it has come</h2>
-  <section id="ladder"></section>
-
-  <h2 class="band">Log</h2>
-  <section><ul id="events" class="list muted"></ul></section>
+  <section><h2>Log</h2><ul id="events" class="list muted"></ul></section>
 </div>
 </main>
 <script type="module" src="./app.js"></script>

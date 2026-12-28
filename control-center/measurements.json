@@ -1,0 +1,12 @@
+{
+  "about": "Written by hand once: ceilings of the languages and exams of the champion on the 2,000 unseen sequences that every participant of the tournament sits. Everything newer comes from the tournament by scripts/scoreboard.py.",
+  "rows": 2000,
+  "marks": [
+    {"name": "What the old language can write (known so far)", "short": "Old language can write", "value": 237, "source": "https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md"},
+    {"name": "What the richer language can write (known so far)", "short": "Richer language can write", "value": 450, "source": "https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md"}
+  ],
+  "champion": [
+    {"at": "2026-12-27T12:00:00Z", "right": 176, "false": null, "note": "version 7, mean of two runs after 30 sessions, 174 and 178", "source": "https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md"},
+    {"at": "2026-12-28T06:00:00Z", "right": 171, "false": 33, "note": "version 7, two new runs after 30 sessions, 176 and 166", "source": "https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md"}
+  ]
+}

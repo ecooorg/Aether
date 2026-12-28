@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-28T11:05:32Z",
+ "updated": "2026-12-28T12:22:24Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -57,7 +57,7 @@
   {
    "id": "03.15",
    "title": "Growth over three rounds",
-   "state": "next",
+   "state": "later",
    "text": "Longer rules accepted (strict form): about 28% more encyclopedia matches, Genesis version 7",
    "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0040.json",
    "sub": [
@@ -120,12 +120,12 @@
    "title": "A tiny router that divides the step budget",
    "state": "later",
    "text": "Measured: no division of the steps solves more, so not built",
-   "evidence": "docs/DEVELOPMENT_PLAN.md"
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md"
   },
   {
    "id": "03.19",
    "title": "Own network as a teacher outside the session",
-   "state": "next",
+   "state": "later",
    "text": "Stop rule: fewer than 6 probe rows beyond champion 7 after all rounds",
    "evidence": null
   },
@@ -135,6 +135,13 @@
    "state": "done",
    "text": "The language can write about 12% of unseen rows, the champion solves 8.8%; a richer one at least 22%",
    "evidence": "https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md"
+  },
+  {
+   "id": "03.29",
+   "title": "Tournament of nine new ideas, each against itself without the idea",
+   "state": "now",
+   "text": "Round 1: 129 lives of 15 minutes. The best four go on to lives ten times longer",
+   "evidence": null
   },
   {
    "id": "03.21",
@@ -167,7 +174,7 @@
   {
    "id": "03.25",
    "title": "Near misses as stepping stones",
-   "state": "next",
+   "state": "later",
    "text": "Idea of 28.12.2026: ceiling measured first",
    "evidence": null
   },
@@ -225,7 +232,7 @@
    "title": "Projects over several sessions",
    "state": "done",
    "text": "Built and compared; stays switched off: more false answers",
-   "evidence": "docs/DEVELOPMENT_PLAN.md"
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md"
   },
   {
    "id": "03.8",
@@ -281,7 +288,7 @@
   {
    "id": "05.1",
    "title": "Decisions moved into slots",
-   "state": "done",
+   "state": "written",
    "text": "Decisions read from slot formulas in both champions; identical sessions and probe sheet",
    "evidence": "https://github.com/ecooorg/Aether_Genesis/commit/ebd6eca"
   },
