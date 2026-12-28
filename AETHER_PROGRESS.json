@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-28T06:45:21Z",
+ "updated": "2026-12-28T11:05:32Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -132,9 +132,9 @@
   {
    "id": "03.20",
    "title": "Map of what is missed",
-   "state": "next",
-   "text": "What the language cannot express, what the search does not find",
-   "evidence": null
+   "state": "done",
+   "text": "The language can write about 12% of unseen rows, the champion solves 8.8%; a richer one at least 22%",
+   "evidence": "https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md"
   },
   {
    "id": "03.21",

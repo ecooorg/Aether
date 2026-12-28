@@ -6,9 +6,10 @@ rules live in `AGENTS.md`.
 
 ## Where the work stands
 
-**All development is paused by the Owner.** Do not start a step, a run or a schedule before the Owner chooses a
-direction. The Owner has prepared an audit and a task for large changes and wants to discuss them first; change
-nothing until the points are agreed.
+**Development of the champion is paused by the Owner.** Do not start a step, a run or a schedule of it. Released is only
+the preparation of a tournament of prototypes: the ceiling of the language (step 03.20, measured) and the common bench
+([`tournament/`](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md) in Aether_Lab). Nine participants
+are agreed; none is built, and building them needs the Owner's word.
 
 - Read: plan section 1a and "The ideas of 28.12.2026" with the measurements under it; [ideas](ASYMMETRIC_IDEAS.md),
   including the daily watch notes.
@@ -45,4 +46,5 @@ The Owner's review document and Architecture B specification are in private `eco
 
 - The specification is an idea store, not a work plan.
 - Growth of the agent means right answers on unseen rows, with false answers counted.
-- Development stays paused.
+- Development of the champion stays paused; the search for a new concept goes through the tournament. The ideas and the
+  line-up are in the same folder.
