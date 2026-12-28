@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-28T16:01:47Z",
+ "updated": "2026-12-28T16:50:24Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -140,7 +140,7 @@
    "id": "03.30",
    "title": "Tournament of nine new ideas, each against itself without the idea",
    "state": "now",
-   "text": "A team of three ideas: 97 right, best member alone 81, champion 171. Now: why learning stops early",
+   "text": "A team of three ideas: 97 right, champion 171. Now: second queue, seven new prototypes, 84 lives",
    "evidence": "https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md"
   },
   {

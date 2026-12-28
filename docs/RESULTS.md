@@ -448,4 +448,4 @@ until the Owner chooses a direction. (Later the same day the Owner chose the tou
 - **Combining pays:** 19% above the best single member. **Sharing pays** in `blocks` (above for every seed), not measurably in `sequences`.
 - **The new way to trust helped as much:** `laws` 50 to 81, `repair` 63 to 81, with a smaller share of false answers.
 - **Still behind the champion.** Of the team's rows on `sequences` 5 or 6 are new to the champion; with those it was not sure of, 18.
-- **Still flat** after the first quarter of a life. A diagnosis (longer life, longer exam) was started the same day.
+- **Still flat** after the first quarter of a life. Four times the exam changes almost nothing (97.3 and 342.7), so time in an exam is not what is missing. Lives three times as long still run.
