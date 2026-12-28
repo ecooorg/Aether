@@ -123,8 +123,8 @@
    "id": "03.18",
    "title": "A tiny router that divides the step budget",
    "state": "later",
-   "text": "Planned: follows the finding that the split of steps changes how much is solved",
-   "evidence": null
+   "text": "Measured: no division of the steps solves more, so not built",
+   "evidence": "docs/DEVELOPMENT_PLAN.md"
   },
   {
    "id": "03.3",
@@ -157,9 +157,9 @@
   {
    "id": "03.6",
    "title": "Projects over several sessions",
-   "state": "later",
-   "text": "After the growing solver",
-   "evidence": null
+   "state": "done",
+   "text": "Built and compared; stays switched off: more false answers",
+   "evidence": "docs/DEVELOPMENT_PLAN.md"
   },
   {
    "id": "03.8",

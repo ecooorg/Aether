@@ -191,7 +191,7 @@ Each half owns its memory in `champion/memory/`.
 Files of chains that are not built yet are planned: `pieces.json`, `own_tasks.jsonl`, `graph.jsonl`, `hypotheses.jsonl`,
 `drives.json`, `doubts.jsonl`, `self.json`.
 
-**Projects (step 03.6).** A goal lasts one session, a project several. `self.json` holds at most three at a time:
+**Projects (step 03.6).** A goal lasts one session, a project several. `projects.json` holds at most three open ones (built in step 03.6, switched off):
 
 | Field | Example |
 | --- | --- |
