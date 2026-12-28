@@ -17,6 +17,7 @@ step in the plan. Each idea is first measured for its ceiling: can it give anyth
 | 6 | **Learn from all that was built, not only from finds.** Every program is a correct answer for its own output | Training data for the small guide network without new search | Guide trained on built programs against the present guide | Hindsight relabelling |
 | 7 | **Guess, run, repair.** A small network sees which terms its program got wrong and changes it | The interpreter's answer flows back into the next proposal | Rows solved per step against one-shot proposals | Recursive small networks, adapted |
 | 8 | **Curiosity by compression.** Prefer what shortens the description of everything solved | A drive measured on the agent's own knowledge, not on the hit rate | Only after 4 shows that shortening is possible | Schmidhuber, compression progress |
+| 9 | **Invent pieces for what stays unsolved.** Enumerate very small new pieces and keep one only if it explains at least two unsolved sequences | The source of a new piece is the failures, not the finds (unlike 4) | Count practice rows newly hit by such pieces, on held-out terms, against random pieces of the same size | Seed agent, Williams 2026 |
 
 ## Sources
 
@@ -34,3 +35,5 @@ step in the plan. Each idea is first measured for its ceiling: can it give anyth
 ## Daily watch
 
 One line per finding that could matter: date, what, source, which idea or step it touches.
+
+- 2026-12-28: an agent with no language model grew by learned search-order guidance (without it, 2% of the growth) and by inventing small pieces that fit at least two uncovered tasks (without it, 64%); its acceptance test cut harmful changes but added no growth; one author, synthetic tasks, handicapped start ([Williams, A seed agent that improves its own state](https://arxiv.org/abs/2612.12330)); touches ideas 4 and 9.
