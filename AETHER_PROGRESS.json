@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-28T06:39:59Z",
+ "updated": "2026-12-28T06:45:21Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -141,6 +141,55 @@
    "title": "Own ideas with their own measure",
    "state": "next",
    "text": "Guesses that the world confirms, against random ones",
+   "evidence": null
+  },
+  {
+   "id": "03.22",
+   "title": "Every program against every sequence",
+   "state": "now",
+   "text": "Idea of 28.12.2026: ceiling measured first",
+   "evidence": null
+  },
+  {
+   "id": "03.23",
+   "title": "Wave: variants of every find",
+   "state": "now",
+   "text": "Idea of 28.12.2026: ceiling measured first",
+   "evidence": null
+  },
+  {
+   "id": "03.24",
+   "title": "Patterns with holes",
+   "state": "next",
+   "text": "Idea of 28.12.2026: ceiling measured first",
+   "evidence": null
+  },
+  {
+   "id": "03.25",
+   "title": "Near misses as stepping stones",
+   "state": "next",
+   "text": "Idea of 28.12.2026: ceiling measured first",
+   "evidence": null
+  },
+  {
+   "id": "03.26",
+   "title": "Learn from all that was built",
+   "state": "later",
+   "text": "Idea of 28.12.2026: ceiling measured first",
+   "evidence": null
+  },
+  {
+   "id": "03.27",
+   "title": "Guess, run, repair",
+   "state": "later",
+   "text": "Idea of 28.12.2026: ceiling measured first",
+   "evidence": null
+  },
+  {
+   "id": "03.28",
+   "title": "Curiosity by compression",
+   "state": "later",
+   "text": "Idea of 28.12.2026: ceiling measured first",
    "evidence": null
   },
   {
