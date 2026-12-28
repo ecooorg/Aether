@@ -313,25 +313,35 @@
      "name": "repair",
      "title": "Repair by the error",
      "world": "blocks",
-     "seeds": 1,
-     "failed": 2,
+     "seeds": 3,
+     "failed": 0,
      "right": [
       26.0,
-      83.0,
-      83.0,
-      83.0,
-      81.0
+      206.7,
+      207.0,
+      207.0,
+      206.3
      ],
-     "false": 3.0,
-     "stays": false,
-     "without": 82.3
+     "false": 3.3,
+     "stays": true,
+     "without": 81.7
     },
     {
      "name": "repair",
      "title": "Repair by the error",
      "world": "sequences",
-     "seeds": 0,
-     "failed": 3
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      36.0,
+      62.7,
+      63.0,
+      63.0,
+      63.0
+     ],
+     "false": 16.0,
+     "stays": true,
+     "without": 46.0
     },
     {
      "name": "rules",
@@ -370,5 +380,5 @@
    ]
   }
  ],
- "updated": "2026-12-28T14:03:33Z"
+ "updated": "2026-12-28T14:39:32Z"
 }
