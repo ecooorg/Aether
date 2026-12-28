@@ -55,6 +55,14 @@
    "who": "Library from experience",
    "note": "best of second-queue-1, mean of 3 lives",
    "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52345482458"
+  },
+  {
+   "at": "2026-12-28T19:28:09Z",
+   "right": 113.3,
+   "false": 16.0,
+   "who": "Team of six ideas",
+   "note": "best of combination-2, mean of 3 lives",
+   "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52364325509"
   }
  ],
  "rounds": [
@@ -817,8 +825,8 @@
   },
   {
    "label": "combination-2",
-   "run": 52364016236,
-   "at": "2026-12-28T19:15:19Z",
+   "run": 52364325509,
+   "at": "2026-12-28T19:28:09Z",
    "life": 900.0,
    "lives": 12,
    "rows": [
@@ -826,18 +834,38 @@
      "name": "team2",
      "title": "Team of six ideas",
      "world": "blocks",
-     "seeds": 0,
-     "failed": 6
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      20.3,
+      411.7,
+      463.0,
+      493.3,
+      511.7
+     ],
+     "false": 10.0,
+     "stays": true,
+     "without": 411.7
     },
     {
      "name": "team2",
      "title": "Team of six ideas",
      "world": "sequences",
-     "seeds": 0,
-     "failed": 6
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      31.7,
+      107.3,
+      114.0,
+      114.7,
+      113.3
+     ],
+     "false": 16.0,
+     "stays": false,
+     "without": 113.0
     }
    ]
   }
  ],
- "updated": "2026-12-28T19:15:19Z"
+ "updated": "2026-12-28T19:28:09Z"
 }
