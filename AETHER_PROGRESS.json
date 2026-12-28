@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-28T15:24:59Z",
+ "updated": "2026-12-28T16:01:47Z",
  "question": null,
  "phase": 3,
  "title": "A strong solver first, then free running and motivation",
@@ -140,7 +140,7 @@
    "id": "03.30",
    "title": "Tournament of nine new ideas, each against itself without the idea",
    "state": "now",
-   "text": "Round 1: four of nine ideas proved themselves; none near the champion. Now: a team of three on one memory",
+   "text": "A team of three ideas: 97 right, best member alone 81, champion 171. Now: why learning stops early",
    "evidence": "https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md"
   },
   {

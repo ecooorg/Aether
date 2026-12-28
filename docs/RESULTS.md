@@ -432,4 +432,20 @@ until the Owner chooses a direction. (Later the same day the Owner chose the tou
   themselves. What was found also stops growing after the first quarter, so this explains the low level, not the flat curves.
 - **Together the lives of round 1 found 142 different rows,** 29 of them not solved by the champion (166 of its own).
 
-A trial of a combination (`team`: `laws`, `repair`, `archive` on one memory) started on 28.12.2026; its rules are in `tournament/README.md` of the Lab.
+## 7. A combination of three prototypes (28.12.2026)
+
+`laws`, `repair` and `archive` as one `team` on one memory, 30 lives of 15 minutes, three seeds, run 52325510369. Rules fixed before the start.
+
+| Right (false), mean | `sequences` | `blocks` |
+| --- | --- | --- |
+| Team with shared memory | 97 (11) | 335 (16) |
+| Same three, nothing shared | 96 (10) | 287 (12) |
+| `laws` alone, new way to trust | 81 (12) | 179 (6) |
+| `repair` alone, new way to trust | 81 (9) | 201 (4) |
+| `archive` alone, new way to trust | 32 (8) | 9 (0) |
+| Champion, for comparison | 171 (33) | 1,135 (54) |
+
+- **Combining pays:** 19% above the best single member. **Sharing pays** in `blocks` (above for every seed), not measurably in `sequences`.
+- **The new way to trust helped as much:** `laws` 50 to 81, `repair` 63 to 81, with a smaller share of false answers.
+- **Still behind the champion.** Of the team's rows on `sequences` 5 or 6 are new to the champion; with those it was not sure of, 18.
+- **Still flat** after the first quarter of a life. A diagnosis (longer life, longer exam) was started the same day.
