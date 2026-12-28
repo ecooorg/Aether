@@ -11,7 +11,7 @@ The only active program is the [agent development strategy](https://github.com/e
 - Aether-data is an operational-data and archive repository, not a project execution queue. It MUST NOT gain a root `NEXT.md`, local roadmap or implementation-status ledger. Cross-project milestones live only in `ecooorg/Aether/AETHER_DEVELOPMENT_ROADMAP.md`; local execution tasks live only in root `NEXT.md` files of the owning Genesis, Reverse and Lab projects. Current implementation truth remains in those projects' code, configuration, tests, workflows and exact-SHA evidence.
 - Every path under `branches/` is a historical snapshot, not a live branch or active checkout. Files inside those snapshots—including AGENTS.md, NEXT.md, roadmap documents, source and workflow files—are non-authoritative and MUST NOT be treated as current instructions, implementation state or task status. Use them only for explicitly requested historical comparisons against their original commit.
 
-- Shared self-improvement documents are canonically published from `ecooorg/Aether/docs`; this repository stores private byte-identical mirrors only. Do not originate or publish shared normative changes here.
+- Shared rules and the synchronization contract are canonically published from `ecooorg/Aether/docs`; this repository stores private byte-identical mirrors only. Do not originate or publish shared normative changes here.
 
 ### First steps
 

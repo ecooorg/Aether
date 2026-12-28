@@ -2,7 +2,7 @@
 
 - The ecosystem execution register is canonically maintained in `ecooorg/Aether/AETHER_EXECUTION_REGISTER.json`. This repository's root `execution-register.json` is a generated read-only view. Submit status proposals only as `.execution-register/updates/<unique-id>.json` records conforming to Aether's `schemas/execution-register-update.schema.json`; never edit the generated view. A `completed` proposal requires a successful workflow run on the exact source SHA on `main` and a digest-verified independent acceptance report from another repository.
 
-- Shared self-improvement documents are canonically published from `ecooorg/Aether/docs`; this repository's `docs/` copies are mirrors. Submit shared normative changes to Aether and keep Genesis implementation status local.
+- Shared rules and the synchronization contract are published from `ecooorg/Aether`; the copies here are mirrors. Change them there.
 
 ### Current program (Owner decisions, 2026-12-26 and 2026-12-28)
 
@@ -38,10 +38,6 @@ Before changing code:
 3. Use `docs/INDEX.md` only to locate a unique technical contract; it is navigation, not an authority source.
 4. Use root `NEXT.md` as the sole local execution queue. The central Aether Roadmap is the sole cross-project milestone plan. Neither planning source proves implementation; code, tests, workflows and exact-SHA evidence do.
 5. For a specialized change, inspect the implementation and its tests first; consult a focused specification only where the contract cannot be derived from code.
-
-### Self-improvement documentation
-
-For work involving model selection, agent roles, self-improvement, capability measurement or evolution memory, read `docs/SELF_IMPROVEMENT_SYSTEM_SPECIFICATION.md` first, then the relevant specialized documents listed in `docs/INDEX.md`. These documents define target contracts, not implementation status or new execution authority. Existing P0–P6, Stage A/Stage B, evidence, security and promotion gates remain controlling.
 
 ### Verified development commands
 

@@ -2,7 +2,7 @@
 
 - The ecosystem execution register is canonically maintained in `ecooorg/Aether/AETHER_EXECUTION_REGISTER.json`. `aether-ui/execution-register.json` is a generated read-only view. Submit status proposals only as `.execution-register/updates/<unique-id>.json` records conforming to Aether's `schemas/execution-register-update.schema.json`; never edit the generated view. A `completed` proposal requires a successful workflow run on the exact source SHA on `main` and a digest-verified independent acceptance report from another repository.
 
-- Shared self-improvement documents are canonically published from `ecooorg/Aether/docs`; this repository's `docs/` copies are mirrors. Submit shared normative changes to Aether and keep Reverse implementation status local.
+- Shared rules and the synchronization contract are published from `ecooorg/Aether`; the copies here are mirrors. Change them there. Existing security and release gates remain controlling.
 - No role, document, model result or passing test grants promotion authority. Anything that enters the original needs an explicit Owner decision communicated through AI chat.
 
 ### Current program (Owner decisions, 2026-12-26 and 2026-12-28)
@@ -14,8 +14,6 @@ The only active program is the [agent development strategy](https://github.com/e
 The subject is motivation, initiative and pseudo-consciousness arising inside the agent: an agent that notices, asks and proposes by itself. Growth means right answers on sequences it has never seen, with false answers counted. The project does not create or train a self-improving language model, and the agent does not compete with outside models. Only functional signs are claimed (choices of its own, persistence, a measurable difference from chance), never subjective consciousness. Work done by an outside model or an assistant is labelled as such and is not credited to the agent. The originals of Genesis and Reverse were two independent agents; they are frozen and no longer compete.
 
 ### First steps
-
-For self-improvement, model-routing, agent-role, capability-evaluation or evolution-memory work, read [SELF_IMPROVEMENT_SYSTEM_SPECIFICATION.md](docs/SELF_IMPROVEMENT_SYSTEM_SPECIFICATION.md) first, then the relevant specialized documents listed in docs/INDEX.md. These are target contracts, not implementation status or new execution authority. Existing security and release gates remain controlling.
 
 1. Read this `AGENTS.md`, inspect current code/configuration/workflows/tests, then read `NEXT.md` only for the active task queue. Treat other documents and checkpoints as subordinate references; never use them to infer runtime state.
 2. Take the next task from `NEXT.md`. `aether/state/autonomy.json` has `evolution_authority: false` and both self-evolution flags are false; only the agent development strategy is worked on. Private data and archives live in `ecooorg/Aether-data`.

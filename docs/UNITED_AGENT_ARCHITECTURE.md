@@ -206,7 +206,16 @@ Not written by the accepted version: `own_tasks.jsonl`, `graph.jsonl`, `hypothes
 Projects may claim up to 30% of the goals; the 10% random goals are never touched. Aims use *skill*, not raw forecast error:
 with 5% success always naming the average already has an error of 0.05, so a small error proves nothing.
 
-Classes follow [Evolution memory and knowledge](EVOLUTION_MEMORY_AND_KNOWLEDGE.md). `state.json` beside them holds the last session
+Classes of knowledge:
+
+| Class | Meaning |
+| --- | --- |
+| Observation | A recorded event or measurement; `derived` when computed from observations |
+| Hypothesis | An unverified guess; only an input for tests |
+| Verified | Confirmed by the world, reusable within its limits |
+| Rejected | Failed a valid test; kept so that it is not repeated. A technical fault is no refutation |
+
+A record is never rewritten to improve a conclusion; a correction is added. `state.json` beside them holds the last session
 number and the pack version. Hypotheses lose 5% of their weight per session without use and are dropped below
 0.1. Verified entries are not faded; when space runs out, the oldest full records move to `Aether-data` and a short entry
 stays.
@@ -305,6 +314,7 @@ well may submit up to four. A lost comparison takes nothing else away.
 | Agent and code | Agent output is data for the interpreter |
 | Outside model and agent | Suggestions enter as `source: outside` messages; no direct writing into memory |
 | New Aether and originals | The originals are read as a store of parts and never changed |
+| Agent and its limits | No version of the agent, prototype or model may change its own permissions, budget, judge, hidden sets, thresholds or gates |
 | Challenger and champion | Separate folders and memories; only a recorded comparison joins them |
 
 ## 10. Parts of the old agents that may be reused

@@ -258,7 +258,7 @@ itself tasks made from its own programs. Only success on real, unseen sequences 
 
 **Knowledge graph.** Nodes are sequences, families, programs and pieces. Links are only facts that were checked:
 `solved_by`, `uses_piece`, `shift_of`, `differs_by_program`. Guesses are kept apart as hypotheses with the classes of
-[EVOLUTION_MEMORY_AND_KNOWLEDGE.md](EVOLUTION_MEMORY_AND_KNOWLEDGE.md). Unused hypotheses fade; checked facts do not.
+the [architecture](UNITED_AGENT_ARCHITECTURE.md), section 5. Unused hypotheses fade; checked facts do not.
 
 ## 10. Outside models
 

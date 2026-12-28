@@ -35,14 +35,5 @@ Running it:
 - [Roadmap](../AETHER_DEVELOPMENT_ROADMAP.md) — milestones across the projects and their stable identifiers.
 - [Execution architecture](EXECUTION_ARCHITECTURE.md) — which file is the source of what.
 - [Versioning standard](../VERSIONING_STANDARD.md) — one `VERSION` file per repository.
-
-## General rules shared by all repositories
-
-Written for the original agents and for work by outside models. For the agent Aether the current program is more exact and counts first.
-
-- [Self-improvement system](SELF_IMPROVEMENT_SYSTEM_SPECIFICATION.md), [model orchestration](AI_MODEL_ORCHESTRATION.md),
-  [roles](AI_AGENT_ROLES_AND_RESPONSIBILITIES.md), [lifecycle](SELF_IMPROVEMENT_LIFECYCLE.md), [capability evaluation](CAPABILITY_EVALUATION.md),
-  [memory and knowledge](EVOLUTION_MEMORY_AND_KNOWLEDGE.md), [documentation compliance](DOCUMENTATION_COMPLIANCE.md)
-- [Requirements](SELF_IMPROVEMENT_REQUIREMENTS.json) and their [traceability](SELF_IMPROVEMENT_TRACEABILITY_MATRIX.md)
-- [Synchronization contract](SELF_IMPROVEMENT_SYNC.md), its [manifest](SELF_IMPROVEMENT_SYNC.json) and the [evidence](SYNC_EVIDENCE.json), written only
-  by the verification workflow
+- [Synchronization](SELF_IMPROVEMENT_SYNC.md) — what is copied into every repository and how it is checked; its [manifest](SELF_IMPROVEMENT_SYNC.json) and
+  the [evidence](SYNC_EVIDENCE.json), written only by the verification workflow.
