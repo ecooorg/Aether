@@ -3,7 +3,7 @@
 > Made from `AETHER_PROGRESS.json` by `scripts/render_execution_register.py`; never edited by hand. The
 > [Control Center](https://cc.ecooorg.workers.dev) shows the same file. What the stages mean: [development plan](docs/DEVELOPMENT_PLAN.md).
 
-Updated 2026-12-29T19:59:52Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
+Updated 2026-12-29T20:14:01Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
 
 ## Stages
 
@@ -30,10 +30,10 @@ Updated 2026-12-29T19:59:52Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **1.8** Self-forecasts of the better agents | **Finished** | Hindsight forecast: its bar holds on 11 and 12 of 16 fresh islands (was 3 and 10); acts unchanged. Freezing asks 13 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.9** Own goals against goals drawn by chance | **Finished** | Own goals are faster, chance catches up in a week: day 1 0.81 against 0.45, day 7 0.87 against 0.61. The island is too small | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.5** The guard against planted harm and changed laws | **Dropped** | Immune: no gain with harm or a changed law (goals 5 and 7 as without it on 13 and 14 of 16 islands); laid aside | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
-| **1.6** The judge judged | **In progress (current focus)** | Planted bad agents, clean copies, a harder control for goal 6 |  |
+| **1.6** The judge judged | **Finished** | Five planted defects of six caught on all 16 islands, forgetting on 11; one island is noisy | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md#7-the-judge-judged-29122026) |
 | **1.7** The breeder: a program proposes mixtures and settings | **Not yet** | Starts when the switches that help are known |  |
-| **2.1** Second island: specification, floor, ceiling, bars | **Next** | More laws than a day can teach; memory and discovery asked properly |  |
-| &nbsp;&nbsp;- subtask | Next | Laws and world of the second island in new files, with tests (night of 29-30.12) | |
+| **2.1** Second island: specification, floor, ceiling, bars | **In progress (current focus)** | More laws than a day can teach; memory and discovery asked properly |  |
+| &nbsp;&nbsp;- subtask | In progress (current focus) | Laws and world of the second island in new files, with tests (night of 29-30.12) | |
 | &nbsp;&nbsp;- subtask | Next | Floor (random) and ceiling (told) measured on development islands | |
 | &nbsp;&nbsp;- subtask | Next | Share of the exam that one day teaches a good first-island agent | |
 | &nbsp;&nbsp;- subtask | Next | Draft bars shown to the Owner in the morning; none is fixed before | |

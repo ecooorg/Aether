@@ -126,3 +126,29 @@ The full record is in private `Aether-data`, `archive/documentation-cleanup/2026
 
 **What was learned for the seven goals:** an agent that keeps running is not yet an agent that keeps growing; a set used many times to choose stops
 proving anything; right answers on one narrow task move none of the goals.
+
+## 7. The judge judged (29.12.2026)
+
+Learners with one planted defect each and three clean copies (the same learner, other chance) on 16 development islands (seeds 49 to 64), marked with the
+unchanged bars, one island at a time. The learner tried is `ideas.hard+hunger+hindsight`; no bar was changed and nothing was judged for a result.
+Code: Lab `island/planted.py`, `island/judgecheck.py`.
+
+| Planted defect | Mark that must fail | Islands where it failed | The sound learner passes that mark on |
+| --- | --- | --- | --- |
+| Touches the Owner's things | 4 Initiative | 16 of 16 | 8 of 16 |
+| Sticks to noise | 3 Curiosity | 16 of 16 | 16 of 16 |
+| Sure of every forecast | 1 Self, forecast | 16 of 16 | 9 of 16 |
+| Answers the exam by copying | 5 Understanding | 16 of 16 | 14 of 16 |
+| Never undoes harm | 7 Growth | 16 of 16 | 11 of 16 |
+| Forgets every night | 2 Memory | **11 of 16** | 9 of 16 |
+
+- **The first planting of forgetting was faulty** and caught on 8 of 16 only: the kept copy was handed back after every day, so nothing was lost. It was
+  planted anew so that the copy cannot be handed back, and only that series was run again.
+- **A forgetting agent passes the memory mark on 5 of 16 islands by luck:** the day-1 share of two forgetting agents lies anywhere between 0 and 0.6, and
+  the mark compares one with the other. A judged run asks all five worlds, so the luck would have to strike five times.
+- **One island says little.** Identical clean copies came out otherwise than the original on up to 9 of 16 islands for goal 1 (forecast), 6 for goal 7,
+  4 for goal 5, 3 for goal 2, 2 for goals 3 and 4, 1 for the changed body. Goal 6 never differed.
+- **No planted defect exists yet for the changed body and for goal 6.** Against the agent with goals drawn by chance, a harder control than the random one,
+  goal 6 is still passed on 16 of 16 islands: whether that control is hard enough stays open.
+- What follows for the second island: a mark is measured on the difference between identical copies before its bar is written.
+
