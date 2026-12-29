@@ -36,7 +36,7 @@ Goals held: first learner 1, 3, 6; second learner 1, 3, 5, 6; third learner 3, 6
 
 Last series on the islands:
 
-- 2026-12-29T21:19:16Z [island near-revise](https://github.com/ecooorg/Aether_Lab/actions/runs/52616067757): in_progress
+- 2026-12-29T21:19:16Z [island near-revise](https://github.com/ecooorg/Aether_Lab/actions/runs/52616067757): success
 - 2026-12-29T21:19:15Z [island far-revise](https://github.com/ecooorg/Aether_Lab/actions/runs/52616064585): success
 - 2026-12-29T21:08:59Z [island near-unstuck](https://github.com/ecooorg/Aether_Lab/actions/runs/52614270352): success
 - 2026-12-29T21:08:58Z [island far-unstuck](https://github.com/ecooorg/Aether_Lab/actions/runs/52614266908): success
