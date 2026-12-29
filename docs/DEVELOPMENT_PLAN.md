@@ -13,7 +13,7 @@ the order of work; this plan keeps the record and the state of the older line.
 | Now | Work |
 | --- | --- |
 | Main | Check of the exam (done, see [Results](RESULTS.md)), then the [new world](NEW_WORLD.md): specification, building, floor and ceiling |
-| Side line, number sequences | Only finishing what was started: the small network on Kaggle. The relay of own goals is judged ([Results](RESULTS.md), section 26). No new prototype, relay or challenger |
+| Side line, number sequences | Finished: the relay of own goals and the small network on Kaggle are judged ([Results](RESULTS.md), sections 26 and 27). No new prototype, relay or challenger |
 
 **Sections 1 to 4 below describe the side line.** Where they speak of growth, three parts of the goal or shares of effort, they
 are the state before this decision.
@@ -83,7 +83,7 @@ After the tournament the steps of section 4 are looked at again: what the winner
 | --- | --- | --- |
 | 03.3, 03.4, 03.5, 03.8, 03.10 | Curiosity, division of the session, effort by forecast, outside help, compound pieces | Frozen by the Owner until the agent grows by itself |
 | 03.15, 03.16 | Rounds of search and learning; free running | A new source of growth. Free running is repeated only after an accepted change |
-| 03.17, 03.19 | Own network trained outside the session, and as a teacher | Paused after round 4 of 8; the stored state in the private training repository resumes it |
+| 03.17, 03.19 | Own network trained outside the session, and as a teacher | Nothing: dropped on 29.12.2026 by its stop rule ([Results](RESULTS.md), section 27) |
 | 03.25, 03.26, 03.27, 03.28, 03.29 | [Ideas](ASYMMETRIC_IDEAS.md): near misses, learning from all that was built, guess-run-repair, curiosity by compression, pieces for what stays unsolved | The outcome of the tournament; several of them live in it in another form |
 | 04.1, 04.2, 04.4 to 04.7, 05.1, 05.3 to 05.6 | Written ahead, nothing switched on ([Results](RESULTS.md), section 1) | Their phases |
 

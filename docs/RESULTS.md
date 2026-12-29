@@ -28,7 +28,7 @@ with a date. The parts were moved here from the plan on 2026-12-28; only the sta
 | 05.2 search for better slot formulas | **Closed without gain** (Owner, 28.12.2026): `champion/dreamer/search.py` in Genesis finds a planted better formula and refuses a planted one that fits only the searched families. First scoring on practice sequences (27.12.2026, 660 sequences of 22 families, scratch run): 24 formulas for the step price gave 49 to 52 matches (built-in 50), 28 for the share of the meet search 48 to 50 (built-in 50), 22 for the order of remembered pieces 48 to 50 (built-in 50; the memory used holds only 3 pieces), 32 for the share of the table of short programs 48 to 50 and 24 for the share of the two kinds of rules 38 to 50 (built-in 50; without the rules 12 matches are lost): no real gain. Not called by any session |
 | 04.4 switch-off test, 05.6 stranger and continuity | **Written ahead**: scoring rules with controls in `world/compare/selftests.py` of the Lab. No records exist yet: the agent has no self-model and does not run alone |
 | 03.17 outside model fine-tuned | **Measured and stopped** by the Owner on 27.12.2026: after one round Qwen2.5-Coder 0.5B solved 0 of 100 sequences with 6 tries and 3 of 200 with 32 tries, no false answers; champion 7 solves 13 of those 200, two of the three it does not. The weights are kept in Aether_Train |
-| 03.17 own network (Owner request of 27.12.2026) | **Paused** by the Owner on 28.12.2026: `mini/` in Aether_Train, a network trained from nothing (about 25 million weights), in GPU runs since 27.12.2026; not part of the agent. After round 1 of 3 (run `mini-20261227-1947`): 27 open practice sequences newly solved while exploring 2633; 4 of 200 probe sequences solved (64 tries, 1 false), 2 of them not solved by champion 7 (13 of 200; together 15). After round 2: 54 newly solved in all (27 more); probe again 4 of 200 (1 false), together with champion 7 again 15. Weights saved part way through round 3 (step 20770, checked on a processor after the Colab runtime vanished): 7 of 200, no false, 3 not solved by champion 7 (together 16). An earlier run was lost with its Colab runtime before the first save. Round 3 finished on a free Kaggle GPU on 28.12.2026: probe 5 of 200 (2 false), 3 not solved by champion 7 (together 16). After round 4 of 8: probe 6 of 200 (2 false), of which fewer than the 6 beyond champion 7 that the stop rule of 03.19 asks; 97 open practice rows newly solved in all. Training is paused after round 4 to save GPU hours; the network is not dropped, since the stop rule applies after all rounds. The stored state resumes it; it is taken up again when a step needs it (03.26, 03.27) |
+| 03.17 own network (Owner request of 27.12.2026) | **Dropped** on 29.12.2026 by the stop rule of 03.19 (section 27). History: `mini/` in Aether_Train, a network trained from nothing (about 25 million weights), in GPU runs since 27.12.2026; not part of the agent. After round 1 of 3 (run `mini-20261227-1947`): 27 open practice sequences newly solved while exploring 2633; 4 of 200 probe sequences solved (64 tries, 1 false), 2 of them not solved by champion 7 (13 of 200; together 15). After round 2: 54 newly solved in all (27 more); probe again 4 of 200 (1 false), together with champion 7 again 15. Weights saved part way through round 3 (step 20770, checked on a processor after the Colab runtime vanished): 7 of 200, no false, 3 not solved by champion 7 (together 16). An earlier run was lost with its Colab runtime before the first save. Round 3 finished on a free Kaggle GPU on 28.12.2026: probe 5 of 200 (2 false), 3 not solved by champion 7 (together 16). After round 4 of 8: probe 6 of 200 (2 false), of which fewer than the 6 beyond champion 7 that the stop rule of 03.19 asks; 97 open practice rows newly solved in all. Training is paused after round 4 to save GPU hours; the network is not dropped, since the stop rule applies after all rounds. The stored state resumes it; it is taken up again when a step needs it (03.26, 03.27) |
 | 04.5 self-model and mirror test | **Written ahead**: `champion/selfmodel.py` in Reverse holds expected success and steps per family and corrects them by its errors. Not called by sessions; the mirror test scoring with an outside forecaster is in `world/compare/selftests.py` of the Lab; no repetition has been run |
 | 04.7 weekly message | **Written ahead**: fixed templates, a random control message and the six-week verdict in `world/compare/weekly.py` of the Lab; nothing sends a message |
 | 05.4 own challengers | **Written ahead**: the two-a-week limit is in `world/compare/submit.py`, scoring of win forecasts in `weekly.py`; the agent writes no proposals |
@@ -760,3 +760,24 @@ Rule P5 of the [tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tour
    sums are equal (1,925 and 1,925), which is "not below".
 
 An agent that keeps running is not yet an agent that keeps growing. No second relay is started.
+
+## 27. The own small network: all eight rounds, stop rule applied (29.12.2026)
+
+Run `mini-20261229-1049` on a free Kaggle GPU, rounds 5 to 8. The probe has 200 sequences, 64 tries each: 5, 6, 5 and 5 solved after
+rounds 5, 6, 7 and 8, none false. The last look at 500 sequences with 256 tries each: 23 solved, 9 false.
+
+**Stop rule of 03.19:** the network is dropped if after all its rounds it solves fewer than 6 of the 200 probe rows that champion 7
+does not. It solves 5 in all, so it cannot reach 6. **Dropped.** Four more rounds brought no growth (6 after round 4, 5 after round 8).
+
+## 28. The island: third learner, a childhood on other islands (29.12.2026)
+
+Before the judged life it lived on 24 other islands with laws of their own and learned there which features of a thing decide what
+comes of an act ([specification](https://github.com/ecooorg/Aether_Lab/blob/main/island/README.md)). It carries no law. Frozen, then judged once on new
+seeds 3001 to 3005 with the same bars.
+
+- **Pass:** goal 3, goal 6 (a weak bar), and goal 7 for the first time (harm undone in 5 of 5, no fall over 0.05).
+- **Fail:** goal 1 (one ranking of 0.69 under the bar of 0.70, one only 0.02 above ranking by depth; two false alarms about its body), goal 2,
+  goal 4 (one world at 1.04 of the asked 1.5), goal 5 (one world came back to 0.79 of the asked 0.80 after the rule change).
+- Exam of day 7: 0.71 on the mean. On the six development seeds it had been 0.91, against 0.72 of the second learner. **The promise of the
+  development seeds did not hold:** six seeds are too few, and the learner was chosen on those same seeds. The second learner did not
+  live on seeds 3001 to 3005, so the judged runs do not say which of the two is better.

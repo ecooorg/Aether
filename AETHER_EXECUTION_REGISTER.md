@@ -39,13 +39,13 @@ Updated 2026-12-29T11:41:03Z (UTC). Source: `AETHER_PROGRESS.json`; the Control 
 | &nbsp;&nbsp;- subtask | Finished | Trial of 30 sessions on practice sequences: no self-growth |
 | &nbsp;&nbsp;- subtask | Finished | Network learning from its own finds: no change |
 | &nbsp;&nbsp;- subtask | Not yet | Looking for another source of growth |
-| **03.17** Own small network proposes programs (not yet part of the agent) | **Not yet** | Paused by the Owner on 28.12.2026 after round 4; the stored state resumes it |
+| **03.17** Own small network proposes programs (not yet part of the agent) | **Dropped** | All 8 rounds done on 29.12.2026: 5 of 200 probe rows; dropped by the stop rule of 03.19 |
 | **03.18** A tiny router that divides the step budget | **Dropped** | Measured: no division of the steps solves more, so not built |
-| **03.19** Own network as a teacher outside the session | **Not yet** | Stop rule: fewer than 6 probe rows beyond champion 7 after all rounds |
+| **03.19** Own network as a teacher outside the session | **Dropped** | Stop rule met: 5 of 200 probe rows in all, 6 beyond champion 7 were asked |
 | **03.20** Map of what is missed | **Finished** | The language can write about 12% of unseen rows, the champion solves 8.8%; a richer one at least 22% |
 | **03.31** Check of the exam with planted defects | **Finished** | 5 of 6 defects caught, 1 of 3 clean copies blamed wrongly; noise of identical copies up to 5% |
-| **03.32** New world: the island workshop | **In progress (current focus)** | Second learner judged on 29.12: goals 1, 3, 5, 6 pass, 2, 4, 7 fail |
-| **03.30** Tournament of prototypes on number sequences (side line) | **In progress** | Being finished: the small network only; the relay of own goals is judged; nothing new is started |
+| **03.32** New world: the island workshop | **In progress (current focus)** | Best so far, the second learner: goals 1, 3, 5, 6 pass. Third learner judged on 29.12: 3, 6, 7 pass, 1, 2, 4, 5 fail |
+| **03.30** Tournament of prototypes on number sequences (side line) | **In progress** | Finished: the relay of own goals and the small network are judged; nothing new is started |
 | **03.21** Own ideas with their own measure | **Dropped** | Measured: links add 54 practice rows; exact rules +20% in practice, too many false on unseen; off |
 | **03.22** Every program against every sequence | **Dropped** | Ceiling measured: small on rows tried in vain (about 50) |
 | **03.23** Wave: variants of every find | **Dropped** | Built and compared: +4-6% solved in practice, fails two right per wrong on unseen rows; off |

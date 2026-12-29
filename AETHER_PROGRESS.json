@@ -111,8 +111,8 @@
   {
    "id": "03.17",
    "title": "Own small network proposes programs (not yet part of the agent)",
-   "state": "later",
-   "text": "Paused by the Owner on 28.12.2026 after round 4; the stored state resumes it",
+   "state": "dropped",
+   "text": "All 8 rounds done on 29.12.2026: 5 of 200 probe rows; dropped by the stop rule of 03.19",
    "evidence": "https://github.com/ecooorg/Aether_Lab/actions/runs/52102742126"
   },
   {
@@ -125,9 +125,9 @@
   {
    "id": "03.19",
    "title": "Own network as a teacher outside the session",
-   "state": "later",
-   "text": "Stop rule: fewer than 6 probe rows beyond champion 7 after all rounds",
-   "evidence": null
+   "state": "dropped",
+   "text": "Stop rule met: 5 of 200 probe rows in all, 6 beyond champion 7 were asked",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
   },
   {
    "id": "03.20",
@@ -147,14 +147,14 @@
    "id": "03.32",
    "title": "New world: the island workshop",
    "state": "now",
-   "text": "Second learner judged on 29.12: goals 1, 3, 5, 6 pass, 2, 4, 7 fail",
+   "text": "Best so far, the second learner: goals 1, 3, 5, 6 pass. Third learner judged on 29.12: 3, 6, 7 pass, 1, 2, 4, 5 fail",
    "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/NEW_WORLD.md"
   },
   {
    "id": "03.30",
    "title": "Tournament of prototypes on number sequences (side line)",
    "state": "next",
-   "text": "Being finished: the small network only; the relay of own goals is judged; nothing new is started",
+   "text": "Finished: the relay of own goals and the small network are judged; nothing new is started",
    "evidence": "https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md"
   },
   {
