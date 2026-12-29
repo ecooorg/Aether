@@ -91,3 +91,22 @@ class ScoreboardTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_research_lists_every_run_newest_first_and_a_relay_once(tmp_path: Path) -> None:
+    def life(name: str, arm: str, right: int) -> dict:
+        return {"participant": name, "world": "blocks", "arm": arm, "seed": 1, "failed": None,
+                "measures": {"right": right, "false_share": 0.0}}
+
+    def put(folder: str, rows: list[dict]) -> Path:
+        path = tmp_path / folder / "outcome.json"
+        path.parent.mkdir()
+        path.write_text(json.dumps(rows), encoding="utf-8")
+        return path
+
+    folders = [put("probe-plus-1-10", [life("handbook", "full", 9), life("handbook", "without", 5)]),
+               put("relay-goals-link1-20", [life("seeker", "full", 3)]),
+               put("relay-goals-link2-30", [life("seeker", "full", 4)])]
+    made = scoreboard.research(folders, {}, "2026-12-29T00:00:00Z")
+    assert [(e["label"], e.get("link"), e["lines"][0]["verdict"]) for e in made] == [
+        ("relay-goals", 2, "measured"), ("probe-plus-1", None, "helps")]

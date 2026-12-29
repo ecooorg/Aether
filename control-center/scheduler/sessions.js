@@ -20,6 +20,7 @@ export const newState = () => ({
   asked: null, // { at, label, after }: a round started by the owner's button, until it appears
   rounded: null, // the last press of that button that was dealt with
   next: null, scoreboard: null,
+  running: [], ideas: {}, board: [], // what is being examined now, what each idea is for, and work outside GitHub
   comparing: null, heads: {}, halves: {}, sessions: [], findings: [], solved: 0, comparisons: [], progress: null, events: [], tick_at: null,
 });
 
@@ -41,12 +42,15 @@ async function progress(gh, run) {
 // A round has more jobs than one answer holds.
 async function lives(gh, run, now) {
   let done = 0, failed = 0, total = 0, seen = 0;
+  const names = new Set();
   for (let page = 1; page <= 4; page += 1) {
     const answer = await gh.get(`${LAB}/actions/runs/${run.id}/jobs?per_page=100&page=${page}`);
     for (const job of answer.jobs) {
       seen += 1;
       if (!job.name.startsWith('live')) continue;
       total += 1;
+      const name = /^live \([a-z0-9]+, ([a-z0-9]+),/.exec(job.name)?.[1];
+      if (name && name !== 'chance') names.add(name);
       if (job.conclusion === 'success') done += 1;
       else if (job.conclusion) failed += 1;
     }
@@ -55,7 +59,7 @@ async function lives(gh, run, now) {
   const gone = now - Date.parse(run.run_started_at);
   const share = (done + failed) / Math.max(1, total);
   return {
-    id: run.id, title: run.display_title.replace('tournament ', ''), url: run.html_url, since: run.run_started_at, done, failed, total,
+    id: run.id, title: run.display_title.replace('tournament ', ''), url: run.html_url, since: run.run_started_at, done, failed, total, names: [...names],
     // a guess only once a tenth is over; rounded, so that the state does not change every minute
     left: share >= 0.1 && share < 1 ? Math.ceil((gone / share - gone) / 600e3) * 10 : null,
   };
@@ -87,6 +91,19 @@ async function rounds(gh, state, control, now) {
   note(state, now, `Round ${plan.label} was started`);
 }
 
+// Every run of the tournament that is under way, rounds and relays alike. Numbers are asked for when one has ended.
+async function examined(gh, state, now) {
+  const open = [];
+  for (const workflow of ['tournament.yml', 'relay.yml']) {
+    for (const run of (await gh.runs(LAB, workflow, 10)).filter((r) => !ended(r))) open.push(run);
+  }
+  const running = [];
+  for (const run of open.slice(0, 6)) running.push(await lives(gh, run, now));
+  const gone = state.running.filter((r) => !open.some((run) => run.id === r.id));
+  if (gone.some((r) => r.id !== state.scored)) await gh.dispatch('Aether', 'scoreboard.yml');
+  state.running = running;
+}
+
 // Sees to it that both halves take over a successful session. True when both have.
 async function record(gh, state, now) {
   const { id } = state.record;
@@ -108,7 +125,7 @@ async function record(gh, state, now) {
 }
 
 async function carryOutStop(gh, state, control, now) {
-  for (const workflow of ['world-session.yml', 'world-compare.yml', 'tournament.yml']) {
+  for (const workflow of ['world-session.yml', 'world-compare.yml', 'tournament.yml', 'relay.yml']) {
     for (const run of (await gh.runs(LAB, workflow)).filter((r) => !ended(r))) {
       await gh.cancel(LAB, run.id);
       note(state, now, `Stopped: ${run.display_title}`);
@@ -170,12 +187,15 @@ async function look(gh, state) {
   if (state.heads.aether !== main || !state.scoreboard) {
     state.progress = JSON.parse(await gh.text('Aether', 'AETHER_PROGRESS.json'));
     state.scoreboard = JSON.parse((await gh.text('Aether', 'AETHER_SCOREBOARD.json')) || 'null');
+    state.board = JSON.parse((await gh.text('Aether', 'control-center/board.json')) || '[]');
     state.heads.aether = main;
   }
   const lab = (await gh.get(`${LAB}/commits/main`)).sha;
   if (state.heads.lab !== lab) {
     const plan = JSON.parse((await gh.text(LAB, 'tournament/next-round.json')) || 'null');
     state.next = plan && { label: plan.label, title: plan.title, why: plan.why, lives: plan.lives.length, hours: plan.hours };
+    const register = JSON.parse((await gh.text(LAB, 'tournament/register.json')) || '{}');
+    state.ideas = Object.fromEntries(Object.entries(register).filter(([, v]) => v.for).map(([name, v]) => [name, v.for]));
     state.heads.lab = lab;
   }
   for (const [half, repo] of Object.entries(HALVES)) {
@@ -221,6 +241,7 @@ export async function tick(gh, control, saved, now) {
       state.trouble = null;
     }
     await rounds(gh, state, control, now);
+    await examined(gh, state, now);
     const compare = (await gh.runs(LAB, 'world-compare.yml', 1))[0];
     state.comparing = compare && !ended(compare) ? await progress(gh, compare) : null;
     await look(gh, state);

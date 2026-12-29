@@ -1,7 +1,7 @@
 // The owner's view of Aether: progress, standstill or regress, what runs now, what needs a decision, and the buttons.
 // Every number is measured and arrives by itself; nothing on this page waits for somebody to write it down.
 import { readable } from './readable.js';
-import { growth, SILENT, verdict } from './verdict.js';
+import { SILENT, verdict } from './verdict.js';
 
 const $ = (id) => document.getElementById(id);
 const STEPS = { prepare: 'getting ready', run: 'working', verify: 'its answers are being checked', archive: 'saving', waiting: 'waiting for a free machine' };
@@ -11,7 +11,6 @@ const WORLDS = {
   blocks: ['Building blocks', 'a world made for the tournament: does the idea work at all?'],
   devices: ['Unknown devices', 'the agent may press buttons and see what happens'],
 };
-const GROWTH = { growing: '▲ growing', slowing: '△ slowing', flat: '■ stopped', falling: '▼ falling', unknown: '' };
 
 const el = (tag, text, attrs = {}) => {
   const node = document.createElement(tag);
@@ -83,29 +82,77 @@ const roundName = (label) => label.replace('-', ' ');
 function renderTop() {
   const { state } = data;
   const now = judged();
+  // a banner stands at the top only when something is wrong; the rest is said where its numbers are
+  $('top').hidden = !['silent', 'regress'].includes(now.state);
   $('top').dataset.state = now.state;
   put('word', WORDS[now.state]);
-  const running = state?.tournament ? ` ${state.tournament.total} lives of new prototypes are running now to change that.` : '';
   const said = {
     progress: () => `New record: ${Math.round(now.record.right)} right answers by ${now.record.who}, ${ago(now.record.at)}`,
-    still: () => `No measurable gain since ${new Date(now.since).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}: ${Math.round(now.last.right)} right, the best is ${Math.round(now.best.right)}.${running}`,
+    still: () => `No gain larger than chance since ${new Date(now.since).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}: newest ${Math.round(now.last.right)} right, best ${Math.round(now.best.right)}.`,
     regress: () => `The champion fell to ${Math.round(newest('champion').right)} right answers; its best was ${Math.round(Math.max(...board().points.filter((p) => p.who === 'champion').map((p) => p.right)))}`,
-    silent: () => `The scheduler has been silent since ${when(state.tick_at)}; the numbers below may be old`,
+    silent: () => `The scheduler has been silent since ${when(state.tick_at)}; what you see may be old`,
     unknown: () => 'Nothing has been measured yet',
   };
   put('verdict', said[now.state]());
-  put('facts', 'A gain counts only when it is larger than chance (5%). A record keeps the word “progress” for two days.');
-  const { rows, marks, rounds } = board();
+  put('trend', said[now.state]());
+  const { rows, marks } = board();
   const tile = (value, name, note) => { const box = el('div', null, { class: 'tile' }); box.append(el('b', value), el('span', name), el('em', note)); return box; };
   const share = (v) => `${((100 * v) / rows).toFixed(1)}% of ${number(rows)}`;
-  const ideas = (list) => new Set(list.map((r) => r.name)).size;
-  const [mine, best, last, top] = [newest('champion'), newest('other'), rounds.at(-1), marks.at(-1)];
-  const real = last?.rows.filter((r) => r.name !== 'chance' && r.right);
+  const [mine, best, top] = [newest('champion'), newest('other'), marks.at(-1)];
   put('tiles',
     ...(mine ? [tile(Math.round(mine.right), 'Champion', share(mine.right))] : []),
     best ? tile(Math.round(best.right), 'Best new prototype', `${best.who} · ${share(best.right)}`) : tile('–', 'Best new prototype', 'its first round is not finished'),
-    ...(top ? [tile(`≥ ${top.value}`, 'Could be solved', 'at least so many have a known short rule')] : []),
-    real ? tile(`${ideas(real.filter((r) => r.stays))} of ${ideas(real)}`, 'Ideas that proved themselves', roundName(last.label)) : tile('–', 'Ideas that proved themselves', 'known after the round'));
+    ...(top ? [tile(`≥ ${top.value}`, 'Could be solved', 'at least so many have a known short rule')] : []));
+}
+
+const title = (name) => board().titles?.[name] || name;
+const RESULT = { helps: 'the idea helps', 'no gain': 'no clear gain', measured: 'measured', unfinished: 'did not finish', control: 'comparison run without the idea' };
+
+function entry(kind, mark, heading, notes, at, url) {
+  const item = el('li', null, { class: kind });
+  const text = el('div');
+  text.append(el('b', heading), ...notes.filter(Boolean).map((n) => el('span', n)));
+  if (at) text.append(el('em', ago(at)));
+  item.append(el('i', mark, { 'aria-hidden': 'true' }), text);
+  if (url) item.append(el('a', 'details', { href: url, target: '_blank', rel: 'noopener' }));
+  return item;
+}
+
+const aims = (names) => names.map((n) => data.state?.ideas?.[n]).filter(Boolean).slice(0, 2).join('; ');
+
+// Running work first, then results, the newest on top: all of it arrives from GitHub and the repositories by itself.
+function renderResearch() {
+  const running = (data.state?.running || []).map((r) => ({
+    at: r.since, live: true,
+    node: entry('now', '●', `${r.names.map(title).join(', ') || r.title}`,
+      [aims(r.names) && `For: ${aims(r.names)}`, `Running (${r.title}): ${r.done} of ${r.total} lives finished${r.failed ? `, ${r.failed} failed` : ''}${r.left ? `, about ${r.left} minutes left` : ''}`], r.since, r.url),
+  }));
+  const outside = (data.state?.board || []).map((b) => ({
+    at: b.updated, live: b.state === 'running',
+    node: entry(b.state === 'running' ? 'now' : 'next', b.state === 'running' ? '●' : '○', b.title, [b.about && `For: ${b.about}`, b.result], b.updated, b.url),
+  }));
+  const done = (board().research || []).map((r) => {
+    const names = [...new Set(r.lines.map((x) => x.name))];
+    const verdicts = r.lines.map((x) => x.verdict);
+    const kind = verdicts.includes('helps') ? 'done' : verdicts.every((v) => v === 'unfinished') ? 'dropped' : verdicts.includes('no gain') ? 'later' : 'plain';
+    const said = r.lines.map((x) => {
+      const shown = [x.right !== undefined && `${x.right} right`, x.without !== undefined && `${x.without} without the idea`].filter(Boolean).join(', ');
+      const numbers = shown ? ` ${shown} —` : '';
+      return `${names.length > 1 ? `${title(x.name)}, ` : ''}${WORLDS[x.world]?.[0].toLowerCase() || x.world}:${numbers} ${RESULT[x.verdict]}`;
+    });
+    return {
+      at: r.at, live: false,
+      node: entry(kind, { done: '✓', dropped: '⚠', later: '✕', plain: '·' }[kind], `${names.map(title).join(', ')}${r.link ? ` · relay link ${r.link}` : ''}`,
+        [aims(names) && `For: ${aims(names)}`, ...said.slice(0, 6)], r.at, `https://github.com/ecooorg/Aether_Lab/actions/runs/${r.run}`),
+    };
+  });
+  const all = [...running, ...outside, ...done].sort((a, b) => Number(b.live) - Number(a.live) || String(b.at).localeCompare(String(a.at)));
+  const live = all.filter((x) => x.live).length;
+  put('summary', `${live ? `${live} under way` : 'Nothing is under way'} · ${all.length - live} results and waiting items below, newest first. Scroll for more.`);
+  put('research', ...(all.length ? all.map((x) => x.node) : [el('li', 'Nothing yet.')]));
+  // five entries in view, whatever their length
+  const five = [...$('research').children].slice(0, 5).reduce((sum, node) => sum + node.offsetHeight, 0);
+  if (five) $('research').style.maxHeight = `${five}px`;
 }
 
 function renderAttention() {
@@ -131,7 +178,7 @@ function renderState() {
   const { state } = data;
   const asked = waiting();
   const { series, run, comparing, error, tournament } = state || {};
-  const active = busy() || run || comparing || tournament || state?.asked;
+  const active = busy() || run || comparing || tournament || state?.running?.length || state?.asked;
   put('status', asked === 'stop' ? 'Stopping…' : asked || state?.asked ? 'Starting…' : active ? 'Running now' : 'Nothing is running');
   const nodes = [];
   if (tournament) {
@@ -145,11 +192,11 @@ function renderState() {
   if (run) nodes.push(el('p', `Practice session of the champion: ${STEPS[run.step] || run.step}.`));
   if (series && !series.over && !error) nodes.push(el('p', `${series.done} of ${series.count} sessions done`, { class: 'muted' }), meter(series.done / series.count));
   if (comparing) nodes.push(el('p', `Test of a new version, ${comparing.title.replace('world-compare ', '')}: ${comparing.done} of ${comparing.total} parts done`), meter(comparing.done / Math.max(1, comparing.total)));
-  if (!nodes.length) nodes.push(el('p', asked || state?.asked ? 'This takes up to two minutes.' : 'No round, session or test is under way.'));
+  if (!nodes.length) nodes.push(el('p', asked || state?.asked ? 'This takes up to two minutes.' : active ? 'The list at the top shows it.' : 'No round, relay, session or test is under way on GitHub.'));
   put('now', ...nodes);
   const stop = el('button', 'Stop everything', { type: 'button', class: 'danger' });
   stop.disabled = !(active || asked) || asked === 'stop';
-  stop.onclick = () => { if (confirm('Stop now? A running round, session or test is cancelled. A cancelled round gives no result.')) send({ action: 'stop' }); };
+  stop.onclick = () => { if (confirm('Stop now? A running round, relay, session or test is cancelled. A cancelled round gives no result.')) send({ action: 'stop' }); };
   put('buttons', stop);
   const old = state?.tick_at && Date.parse(data.now) - Date.parse(state.tick_at) > SILENT;
   $('report').className = old ? 'stale' : 'muted';
@@ -177,35 +224,6 @@ function curve({ points, marks }) {
   return svg;
 }
 
-function spark(values) {
-  const most = Math.max(...values, 1);
-  const svg = svgNode('svg', { viewBox: '0 0 84 24', role: 'img', 'aria-label': `exams: ${values.join(', ')}` });
-  svg.append(svgNode('polyline', { points: values.map((v, k) => `${3 + k * 19.5},${(21 - (18 * v) / most).toFixed(1)}`).join(' '), class: 'line' }), svgNode('title', {}, `Right answers after each quarter of a life: ${values.join(', ')}`));
-  return svg;
-}
-
-// The newest finished round: did the experience help, does it still grow, how often is it wrong.
-function renderRound() {
-  const last = board().rounds.at(-1);
-  if (!last) return put('round', el('p', 'The first round is not finished. Its table appears here by itself within minutes after the last life.', { class: 'muted' }));
-  const nodes = [el('p', `Right answers in ${roundName(last.label)}, ${when(last.at)}, ${last.lives} lives of ${Math.round(last.life / 60)} minutes. Bold: it proved itself in all runs – its memory helps, its idea helps, and at most one answer in three is false.`, { class: 'muted' })];
-  for (const [world, [name, note]] of Object.entries(WORLDS)) {
-    const rows = last.rows.filter((r) => r.world === world).sort((a, b) => (b.right?.at(-1) ?? -1) - (a.right?.at(-1) ?? -1));
-    if (!rows.length) continue;
-    const table = el('table');
-    const line = (cells, tag) => { const tr = el('tr'); for (const c of cells) { const td = el(tag); td.append(typeof c === 'object' ? c : document.createTextNode(c)); tr.append(td); } return tr; };
-    table.append(line(['Idea', 'Start', 'End', 'Over its life', '', 'Without the idea', 'False'], 'th'));
-    for (const r of rows) {
-      const made = r.right ? line([`${r.stays ? '✓ ' : ''}${r.title}`, String(r.right[0]), String(r.right.at(-1)), spark(r.right), GROWTH[growth(r.right)], r.without === undefined ? '–' : String(r.without), String(r.false)], 'td') : line([r.title, '–', 'failed', '', '', '–', '–'], 'td');
-      if (r.stays) made.className = 'in';
-      table.append(made);
-    }
-    const box = el('div', null, { class: 'scroll' });
-    box.append(table);
-    nodes.push(el('h3', name), el('p', note, { class: 'muted' }), box);
-  }
-  put('round', ...nodes);
-}
 
 // The plan in short: what is under way or next, and the last finished steps. The whole list is in the register.
 function phase() {
@@ -255,7 +273,7 @@ function finding({ id, program }) {
 function renderChampion() {
   const { state } = data;
   const { genesis, reverse } = state?.halves || {};
-  const nodes = [el('p', 'Paused by your decision while the prototypes compete: it is the yardstick and should not change.')];
+  const nodes = [el('p', 'It changes only through a challenger that wins the comparison and is confirmed.')];
   if (genesis && reverse) nodes.push(el('p', `Genesis version ${genesis.version}, Reverse version ${reverse.version} · ${number(state.solved || 0)} rules found in practice`, { class: 'muted' }));
   if (state?.findings?.length) {
     const list = el('ul', null, { class: 'list findings' });
@@ -266,7 +284,7 @@ function renderChampion() {
   put('practice', ...[[1, 'One session'], [10, '10 sessions']].map(([value, text]) => {
     const node = el('button', text, { type: 'button' });
     node.disabled = busy() || !!state?.run || !!waiting();
-    node.onclick = () => { if (confirm(`The champion is paused as the yardstick. ${value === 1 ? 'A session changes' : 'Sessions change'} its memory. Start anyway?`)) send({ action: 'start', value }); };
+    node.onclick = () => { if (confirm(`The champion is the yardstick. ${value === 1 ? 'A session changes' : 'Sessions change'} its memory. Start anyway?`)) send({ action: 'start', value }); };
     return node;
   }));
 }
@@ -274,10 +292,10 @@ function renderChampion() {
 function render() {
   const { control, state } = data;
   renderTop();
+  renderResearch();
   renderAttention();
   renderState();
   put('curve', curve(board()));
-  renderRound();
   put('phase', ...phase());
   renderChampion();
   const pressed = { start: 'You started', round: 'You started', stop: 'You pressed Stop' };

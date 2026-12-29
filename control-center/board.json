@@ -1,0 +1,4 @@
+[
+ {"title": "Own small network, rounds 5 to 8 (Kaggle)", "about": "a network of our own that writes programs; kept only if it solves at least 6 rows the champion does not", "state": "running", "result": "Started 29 December, about 7 hours of GPU time; waiting for a free card.", "updated": "2026-12-29T09:45:00Z", "url": "https://www.kaggle.com/code/econgo/aether"},
+ {"title": "What the champion can take from the prototypes", "about": "find parts that raise the main agent", "state": "waiting", "result": "Checked: the book of decisions and a library by use give next to nothing to the champion. Next: count the rows the best prototypes solve and the champion does not.", "updated": "2026-12-29T09:40:00Z", "url": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"}
+]

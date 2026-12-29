@@ -1565,5 +1565,1136 @@
    ]
   }
  ],
- "updated": "2026-12-29T09:15:31Z"
+ "titles": {
+  "team": "Team of three ideas",
+  "team2": "Team of six ideas",
+  "compose": "Composed programs",
+  "breeding": "Breeding library",
+  "chooser": "Own choice",
+  "knower": "Knows what it can",
+  "aimer": "Goals by its forecast",
+  "sifter": "Leaving the hopeless",
+  "team3": "Team with goals",
+  "renewer": "Library that renews itself",
+  "pruner": "Pruning the longest",
+  "gardener": "Goals with pruning",
+  "orchard": "Pruning at the full size",
+  "thinner": "Pruning leaning to the long",
+  "frontier": "Goals at the edge",
+  "team4": "One goal for the team",
+  "kin": "Forecast by kin",
+  "relatives": "Forecast by relatives",
+  "doubter": "Doubting its answers",
+  "granary": "Base of 1.2 million",
+  "granary3": "Base of 3 million",
+  "granary5": "Base of 5 million",
+  "handbook": "Handbook from experience",
+  "advised": "Handbook from a teacher",
+  "tutored": "Teacher and experience",
+  "library": "Library from experience",
+  "neighbours": "Experience that resembles",
+  "descent": "Descent to the simpler",
+  "lists": "Language with lists",
+  "networks": "Three networks",
+  "rewrite": "Learns to rewrite",
+  "double": "Two solutions",
+  "laws": "Conjecture and sceptic",
+  "rules": "Rules that spare work",
+  "language": "Growing language",
+  "network": "Small quick network",
+  "repair": "Repair by the error",
+  "play": "Teacher and pupil",
+  "archive": "Archive of the unlike",
+  "experimenter": "Experimenter",
+  "analogy": "Analogy",
+  "chance": "Chance (control)",
+  "seeker": "Goals of its own"
+ },
+ "research": [
+  {
+   "label": "second-queue-1-plus-24",
+   "run": 52485712864,
+   "at": "2026-12-29T09:14:20Z",
+   "lines": [
+    {
+     "name": "library",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 471.7
+    },
+    {
+     "name": "library",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 94.7
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-23",
+   "run": 52485709751,
+   "at": "2026-12-29T09:15:05Z",
+   "lines": [
+    {
+     "name": "doubter",
+     "world": "blocks",
+     "verdict": "control",
+     "seeds": 0,
+     "without": 456.0
+    },
+    {
+     "name": "doubter",
+     "world": "sequences",
+     "verdict": "control",
+     "seeds": 0,
+     "without": 102.7
+    }
+   ]
+  },
+  {
+   "label": "relay-own-goals",
+   "run": 52481126518,
+   "at": "2026-12-29T09:07:00Z",
+   "lines": [
+    {
+     "name": "seeker",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 519.0
+    },
+    {
+     "name": "seeker",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 106.7
+    }
+   ],
+   "link": 15
+  },
+  {
+   "label": "second-queue-1-plus-22",
+   "run": 52466956416,
+   "at": "2026-12-29T08:30:13Z",
+   "lines": [
+    {
+     "name": "tutored",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 467.3
+    },
+    {
+     "name": "tutored",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 105.0
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-21",
+   "run": 52466953444,
+   "at": "2026-12-29T08:26:51Z",
+   "lines": [
+    {
+     "name": "advised",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 458.3
+    },
+    {
+     "name": "advised",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 101.7
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-20",
+   "run": 52466950287,
+   "at": "2026-12-29T08:20:37Z",
+   "lines": [
+    {
+     "name": "handbook",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 478.0,
+     "without": 223.3
+    },
+    {
+     "name": "handbook",
+     "world": "sequences",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 104.7,
+     "without": 81.3
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-19",
+   "run": 52466328048,
+   "at": "2026-12-29T08:15:37Z",
+   "lines": [
+    {
+     "name": "granary5",
+     "world": "blocks",
+     "verdict": "unfinished",
+     "seeds": 3
+    },
+    {
+     "name": "granary5",
+     "world": "sequences",
+     "verdict": "unfinished",
+     "seeds": 3
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-18",
+   "run": 52466325600,
+   "at": "2026-12-29T08:15:33Z",
+   "lines": [
+    {
+     "name": "granary3",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 536.5
+    },
+    {
+     "name": "granary3",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 107.0
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-17",
+   "run": 52466323173,
+   "at": "2026-12-29T08:15:27Z",
+   "lines": [
+    {
+     "name": "granary",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 481.0
+    },
+    {
+     "name": "granary",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 105.0
+    }
+   ]
+  },
+  {
+   "label": "combination-4-again",
+   "run": 52464603591,
+   "at": "2026-12-29T08:15:14Z",
+   "lines": [
+    {
+     "name": "team4",
+     "world": "blocks",
+     "verdict": "control",
+     "seeds": 0,
+     "without": 504.0
+    },
+    {
+     "name": "team4",
+     "world": "sequences",
+     "verdict": "control",
+     "seeds": 0,
+     "without": 115.0
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-16",
+   "run": 52463007939,
+   "at": "2026-12-29T08:15:08Z",
+   "lines": [
+    {
+     "name": "doubter",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 472.7,
+     "without": 326.0
+    },
+    {
+     "name": "doubter",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 118.7,
+     "without": 115.3
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-15",
+   "run": 52463005346,
+   "at": "2026-12-29T07:52:03Z",
+   "lines": [
+    {
+     "name": "relatives",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 455.0,
+     "without": 457.0
+    },
+    {
+     "name": "relatives",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 99.0,
+     "without": 102.7
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-14",
+   "run": 52463002767,
+   "at": "2026-12-29T07:51:31Z",
+   "lines": [
+    {
+     "name": "kin",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 464.0,
+     "without": 459.3
+    },
+    {
+     "name": "kin",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 100.7,
+     "without": 101.3
+    }
+   ]
+  },
+  {
+   "label": "combination-4",
+   "run": 52459365356,
+   "at": "2026-12-29T07:27:39Z",
+   "lines": [
+    {
+     "name": "team4",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 504.0
+    },
+    {
+     "name": "team4",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 117.3
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-13",
+   "run": 52459362999,
+   "at": "2026-12-29T06:41:45Z",
+   "lines": [
+    {
+     "name": "frontier",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 453.0,
+     "without": 465.3
+    },
+    {
+     "name": "frontier",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 99.0,
+     "without": 102.0
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-12",
+   "run": 52459360556,
+   "at": "2026-12-29T06:41:55Z",
+   "lines": [
+    {
+     "name": "thinner",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 515.0
+    },
+    {
+     "name": "thinner",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 105.7
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-11",
+   "run": 52457919564,
+   "at": "2026-12-29T06:41:35Z",
+   "lines": [
+    {
+     "name": "gardener",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 475.0
+    },
+    {
+     "name": "gardener",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 98.3
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-10",
+   "run": 52448123720,
+   "at": "2026-12-29T05:37:33Z",
+   "lines": [
+    {
+     "name": "orchard",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 542.7,
+     "without": 481.3
+    },
+    {
+     "name": "orchard",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 104.0,
+     "without": 105.0
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-9",
+   "run": 52439003474,
+   "at": "2026-12-29T03:47:33Z",
+   "lines": [
+    {
+     "name": "gardener",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 468.7,
+     "without": 373.7
+    },
+    {
+     "name": "gardener",
+     "world": "sequences",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 102.0,
+     "without": 94.7
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-8",
+   "run": 52431252328,
+   "at": "2026-12-29T02:46:48Z",
+   "lines": [
+    {
+     "name": "pruner",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 447.0,
+     "without": 362.7
+    },
+    {
+     "name": "pruner",
+     "world": "sequences",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 102.7,
+     "without": 98.3
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-7",
+   "run": 52423402671,
+   "at": "2026-12-29T01:36:56Z",
+   "lines": [
+    {
+     "name": "renewer",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 387.3,
+     "without": 360.7
+    },
+    {
+     "name": "renewer",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 96.7,
+     "without": 99.0
+    }
+   ]
+  },
+  {
+   "label": "combination-3",
+   "run": 52415312939,
+   "at": "2026-12-29T00:48:40Z",
+   "lines": [
+    {
+     "name": "team3",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 512.3,
+     "without": 509.7
+    },
+    {
+     "name": "team3",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 113.7,
+     "without": 116.3
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-6",
+   "run": 52404254952,
+   "at": "2026-12-28T23:23:10Z",
+   "lines": [
+    {
+     "name": "sifter",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 460.0,
+     "without": 493.3
+    },
+    {
+     "name": "sifter",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 103.7,
+     "without": 100.0
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-5",
+   "run": 52393605305,
+   "at": "2026-12-28T22:19:52Z",
+   "lines": [
+    {
+     "name": "aimer",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 465.0,
+     "without": 459.0
+    },
+    {
+     "name": "aimer",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 100.3,
+     "without": 104.3
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-4",
+   "run": 52376230774,
+   "at": "2026-12-28T20:32:04Z",
+   "lines": [
+    {
+     "name": "knower",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 463.0
+    },
+    {
+     "name": "knower",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 104.3
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-3",
+   "run": 52368032194,
+   "at": "2026-12-28T19:56:01Z",
+   "lines": [
+    {
+     "name": "chooser",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 477.3
+    },
+    {
+     "name": "chooser",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 103.7
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-2",
+   "run": 52364329347,
+   "at": "2026-12-28T19:45:33Z",
+   "lines": [
+    {
+     "name": "breeding",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 429.7,
+     "without": 452.7
+    },
+    {
+     "name": "breeding",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 101.0,
+     "without": 104.3
+    }
+   ]
+  },
+  {
+   "label": "combination-2",
+   "run": 52364325509,
+   "at": "2026-12-28T19:24:27Z",
+   "lines": [
+    {
+     "name": "team2",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 511.7,
+     "without": 411.7
+    },
+    {
+     "name": "team2",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 113.3,
+     "without": 113.0
+    }
+   ]
+  },
+  {
+   "label": "trial-long-library",
+   "run": 52364023394,
+   "at": "2026-12-28T19:49:39Z",
+   "lines": [
+    {
+     "name": "library",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 488.3
+    },
+    {
+     "name": "library",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 104.3
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-1",
+   "run": 52351937274,
+   "at": "2026-12-28T18:43:04Z",
+   "lines": [
+    {
+     "name": "compose",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 2.0,
+     "without": 1.7
+    },
+    {
+     "name": "compose",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 19.3,
+     "without": 8.0
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1",
+   "run": 52345482458,
+   "at": "2026-12-28T18:35:23Z",
+   "lines": [
+    {
+     "name": "descent",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 193.0,
+     "without": 128.7
+    },
+    {
+     "name": "descent",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 68.7,
+     "without": 63.0
+    },
+    {
+     "name": "double",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 202.3,
+     "without": 203.0
+    },
+    {
+     "name": "double",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 80.0,
+     "without": 80.0
+    },
+    {
+     "name": "library",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 467.3,
+     "without": 220.7
+    },
+    {
+     "name": "library",
+     "world": "sequences",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 100.3,
+     "without": 80.3
+    },
+    {
+     "name": "lists",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 56.0,
+     "without": 55.0
+    },
+    {
+     "name": "lists",
+     "world": "sequences",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 75.7,
+     "without": 67.0
+    },
+    {
+     "name": "neighbours",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 58.3,
+     "without": 58.3
+    },
+    {
+     "name": "neighbours",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 71.3,
+     "without": 76.7
+    },
+    {
+     "name": "networks",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 13.0,
+     "without": 15.0
+    },
+    {
+     "name": "networks",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 46.3,
+     "without": 45.3
+    },
+    {
+     "name": "rewrite",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 0.0,
+     "without": 0.0
+    },
+    {
+     "name": "rewrite",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 50.3,
+     "without": 50.7
+    }
+   ]
+  },
+  {
+   "label": "trial-long-exam",
+   "run": 52332058585,
+   "at": "2026-12-28T16:32:27Z",
+   "lines": [
+    {
+     "name": "team",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 342.7
+    },
+    {
+     "name": "team",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 97.3
+    }
+   ]
+  },
+  {
+   "label": "trial-long-life",
+   "run": 52332054418,
+   "at": "2026-12-28T16:48:26Z",
+   "lines": [
+    {
+     "name": "team",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 338.3
+    },
+    {
+     "name": "team",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 97.3
+    }
+   ]
+  },
+  {
+   "label": "combination-1",
+   "run": 52325510369,
+   "at": "2026-12-28T15:59:56Z",
+   "lines": [
+    {
+     "name": "archive",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 9.0
+    },
+    {
+     "name": "archive",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 32.3
+    },
+    {
+     "name": "laws",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 178.7
+    },
+    {
+     "name": "laws",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 81.3
+    },
+    {
+     "name": "repair",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 201.3
+    },
+    {
+     "name": "repair",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 81.3
+    },
+    {
+     "name": "team",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 334.7,
+     "without": 286.7
+    },
+    {
+     "name": "team",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 96.7,
+     "without": 96.0
+    }
+   ]
+  },
+  {
+   "label": "round-1-again",
+   "run": 52313740605,
+   "at": "2026-12-28T14:39:14Z",
+   "lines": [
+    {
+     "name": "repair",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 206.3,
+     "without": 81.7
+    },
+    {
+     "name": "repair",
+     "world": "sequences",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 63.0,
+     "without": 46.0
+    }
+   ]
+  },
+  {
+   "label": "round-1",
+   "run": 52291236428,
+   "at": "2026-12-28T14:02:36Z",
+   "lines": [
+    {
+     "name": "analogy",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 0.0,
+     "without": 22.7
+    },
+    {
+     "name": "analogy",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 35.7,
+     "without": 40.7
+    },
+    {
+     "name": "archive",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 7.7,
+     "without": 1.7
+    },
+    {
+     "name": "archive",
+     "world": "sequences",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 27.3,
+     "without": 3.7
+    },
+    {
+     "name": "experimenter",
+     "world": "devices",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 72.7,
+     "without": 43.0
+    },
+    {
+     "name": "language",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 9.0,
+     "without": 11.3
+    },
+    {
+     "name": "language",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 28.0,
+     "without": 27.7
+    },
+    {
+     "name": "laws",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 182.3,
+     "without": 0.3
+    },
+    {
+     "name": "laws",
+     "world": "sequences",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 50.3,
+     "without": 1.7
+    },
+    {
+     "name": "network",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 11.7,
+     "without": 13.0
+    },
+    {
+     "name": "network",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 25.3,
+     "without": 30.7
+    },
+    {
+     "name": "play",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 16.7,
+     "without": 55.7
+    },
+    {
+     "name": "play",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 27.3,
+     "without": 47.3
+    },
+    {
+     "name": "repair",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 81.0,
+     "without": 82.3
+    },
+    {
+     "name": "repair",
+     "world": "sequences",
+     "verdict": "unfinished",
+     "seeds": 3,
+     "without": 46.0
+    },
+    {
+     "name": "rules",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 117.7,
+     "without": 122.0
+    },
+    {
+     "name": "rules",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 66.7,
+     "without": 73.0
+    }
+   ]
+  },
+  {
+   "label": "trial",
+   "run": 52290499025,
+   "at": "2026-12-28T12:03:48Z",
+   "lines": [
+    {
+     "name": "experimenter",
+     "world": "devices",
+     "verdict": "unfinished",
+     "seeds": 0
+    },
+    {
+     "name": "laws",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 1,
+     "right": 18.0
+    },
+    {
+     "name": "network",
+     "world": "blocks",
+     "verdict": "control",
+     "seeds": 0,
+     "without": 4.0
+    },
+    {
+     "name": "rules",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 1,
+     "right": 35.0
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-29T09:43:56Z"
 }

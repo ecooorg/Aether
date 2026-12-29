@@ -49,3 +49,15 @@ header[data-state=progress]{--tone:#6fd3a8}header[data-state=still]{--tone:#e8b6
 .scroll{overflow-x:auto;margin-top:8px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 8px 8px 0;text-align:right;border-top:1px solid #22344b;white-space:nowrap}th{font-weight:400;color:#8da1ba;font-size:12px;border-top:0;vertical-align:bottom}th:first-child,td:first-child{text-align:left}
 td svg{width:84px;height:24px;margin:0;display:inline-block;vertical-align:middle}tr.in td:first-child{font-weight:700}
 h3{margin-top:14px}.mark{stroke:#8da1ba;stroke-dasharray:5 5}.other{fill:#b3a4e8}.stale{color:#ff9c9c}
+/* five entries are in view; older ones are reached by scrolling inside the box */
+.research{list-style:none;margin:0;padding:0 4px 0 0;overflow-y:auto;overscroll-behavior:contain}
+.research li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #22314a}
+.research li:first-child{border-top:0}
+.research i{font-style:normal;width:1.2em;flex:none}
+.research li.now i,.research li.done i{color:#7ad9cc}
+.research li.dropped i{color:#e8b64c}
+.research div{flex:1;min-width:0}
+.research b,.research span,.research em{display:block}
+.research span{font-size:.92em}
+.research em{font-style:normal;font-size:.8em;color:#8fa3bd}
+.research a{flex:none;font-size:.85em}

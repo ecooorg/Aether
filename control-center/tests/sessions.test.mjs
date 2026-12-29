@@ -248,3 +248,21 @@ test('the state is written only when it changes, or as a sign of life', async ()
   await runLoop(env, T0 + 16 * 60e3, gh);
   assert.equal(writes, 3);
 });
+
+test('every run of the tournament that is under way is shown, relays too, and Stop cancels them', async () => {
+  const gh = fake({ files: { 'tournament/register.json': '{"gardener":{"for":"goals of its own"}}' } });
+  gh.add('Aether_Lab', 'relay.yml', 'relay own-goals link 3');
+  gh.get = ((get) => async (path) => (path.includes('/jobs')
+    ? { jobs: [{ name: 'prepare', conclusion: 'success' }, { name: 'live (blocks, gardener, full, 1)', conclusion: 'success' }, { name: 'live (blocks, chance, chance, 1)', conclusion: null }] }
+    : get(path)))(gh.get);
+  let state = await tick(gh, defaultControl(), newState(), gh.now);
+  assert.deepEqual(state.running.map((r) => [r.title, r.done, r.total, r.names]), [['relay own-goals link 3', 1, 2, ['gardener']]]);
+  assert.equal(state.ideas.gardener, 'goals of its own');
+  gh.finish();
+  state = await tick(gh, defaultControl(), state, gh.now + 60e3);
+  assert.equal(state.running.length, 0);
+  assert.equal(started(gh, 'scoreboard.yml'), 1);
+  gh.add('Aether_Lab', 'relay.yml', 'relay own-goals link 4');
+  await tick(gh, press('stop', undefined, gh.now), state, gh.now + 60e3);
+  assert.equal(cancels(gh), 1);
+});

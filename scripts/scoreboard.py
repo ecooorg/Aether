@@ -20,7 +20,7 @@ TITLES = {
     "kin": "Forecast by kin", "relatives": "Forecast by relatives", "doubter": "Doubting its answers",
     "granary": "Base of 1.2 million", "granary3": "Base of 3 million", "granary5": "Base of 5 million",
     "handbook": "Handbook from experience", "advised": "Handbook from a teacher", "tutored": "Teacher and experience",
-    "library": "Library from experience", "neighbours": "Experience that resembles", "descent": "Descent to the simpler",
+    "seeker": "Goals of its own", "library": "Library from experience", "neighbours": "Experience that resembles", "descent": "Descent to the simpler",
     "lists": "Language with lists", "networks": "Three networks", "rewrite": "Learns to rewrite", "double": "Two solutions",
     "laws": "Conjecture and sceptic", "rules": "Rules that spare work", "language": "Growing language",
     "network": "Small quick network", "repair": "Repair by the error", "play": "Teacher and pupil",
@@ -77,6 +77,62 @@ def one_round(folder: Path, repeats: list[Path] = ()) -> dict:
     return {"label": label, "run": int(run), "at": at, "life": lives[0]["life"] if lives else 0, "lives": len(lives), "rows": rows}
 
 
+def judged(full: list[dict], without: list[dict]) -> str:
+    """One word for one idea in one world, from the lives of one run alone."""
+    if without and not full:
+        return "control"
+    good = {x["seed"]: x for x in full if not x["failed"] and x["measures"]}
+    if not good:
+        return "unfinished"
+    other = {x["seed"]: x for x in without if not x["failed"] and x["measures"]}
+    pairs = [(good[s]["measures"], other[s]["measures"]) for s in good if s in other]
+    if not pairs:
+        return "measured"
+    better = all(a["right"] > b["right"] and a["false_share"] <= MOST_FALSE for a, b in pairs)
+    return "helps" if better and len(pairs) == len(full) else "no gain"
+
+
+def lines_of(lives: list[dict]) -> list[dict]:
+    groups: dict[tuple[str, str], dict[str, list]] = defaultdict(lambda: defaultdict(list))
+    for life in lives:
+        groups[life["participant"], life["world"]][life["arm"]].append(life)
+    lines = []
+    for (name, world), arms in sorted(groups.items()):
+        if name == "chance":
+            continue
+        line = {"name": name, "world": world, "verdict": judged(arms["full"], arms["without"]), "seeds": len(arms["full"])}
+        for arm, key in (("full", "right"), ("without", "without")):
+            rights = [x["measures"]["right"] for x in arms[arm] if not x["failed"] and x["measures"]]
+            if rights:
+                line[key] = mean(rights)
+        lines.append(line)
+    return lines
+
+
+def research(folders: list[Path], known: dict[int, str], now: str, most: int = 40) -> list[dict]:
+    """Every run of the tournament with its result, newest first; a relay is one entry with its newest link."""
+    newest: dict[str, tuple[int, int, Path]] = {}
+    for path in folders:
+        label, _, run = path.parent.name.rpartition("-")
+        link = 0
+        if label.startswith("relay-") and "-link" in label:
+            label, _, number = label.rpartition("-link")
+            link = int(number)
+        if label not in newest or (link, int(run)) > newest[label][:2]:
+            newest[label] = (link, int(run), path)
+    entries = []
+    for label, (link, run, path) in sorted(newest.items(), key=lambda item: -item[1][1])[:most]:
+        lives = json.loads(path.read_text(encoding="utf-8"))
+        if not lives:
+            continue
+        at = lives[0].get("judged_at") or known.get(run) or now
+        entry = {"label": label, "run": run, "at": at, "lines": lines_of(lives)}
+        if link:
+            entry["link"] = link
+        entries.append(entry)
+    return entries
+
+
 def build(data: Path, old: dict | None, now: str) -> dict:
     fixed = json.loads((ROOT / "control-center" / "measurements.json").read_text(encoding="utf-8"))
     known = {r["run"]: r["at"] for r in (old or {}).get("rounds", [])}
@@ -103,7 +159,10 @@ def build(data: Path, old: dict | None, now: str) -> dict:
             points.append({"at": made["at"], "right": best["right"][-1], "false": best["false"], "who": best["title"],
                            "note": f"best of {made['label']}, mean of {best['seeds']} lives",
                            "source": f"https://github.com/ecooorg/Aether_Lab/actions/runs/{made['run']}"})
-    return {"schema": "aether-scoreboard@1", "rows": fixed["rows"], "marks": fixed["marks"], "points": points, "rounds": rounds}
+    before = {r["run"]: r["at"] for r in (old or {}).get("research", [])}
+    entries = research(list((data / "lab" / "tournament").glob("*/outcome.json")), {**known, **before}, now)
+    return {"schema": "aether-scoreboard@1", "rows": fixed["rows"], "marks": fixed["marks"], "points": points, "rounds": rounds,
+            "titles": TITLES, "research": entries}
 
 
 def main() -> int:
