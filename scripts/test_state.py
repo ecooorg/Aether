@@ -35,6 +35,7 @@ class OneSourceTests(unittest.TestCase):
         again = state.handed_over(text, made)
         for step in made["steps_open"]:
             self.assertIn(f"| {step['id']} ", again)
+            self.assertTrue(step.get("how"), f"{step['id']}: a new conversation is not told how to go on")
         self.assertEqual(state.handed_over(again, made), again)
 
     def test_retired_second_sources_do_not_return(self):

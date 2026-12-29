@@ -38,7 +38,7 @@ This repository stores the outcomes of all lives, the full history and the archi
 | `lab/world-planted/` | Planted right and wrong answers that test the checker and the Critic | Assistant, once |
 | `lab/world-boards/` | Full boards of sessions | Lab `archive` job through `ops/store.py` |
 | `lab/island/` | Lives on the islands: one folder for each run | Lab `keep` job of `island.yml` through `ops/store.py` |
-| `handover/` | Private note, log and the Owner's works for the next conversation | Assistant |
+| `handover/` | Note about working with the Owner, history of decisions and his works, for the next conversation | Assistant |
 | `lab/tournament/` | Outcomes of the tournament of prototypes: one folder for each round and run | Lab `judge` job of `tournament.yml` through `ops/store.py` |
 | `lab/ace-ledger/`, `lab/ace-history/` | ACE learning state and change history | nobody since ACE was retired; kept as history |
 | `reverse/`, `reverse/memory-slices/` | Reverse live memory database and daily memory slices | nobody since the workflows of the original were retired; kept as history |

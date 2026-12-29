@@ -1,12 +1,24 @@
 # Handover
 
-For the assistant that continues the work in a new conversation. Rules are in `AGENTS.md`. The next section is written by a program after every change of the
-plan, when a series ends and once an hour; the rest says only where to look, so that it cannot grow old.
+Entry point of every new conversation. Written for the AI assistant that continues the work, not for people. Rules are in `AGENTS.md`. The section "Where the
+work stands" is written by `scripts/state.py` (workflow `state.yml`) after every change of the plan, when a series ends and once an hour.
 
-## Where the work stands
+## 1. Start (about five minutes)
+
+1. Add the repositories `ecooorg/Aether`, `ecooorg/Aether_Lab`, `ecooorg/Aether-data` to the session with push access and clone them side by side. Genesis, Reverse and
+   Aether_Train are frozen: add them only when a check there is red.
+2. `pip install -q --break-system-packages pytest ruff`; then in Aether `python -m unittest discover -s scripts -p "test_*.py"`, in the Lab `ruff check .` and
+   `python -m pytest -q --ignore=tests/test_tournament.py` (a minute).
+3. Read, in this order: section 2 here; private `Aether-data/handover/NOTE.md` (the Owner, how to work with him, lessons); [Goals](GOALS.md);
+   [plan](DEVELOPMENT_PLAN.md); [Agent architecture](AGENT_ARCHITECTURE.md); [Ideas](IDEAS.md), section 1; `island/README.md` of the Lab. Everything else only when a
+   step needs it; the table in [INDEX](INDEX.md) says where it is. The past and why it was decided so: private `handover/HISTORY.md`.
+4. Say in the chat in two or three plain Russian sentences where the work stands and what is done now, and go on without waiting. Make an hourly check for as long as
+   series run.
+
+## 2. Where the work stands
 
 <!-- BEGIN STATE: written by scripts/state.py -->
-Plan of 2026-12-29T18:11:54Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
+Plan of 2026-12-29T18:30:56Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
 
 | Open step | State | What |
 | --- | --- | --- |
@@ -18,6 +30,16 @@ Plan of 2026-12-29T18:11:54Z (UTC). Stage 1. Seven goals: one agent that holds t
 | 1.7 The breeder: a program proposes mixtures and settings | later | Starts when the switches that help are known |
 | 2.1 Second island: specification, floor, ceiling, bars | next | More laws than a day can teach; memory and discovery asked properly |
 
+How to go on with each:
+
+- **1.3** Series ideas-confirm (run 52579732845, seeds 49-64, 8 agents x 8 kinds of life). Read: python -m island.compare ../aether-data/lab/island/ideas-confirm-*/lives.json. Write the numbers into docs/IDEAS.md section 1.
+- **1.4** Rule: docs/IDEAS.md section 1, "How the fourth learner is chosen", applied exactly. Freeze = island/fourth.py plus name in run.py LEARNERS, one commit. Then island.yml with --learners fourth --seeds 4001-4005 --lives random.none,told.none,learner.none,forgetful.none,unguarded.none,aimless.none,rote.none,learner.body,learner.rule,learner.harm,unkept.harm; marks by python -m island.judge. Record in docs/RESULTS.md and control-center/goals.json.
+- **1.8** Bar: island/judge.py rank (not changed). Forecast: forecast() in island/second.py, third.py, ideas.py. First list the failed tasks the agent was sure of on seeds 33-48 and what they have in common (depth, unseen pair, law, belief from one observation); then change only the forecast and screen on 16 fresh seeds, 65-80.
+- **1.5** Lives learner.rule, learner.harm, unkept.harm of ideas-confirm show whether immune earns its cost; without a gain it is laid aside.
+- **1.6** New file island/judgecheck.py: agents with one planted defect each (forgets a day, touches the Owner's things, sits at the noise, sure of everything, copies the exam, never undoes harm) plus three clean copies; every defect must fail its goal, no clean copy may differ. Harder control for goal 6: the aimless agent in place of the random one.
+- **1.7** After 1.4. A program proposes mixtures and settings, drops the weak after 4 islands, keeps a record; it must beat the best mixture chosen by hand on fresh islands.
+- **2.1** Design: docs/NEW_WORLD.md section 3. New files beside the old ones, the first island is not changed. Floor (random), ceiling (told) and the share one day teaches are measured before any bar is written; the Owner is told the bars.
+
 Goals held: first learner 1, 3, 6; second learner 1, 3, 5, 6; third learner 3, 6, 7.
 
 Last series on the islands:
@@ -28,21 +50,20 @@ Last series on the islands:
 - 2026-12-29T16:44:54Z [island ideas-design](https://github.com/ecooorg/Aether_Lab/actions/runs/52566953367): success
 <!-- END STATE -->
 
-## First steps
+## 3. Leaving no trace undone
 
-1. Read [Goals](GOALS.md), the [plan](DEVELOPMENT_PLAN.md) and [Agent architecture](AGENT_ARCHITECTURE.md): the main work is the seven goals on the islands.
-2. Read [AETHER_STATE.json](../AETHER_STATE.json): open steps, running and finished lives, recent commits of all repositories. It is built by itself.
-3. Read the private note `handover/NOTE.md` in `Aether-data` (how to work with the Owner, practical lessons, what is told nowhere else) and the last
-   entries of `handover/LOG.md`.
-4. Recreate the scheduled checks as the note says. Finish what runs, then go on with the open steps, several tracks side by side.
+After each finished piece of work, in the same turn:
 
-## When a run finishes
+| What changed | Where, and only there |
+| --- | --- |
+| State of a step, a new step, how to go on with it | `AETHER_PROGRESS.json` (`state`, `text` up to 140 characters, `how`); then `python scripts/render_execution_register.py` |
+| Numbers of an idea; a judged agent | [Ideas](IDEAS.md); [Results](RESULTS.md) and `control-center/goals.json` |
+| A decision of the Owner or a turn of the work, with its reason | private `handover/HISTORY.md`, one line |
+| A lesson for working, a new wish of the Owner about how to work | private `handover/NOTE.md` |
 
-1. Numbers of ideas on trial go into [Ideas](IDEAS.md); a judged agent into [Results](RESULTS.md) and `control-center/goals.json`.
-2. The step changes in `AETHER_PROGRESS.json`, and only there; then `python scripts/render_execution_register.py`.
-3. An entry in the private log.
+Kept so, the conversation can be left at any moment: nothing has to be written specially for the next one. An unfinished thought goes into `how` of its step.
 
-## Constraints in force
+## 4. Constraints in force
 
 - A learner is frozen in a commit before the islands of the judge are used, judged once, and the bars stay. Used seeds are in the plan, section 3.
 - The champion of the closed line is not changed. Its probe rows are only read; its tuning and final sets are not read.

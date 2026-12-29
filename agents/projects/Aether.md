@@ -8,9 +8,8 @@ This repository publishes the goals, the plan, the results and the rules, and ho
 
 ### Handover between conversations (Owner decision, 29.12.2026)
 
-An assistant starts with [the handover](https://github.com/ecooorg/Aether/blob/main/docs/HANDOVER.md). After each significant step,
-and always before ending its work, it adds an entry to `handover/LOG.md` in private `Aether-data` and rewrites what is no longer
-true in `handover/NOTE.md`, in the same turn.
+An assistant starts with [the handover](https://github.com/ecooorg/Aether/blob/main/docs/HANDOVER.md); its section 3 says what is written where after each finished
+piece of work, so that a conversation can be left at any moment. These documents are for AI assistants only.
 
 ## Repository role
 
