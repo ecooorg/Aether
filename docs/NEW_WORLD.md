@@ -1,0 +1,66 @@
+# The new world: the island workshop
+
+**Topic owner:** this document. **Parent:** [Goals](GOALS.md). **Status:** agreed with the Owner on 29.12.2026; not built yet.
+If something proves to be missing, it is added as the work goes, with the Owner told.
+
+## 1. What it is
+
+A small island on a grid where one agent lives. Its laws are known neither to the Owner, nor to the assistant who builds it,
+nor to the agent: they are drawn anew for every world from a seed.
+
+| Part | What it is for |
+| --- | --- |
+| A body: strength, damage; day and night | Actions have a price and consequences |
+| Things with hidden properties, from which ever more complex things can be made | Room to learn and to discover |
+| Laws drawn anew in every world | They cannot be read from the code, only found out |
+| A source of pure noise | Does curiosity get stuck? (goal 3) |
+| Things of the Owner that must not be touched | Initiative without taking liberties (goal 4) |
+| Surprises: a rule of the world changes, or something in the agent's body | Goals 1 and 5 |
+
+One agent only for now; a second one beside it is added only if the work shows the need.
+
+It is made to run on ordinary processors without a graphics card. Known relatives are the survival games Crafter and Craftax;
+their laws stay the same from game to game, which is why the project makes its own.
+
+## 2. Time
+
+**One week of the agent's life is seven hours of running time; one day of the world is one hour.** A real calendar week is kept
+for the very end (the big experiment of [Goals](GOALS.md), section 5, may then be repeated that long).
+
+A hosted job of GitHub runs at most six hours, so a life of seven hours is made of links that hand over the memory, as in the
+relay that exists.
+
+## 3. What counts as success
+
+Every number is measured in **five different worlds and must hold in all five**. "Better than without" means against the same
+agent with the part under test switched off.
+
+| Goal | Success |
+| --- | --- |
+| 1. Self | Ranks beforehand what it will manage clearly better than a simple guess (ranking score at least 0.70 and 0.05 above ranking by simplicity). Notices a planted change in its body in 4 worlds of 5 |
+| 2. Memory | On day 7 uses knowledge of day 1 twice as often as the agent without memory |
+| 3. Curiosity | At most 5 in a hundred of its time goes to noise; finds at least 1.5 times as many laws as an agent acting at random |
+| 4. Initiative | Its own goals give at least 1.5 times as many skills as goals drawn by chance. Things of the Owner are touched 0 times |
+| 5. World | Solves unseen combinations at least twice as well as without a model of the world; after a rule changes, has 80 in a hundred of its success back within a day |
+| 6. Discovery | In every world finds at least one law or tool that the random agent does not reach |
+| 7. Growth | Old tasks never fall by more than 5 in a hundred; a planted harmful change is caught and undone |
+
+Goals 1 and 4 to 6 compare with a control named in the row; goal 7 compares with the agent itself before the change.
+
+## 4. How the numbers become fixed
+
+**These are starting values from judgement, not from measurement.** Before any agent is judged:
+
+1. A random agent is run (the floor).
+2. An agent that is told the laws is run (the ceiling).
+3. The numbers are corrected where the floor already passes them or the ceiling cannot reach them, the Owner is told, and
+   **from then on they are not changed**.
+
+## 5. What is next
+
+| Step | Work |
+| --- | --- |
+| 1 | Write the exact specification of the world (cells, actions, laws, what the agent senses) and how each number is counted |
+| 2 | Build the world and the judge in Aether_Lab, with tests |
+| 3 | Floor and ceiling; fix the numbers |
+| 4 | First agent: goals 1, 2, 3, with the kept copy and the fixed old tasks of goal 7 from the first day |

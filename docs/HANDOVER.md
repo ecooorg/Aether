@@ -16,8 +16,8 @@ A new conversation reads these four in this order: note, log, state, goals. Then
 
 ## Where the project is going
 
-Read [Goals](GOALS.md), section 1, before anything else: the main work is the seven goals, checked in a new world that is
-designed first and discussed with the Owner. Number sequences, the tournament and champion challengers are a side line: what
+Read [Goals](GOALS.md), section 1, and [New world](NEW_WORLD.md) before anything else: the main work is the seven goals,
+checked in the island workshop, whose design is agreed; its specification and building are next. Number sequences, the tournament and champion challengers are a side line: what
 was started is finished, nothing new is started there.
 
 ## First steps

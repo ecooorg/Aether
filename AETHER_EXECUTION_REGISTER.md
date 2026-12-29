@@ -4,7 +4,7 @@
 
 ## Current program: state of phases, steps and subtasks
 
-Updated 2026-12-29T11:01:42Z (UTC). Source: `AETHER_PROGRESS.json`; the Control Center shows the same.
+Updated 2026-12-29T11:10:44Z (UTC). Source: `AETHER_PROGRESS.json`; the Control Center shows the same.
 
 | Phase | State | Note |
 |---|---|---|
@@ -44,7 +44,7 @@ Updated 2026-12-29T11:01:42Z (UTC). Source: `AETHER_PROGRESS.json`; the Control 
 | **03.19** Own network as a teacher outside the session | **Not yet** | Stop rule: fewer than 6 probe rows beyond champion 7 after all rounds |
 | **03.20** Map of what is missed | **Finished** | The language can write about 12% of unseen rows, the champion solves 8.8%; a richer one at least 22% |
 | **03.31** Check of the exam with planted defects | **In progress (current focus)** | Six defective and three clean copies; rule fixed before the run |
-| **03.32** Design of the new world and pass rules of the seven goals | **Not yet** | Next; discussed with the Owner before building |
+| **03.32** New world: the island workshop | **Not yet** | Design agreed with the Owner 29.12; specification and building next |
 | **03.30** Tournament of prototypes on number sequences (side line) | **In progress** | Being finished: the running relay and network only; nothing new is started |
 | **03.21** Own ideas with their own measure | **Dropped** | Measured: links add 54 practice rows; exact rules +20% in practice, too many false on unseen; off |
 | **03.22** Every program against every sequence | **Dropped** | Ceiling measured: small on rows tried in vain (about 50) |

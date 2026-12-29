@@ -8,8 +8,8 @@
 ## 1. Direction (Owner decision, 29.12.2026)
 
 1. **The main work is the seven goals below.** Progress of the project is progress on them.
-2. **They are checked in a new world** with a body, time and consequences. It does not exist yet: it is designed first and
-   discussed with the Owner, and only then built.
+2. **They are checked in a new world**, [the island workshop](NEW_WORLD.md), agreed with the Owner on 29.12.2026 and not yet
+   built. One week of the agent's life there is seven hours.
 3. **Number sequences are a side line.** What was already started is finished and recorded. No new prototype, relay or
    champion challenger on sequences is started. The champion stays as it is, as the yardstick of that line.
 4. **Right answers on unseen sequences** measure that side line only. They are not the growth of the agent.
@@ -69,10 +69,12 @@ the project. Today the second is kept by hand ([handover](HANDOVER.md)); the aim
 | Step | Work | State on 29.12.2026 |
 | --- | --- | --- |
 | 1 | **Check the exam itself:** known defects in copies of an agent, clean copies mixed in; count what is caught and what is blamed wrongly. It runs on sequences, where an exam already exists | Running |
-| 2 | **Design the new world** and, for each goal, its numbers and pass rule. Discussed with the Owner before building | Next |
+| 2 | **The new world:** specification, building, floor and ceiling, fixing the numbers ([New world](NEW_WORLD.md)) | Design agreed; specification next |
 | 3 | Goals 1, 2 and 3 in the new world; goal 7 (kept copy, fixed set of old tasks, way back) from the first day | After 2 |
 | 4 | Goal 4, then goals 5 and 6 | After 3 |
 | 5 | **The big experiment:** the agent lives a week without a single command | After 4 |
+
+A week of the agent's life is seven hours ([New world](NEW_WORLD.md), section 2).
 
 **The big experiment** is judged from outside by four questions: did it set goals nobody put into it; did it foretell rightly
 what it would and could not manage; did it use on day seven what it met before; did its abilities grow or stand still. Pass
@@ -91,7 +93,8 @@ The works are design papers: they give ideas and tests to try, not evidence.
 
 ## 7. Not decided yet, and left for later
 
-- **Not decided:** what the new world is like; the numbers and pass rules of the seven goals. Both belong to step 2.
+- **Agreed:** the world and the starting numbers ([New world](NEW_WORLD.md)). **Still open:** the exact specification and how
+  each number is counted; the numbers are fixed after floor and ceiling are measured.
 - **Later stage:** human language (following a project, the Owner's preferences, an audit of other agents) needs a language
   model; it is not connected now.
 - **Not a goal:** felt experience (qualia) and "real wishing" cannot be told from imitation by any test known to us. What is

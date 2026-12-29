@@ -12,7 +12,7 @@ the order of work; this plan keeps the record and the state of the older line.
 
 | Now | Work |
 | --- | --- |
-| Main | Check of the exam (running), then design of the new world and of the pass rules, discussed with the Owner before building |
+| Main | Check of the exam (running), then the [new world](NEW_WORLD.md): specification, building, floor and ceiling |
 | Side line, number sequences | Only finishing what was started: the running relay of own goals and the small network on Kaggle. No new prototype, relay or challenger |
 
 **Sections 1 to 4 below describe the side line.** Where they speak of growth, three parts of the goal or shares of effort, they
@@ -147,7 +147,7 @@ Running foreign code needs stronger isolation than the interpreter of phase 0. T
 
 | When | What |
 | --- | --- |
-| Now | Discuss the design of the new world and the pass rules of the seven goals ([Goals](GOALS.md), section 5) |
+| Before numbers are fixed | Hear the floor and ceiling of the [new world](NEW_WORLD.md) |
 | Put off | Round 2 of the tournament |
 | Put off | Decision about the winner of the tournament |
 | Before 04.3 | Start of the week alone |

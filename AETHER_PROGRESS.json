@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-29T11:01:42Z",
+ "updated": "2026-12-29T11:10:44Z",
  "question": null,
  "phase": 3,
  "title": "Seven goals in a new world; number sequences are being finished",
@@ -145,10 +145,10 @@
   },
   {
    "id": "03.32",
-   "title": "Design of the new world and pass rules of the seven goals",
+   "title": "New world: the island workshop",
    "state": "later",
-   "text": "Next; discussed with the Owner before building",
-   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/GOALS.md"
+   "text": "Design agreed with the Owner 29.12; specification and building next",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/NEW_WORLD.md"
   },
   {
    "id": "03.30",
