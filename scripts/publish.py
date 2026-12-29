@@ -31,7 +31,7 @@ DATA = "ecooorg/Aether-data"
 HEALTH_CHECK = {
     "ecooorg/Aether_Genesis": ("scripts/health_check.py",),
     "ecooorg/Aether_Reverse": ("scripts/health_check.py",),
-    "ecooorg/Aether_Lab": ("scripts/health_check.py", "cognitive/scripts/health_check.py"),
+    "ecooorg/Aether_Lab": ("scripts/health_check.py",),
 }
 DOC_PATHS = ".github/scripts/doc_paths_check.py"  # code repositories only: Aether-data runs no checks
 WORLD_SCHEMAS = "schemas/world"  # formats of the united agent; the Lab checks messages against its mirror of them

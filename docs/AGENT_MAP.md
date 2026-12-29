@@ -29,8 +29,8 @@ bench. The best assembled piece is `team2` (113 right). Parts that passed on the
 ## 3. Rules that keep it in order
 
 1. No new prototype without an entry in the register saying which organ it serves and what it is for.
-2. A part that did not pass is `closed`, or goes to `rework` with what has to change written in its entry. A new try of a
-   closed idea is a new entry.
+2. A part that did not pass is moved to the archive (`archived` in the register), or goes to `rework` with what has to change
+   written in its entry. A new try of an archived idea is a new entry.
 3. A status changes only with a recorded outcome, by the rule fixed before the run.
 4. A passed part enters the new agent only after it is tried **inside the team**, against the team without it.
 
@@ -42,8 +42,8 @@ bench. The best assembled piece is `team2` (113 right). Parts that passed on the
 | World: language, packs, checker, sessions, comparisons | Lab `world/` | The judge of everything | In use |
 | Tournament bench | Lab `tournament/` | Where organs are tried | In use |
 | Frozen original agents | Genesis and Reverse outside `champion/` | Store of ready parts | Frozen |
-| Retired research rounds and Arena | Lab `polygon/`, `ops/arena/` | None | Retired, still in the repository with their tests |
-| ACE | Lab `cognitive/` | None | Retired; its tests still run in Lab CI |
+| Retired research rounds, Arena, ACE | Private `Aether-data`, `archive/retired-code/` | None | Archived 2026-12-29 with their tests |
+| Closed prototypes | Same place; their entries stay in the register | So that an idea is not tried again unknowingly | Archived 2026-12-29 |
 | Own network and outside adviser | `Aether_Train` | A network may return as a way of solving | Adviser stopped; own network paused; network for language 3 finished, its proposer did not pass |
 
 ## 5. Lines of development, in order

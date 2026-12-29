@@ -92,9 +92,6 @@ def main() -> None:
     polygon_init = (lab / "polygon/__init__.py").read_text(encoding="utf-8")
     if 'parents[1] / "VERSION"' not in polygon_init:
         fail("Lab polygon runtime version must read root VERSION directly")
-    ace_init = (lab / "cognitive/ace/__init__.py").read_text(encoding="utf-8")
-    if "parents[2] / \"VERSION\"" not in ace_init:
-        fail("Lab ACE runtime version must read repository root VERSION")
 
     for name, version in versions.items():
         print(f"{name}: {version}")
