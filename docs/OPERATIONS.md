@@ -6,7 +6,7 @@
 
 | What | Workflow | Started by | How often |
 | --- | --- | --- | --- |
-| Lives on the islands: up to 20 machines, 90 minutes each | `island.yml` in Aether_Lab | the assistant | one or two series at a time |
+| Lives on the islands: up to 14 machines, 90 minutes each | `island.yml` in Aether_Lab | the assistant | one or two series at a time |
 | Judging a frozen learner | the same workflow with the judge's seeds | the assistant, once per learner | when a learner is frozen |
 | Publication of shared rules | `publish-mirrors.yml` in Aether | a change of a file that is copied | by itself |
 | Live state for a new conversation: `AETHER_STATE.json` | `state.yml` in Aether | a change of the plan file or a push of the scheduler | at once and hourly |
@@ -14,10 +14,10 @@
 | Archive check | `data-archive-integrity.yml` in Aether | the clock | daily |
 | State of the page | Worker `ecooorg-scheduler` | the clock | every minute |
 
-A series of lives: `gh workflow run island.yml -f label=<name> -f plan="<arguments of python -m island.trial>" -f parts=20`. Outcomes go to
+A series of lives: `gh workflow run island.yml -f label=<name> -f plan="<arguments of python -m island.trial>" -f parts=14`. The machines are shared with the checks of all repositories, so a series takes at most 14 of the 20. Outcomes go to
 `lab/island/<name>-<run>/lives.json` in `Aether-data`. A failed life is reported, never silently left out.
 
-Not started any more: rounds of the tournament, relays, practice sessions and comparisons of the champion. Their workflows and buttons still work.
+Not started any more: rounds of the tournament, relays, practice sessions and comparisons of the champion. Their workflows stay and can be started by hand.
 
 ## 2. Stop and undo
 
@@ -87,7 +87,8 @@ The scheduler reads the files again after every commit to `main` of Aether; noth
 change of the plan and once an hour and fails if they do not agree with it; `checks.yml` compares the register too.
 
 A button only writes the wish; the scheduler acts on it within a minute. **Stop everything** cancels series on the islands, rounds, relays, sessions and
-comparisons, and nothing new starts. The buttons for practice sessions of the champion and for a prepared round belong to the closed line and still work.
+comparisons, and nothing new starts. The buttons for practice sessions of the champion were taken off the page with
+the closed line.
 
 The Workers share the KV namespace `AETHER_CONTROL_CENTER`: `world:control` is written by `cc` after the Owner's GitHub sign-in (same-origin requests only),
 `world:state` by the scheduler. Both are working copies. The scheduler's GitHub token is a secret of `ecooorg-scheduler` set by the Owner; the browser never

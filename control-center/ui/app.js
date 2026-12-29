@@ -1,6 +1,5 @@
 // The owner's view of Aether: progress, standstill or regress, what runs now, what needs a decision, and the buttons.
 // Every number is measured and arrives by itself; nothing on this page waits for somebody to write it down.
-import { readable } from './readable.js';
 import { SILENT, verdict } from './verdict.js';
 
 const $ = (id) => document.getElementById(id);
@@ -98,10 +97,11 @@ function renderTop() {
   const { rows, marks } = board();
   const tile = (value, name, note) => { const box = el('div', null, { class: 'tile' }); box.append(el('b', value), el('span', name), el('em', note)); return box; };
   const share = (v) => `${((100 * v) / rows).toFixed(1)}% of ${number(rows)}`;
-  const [mine, best, top] = [newest('champion'), newest('other'), marks.at(-1)];
+  const others = board().points.filter((p) => p.who !== 'champion');
+  const [mine, best, top] = [newest('champion'), others.reduce((a, b) => (!a || b.right > a.right ? b : a), null), marks.at(-1)];
   put('tiles',
     ...(mine ? [tile(Math.round(mine.right), 'Champion', share(mine.right))] : []),
-    best ? tile(Math.round(best.right), 'Best new prototype', `${best.who} · ${share(best.right)}`) : tile('–', 'Best new prototype', 'its first round is not finished'),
+    best ? tile(Math.round(best.right), 'Best prototype', `${best.who} · ${share(best.right)}`) : tile('–', 'Best prototype', 'its first round is not finished'),
     ...(top ? [tile(`≥ ${top.value}`, 'Could be solved', 'at least so many have a known short rule')] : []));
 }
 
@@ -273,34 +273,6 @@ function row(state, title, note, step = {}, updated) {
   return item;
 }
 
-function finding({ id, program }) {
-  const item = el('li');
-  let text = program;
-  try { text = readable(program); } catch { /* a form this page does not know is shown as it is */ }
-  item.append(el('span', text, { class: 'formula', translate: 'no' }), el('a', id, { href: `https://oeis.org/${id}`, target: '_blank', rel: 'noopener' }));
-  return item;
-}
-
-
-function renderChampion() {
-  const { state } = data;
-  const { genesis, reverse } = state?.halves || {};
-  const nodes = [el('p', 'It changes only through a challenger that wins the comparison and is confirmed.')];
-  if (genesis && reverse) nodes.push(el('p', `Genesis version ${genesis.version}, Reverse version ${reverse.version} · ${number(state.solved || 0)} rules found in practice`, { class: 'muted' }));
-  if (state?.findings?.length) {
-    const list = el('ul', null, { class: 'list findings' });
-    list.append(...state.findings.slice(0, 3).map(finding));
-    nodes.push(el('p', 'Its latest rules:', { class: 'muted' }), list);
-  }
-  put('champion', ...nodes);
-  put('practice', ...[[1, 'One session'], [10, '10 sessions']].map(([value, text]) => {
-    const node = el('button', text, { type: 'button' });
-    node.disabled = busy() || !!state?.run || !!waiting();
-    node.onclick = () => { if (confirm(`The champion is the yardstick. ${value === 1 ? 'A session changes' : 'Sessions change'} its memory. Start anyway?`)) send({ action: 'start', value }); };
-    return node;
-  }));
-}
-
 function render() {
   const { control, state } = data;
   renderTop();
@@ -310,7 +282,6 @@ function render() {
   renderState();
   put('curve', curve(board()));
   put('phase', ...phase());
-  renderChampion();
   const pressed = { start: 'You started', round: 'You started', stop: 'You pressed Stop' };
   const what = (h) => (h.action === 'round' ? ` ${roundName(h.value)}` : h.value ? ` ${h.value === 1 ? 'one session' : `${h.value} sessions`}` : '');
   const events = [
