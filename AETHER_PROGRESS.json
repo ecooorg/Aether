@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-29T18:35:18Z",
+ "updated": "2026-12-29T19:25:11Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -37,22 +37,21 @@
    "id": "1.4",
    "title": "Fourth learner: the best group, frozen, judged once",
    "state": "later",
-   "text": "The rule froze none: the weakest bar had to hold on 13 of 16 islands, the best agent reached 9. Waits for 1.8 and 1.9",
+   "text": "The rule froze none: the weakest bar had to hold on 13 of 16 islands, the best agent reached 9. Waits for 1.9",
    "evidence": null,
-   "how": "Rule: docs/IDEAS.md section 1, \"How the fourth learner is chosen\", applied exactly. Freeze = island/fourth.py plus name in run.py LEARNERS, one commit. Then island.yml with --learners fourth --seeds 4001-4005 --lives random.none,told.none,learner.none,forgetful.none,unguarded.none,aimless.none,rote.none,learner.body,learner.rule,learner.harm,unkept.harm; marks by python -m island.judge. Record in docs/RESULTS.md and control-center/goals.json."
+   "how": "Rule: docs/IDEAS.md section 1, \"How the fourth learner is chosen\", applied exactly, to agents with the switch hindsight on (step 1.8); the choice needs a set of 16 islands not yet used (65 to 80 screened hindsight). Freeze = island/fourth.py plus name in run.py LEARNERS, one commit. Then island.yml with --learners fourth --seeds 4001-4005 --lives random.none,told.none,learner.none,forgetful.none,unguarded.none,aimless.none,rote.none,learner.body,learner.rule,learner.harm,unkept.harm; marks by python -m island.judge. Record in docs/RESULTS.md and control-center/goals.json."
   },
   {
    "id": "1.8",
    "title": "Self-forecasts of the better agents",
-   "state": "now",
-   "text": "The best agents rank their own chances hardly better than a coin; goal 1 holds on 4 to 10 of 16 islands: the weak spot",
-   "evidence": null,
-   "how": "Bar: island/judge.py rank (not changed). Forecast: forecast() in island/second.py, third.py, ideas.py. First list the failed tasks the agent was sure of on seeds 49-64 and what they have in common (depth, unseen pair, law, belief from one observation); then change only the forecast, on ideas.hard+hunger and ideas.hunger+inquest, and screen on fresh seeds 65-80 (--lives learner.none). Note: with 60 of 60 solved the ranking is not defined and the bar fails."
+   "state": "done",
+   "text": "Hindsight forecast: its bar holds on 11 and 12 of 16 fresh islands (was 3 and 10); acts unchanged. Freezing asks 13",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md"
   },
   {
    "id": "1.9",
    "title": "Own goals against goals drawn by chance",
-   "state": "next",
+   "state": "now",
    "text": "Goal 4 holds on 6 to 9 of 16 islands. On 5 to 7 the agent with chance goals solves over two thirds: 1.5 times is out of reach",
    "evidence": null,
    "how": "The bar of the first island is not changed. Look at what own goals give where chance goals do well (first days, laws found per step); goal 4 is asked properly on the second island, where chance finds little (2.1): put that into its bars before anyone lives there."

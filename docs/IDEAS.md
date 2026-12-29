@@ -75,6 +75,23 @@ then fail more often than not, and the weakest bar is worked on first.
   not defined and counts as failed (3 islands of `hard+hunger`); and where the agent with goals drawn by chance solves over two thirds, 1.5 times as much does not exist
   (5 to 7 islands). They are not changed after the numbers; the second island gets bars without this fault, and until then such a mark is reported with this note.
 
+**The forecast mended (29.12.2026, step 1.8).** Every forecast on which an agent was sure and failed (islands 49 to 64) had exactly one wrong step, a guess
+about a strike or a combining never seen with these two things; the confidence of the model did not tell such a step from a right one (on the development
+islands a coin did as well), and neither did the agreement of other models of the same memory. What did tell them apart is what the memory says about itself: how often
+guesses about such inputs were wrong when the memory is lived through again, whether these values ever took part in such an effect, how much of the memory
+agrees. The switch `hindsight` makes the forecast from these (`island/hindsight.py`); five numbers for how much each counts were learned on the islands of the
+childhood (101 to 124), the form was chosen after looking at islands 49 to 64. It changes no act, so the exam is the same with and without it. Screened on
+islands 65 to 80, not used before (64 lives, none failed; series `hindsight-screen`):
+
+| Agent | Ranking of own chances | Forecast bar of goal 1 holds on | Ranking by depth |
+| --- | --- | --- | --- |
+| `hunger+inquest` | 0.57 | 3 of 16 | 0.61 |
+| `hunger+inquest+hindsight` | **0.84** | **11 of 16** | 0.61 |
+| `hard+hunger` | 0.78 | 10 of 16 | 0.62 |
+| `hard+hunger+hindsight` | **0.87** | **12 of 16** | 0.62 |
+
+The work of the assistant, not found by the agent. Still below the 13 of 16 that freezing asks.
+
 ## 2. Nearest relatives of the ideas made here
 
 | Idea | Nearest known | What is different here |
