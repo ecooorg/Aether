@@ -555,7 +555,7 @@
    "run": 52345482458,
    "at": "2026-12-28T18:35:35Z",
    "life": 900.0,
-   "lives": 174,
+   "lives": 186,
    "rows": [
     {
      "name": "aimer",
@@ -760,6 +760,40 @@
      "false": 8.0,
      "stays": false,
      "without": 80.0
+    },
+    {
+     "name": "gardener",
+     "title": "Goals with pruning",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      11.3,
+      334.3,
+      411.7,
+      453.7,
+      468.7
+     ],
+     "false": 6.7,
+     "stays": true,
+     "without": 373.7
+    },
+    {
+     "name": "gardener",
+     "title": "Goals with pruning",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.3,
+      96.7,
+      96.0,
+      100.0,
+      102.0
+     ],
+     "false": 15.0,
+     "stays": true,
+     "without": 94.7
     },
     {
      "name": "knower",
@@ -1154,5 +1188,5 @@
    ]
   }
  ],
- "updated": "2026-12-29T02:47:30Z"
+ "updated": "2026-12-29T03:48:31Z"
 }
