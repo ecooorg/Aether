@@ -717,3 +717,18 @@ Six defects and three clean copies are too few for a decision about autonomy.
 
 **Taken into the new world:** the agent's time is counted in steps, not seconds; the noise between identical copies is measured
 with clean copies before any bar is set.
+
+## 24. The island workshop: first judged run (29.12.2026)
+
+Built in Aether_Lab (`island/`, [specification](https://github.com/ecooorg/Aether_Lab/blob/main/island/README.md)): a grid island whose laws are drawn anew per world, an exam of 60 build
+tasks, a judge of the seven goals, a random floor, a told-the-laws ceiling and a first learner. The learner and the judge are
+both written by the assistant. Bars were written before the judged seeds 1001 to 1005 were run and were not changed after.
+
+- Floor: exam 0.03 to 0.07. Ceiling: exam 1.00.
+- Learner: exam 0.25 to 0.70. **Pass:** goal 1 (forecast ranking 0.88 to 1.00; changed body noticed in 5 of 5), goal 3, goal 6.
+- **Fail:** goal 2 (day-1 knowledge at day 7 is 1.2 to 3.8 times that of the forgetful agent, under 2 in three worlds), goal 4
+  (in two worlds goals drawn by chance gave more), goal 5 (unseen combinations hold, but after the rule change one world came
+  back to 0.71 of 0.80), goal 7 (planted harm undone in 5 of 5, but one world fell 0.067 between days, over 0.05).
+- Goal 6 is a weak bar (any purposeful agent reaches more than a random one) and needs a harder control before it counts.
+- A side finding on dev seeds: choosing the law that uses the fewest features (the "shortest explanation" of the Owner's works)
+  did worse than a decision tree (mean exam 0.21 against 0.53), in this form and on this world only.
