@@ -69,3 +69,17 @@ The bar for each goal and the ideas from the Owner's works are in [Known methods
 | 2 | Build the world and the judge in Aether_Lab, with tests |
 | 3 | Floor and ceiling; fix the numbers |
 | 4 | First agent: goals 1, 2, 3, with the kept copy and the fixed old tasks of goal 7 from the first day |
+
+## 6. Candidate laws and things from the Owner's engineering works
+
+Proposals from the works, **not yet part of the agreed design**. The specification (step 1 above) takes or drops each; the Owner
+is told which. The numbers and the form of each law are drawn anew for every world.
+
+| Law or thing | Source work | What it asks of the agent |
+| --- | --- | --- |
+| A part that switches at a temperature and switches back only at a lower one | Hydraulic solutions for legged robots (NiTiCu valve) | A state that depends on history (goals 2 and 5) |
+| Two witnesses that react differently to blows and to heat; only together do they tell the cause | The same (paired washers) | Separating two hidden causes (goals 5 and 6) |
+| A leak plugged while cold that becomes a lasting repair only after a later warming | ACTIS (in-loop sealing) | A cause whose effect comes days later (goal 2) |
+| A sealed fuel block that opens only when heated; repeated warming and cooling breaks its crust | Flameless thermochemical boiler | Chains of actions before anything useful appears (goals 4 and 6) |
+| A material changed for good by its first strong heating | Ceramic thermal protection coating | Acts that cannot be undone (goal 4) |
+| Night as the cheap time for heavy work | Eclipse-phase preprocessing | Whether the agent learns to think at night (goals 4 and 5) |

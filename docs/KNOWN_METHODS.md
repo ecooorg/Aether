@@ -39,3 +39,16 @@ did not carry over to the real task ([ICLR 2026](https://iclr.cc/virtual/2026/10
 
 Success and failure written down before the run; marks not averaged; a part stays only if the agent is worse without it; a set
 used many times is replaced by a fresh one; unclear is not a pass.
+
+## 5. From the other twelve works (read in full on 29.12.2026)
+
+Design papers and popular editions: ideas to try, not evidence. Each is kept only if the agent is worse without it.
+
+| Goal | Idea | Source work | What to try on the island |
+| --- | --- | --- | --- |
+| 1. Self; 7. Growth | The forecast and its confidence are written down before the act; a miss is sorted into data, assumption, reasoning, execution or, last, chance | Before You Choose | Score forecasts with the Brier score and keep the kind of miss with the memory |
+| 2. Memory | The trust in a stored observation fades with its age; the same news heard twice is not counted twice | DFTES (ephemeris synchronisation) | Age-weighted records, against the newest record simply winning |
+| 3. Curiosity | Test what is most likely to change the next decision, and only if the test costs less than it can give | Before You Choose | Choose experiments by value of information, against learning progress alone |
+| 4. Initiative | A goal carries its give-up condition from the start; an act that cannot be undone needs more certainty than one that can | Before You Choose; Before Autonomy | Count dead ends and irreversible losses with and without |
+| 4. Initiative | A low-effort mode when strength is low, limited in time and then reviewed; several lines of interest kept side by side | Adaptive Homeostasis | Watch whether rest turns into doing nothing, and whether the lived experience narrows |
+| 7. Growth | "No failure seen" in n trials still allows a failure rate of about 3/n at 95% confidence | Before Autonomy | Report every "0 times" with its number of trials |
