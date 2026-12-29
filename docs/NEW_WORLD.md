@@ -33,6 +33,8 @@ random floor passed 5.
 
 ## 3. The second island
 
+What is built of it (29.12.2026, no bar written yet): the [specification](https://github.com/ecooorg/Aether_Lab/blob/main/island/README.md), "The far island".
+
 Made because the first is learned in a day: memory over a week and discovery cannot be asked there. Asked of it:
 
 | Property | Why | Checked by |

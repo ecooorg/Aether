@@ -3,7 +3,7 @@
 > Made from `AETHER_PROGRESS.json` by `scripts/render_execution_register.py`; never edited by hand. The
 > [Control Center](https://cc.ecooorg.workers.dev) shows the same file. What the stages mean: [development plan](docs/DEVELOPMENT_PLAN.md).
 
-Updated 2026-12-29T20:14:01Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
+Updated 2026-12-29T20:25:30Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
 
 ## Stages
 
@@ -11,7 +11,7 @@ Updated 2026-12-29T20:14:01Z (UTC). Now: **stage 1. Seven goals: one agent that 
 |---|---|---|
 | 0. The exam and the first island | **Finished** | Built, checked, bars fixed |
 | 1. An agent that holds the goals on the first island | **In progress** | Best agent holds 4 of 7; ideas are tried in groups |
-| 2. A richer island for memory and discovery | **In progress** | Being designed beside stage 1 |
+| 2. A richer island for memory and discovery | **In progress** | World and exam built; being measured; no bar yet |
 | 3. Laws of another form | **Not started** | Does what it learned in childhood carry over? |
 | 4. Long life with a price of thinking | **Parts written ahead** | Links and tests of a self exist from the earlier line |
 | 5. The agent changes its own ways, ten cycles | **Parts written ahead** | A first form, changing habits at night, is on trial |
@@ -32,10 +32,10 @@ Updated 2026-12-29T20:14:01Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **1.5** The guard against planted harm and changed laws | **Dropped** | Immune: no gain with harm or a changed law (goals 5 and 7 as without it on 13 and 14 of 16 islands); laid aside | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.6** The judge judged | **Finished** | Five planted defects of six caught on all 16 islands, forgetting on 11; one island is noisy | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md#7-the-judge-judged-29122026) |
 | **1.7** The breeder: a program proposes mixtures and settings | **Not yet** | Starts when the switches that help are known |  |
-| **2.1** Second island: specification, floor, ceiling, bars | **In progress (current focus)** | More laws than a day can teach; memory and discovery asked properly |  |
-| &nbsp;&nbsp;- subtask | In progress (current focus) | Laws and world of the second island in new files, with tests (night of 29-30.12) | |
-| &nbsp;&nbsp;- subtask | Next | Floor (random) and ceiling (told) measured on development islands | |
-| &nbsp;&nbsp;- subtask | Next | Share of the exam that one day teaches a good first-island agent | |
+| **2.1** Second island: specification, floor, ceiling, bars | **In progress (current focus)** | World and exam built; floor, ceiling and the share of one day are being measured; no bar yet |  |
+| &nbsp;&nbsp;- subtask | Finished | World, laws and a 60-task exam built in Lab island/far_*.py, with tests | |
+| &nbsp;&nbsp;- subtask | In progress (current focus) | Floor (random) and ceiling (told) measured on development islands | |
+| &nbsp;&nbsp;- subtask | In progress (current focus) | Share of the exam that one day teaches a good first-island agent | |
 | &nbsp;&nbsp;- subtask | Next | Draft bars shown to the Owner in the morning; none is fixed before | |
 
 ## Written ahead (passes no gate)

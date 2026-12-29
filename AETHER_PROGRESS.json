@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-29T20:14:01Z",
+ "updated": "2026-12-29T20:25:30Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -82,20 +82,20 @@
    "id": "2.1",
    "title": "Second island: specification, floor, ceiling, bars",
    "state": "now",
-   "text": "More laws than a day can teach; memory and discovery asked properly",
+   "text": "World and exam built; floor, ceiling and the share of one day are being measured; no bar yet",
    "evidence": null,
-   "how": "Design: docs/NEW_WORLD.md section 3. New files beside the old ones, the first island is not changed. Floor (random), ceiling (told) and the share one day teaches are measured before any bar is written; the Owner is told the bars. Bar for own goals (from step 1.9): measure how fast the exam share rises (day 1 and the mean of the week), not only day 7, and keep the bar reachable where the control does well (a share of the gap to 1.0, not 1.5 times).",
+   "how": "Design: docs/NEW_WORLD.md section 3. New files beside the old ones, the first island is not changed. Floor (random), ceiling (told) and the share one day teaches are measured before any bar is written; the Owner is told the bars. Bar for own goals (from step 1.9): measure how fast the exam share rises (day 1 and the mean of the week), not only day 7, and keep the bar reachable where the control does well (a share of the gap to 1.0, not 1.5 times). Built 29.12: Lab island/far_laws.py, far_world.py, far_exam.py, far_run.py; series far-first (seeds 301-316, random, told, learner, forgetful; lives in Aether-data lab/island/far-first-*). Read it, take from it the floor, ceiling, the share of one day and how copies differ; then draft bars for the Owner, fix none before he has seen them.",
    "sub": [
     {
-     "state": "now",
-     "text": "Laws and world of the second island in new files, with tests (night of 29-30.12)"
+     "state": "done",
+     "text": "World, laws and a 60-task exam built in Lab island/far_*.py, with tests"
     },
     {
-     "state": "next",
+     "state": "now",
      "text": "Floor (random) and ceiling (told) measured on development islands"
     },
     {
-     "state": "next",
+     "state": "now",
      "text": "Share of the exam that one day teaches a good first-island agent"
     },
     {
@@ -151,7 +151,7 @@
    "phase": 2,
    "title": "A richer island for memory and discovery",
    "state": "progress",
-   "text": "Being designed beside stage 1"
+   "text": "World and exam built; being measured; no bar yet"
   },
   {
    "phase": 3,
