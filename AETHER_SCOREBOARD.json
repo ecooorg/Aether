@@ -555,7 +555,7 @@
    "run": 52345482458,
    "at": "2026-12-28T18:35:35Z",
    "life": 900.0,
-   "lives": 186,
+   "lives": 198,
    "rows": [
     {
      "name": "aimer",
@@ -964,6 +964,40 @@
      "without": 45.3
     },
     {
+     "name": "orchard",
+     "title": "Pruning at the full size",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      11.3,
+      417.7,
+      489.3,
+      534.7,
+      542.7
+     ],
+     "false": 7.0,
+     "stays": true,
+     "without": 481.3
+    },
+    {
+     "name": "orchard",
+     "title": "Pruning at the full size",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.0,
+      102.0,
+      102.3,
+      102.3,
+      104.0
+     ],
+     "false": 16.7,
+     "stays": false,
+     "without": 105.0
+    },
+    {
      "name": "pruner",
      "title": "Pruning the longest",
      "world": "blocks",
@@ -1188,5 +1222,5 @@
    ]
   }
  ],
- "updated": "2026-12-29T03:48:31Z"
+ "updated": "2026-12-29T06:00:07Z"
 }
