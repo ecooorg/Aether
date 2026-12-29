@@ -40,7 +40,7 @@ class PublishTests(unittest.TestCase):
                 self.assertEqual(subprocess.run(checker, capture_output=True).returncode, 1, name)
                 (target / name).write_bytes(original)
 
-    def test_data_manifest_refresh_counts_a_new_file_without_reading_jsonl(self):
+    def test_data_manifest_counts_files_sizes_and_rows(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             (root / "AETHER_SYNC_LOCK.json").write_text("{}", encoding="utf-8")

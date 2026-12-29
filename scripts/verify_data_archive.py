@@ -133,9 +133,9 @@ def check_manifest(data: Path, lab: Path) -> list[str]:
         finally:
             subprocess.run(["git", "worktree", "prune"], cwd=data, check=True)
     age = (time.time() - written) / 3600
-    if age > MAX_AGE_HOURS:
-        problems.append(f"MANIFEST.json is {age:.0f} h old (limit {MAX_AGE_HOURS} h)")
     changed = git(data, "diff", "--name-only", commit, "HEAD").split()
+    if changed and age > MAX_AGE_HOURS:  # the publisher writes it daily; the manifest of a tree that did not change is not old
+        problems.append(f"MANIFEST.json is {age:.0f} h old (limit {MAX_AGE_HOURS} h)")
     print(f"Manifest snapshot {commit[:12]}, {age:.1f} h old; {len(changed)} files changed since.")
     return problems
 

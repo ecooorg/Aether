@@ -40,42 +40,28 @@ ATTEMPTS = 5
 
 
 def data_manifest_for_tree(directory: Path, stored: dict) -> dict:
-    """The manifest of the private archive for the tree as it is: names and sizes only, no payload is read."""
-    depth = int(stored["depth"])
-    excluded = set(stored.get("exclude", [])) | {".git"}
-    old_groups = stored.get("groups", {})
+    """The manifest of the private archive for the tree as it is: names, sizes and row counts, as Lab's ops/data-archive/manifest.py makes it."""
+    depth, excluded = int(stored["depth"]), set(stored.get("exclude", [])) | {".git"}
     groups: dict[str, dict[str, int]] = {}
+    total = {"files": 0, "bytes": 0, "jsonl_rows": 0}
     listing = hashlib.sha256()
-    total_files = 0
-    total_bytes = 0
     for path in sorted(item for item in directory.rglob("*") if item.is_file()):
         relative = path.relative_to(directory)
-        if path.name == "MANIFEST.json" or any(part in excluded for part in relative.parts):
+        if path == directory / "MANIFEST.json" or any(part in excluded for part in relative.parts):
             continue
-        size = path.stat().st_size
+        size, rows = path.stat().st_size, 0
+        if path.suffix == ".jsonl":
+            with path.open("rb") as lines:
+                rows = sum(1 for line in lines if line.strip())
         key = "/".join(relative.parts[:depth]) if len(relative.parts) > depth else "/".join(relative.parts[:-1]) or "."
-        group = groups.setdefault(key, {
-            "files": 0,
-            "bytes": 0,
-            "jsonl_rows": int(old_groups.get(key, {}).get("jsonl_rows", 0)),
-        })
-        group["files"] += 1
-        group["bytes"] += size
-        listing.update(f"{relative.as_posix()} {size}\n".encode("utf-8"))
-        total_files += 1
-        total_bytes += size
-    return {
-        "schema": stored["schema"],
-        "depth": depth,
-        "exclude": sorted(stored.get("exclude", [])),
-        "total": {
-            "files": total_files,
-            "bytes": total_bytes,
-            "jsonl_rows": int(stored["total"]["jsonl_rows"]),
-        },
-        "listing_sha256": listing.hexdigest(),
-        "groups": dict(sorted(groups.items())),
-    }
+        group = groups.setdefault(key, {"files": 0, "bytes": 0, "jsonl_rows": 0})
+        for count in (group, total):
+            count["files"] += 1
+            count["bytes"] += size
+            count["jsonl_rows"] += rows
+        listing.update(f"{relative.as_posix()} {size}\n".encode())
+    return {"schema": stored["schema"], "depth": depth, "exclude": sorted(stored.get("exclude", [])), "total": total,
+            "listing_sha256": listing.hexdigest(), "groups": dict(sorted(groups.items()))}
 
 
 def sha256(data: bytes) -> str:
@@ -179,12 +165,7 @@ def differences(repository: str, directory: Path) -> list[str]:
 
 
 def write_mirror(repository: str, directory: Path) -> list[str]:
-    """Write changed managed files. An exact data manifest stays exact; a drifted one is left for its writer."""
-    manifest_path = directory / "MANIFEST.json"
-    exact = False
-    if repository == DATA:
-        stored = json.loads(manifest_path.read_text(encoding="utf-8"))
-        exact = data_manifest_for_tree(directory, stored) == stored
+    """Write changed managed files, and for the private archive the manifest of its tree."""
     changed = []
     for path, content in expected(repository).items():
         target = directory / path
@@ -193,10 +174,13 @@ def write_mirror(repository: str, directory: Path) -> list[str]:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(content)
         changed.append(path)
-    if changed and exact:
+    if repository == DATA:
+        manifest_path = directory / "MANIFEST.json"
+        stored = json.loads(manifest_path.read_text(encoding="utf-8"))
         updated = data_manifest_for_tree(directory, stored)
-        manifest_path.write_text(json.dumps(updated, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        changed.append("MANIFEST.json")
+        if updated != stored:
+            manifest_path.write_text(json.dumps(updated, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            changed.append("MANIFEST.json")
     return changed
 
 

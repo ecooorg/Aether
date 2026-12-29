@@ -46,7 +46,7 @@ jobs:
         with:
           repository: ecooorg/Aether-data
           ref: main
-          fetch-depth: 100
+          fetch-depth: 0
           token: ${{ secrets.ECOOORG_DATA_TOKEN }}
           persist-credentials: false
           path: targets/Aether-data
