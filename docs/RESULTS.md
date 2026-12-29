@@ -591,6 +591,10 @@ for using more hours does not apply either: practice finds grew by less than a t
 that the network finds about three times what the short list finds; whether to use it as a proposer that claims less is left to the
 Owner.
 
+**As a proposer that claims less (approved by the Owner, run of 29.12.2026): does not join.** The rule, fixed before: claim limits are
+chosen on 4,000 practice rows so that at least 20 claims have at most 15% false; the exam needs 28 right. No limits met the first
+condition on practice, so nothing was claimed on the exam. Claiming everything there gives 38 right and 31 false.
+
 ## 17. Pruning the longest: `pruner` (29.12.2026)
 
 12 lives (run 52431252328), none failed. As `renewer` (section 15), but a full library drops the longest of its programs of no use.
