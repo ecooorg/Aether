@@ -551,3 +551,15 @@ yet a good guide to what to work on.
 **Does not count:** not above in every seed in `sequences`, worse in `blocks`. With `aimer` (section 12) this is the second time the
 forecast passes as a forecast and fails as a guide to work.
 
+## 14. Second round of teams: goals in the team (29.12.2026)
+
+`team3` is `team2` whose library member sets goals of its own; 12 lives (run 52415312939), none failed. Right answers at the last exam,
+mean of three seeds.
+
+| World | With goals | `team2` |
+| --- | --- | --- |
+| `sequences` | 114 | 116 |
+| `blocks` | 512 | 510 |
+
+**Goals do not help the team:** above in no world for every seed.
+

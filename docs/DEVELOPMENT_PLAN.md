@@ -50,7 +50,7 @@ and the shares are planned to even out step by step.
 
 | Part of the goal | Effort now | Measured by | Running now |
 | --- | --- | --- | --- |
-| 1. Grows from its own experience | Most | Right answers on unseen sequences, with and without its memory | Prototypes and teams of the tournament; second round of teams (`team3`) |
+| 1. Grows from its own experience | Most | Right answers on unseen sequences, with and without its memory | Prototypes and teams of the tournament; `team3` did not count; now `renewer`, a full library that keeps growing |
 | 2. Knows what it can and cannot do | Medium | A forecast made before trying ranks held-out sequences by being solved better than simplicity does | `knower`: passed (0.64 and 0.62); `aimer` and `sifter` did not count: the forecast does not yet steer work |
 | 3. Sets its own goals and acts without being asked | Least | Its own choice of work beats the same work chosen by chance | `chooser`: counted in `blocks`, not in `sequences`; `seeker`, goals of its own, in a relay of up to a day (`relay.yml`) |
 
