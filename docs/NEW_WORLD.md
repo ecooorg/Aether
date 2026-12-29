@@ -74,7 +74,7 @@ The bar for each goal and the ideas from the Owner's works are in [Known methods
 the first judged run. Two things differ from the design above, decided by the assistant under the Owner's approval of the same
 day: a day is 2400 steps, so a week of a simple agent computes in under a minute, not in seven hours (the design asked for about
 seven hours; an agent that thinks longer needs thinking to be priced first); and the noise bar is 2 in a hundred instead of 5,
-because the random floor passed 5. Goals 1, 3 and 6 pass; 2, 4, 5 and 7 do not ([Results](RESULTS.md), section 24).
+because the random floor passed 5. Goals 1, 3 and 6 pass; 2, 4, 5 and 7 do not ([Results](RESULTS.md), section 24). A second learner passes 1, 3, 5 and 6 (section 25).
 
 ## 6. Candidate laws and things from the Owner's engineering works
 

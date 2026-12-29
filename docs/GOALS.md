@@ -70,8 +70,8 @@ the project. Today the second is kept by hand ([handover](HANDOVER.md)); the aim
 | --- | --- | --- |
 | 1 | **Check the exam itself:** known defects in copies of an agent, clean copies mixed in; count what is caught and what is blamed wrongly. It runs on sequences, where an exam already exists | Done: 5 of 6 caught, 1 of 3 clean blamed ([Results](RESULTS.md)) |
 | 2 | **The new world:** specification, building, floor and ceiling, fixing the numbers ([New world](NEW_WORLD.md)) | Built; floor and ceiling run, bars fixed ([specification](https://github.com/ecooorg/Aether_Lab/blob/main/island/README.md)) |
-| 3 | Goals 1, 2 and 3 in the new world; goal 7 (kept copy, fixed set of old tasks, way back) from the first day | First learner judged: goals 1, 3, 6 pass; 2, 7 fail ([Results](RESULTS.md), section 24) |
-| 4 | Goal 4, then goals 5 and 6 | Measured with the same learner: 4 and 5 fail, 6 passes (a weak bar) |
+| 3 | Goals 1, 2 and 3 in the new world; goal 7 (kept copy, fixed set of old tasks, way back) from the first day | Second learner judged: goals 1, 3 pass; 2, 7 fail ([Results](RESULTS.md), section 25) |
+| 4 | Goal 4, then goals 5 and 6 | Measured with the same learner: 5 and 6 (a weak bar) pass, 4 fails |
 | 5 | **The big experiment:** the agent lives a week without a single command | After 4 |
 
 A week of the agent's life is seven hours ([New world](NEW_WORLD.md), section 2).

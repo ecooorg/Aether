@@ -44,7 +44,7 @@ Updated 2026-12-29T11:41:03Z (UTC). Source: `AETHER_PROGRESS.json`; the Control 
 | **03.19** Own network as a teacher outside the session | **Not yet** | Stop rule: fewer than 6 probe rows beyond champion 7 after all rounds |
 | **03.20** Map of what is missed | **Finished** | The language can write about 12% of unseen rows, the champion solves 8.8%; a richer one at least 22% |
 | **03.31** Check of the exam with planted defects | **Finished** | 5 of 6 defects caught, 1 of 3 clean copies blamed wrongly; noise of identical copies up to 5% |
-| **03.32** New world: the island workshop | **In progress (current focus)** | Built and judged once on 29.12: goals 1, 3, 6 pass, 2, 4, 5, 7 fail; second learner next |
+| **03.32** New world: the island workshop | **In progress (current focus)** | Second learner judged on 29.12: goals 1, 3, 5, 6 pass, 2, 4, 7 fail |
 | **03.30** Tournament of prototypes on number sequences (side line) | **In progress** | Being finished: the running relay and network only; nothing new is started |
 | **03.21** Own ideas with their own measure | **Dropped** | Measured: links add 54 practice rows; exact rules +20% in practice, too many false on unseen; off |
 | **03.22** Every program against every sequence | **Dropped** | Ceiling measured: small on rows tried in vain (about 50) |
