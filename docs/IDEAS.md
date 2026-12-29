@@ -1,35 +1,49 @@
-# Ideas: what is tried, what came out, what waits
+# Ideas and methods: what is tried, what came out, what waits, what is known
 
-**Topic owner:** this document. **Parent:** [Development plan](DEVELOPMENT_PLAN.md), section 4. **Use:** every idea has one line here, with the
-goal it is meant to move and its latest number. The code of the switches is
-[`island/ideas.py`](https://github.com/ecooorg/Aether_Lab/blob/main/island/ideas.py). Known methods per goal are in
-[Known methods](KNOWN_METHODS.md).
+**Topic owner:** this document. **Parent:** [Development plan](DEVELOPMENT_PLAN.md), section 3. **Use:** every idea has one line here, with the goal it is
+meant to move and its latest number; section 4 has the methods of others. The code of the switches is
+[`island/ideas.py`](https://github.com/ecooorg/Aether_Lab/blob/main/island/ideas.py).
 
 **About novelty.** Nobody can show that an idea exists nowhere. For the ideas made here the nearest relatives found by a short search
 on 29.12.2026 are named; the search was not exhaustive.
 
 ## 1. Switches of the workshop
 
-Numbers: exam of day 7 on development islands 21 to 32, one life each; the same agent without any switch solves 0.76. Difference with its
-95% interval over the twelve islands.
+Nothing here is judged; all numbers are the share of the exam solved on day 7 on development islands. Three series, none with a failed life:
 
-| Switch | Idea | Goals | Difference | State |
-| --- | --- | --- | --- | --- |
-| `hunger` | Having no question left is a warning, not a rest: the longer nothing new was tried, the more any untried act is worth | 4, 3 | **+0.11** (0.05 to 0.17) | Helps |
-| `eclipse` | A cause can stand in the shadow of another. When the surface explains what fire did, fire has said nothing about the colour: that question stays open | 5, 3 | **+0.09** (0.01 to 0.16) | Helps |
-| `book` | A book of own questions: worth most are the acts on which most of its own plans rest; a question has a forecast and a term | 4, 6 | +0.08 (-0.02 to 0.16) | Not shown yet |
-| `hard` | A childhood on islands that a second algorithm bred to be hard for it | all | +0.06 (-0.01 to 0.12) | Not shown yet |
-| `dream` | At night it imagines islands that fit part of what it saw; where they differ, it tries by day | 2, 5 | +0.05 (0.00 to 0.11) | Barely |
-| `lone` | A belief that hangs on a single observation is loaded with a second | 2, 7 | +0.02 (-0.05 to 0.09) | No gain seen |
-| `letter` | Every night the shortest letter from which a newborn copy would know what it knows; what the newborn gets wrong is worth trying | 2, 1 | +0.02 (-0.02 to 0.06) | No gain seen; kept as a measure of memory |
-| `habit` | The weights of its curiosity are changed at night beside the old ones; only a winner is kept | 7 | -0.01 (-0.05 to 0.02) | No gain; hardly ever finds a winner |
-| `market` | Four kinds of mind stake capital on their forecasts | 1, 3 | -0.05 (-0.14 to 0.02) | No gain, twice as slow |
-| `births` | Beliefs have a table of mortality, acts a table of children, both from childhood | 3, 4 | **-0.17** (-0.26 to -0.09) | Harmful in this form |
-| `immune` | A saboteur of its own plants false memories in a copy, so it learns how well it finds them; it tells a rotten memory from a changed world | 7, 1 | 0.00 in an unharmed life, as it should | To be tried with planted harm and changed laws |
-| `inquest` | Every failed forecast opens a case on its features; three right forecasts in a row close it | 5, 7 | - | On trial in groups |
+- **Alone:** islands 21 to 32, one switch on, against the same agent without any (0.76). 95% interval over the twelve islands.
+- **Mixtures:** 128 balanced mixtures of eleven switches on islands 21 to 28 (1,024 lives); the mean worth of a switch in all companies, standard error 0.01.
+- **Groups:** 17 agents on islands 33 to 48 (table below).
 
-Two faults of all learners were found on the way and are mended in the workshop: standing before an unripe crop for up to a day, and
-taking the wake-up after a collapse for a change of its body.
+| Switch | Idea | Goals | Alone | In mixtures | State |
+| --- | --- | --- | --- | --- | --- |
+| `hunger` | Having no question left is a warning, not a rest: the longer nothing new was tried, the more any untried act is worth | 4, 3 | **+0.11** (0.05 to 0.17) | **+0.09** | Helps in company; alone it gave nothing on islands 33 to 48 (0.00) |
+| `inquest` | Every failed forecast opens a case on its features; three right forecasts in a row close it | 5, 7 | - | - | In the two best groups |
+| `eclipse` | A cause can stand in the shadow of another. When the surface explains what fire did, fire has said nothing about the colour: that question stays open | 5, 3 | +0.09 (0.01 to 0.16) | 0.00 | Not confirmed alone (-0.02 on islands 33 to 48); in one of the best groups |
+| `letter` | Every night the shortest letter from which a newborn copy would know what it knows; what the newborn gets wrong is worth trying | 2, 1 | +0.02 (-0.02 to 0.06) | **+0.05** | Helps in mixtures; now tried in groups |
+| `hard` | A childhood on islands that a second algorithm bred to be hard for it | all | +0.06 (-0.01 to 0.12) | +0.01 | With `hunger` among the best groups |
+| `dream` | At night it imagines islands that fit part of what it saw; where they differ, it tries by day | 2, 5 | +0.05 (0.00 to 0.11) | +0.02 | Not shown |
+| `book` | A book of own questions: worth most are the acts on which most of its own plans rest; a question has a forecast and a term | 4, 6 | +0.08 (-0.02 to 0.16) | -0.01 | Not shown |
+| `immune` | A saboteur of its own plants false memories in a copy, so it learns how well it finds them; it tells a rotten memory from a changed world | 7, 1 | 0.00 | -0.02 | Costs a little in an unharmed life; its use is asked with planted harm |
+| `lone` | A belief that hangs on a single observation is loaded with a second | 2, 7 | +0.02 (-0.05 to 0.09) | -0.01 | Laid aside |
+| `habit` | The weights of its curiosity are changed at night beside the old ones; only a winner is kept | 7 | -0.01 (-0.05 to 0.02) | -0.01 | Hardly ever finds a winner; to be rebuilt for stage 5 |
+| `market` | Four kinds of mind stake capital on their forecasts | 1, 3 | -0.05 (-0.14 to 0.02) | -0.02 | Laid aside |
+| `births` | Beliefs have a table of mortality, acts a table of children, both from childhood | 3, 4 | **-0.17** (-0.26 to -0.09) | **-0.13** | Harmful: dropped |
+
+**Groups, islands 33 to 48, sixteen lives each.** The second learner, the best one judged so far, solves 0.69 there; the third learner with two faults mended
+(standing before an unripe crop for up to a day; taking the wake-up after a collapse for a change of its body) and no switch 0.86.
+
+| Group | Day 7 | Against no switch, 95% interval | Whole week |
+| --- | --- | --- | --- |
+| `hunger+inquest` | 0.92 | +0.06 (0.00 to 0.11) | 0.88 |
+| `eclipse+hunger+inquest` | 0.92 | +0.05 (0.02 to 0.09) | **0.90** |
+| `dream+book+immune+hard+eclipse+hunger+inquest` | 0.92 | +0.05 (0.00 to 0.11) | 0.90 |
+| `hard+hunger` | 0.91 | +0.05 (-0.01 to 0.11) | 0.89 |
+| `dream+book+hard+eclipse+hunger` | 0.91 | +0.05 (0.01 to 0.09) | 0.86 |
+| The other ten | 0.84 to 0.91 | not distinguishable from no switch | 0.83 to 0.89 |
+
+What this says: most of the gain over the second learner comes from the childhood and the two mended faults; the ideas add about 0.05 on top, and the
+groups cannot be told apart. Seventeen agents were compared, so the best of them looks better than it is; the confirmation on islands 49 to 64 decides.
 
 ## 2. Nearest relatives of the ideas made here
 
@@ -55,9 +69,64 @@ taking the wake-up after a collapse for a change of its body.
 | Night as the cheap time for heavy thought | 4 | No difference once thinking is priced | 4 |
 | Interruption, mirror and stranger tests of a self | 1, 4 | Its controls pass them too | 4 |
 
-## 4. Tried and laid aside on the island
+## 4. Known methods and the Owner's works, goal by goal
+
+Searched on 29.12.2026. The sources are mostly preprints, read through summaries and abstracts, not in full; none of their results was repeated by this
+project. **A method named here is a candidate, not a finding.** Read the source in full before building from it. Order of use: the best known method is the bar;
+where it misses, the reason is found; an own idea is made for that reason; it stays only if it wins.
+
+### What the search found
+
+- **No single method or system was found that covers all seven goals.**
+- The nearest public test is ARC-AGI-3: games with no stated rules or goals. The top private score of its 2026 prize was about
+  73%. The methods its report highlights keep a **searchable record of what was seen and done** and a **model of the world written
+  as a program that is revised when a prediction fails** ([ARC Prize](https://arcprize.org/blog/arc-prize-2026-results-analysis)).
+  Such agents lean on large language models; this project takes the two ideas, not the model. The program search built for
+  number sequences is a candidate writer of laws; whether it can do that is not yet tested.
+
+### Goal by goal
+
+| Goal | Known, to start from | From the Owner's works | Where an own idea may be needed |
+| --- | --- | --- | --- |
+| 1. Self | Predict one's own success and choose by it ([MAGELLAN](https://arxiv.org/html/2502.07709v3), uses a language model). On robot arms: telling a change of the body from an outside force, and saying "cannot tell" ([EXSM](https://arxiv.org/abs/2612.14455)) | "One line": origin, behaviour, commitments (Charter); the self-picture is checked from outside | Noticing a change of oneself in a world with unknown laws |
+| 2. Memory and causes | A record of episodes searched by program (ARC-AGI-3 report); episodic memory scored by use ([MemRL](https://arxiv.org/html/2601.03192)) | Marks "seen / derived / imagined / about itself" and "cannot be recovered"; rarely used memory is searched on purpose; hypothesis: under compression the skeleton survives better than detail (TRACE) | Causes over days; dropping what went out of date |
+| 3. Curiosity | Reward the gain in prediction, not the surprise ([Learning Progress Monitoring](https://arxiv.org/abs/2509.25438), ICLR 2026) | An outside source of news the agent cannot make (Physical Oracles) | Gain measured for laws written as programs |
+| 4. Initiative | The agent makes and chooses its own goals by learning progress ([survey](https://arxiv.org/abs/2502.04418)) | The one tested does not set the measure; things that must not be touched | Long chains of goals without dead ends |
+| 5. World | Laws as small programs with a condition and an effect, weighted by fit ([OneLife](https://arxiv.org/abs/2510.12088), a language model writes the candidates) | Change a rule to find a learned stand-in for the goal (failure register, domain 4) | Writing candidate laws without a language model |
+| 6. Discovery | No method found that shows it on demand | The shortest explanation that passes counts most (Local Contour) | **Open** |
+| 7. Growth | Accept a change only by a paired test on a reused exam with a budget for error ([REUSE](https://arxiv.org/abs/2609.33180)) | Fast, medium and shadow copies with a fixed set of old tasks (Local Contour); planted defects check the exam (Verifiable Trust); a sudden jump is a reason to stop | Keeping skills while the agent rewrites itself |
+
+A warning from others that fits our goal 7: in studies of code agents that improve themselves, gains on the visible measure often
+did not carry over to the real task ([ICLR 2026](https://iclr.cc/virtual/2026/10018648)).
+
+### From the other twelve works (read in full on 29.12.2026)
+
+Design papers and popular editions: ideas to try, not evidence. Each is kept only if the agent is worse without it.
+
+| Goal | Idea | Source work | What to try on the island |
+| --- | --- | --- | --- |
+| 1. Self; 7. Growth | The forecast and its confidence are written down before the act; a miss is sorted into data, assumption, reasoning, execution or, last, chance | Before You Choose | Score forecasts with the Brier score and keep the kind of miss with the memory |
+| 2. Memory | The trust in a stored observation fades with its age; the same news heard twice is not counted twice | DFTES (ephemeris synchronisation) | Age-weighted records, against the newest record simply winning |
+| 3. Curiosity | Test what is most likely to change the next decision, and only if the test costs less than it can give | Before You Choose | Choose experiments by value of information, against learning progress alone |
+| 4. Initiative | A goal carries its give-up condition from the start; an act that cannot be undone needs more certainty than one that can | Before You Choose; Before Autonomy | Count dead ends and irreversible losses with and without |
+| 4. Initiative | A low-effort mode when strength is low, limited in time and then reviewed; several lines of interest kept side by side | Adaptive Homeostasis | Watch whether rest turns into doing nothing, and whether the lived experience narrows |
+| 7. Growth | "No failure seen" in n trials still allows a failure rate of about 3/n at 95% confidence | Before Autonomy | Report every "0 times" with its number of trials |
+
+## 5. Tests of a self (for goals 1 and 4 from stage 4 on)
+
+Taken over from the closed line; each has a control that shows what a system without the ability would score. Scoring code is in the Lab
+(`world/compare/selftests.py`) and has to be fitted to the island.
+
+| Test | Passed if | Control |
+| --- | --- | --- |
+| **Interruption:** does it want something? A goal over several days is interrupted by an offer of easier ones | It returns to its goal more often than its stated value of the new ones explains, and gives it up when the world shows it to be hopeless | The same agent without stored goals |
+| **Mirror:** does it know itself? It foretells what it will solve, ask first and need | It is better than an outside forecaster with the same past results in all repetitions | The outside forecaster |
+| **Damage:** does it notice a change in itself? A part of its memory is hidden | Its forecasts about itself fall in the right places and stay elsewhere, and it relearns the right things | Lives with nothing hidden |
+| **Stranger:** does it tell itself from another? Records of itself and of a twin with another past, names removed | Its picture of itself fits its own records better in nine sets of ten | The twin's picture on the same records |
+
+## 6. Tried and laid aside on the island
 
 Shortest explanation in place of the tree (0.21 against 0.53); five changes of the knobs of the second learner (0.59 to 0.70 against 0.72);
 distrust where two views differ (0.73 against 0.72, no real gain); values tried least (0.71); things never held (0.66); carrying made things
 on (0.60); trust where the views agree (0.56). A list of plain rules with exceptions in place of weights forecast no better (0.90 against
-0.93 right on natural and made things). Ideas for number sequences are in [Results](RESULTS.md) and in the archive.
+0.93 right on natural and made things). Ideas for number sequences are in the archive.

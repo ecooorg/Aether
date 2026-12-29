@@ -63,10 +63,12 @@ the project. Today the second is kept by hand ([handover](HANDOVER.md)); the aim
 8. **A sudden jump** in results is a reason to stop and check, not to celebrate.
 9. **One line.** Proven parts go into one agent; prototypes are how parts are tried, not many agents kept for good.
 10. **No claims about inner experience**, and no training to claim or to deny it.
+11. **Frugal means.** Local algorithms, no huge language model inside. Before a new part is built, open sources are checked for the best known method.
+12. **Outside work is marked.** While the agent is weak, the assistant builds its parts; that is counted apart from what the agent finds itself.
 
 ## 5. Order of work
 
-The stages, their order and their state are in the [development plan](DEVELOPMENT_PLAN.md), section 1. In short: hold the goals on the
+The stages and their order are in the [development plan](DEVELOPMENT_PLAN.md), section 1. In short: hold the goals on the
 first island; ask memory and discovery properly on a richer one; laws of another form; long life; the agent changes its own ways; then
 **the big experiment:** the agent lives a week without a single command.
 
@@ -78,13 +80,13 @@ and fail are written down before it starts.
 
 | Claim | Trial |
 | --- | --- |
-| A check whose rate of detection is unknown is no evidence | Step 1 above |
+| A check whose rate of detection is unknown is no evidence | Defects planted in agents: does the judge catch them? |
 | A fixed baseline does not notice a learned stand-in for the goal | Change a rule of the world and see whether the old tasks show it |
 | A fixed set from outside slows decay under learning from own output | The same lives with and without it |
 | Under compression the skeleton of memory survives better than detail | Compress the memory and ask for both |
 
 The works are design papers: they give ideas and tests to try, not evidence. Which idea serves which goal, beside what is
-already known: [Known methods](KNOWN_METHODS.md). **Own ideas are made where a known method misses a success number.**
+already known: [Ideas](IDEAS.md), section 4. **Own ideas are made where a known method misses a success number.**
 
 ## 7. Not decided yet, and left for later
 

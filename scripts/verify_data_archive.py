@@ -80,9 +80,9 @@ def check_boundaries(data: Path, public: dict[str, Path]) -> list[str]:
         problems.append("AGENTS.md: branch snapshots are not marked historical and non-authoritative")
     if "Nothing under `branches/` is authoritative." not in texts["branches/README.md"]:
         problems.append("branches/README.md: missing non-authoritative snapshot warning")
-    if "AETHER_DEVELOPMENT_ROADMAP.md" not in agents or "MUST NOT gain a root `NEXT.md`" not in agents:
-        problems.append("AGENTS.md: missing canonical roadmap and no-local-queue boundary")
-    if "ecooorg/Aether/AETHER_DEVELOPMENT_ROADMAP.md" not in archive_readme or "root `NEXT.md`" not in archive_readme:
+    if "AETHER_PROGRESS.json" not in agents or "MUST NOT gain a root `NEXT.md`" not in agents:
+        problems.append("AGENTS.md: missing the one source of the state of work and the no-local-queue boundary")
+    if "ecooorg/Aether/AETHER_PROGRESS.json" not in archive_readme or "root `NEXT.md`" not in archive_readme:
         problems.append(ARCHIVE + "README.md: stale planning authority guidance")
     if {"NEXT.md", "ROADMAP.md", "AETHER_DEVELOPMENT_ROADMAP.md"} & set(entries):
         problems.append("Aether-data must not own a roadmap or execution queue")

@@ -2,7 +2,7 @@
 
 The owner's page for the agent Aether: https://cc.ecooorg.workers.dev
 
-Architecture, buttons and security: [docs/AETHER_CONTROL_CENTER.md](../docs/AETHER_CONTROL_CENTER.md).
+What it shows, where each number comes from, buttons and security: [Operations](../docs/OPERATIONS.md), section 7.
 
 ## Deployment
 

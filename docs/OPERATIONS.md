@@ -1,6 +1,6 @@
 # Operations: running, watching, stopping and repairing
 
-**Topic owner:** this document. **Parent:** [development plan](DEVELOPMENT_PLAN.md). What the page shows is in [Control Center](AETHER_CONTROL_CENTER.md).
+**Topic owner:** this document. **Parent:** [development plan](DEVELOPMENT_PLAN.md).
 
 ## 1. What runs, and who starts it
 
@@ -9,7 +9,9 @@
 | Lives on the islands: up to 20 machines, 90 minutes each | `island.yml` in Aether_Lab | the assistant | one or two series at a time |
 | Judging a frozen learner | the same workflow with the judge's seeds | the assistant, once per learner | when a learner is frozen |
 | Publication of shared rules | `publish-mirrors.yml` in Aether | a change of a file that is copied | by itself |
-| Register, scoreboard, archive check | workflows of Aether | a change, or the clock | by itself |
+| Live state for a new conversation: `AETHER_STATE.json` | `state.yml` in Aether | a change of the plan file or a push of the scheduler | at once and hourly |
+| Checks of documents, register and versions | `checks.yml` in Aether | a change | by itself |
+| Archive check | `data-archive-integrity.yml` in Aether | the clock | daily |
 | State of the page | Worker `ecooorg-scheduler` | the clock | every minute |
 
 A series of lives: `gh workflow run island.yml -f label=<name> -f plan="<arguments of python -m island.trial>" -f parts=20`. Outcomes go to
@@ -63,3 +65,30 @@ Tests and thresholds are not loosened to make something pass.
 | During the big experiment | One short message a day, at once if something stops |
 
 Reports are in Russian in the chat; records in the repositories are in English. Bad news comes first.
+
+## 7. Control Center
+
+The Owner's page, https://cc.ecooorg.workers.dev. Code: `control-center/` (page `ui/`, sign-in and buttons `worker.js`, scheduler `scheduler/`), deployed by
+`aether_control_center_deploy.yml` as the Workers `cc` and `ecooorg-scheduler`.
+
+The first glance must tell which goals are held and what is being done about the others. Top to bottom: the seven goals with the marks of every judged agent;
+what runs now; a banner only when something is wrong; what needs the Owner's decision; the Stop button and the age of the data; the plan
+in short; at the end, for the record, the closed line of number sequences with its results.
+
+| What | Single source | Reaches the page |
+| --- | --- | --- |
+| Marks of the seven goals | `control-center/goals.json`, written after the judge has examined a frozen agent | within two minutes |
+| Stages and steps | `AETHER_PROGRESS.json` | within two minutes |
+| Running work | GitHub Actions, read by the scheduler | within about a minute |
+| Closed line | `AETHER_SCOREBOARD.json`, `control-center/measurements.json` | does not change any more |
+
+The scheduler reads the files again after every commit to `main` of Aether; nothing has to be deployed for new numbers. The
+[execution register](../AETHER_EXECUTION_REGISTER.md) and `AETHER_STATE.json` are made from the same `AETHER_PROGRESS.json`: `state.yml` rebuilds both after every
+change of the plan and once an hour and fails if they do not agree with it; `checks.yml` compares the register too.
+
+A button only writes the wish; the scheduler acts on it within a minute. **Stop everything** cancels series on the islands, rounds, relays, sessions and
+comparisons, and nothing new starts. The buttons for practice sessions of the champion and for a prepared round belong to the closed line and still work.
+
+The Workers share the KV namespace `AETHER_CONTROL_CENTER`: `world:control` is written by `cc` after the Owner's GitHub sign-in (same-origin requests only),
+`world:state` by the scheduler. Both are working copies. The scheduler's GitHub token is a secret of `ecooorg-scheduler` set by the Owner; the browser never
+receives tokens.

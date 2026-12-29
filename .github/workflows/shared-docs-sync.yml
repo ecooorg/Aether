@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'AETHER_DEVELOPMENT_ROADMAP.md'
+      - docs/INDEX.md
       - '.github/scripts/verify-shared-docs.mjs'
       - '.github/workflows/shared-docs-sync.yml'
   workflow_run:

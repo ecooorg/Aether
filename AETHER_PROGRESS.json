@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-29T17:49:01Z",
+ "updated": "2026-12-29T18:01:30Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -30,7 +30,7 @@
    "id": "1.3",
    "title": "Twelve ideas alone and in groups",
    "state": "now",
-   "text": "Hunger +0.11 and eclipse +0.09 help on 12 fresh islands; births harms; groups are running",
+   "text": "Groups with hunger and inquest solve 0.92 on 16 fresh islands, the second learner 0.69; now confirmed on 16 others",
    "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md"
   },
   {
@@ -44,7 +44,7 @@
    "id": "1.5",
    "title": "The guard against planted harm and changed laws",
    "state": "next",
-   "text": "Immune and inquest tried where memory is harmed or a law changes",
+   "text": "Part of the confirmation that runs now: changed body, changed law, harmed memory",
    "evidence": null
   },
   {

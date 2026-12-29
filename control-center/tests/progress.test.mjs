@@ -25,3 +25,10 @@ test('the progress file covers every phase, the subtasks and the work written ah
   }
   for (const step of file.ahead) assert.ok(['written', 'progress'].includes(step.state) && step.text.length <= 140, step.id);
 });
+
+test('the page and the scheduler read the plan and the marks from their one source', () => {
+  const scheduler = readFileSync(new URL('../scheduler/sessions.js', import.meta.url), 'utf8');
+  for (const source of ['AETHER_PROGRESS.json', 'control-center/goals.json']) assert.ok(scheduler.includes(source), source);
+  const page = readFileSync(new URL('../ui/app.js', import.meta.url), 'utf8');
+  assert.ok(page.includes('state?.progress') && page.includes('state?.goals'));
+});

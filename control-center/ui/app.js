@@ -120,16 +120,12 @@ function entry(kind, mark, heading, notes, at, url) {
 
 const aims = (names) => names.map((n) => data.state?.ideas?.[n]).filter(Boolean).slice(0, 2).join('; ');
 
-// Running work first, then results, the newest on top: all of it arrives from GitHub and the repositories by itself.
+// Running work at the top; the results of the closed line at the end of the page, the newest first.
 function renderResearch() {
   const running = (data.state?.running || []).map((r) => ({
     at: r.since, live: true,
     node: entry('now', '●', `${r.names.map(title).join(', ') || r.title}`,
       [aims(r.names) && `For: ${aims(r.names)}`, `Running (${r.title}): ${r.done} of ${r.total} ${r.island ? 'machines' : 'lives'} finished${r.failed ? `, ${r.failed} failed` : ''}${r.left ? `, about ${r.left} minutes left` : ''}`], r.since, r.url),
-  }));
-  const outside = (data.state?.board || []).map((b) => ({
-    at: b.updated, live: b.state === 'running',
-    node: entry(b.state === 'running' ? 'now' : 'next', b.state === 'running' ? '●' : '○', b.title, [b.about && `For: ${b.about}`, b.result], b.updated, b.url),
   }));
   const done = (board().research || []).map((r) => {
     const names = [...new Set(r.lines.map((x) => x.name))];
@@ -146,13 +142,11 @@ function renderResearch() {
         [aims(names) && `For: ${aims(names)}`, ...said.slice(0, 6)], r.at, `https://github.com/ecooorg/Aether_Lab/actions/runs/${r.run}`),
     };
   });
-  const all = [...running, ...outside, ...done].sort((a, b) => Number(b.live) - Number(a.live) || String(b.at).localeCompare(String(a.at)));
-  const live = all.filter((x) => x.live).length;
-  put('summary', `${live ? `${live} under way` : 'Nothing is under way'} · ${all.length - live} results and waiting items below, newest first. Scroll for more.`);
-  put('research', ...(all.length ? all.map((x) => x.node) : [el('li', 'Nothing yet.')]));
+  put('research', ...(running.length ? running.map((x) => x.node) : [el('li', 'No run at this moment. What comes next is in the plan below.')]));
+  put('history', ...done.sort((a, b) => String(b.at).localeCompare(String(a.at))).map((x) => x.node));
   // five entries in view, whatever their length
-  const five = [...$('research').children].slice(0, 5).reduce((sum, node) => sum + node.offsetHeight, 0);
-  if (five) $('research').style.maxHeight = `${five}px`;
+  const five = [...$('history').children].slice(0, 5).reduce((sum, node) => sum + node.offsetHeight, 0);
+  if (five) $('history').style.maxHeight = `${five}px`;
 }
 
 // The main work: which of the seven goals the best agent holds. Marks come from the judge of the island, not from this page.
@@ -249,7 +243,7 @@ function phase() {
   if (!now) return [el('h2', 'Plan'), el('p', 'No data yet.', { class: 'muted' })];
   const of = (...states) => now.steps.filter((s) => states.includes(s.state));
   const show = (step) => row(step.state, `${step.id} ${step.title}`, step.text, { evidence: step.evidence }, now.updated);
-  const all = el('p', `${of('done').length} of ${now.steps.length - of('dropped').length} steps of phase ${now.phase} done · `, { class: 'muted' });
+  const all = el('p', `${of('done').length} of ${now.steps.length - of('dropped').length} steps of stage ${now.phase} done · `, { class: 'muted' });
   all.append(el('a', 'whole plan', { href: 'https://github.com/ecooorg/Aether/blob/main/AETHER_EXECUTION_REGISTER.md', target: '_blank', rel: 'noopener' }));
   return [el('h2', 'Plan'), all, plan([...of('now', 'next'), ...of('done').slice(-2)].map(show))];
 }

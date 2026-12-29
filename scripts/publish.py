@@ -20,8 +20,6 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from sync_execution_register import data_manifest_for_tree  # noqa: E402  (metadata only, no payload reads)
 
 MANIFEST = "docs/SELF_IMPROVEMENT_SYNC.json"
 LOCK = "AETHER_SYNC_LOCK.json"
@@ -39,6 +37,45 @@ HALVES = {"ecooorg/Aether_Genesis", "ecooorg/Aether_Reverse"}  # both record ses
 FIXED_INPUTS = ["agents", "mirror-assets", WORLD_SCHEMAS, "aether_shared_outcomes.py", "scripts/publish.py"]
 CORE_RE = re.compile(r"<!-- BEGIN SHARED CORE (v\d+) -->.*?<!-- END SHARED CORE \1 -->\n", re.S)
 ATTEMPTS = 5
+
+
+def data_manifest_for_tree(directory: Path, stored: dict) -> dict:
+    """The manifest of the private archive for the tree as it is: names and sizes only, no payload is read."""
+    depth = int(stored["depth"])
+    excluded = set(stored.get("exclude", [])) | {".git"}
+    old_groups = stored.get("groups", {})
+    groups: dict[str, dict[str, int]] = {}
+    listing = hashlib.sha256()
+    total_files = 0
+    total_bytes = 0
+    for path in sorted(item for item in directory.rglob("*") if item.is_file()):
+        relative = path.relative_to(directory)
+        if path.name == "MANIFEST.json" or any(part in excluded for part in relative.parts):
+            continue
+        size = path.stat().st_size
+        key = "/".join(relative.parts[:depth]) if len(relative.parts) > depth else "/".join(relative.parts[:-1]) or "."
+        group = groups.setdefault(key, {
+            "files": 0,
+            "bytes": 0,
+            "jsonl_rows": int(old_groups.get(key, {}).get("jsonl_rows", 0)),
+        })
+        group["files"] += 1
+        group["bytes"] += size
+        listing.update(f"{relative.as_posix()} {size}\n".encode("utf-8"))
+        total_files += 1
+        total_bytes += size
+    return {
+        "schema": stored["schema"],
+        "depth": depth,
+        "exclude": sorted(stored.get("exclude", [])),
+        "total": {
+            "files": total_files,
+            "bytes": total_bytes,
+            "jsonl_rows": int(stored["total"]["jsonl_rows"]),
+        },
+        "listing_sha256": listing.hexdigest(),
+        "groups": dict(sorted(groups.items())),
+    }
 
 
 def sha256(data: bytes) -> str:

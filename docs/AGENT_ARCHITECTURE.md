@@ -2,8 +2,7 @@
 
 **Topic owner:** this document. **Parent:** [Goals](GOALS.md). **Question it answers:** what the agent of the seven goals is made of,
 which part serves which goal, who may see what, and what each repository is for. The code is the authority:
-[`island/`](https://github.com/ecooorg/Aether_Lab/tree/main/island) in Aether_Lab. The older agent of number sequences is described in
-[Architecture of the united agent](UNITED_AGENT_ARCHITECTURE.md) and is not developed further.
+[`island/`](https://github.com/ecooorg/Aether_Lab/tree/main/island) in Aether_Lab.
 
 ## 1. The whole in one picture
 
@@ -43,7 +42,7 @@ An organ is a switch until it is shown that the agent is worse without it. State
 | Assistant | Write worlds, judges and learners, marked as outside work | Open judged islands before the learner is frozen |
 
 World and judge are `physics.py`, `world.py`, `bench.py`, `judge.py`; the agent is `agents.py`, `model.py`, `second.py`, `third.py`, `ideas.py`.
-`run.py` and `trial.py` let them meet. A test keeps the learners from importing the laws.
+`run.py` and `trial.py` let them meet. A test keeps the learners from importing the laws, the judge and the exam.
 
 **A known weakness:** world, judge and learner are written by the same assistant. What stands against it: laws drawn from a seed,
 islands of the judge drawn after freezing, planted defects, and controls that can win.
@@ -53,7 +52,7 @@ islands of the judge drawn after freezing, planted defects, and controls that ca
 | Repository | Now | Not any more |
 | --- | --- | --- |
 | `Aether` | Goals, plan, results, rules, Control Center | A strategy of its own beside the goals |
-| `Aether_Lab` | The islands, the judge and the workshop in which the agent grows; private stores through `ops/store.py` | Rounds of the tournament (code kept, checked when it changes) |
+| `Aether_Lab` | The islands, the judge and the workshop in which the agent grows; private stores through `ops/store.py` | World and tournament of number sequences (code kept, checked when it changes) |
 | `Aether_Genesis`, `Aether_Reverse` | Frozen: the originals of the earlier agents and the champion of number sequences | Two halves that are developed further |
 | `Aether-data` (private) | Outcomes of all lives, boards, archive, handover between conversations | - |
 | `Aether_Train` (private) | Closed: weights and results of three trials of networks | Training runs |

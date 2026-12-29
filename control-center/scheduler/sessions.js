@@ -21,7 +21,7 @@ export const newState = () => ({
   asked: null, // { at, label, after }: a round started by the owner's button, until it appears
   rounded: null, // the last press of that button that was dealt with
   next: null, scoreboard: null,
-  running: [], ideas: {}, board: [], goals: null, // what is being examined now, what each idea is for, and work outside GitHub
+  running: [], ideas: {}, goals: null, // what is being examined now, what each idea is for, and the marks of the goals
   comparing: null, heads: {}, halves: {}, sessions: [], findings: [], solved: 0, comparisons: [], progress: null, events: [], tick_at: null,
 });
 
@@ -66,13 +66,13 @@ async function lives(gh, run, now) {
   };
 }
 
-// The tournament: what runs, the owner's button for the next round, and new numbers after a round has ended.
+// The tournament: what runs, the owner's button for the next round, and a new live state after a round has ended.
 async function rounds(gh, state, control, now) {
   const latest = (await gh.runs(LAB, 'tournament.yml'))[0];
   state.tournament = latest && !ended(latest) ? await lives(gh, latest, now) : null;
   if (state.asked && latest && latest.id > state.asked.after) state.asked = null;
   if (latest && ended(latest) && latest.id !== state.scored) {
-    await gh.dispatch('Aether', 'scoreboard.yml');
+    await gh.dispatch('Aether', 'state.yml');
     state.scored = latest.id;
     note(state, now, `Round ${latest.display_title.replace('tournament ', '')} ended (${latest.conclusion})`);
   }
@@ -92,8 +92,7 @@ async function rounds(gh, state, control, now) {
   note(state, now, `Round ${plan.label} was started`);
 }
 
-// Every run that is under way: the island, rounds and relays alike. The numbers of the old exam are asked for when a round or
-// relay has ended; the island has its own judge.
+// Every run that is under way: the island, rounds and relays alike. When one has ended, the live state is asked for anew.
 async function examined(gh, state, now) {
   const open = [];
   for (const workflow of [ISLAND, 'tournament.yml', 'relay.yml']) {
@@ -101,8 +100,8 @@ async function examined(gh, state, now) {
   }
   const running = [];
   for (const run of open.slice(0, 6)) running.push({ ...(await lives(gh, run, now)), island: run.display_title.startsWith('island ') });
-  const gone = state.running.filter((r) => !r.island && !open.some((run) => run.id === r.id));
-  if (gone.some((r) => r.id !== state.scored)) await gh.dispatch('Aether', 'scoreboard.yml');
+  const gone = state.running.filter((r) => !open.some((run) => run.id === r.id));
+  if (gone.some((r) => r.id !== state.scored)) await gh.dispatch('Aether', 'state.yml');
   state.running = running;
 }
 
@@ -189,7 +188,6 @@ async function look(gh, state) {
   if (state.heads.aether !== main || !state.scoreboard || !state.goals) {
     state.progress = JSON.parse(await gh.text('Aether', 'AETHER_PROGRESS.json'));
     state.scoreboard = JSON.parse((await gh.text('Aether', 'AETHER_SCOREBOARD.json')) || 'null');
-    state.board = JSON.parse((await gh.text('Aether', 'control-center/board.json')) || '[]');
     state.goals = JSON.parse((await gh.text('Aether', 'control-center/goals.json')) || 'null');
     state.heads.aether = main;
   }

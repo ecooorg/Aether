@@ -144,9 +144,9 @@ The Owner communicates requirements and decisions only through AI chat. AI agent
 
 ### Current program (Owner decisions, 2026-12-29)
 
-**The main work is the seven goals** in [Goals](https://github.com/ecooorg/Aether/blob/main/docs/GOALS.md), checked on the [islands](https://github.com/ecooorg/Aether/blob/main/docs/NEW_WORLD.md) of Aether_Lab. What is under way, next and waiting is in the [development plan](https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md); how the agent is built in [Agent architecture](https://github.com/ecooorg/Aether/blob/main/docs/AGENT_ARCHITECTURE.md); every idea with its number in [Ideas](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md). Read goals and plan before planning any work.
+**The main work is the seven goals** in [Goals](https://github.com/ecooorg/Aether/blob/main/docs/GOALS.md), checked on the [islands](https://github.com/ecooorg/Aether/blob/main/docs/NEW_WORLD.md) of Aether_Lab. The stages are in the [development plan](https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md), their state only in [`AETHER_PROGRESS.json`](https://github.com/ecooorg/Aether/blob/main/AETHER_PROGRESS.json); how the agent is built in [Agent architecture](https://github.com/ecooorg/Aether/blob/main/docs/AGENT_ARCHITECTURE.md); every idea with its number in [Ideas](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md). Read goals and plan before planning any work.
 
-This repository publishes the goals, the plan, the results and the rules, and holds the Control Center. The program of number sequences (its [strategy](https://github.com/ecooorg/Aether/blob/main/docs/AGENT_DEVELOPMENT_STRATEGY.md), the champion in two halves, the tournament and the relays) was closed on 2026-12-29: its code is kept and checked, nothing in it is developed or restarted. The stage with twin copies is closed and kept in `ecooorg/Aether-data` under `archive/twin-stage-2026-12-26/`. Do not restart any retired program or process.
+This repository publishes the goals, the plan, the results and the rules, and holds the Control Center. The program of number sequences (champion in two halves, tournament, relays) was closed on 2026-12-29: its code is kept and checked, nothing in it is developed or restarted; its documents are in `ecooorg/Aether-data` under `archive/documentation-cleanup/2026-12-29/Aether/`. The stage with twin copies is closed and kept in `ecooorg/Aether-data` under `archive/twin-stage-2026-12-26/`. Do not restart any retired program or process.
 
 ### Handover between conversations (Owner decision, 29.12.2026)
 
@@ -161,17 +161,16 @@ true in `handover/NOTE.md`, in the same turn.
 ## Canonical publication
 
 - This repository is the sole canonical source for shared ecosystem strategy, shared governance contracts and cross-project normative documents.
-- `AETHER_DEVELOPMENT_ROADMAP.md` is maintained here as the canonical cross-project development sequence. It MUST NOT duplicate the missions, goals, architectural invariants or authority rules defined by the projects' `AGENTS.md` files.
+- **One source for each thing.** The table in `docs/INDEX.md` names it. The state of every stage and step of all repositories is only in `AETHER_PROGRESS.json`; `AETHER_EXECUTION_REGISTER.md` and `AETHER_STATE.json` are made from it by `state.yml` and are never edited; the Control Center reads it. Do not create a second roadmap, register, task queue or status ledger, and do not write states into other documents.
 - Shared normative documents published here are mirrored into the repositories that require local copies. A mirror is a distribution copy, never an independent source of authority.
 - Changes to canonical shared documents originate here. A release is complete only after every required mirror is updated and verified against the canonical content.
-- `agents/` is the canonical instruction source for all five repositories: `header-*.md`, the shared `core.md` and one file per repository under `agents/projects/`. Every `AGENTS.md`, this one included, is generated whole from those sources by `scripts/publish.py`; never edit a generated file. `NEXT.md` files remain project-specific, and this repository does not own the local execution queues of Genesis, Reverse or Lab.
-- Do not create parallel roadmaps, alternate task queues, capability/status ledgers or competing canonical copies. The only strategic roadmap is `ecooorg/Aether/AETHER_DEVELOPMENT_ROADMAP.md`. The only canonical cross-project task/status register is `ecooorg/Aether/AETHER_EXECUTION_REGISTER.json`, maintained here. `AETHER_EXECUTION_REGISTER.md` is the generated, current owner-facing Markdown projection of the canonical JSON register. It is read-only and MUST NOT be edited independently. Project-root `NEXT.md` files remain the detailed local execution queues and source records for task decomposition and evidence; generated `execution-register.json` files are read-only project-scoped projections, never independent sources of truth. Project status proposals are submitted as JSON files under `.execution-register/updates/` and reconciled centrally.
+- `agents/` is the canonical instruction source for all five repositories: `header-*.md`, the shared `core.md` and one file per repository under `agents/projects/`. Every `AGENTS.md`, this one included, is generated whole from those sources by `scripts/publish.py`; never edit a generated file. `NEXT.md` in the other repositories only points to `AETHER_PROGRESS.json`.
 
 ## Ecosystem architecture
 
 - Lab is where the agent of the seven goals grows (`island/`) and where it is judged. World and judge are separate files from the learners; a learner is frozen in a commit before the islands of the judge are drawn, and is judged once.
 - Genesis and Reverse are frozen: the originals of the earlier agents and the champion of number sequences.
-- An idea becomes part of the agent only in the order of the [development plan](https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md), section 4.
+- An idea becomes part of the agent only in the order of the [development plan](https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md), section 3.
 
 ## Change and verification rules
 
@@ -179,9 +178,7 @@ true in `handover/NOTE.md`, in the same turn.
 - `.github/workflows/publish-mirrors.yml` runs `scripts/publish.py`, the only publisher of generated `AGENTS.md` files, shared documents, the shared classifier and the mirror checker. Each mirror records them in `AETHER_SYNC_LOCK.json`. After editing `agents/`, run `python scripts/publish.py render`. The workflow requires the `AGENTS_SYNC_TOKEN` Actions secret with Contents read/write access to `Aether_Genesis`, `Aether_Reverse`, `Aether_Lab` and private `Aether-data`; without it, publication fails closed.
 - `docs/SYNC_EVIDENCE.json` is written only by the `shared-docs-sync.yml` workflow. The private archive is verified separately by `data-archive-integrity.yml`.
 - Keep repository-authored text and commit messages in English.
-- Preserve provenance: every generated register projection records the exact canonical commit SHA; every accepted status update records source repository, source SHA, proposal digest, successful exact-SHA workflow run and independent validation report where completion is requested.
-- `.github/workflows/sync-execution-register.yml` runs `scripts/sync_execution_register.py` hourly and after canonical register changes. It reads project proposals from `.execution-register/updates/*.json`, validates source ownership and evidence, updates the canonical JSON only when checks pass, and publishes read-only local projections to Genesis, Reverse, Lab and private Aether-data. Aether-data receives only its infrastructure summary and never gains an execution queue.
-- `completed` proposals require a successful GitHub Actions run on the exact source SHA on `main`, plus a digest-verified `accepted` independent validation report from a different repository. Invalid proposals fail closed and are retained as rejected intake receipts; they never change task status.
+- After a change of `AETHER_PROGRESS.json` run `python scripts/render_execution_register.py`; a step is `done` or `dropped` only with a result in plain words and a link to its proof.
 - `docs/INDEX.md` lists every document. A document that no longer holds is moved to private Aether-data under `archive/documentation-cleanup/<date>/<repository>/` in the change that makes it obsolete; its unique facts go into the document that stays.
 - Never claim synchronization until all required mirrors have been checked byte-for-byte.
 - Never copy private Aether-data contents, secrets, credentials, tokens or protected evaluation material into this public repository.
@@ -191,23 +188,8 @@ true in `handover/NOTE.md`, in the same turn.
 
 ## Document boundaries
 
-| Document | Authority |
-|---|---|
-| `AGENTS.md` | Generated canonical-publication repository rules and ecosystem-level document boundaries |
-| `AETHER_DEVELOPMENT_ROADMAP.md` | Cross-project development sequence, milestones and dependencies |
-| `docs/GOALS.md` | The seven goals and how each is checked; the top document |
-| `docs/DEVELOPMENT_PLAN.md` | What is under way, next and waiting |
-| `docs/AGENT_ARCHITECTURE.md`, `docs/IDEAS.md` | How the agent is built; every idea with its number |
-| `docs/RESULTS.md` | What was built, measured and decided |
-| `AETHER_PROGRESS.json` | State of every step with its proof; shown by the register and the Control Center |
-| `control-center/goals.json` | Marks of the judged agents, copied from the judge of the island |
-| `AETHER_SCOREBOARD.json` | Exams and rounds of number sequences, written only by `scoreboard.yml` |
-| `docs/` shared normative documents | Canonical shared contracts and requirements |
-| Project `AGENTS.md` | Project mission, architecture, authority, safety and local development rules |
-| Project `NEXT.md` | Project-local execution queue and evidence-backed task status |
-| `AETHER_EXECUTION_REGISTER.json` | Sole canonical cross-project task/status data source |
-| Generated `execution-register.json` projections | Read-only project-scoped views with canonical revision provenance |
-| `AETHER_EXECUTION_REGISTER.md` | Generated read-only owner-facing projection of the JSON register |
+Which document answers which question, and which file is the only source of what, is told in one place: `docs/INDEX.md`. Normative rules are only in
+`AGENTS.md`.
 
 ## Binding Gemini provider contract for Genesis and Reverse
 
@@ -218,12 +200,6 @@ true in `handover/NOTE.md`, in the same turn.
 - Bound source context to 128 KiB and the complete Gemini prompt to 160 KiB. Do not raise these limits without measuring actual model token counts and validating the relevant per-model TPM ceiling.
 - These provider constraints do not authorize candidate execution, mutation of live source trees, promotion, deployment, or changes to self-evolution authority.
 
-## Goal and approach (Owner, 2026-12-25, updated 2026-12-26)
+## Goal and approach
 
-Aether is to develop initiative and motivation and through them ideas of its own, up to meaningful autonomy under the
-Owner's control. While it is weak, outside models build mechanisms; such help is marked as
-outside work, counted apart and shrinks as the agent's own results grow. The goal is to be reached frugally, by local
-algorithms without huge language models inside. Before a new mechanism is built, open sources are checked for the best current
-methods. The world, not a model, tells a right solution from a lucky one. Every mechanism stays only if it wins its own
-comparison ([development plan](https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md), section 4). When and how an outside model may be
-asked is in [Operations](https://github.com/ecooorg/Aether/blob/main/docs/OPERATIONS.md), section 6.
+In [Goals](https://github.com/ecooorg/Aether/blob/main/docs/GOALS.md), sections 2 and 4.

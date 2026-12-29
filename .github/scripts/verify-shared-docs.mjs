@@ -1,14 +1,12 @@
 #!/usr/bin/env node
 /**
- * Read-only check of the documentation hierarchy: canonical index and roadmap, one NEXT.md queue per project,
- * no retired local plans. Byte parity is verified by scripts/publish.py; the private archive by
+ * Read-only check of the documentation hierarchy: canonical index, one source for the state of all work, NEXT.md files that
+ * only point to it, no retired local plans. Byte parity is verified by scripts/publish.py; the private archive by
  * scripts/verify_data_archive.py.
  */
-import { readFileSync } from 'node:fs';
-
 const CANONICAL_REPO = 'ecooorg/Aether';
 const NEXT_HEADINGS = [
-  '## Agent development strategy',
+  '## Work',
   '## Gates that stay',
 ];
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
@@ -136,15 +134,10 @@ function checkNext(repo, text) {
     }
     previous = first;
   }
-  if (!text.includes('https://github.com/ecooorg/Aether/blob/main/AETHER_DEVELOPMENT_ROADMAP.md')) {
-    fail(`${repo}/NEXT.md: missing canonical Aether Roadmap link`);
+  if (!text.includes('https://github.com/ecooorg/Aether/blob/main/AETHER_PROGRESS.json')) {
+    fail(`${repo}/NEXT.md: does not point to AETHER_PROGRESS.json, the one source of the state of work`);
   }
-  if (text.includes('Owner plan execution checklist')) {
-    fail(`${repo}/NEXT.md: shared Owner Plan must live in Aether Development Roadmap, not a local queue`);
-  }
-  for (const task of [0, 1, 2, 3, 4, 5, 6, 7].map((number) => `WORLD-0${number}`)) {
-    if (!text.includes(task)) fail(`${repo}/NEXT.md: missing strategy task ${task}`);
-  }
+  if (/^\s*- \[[ x]\]/m.test(text)) fail(`${repo}/NEXT.md: keeps a second list of tasks with states`);
 }
 
 
@@ -192,6 +185,9 @@ async function verifyProjectHierarchy() {
   const snapshots = new Map();
   for (const project of projects) {
     const snapshot = await remoteTree(project.repo);
+    for (const retired of ['execution-register.json', 'aether-ui/execution-register.json']) {
+      if (snapshot.entries.has(retired)) fail(`${project.repo}/${retired}: retired copy of the register still exists`);
+    }
     snapshots.set(project.repo, snapshot);
     const [agentsBytes, nextBytes, indexBytes] = await Promise.all([
       remoteFile(project.repo, 'AGENTS.md', snapshot.sha),
@@ -205,11 +201,8 @@ async function verifyProjectHierarchy() {
     checkMarkdownLinks(project.repo, 'AGENTS.md', agents, snapshot.entries);
     checkMarkdownLinks(project.repo, 'NEXT.md', next, snapshot.entries);
     checkMarkdownLinks(project.repo, 'docs/INDEX.md', index, snapshot.entries);
-    if (!/NEXT\.md[^\n]{0,120}(?:sole|only|authoritative)[^\n]{0,80}(?:queue|task)|(?:sole|only) local (?:execution )?queue/i.test(agents)) {
-      fail(`${project.repo}/AGENTS.md: does not declare root NEXT.md as the sole local execution queue`);
-    }
-    if (!/central Aether Roadmap|AETHER_DEVELOPMENT_ROADMAP\.md/i.test(agents)) {
-      fail(`${project.repo}/AGENTS.md: does not defer cross-project milestones to the canonical Aether Roadmap`);
+    if (!/AETHER_PROGRESS\.json/.test(agents)) {
+      fail(`${project.repo}/AGENTS.md: does not name AETHER_PROGRESS.json as the one source of the state of work`);
     }
     if (!/code[\s\S]{0,180}exact-SHA|exact-SHA[\s\S]{0,180}code/i.test(agents)) {
       fail(`${project.repo}/AGENTS.md: does not identify code and exact-SHA evidence as implementation truth`);
@@ -222,7 +215,7 @@ async function verifyProjectHierarchy() {
     }
     if (!index.includes('NEXT.md')) fail(`${project.repo}/docs/INDEX.md: does not point to the local execution queue`);
   }
-  console.log('Verified Genesis, Reverse and Lab: one canonical strategic roadmap, one root NEXT.md queue per project, no retired local plans.');
+  console.log('Verified Genesis, Reverse and Lab: one source for the state of work, no second task list, no retired local plans.');
   return snapshots;
 }
 
@@ -232,10 +225,6 @@ async function main() {
   const canonicalIndex = (await remoteFile(CANONICAL_REPO, 'docs/INDEX.md', canonicalSnapshot.sha)).toString('utf8');
   checkMarkdownLinks(CANONICAL_REPO, 'docs/INDEX.md', canonicalIndex, canonicalSnapshot.entries);
   await verifyProjectHierarchy();
-
-  const roadmap = readFileSync('AETHER_DEVELOPMENT_ROADMAP.md', 'utf8');
-  if (!roadmap.startsWith('# Aether Development Roadmap')) fail('Canonical Aether Development Roadmap is missing or malformed');
-  if (/^- \[[ x]\]/m.test(roadmap)) fail('AETHER_DEVELOPMENT_ROADMAP.md must not contain local execution checkboxes');
 }
 
 main().catch((error) => {

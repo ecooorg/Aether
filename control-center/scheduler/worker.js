@@ -12,8 +12,7 @@ const EVERY_10 = [0, 10, 20, 30, 40, 50];
 export const PLAN = [
   // [minutes, hours (null = every hour), repository, workflow, inputs]
   // The old processes of Aether_Genesis, Aether_Reverse and Aether_Lab are retired (owner decisions 2026-12-25 and 26).
-  [[23], null, 'Aether', 'sync-execution-register.yml', null], // hourly register reconciliation; its GitHub schedule did not fire
-  [[33], null, 'Aether', 'scoreboard.yml', null], // the numbers of the Control Center, in case the call after a round was lost
+  [[33], null, 'Aether', 'state.yml', null], // the live state for a new conversation, in case the call after a run was lost
   [[50], [5], 'JobSprache', 'monitor.yml', null],
   // Mosaic (public repository, no Actions-minutes cost). Its own GitHub cron fired about once in five hours (2026-12-19).
   [EVERY_TICK, null, 'Mosaic', 'immogr-archive-collector.yml', null], // source collection, every 5 minutes (own queue)

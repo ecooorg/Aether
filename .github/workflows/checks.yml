@@ -1,11 +1,9 @@
-name: Validate execution architecture
+name: Checks of documents, plan and versions
 
 on:
   push:
     branches: [main]
     paths:
-      - AETHER_DEVELOPMENT_ROADMAP.md
-      - AETHER_EXECUTION_REGISTER.json
       - AETHER_EXECUTION_REGISTER.md
       - AETHER_PROGRESS.json
       - '**/*.json'
@@ -13,20 +11,17 @@ on:
       - scripts/audit_repository_json.py
       - scripts/audit_markdown_documentation.py
       - '**/*.md'
-      - docs/EXECUTION_ARCHITECTURE.md
-      - scripts/validate_execution_architecture.py
-      - scripts/validate_versioning.py
+      - 'scripts/**'
       - VERSION
       - VERSIONING_STANDARD.md
-      - scripts/render_execution_register.py
-      - .github/workflows/validate-execution-architecture.yml
+      - .github/workflows/checks.yml
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: execution-architecture-validation
+  group: checks
   cancel-in-progress: false
 
 jobs:
@@ -89,9 +84,7 @@ jobs:
         run: |
           python -m pip install -q pytest==8.4.2
           python -m pytest -q canonical/tests/aether/test_world_record.py canonical/tests/aether/test_doc_paths_check.py
-      - name: Verify owner-facing Markdown projection
-        run: python canonical/scripts/render_execution_register.py --check
-      - name: Validate canonical register, indexes and local queue links
-        run: python canonical/scripts/validate_execution_architecture.py
+      - name: What is made from the plan agrees with it, tests of the scripts
+        run: python -m unittest discover -s canonical/scripts -p 'test_*.py'
       - name: Validate the single canonical VERSION source in all repositories
         run: python canonical/scripts/validate_versioning.py

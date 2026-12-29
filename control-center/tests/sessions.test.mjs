@@ -209,7 +209,7 @@ test('a finished round asks once for new numbers; stop cancels a running one', a
   const gh = fake();
   gh.add('Aether_Lab', 'tournament.yml', 'tournament round-1');
   const state = await pass(gh, defaultControl(), newState(), 5);
-  assert.equal(of(gh, 'scoreboard.yml').length, 1);
+  assert.equal(of(gh, 'state.yml').length, 1);
   assert.equal(state.tournament, null);
   const running = fake();
   running.add('Aether_Lab', 'tournament.yml', 'tournament round-1');
@@ -261,13 +261,13 @@ test('every run of the tournament that is under way is shown, relays too, and St
   gh.finish();
   state = await tick(gh, defaultControl(), state, gh.now + 60e3);
   assert.equal(state.running.length, 0);
-  assert.equal(started(gh, 'scoreboard.yml'), 1);
+  assert.equal(started(gh, 'state.yml'), 1);
   gh.add('Aether_Lab', 'relay.yml', 'relay own-goals link 4');
   await tick(gh, press('stop', undefined, gh.now), state, gh.now + 60e3);
   assert.equal(cancels(gh), 1);
 });
 
-test('lives on the island are shown, do not ask for the old exam, and Stop cancels them', async () => {
+test('lives on the island are shown, ask for a new live state when they end, and Stop cancels them', async () => {
   const gh = fake({ files: { 'control-center/goals.json': '{"goals":[],"agents":[]}' } });
   gh.add('Aether_Lab', 'island.yml', 'island ideas-groups');
   let state = await tick(gh, defaultControl(), newState(), gh.now);
@@ -276,7 +276,7 @@ test('lives on the island are shown, do not ask for the old exam, and Stop cance
   gh.finish();
   state = await tick(gh, defaultControl(), state, gh.now + 60e3);
   assert.equal(state.running.length, 0);
-  assert.equal(started(gh, 'scoreboard.yml'), 0);
+  assert.equal(started(gh, 'state.yml'), 1);
   gh.add('Aether_Lab', 'island.yml', 'island ideas-more');
   await tick(gh, press('stop', undefined, gh.now), state, gh.now + 60e3);
   assert.equal(cancels(gh), 1);
