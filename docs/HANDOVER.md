@@ -18,14 +18,14 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 ## 2. Where the work stands
 
 <!-- BEGIN STATE: written by scripts/state.py -->
-Plan of 2026-12-29T22:46:50Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
+Plan of 2026-12-29T22:57:21Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
 
 | Open step | State | What |
 | --- | --- | --- |
 | 1.4 Fourth learner: the best group, frozen, judged once | later | The rule froze none: the weakest bar had to hold on 13 of 16 islands, the best agent reached 9; goal 4 cannot reach 13 on this island |
 | 1.7 The breeder: a program proposes mixtures and settings | later | Starts when the switches that help are known |
 | 2.1 Second island: specification, floor, ceiling, bars | **under way** | Floor 3%, ceiling 100%, one day teaches 19%; draft bars wait for the Owner |
-| 2.2 A learner for the second island: the finder | **under way** | Exam 0.86 on fresh islands; re-asks only after something new, at almost no cost |
+| 2.2 A learner for the second island: the finder | **under way** | Exam 0.84 on fresh islands; outdated law 0.66 to 0.78 with stirred, no first-island cost |
 
 How to go on with each:
 
@@ -39,7 +39,7 @@ Goals held: first learner 1, 3, 6; second learner 1, 3, 5, 6; third learner 3, 6
 Last series on the islands:
 
 - 2026-12-29T22:47:04Z [island near-stirred-again](https://github.com/ecooorg/Aether_Lab/actions/runs/52630524598): success
-- 2026-12-29T22:47:03Z [island far-stirred-again](https://github.com/ecooorg/Aether_Lab/actions/runs/52630521290): in_progress
+- 2026-12-29T22:47:03Z [island far-stirred-again](https://github.com/ecooorg/Aether_Lab/actions/runs/52630521290): success
 - 2026-12-29T22:36:48Z [island near-stirred-confirm](https://github.com/ecooorg/Aether_Lab/actions/runs/52628908745): success
 - 2026-12-29T22:36:47Z [island far-stirred-confirm](https://github.com/ecooorg/Aether_Lab/actions/runs/52628906299): success
 <!-- END STATE -->

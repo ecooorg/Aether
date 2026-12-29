@@ -1,8 +1,8 @@
 {
- "changed_at": "2026-12-29T22:52:34Z",
+ "changed_at": "2026-12-29T22:57:32Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
- "plan_updated": "2026-12-29T22:46:50Z",
+ "plan_updated": "2026-12-29T22:57:21Z",
  "stage": "1. Seven goals: one agent that holds them on the first island",
  "stages": {
   "0": "finished",
@@ -61,7 +61,7 @@
    "id": "2.2",
    "title": "A learner for the second island: the finder",
    "state": "now",
-   "text": "Exam 0.86 on fresh islands; re-asks only after something new, at almost no cost",
+   "text": "Exam 0.84 on fresh islands; outdated law 0.66 to 0.78 with stirred, no first-island cost",
    "evidence": null,
    "how": "Lab island/finder.py and the switches rested, unstuck, revise, recheck, glance, inquest of ideas.py. Screened on 301 to 316, confirmed on 317 to 332; what a switch costs on the first island is measured on 49 to 64. Freeze only after the bars are fixed, then judge once on new seeds.",
    "sub": [
@@ -75,11 +75,7 @@
     },
     {
      "state": "done",
-     "text": "Re-ask when the world shows something new (stirred): outdated-law tasks 0.66 to 0.82 on fresh islands"
-    },
-    {
-     "state": "now",
-     "text": "Confirm stirred on one more set of islands"
+     "text": "stirred confirmed twice: outdated law 0.66 to 0.78; whole exam unchanged; first island unchanged"
     },
     {
      "state": "next",
@@ -108,6 +104,7 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-29T22:57:21Z 8529664 stirred, second confirmation: a smaller gain on the outdated law, none on the whole exam",
    "2026-12-29T22:47:00Z a7e48b6 plan: a second set of islands for the switch stirred",
    "2026-12-29T22:46:51Z 01acb39 stirred confirmed once on fresh islands; the earlier recheck gain did not repeat",
    "2026-12-29T22:36:48Z f355ae2 plan: islands used to confirm the switch stirred",
@@ -151,7 +148,7 @@
   {
    "title": "island far-stirred-again",
    "started": "2026-12-29T22:47:03Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52630521290"
   },
   {
