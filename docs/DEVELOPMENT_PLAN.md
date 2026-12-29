@@ -55,6 +55,7 @@ confirmations, then screenings.
 | 49 to 64 | Confirmation of the best groups, with changed bodies, changed laws and planted harm |
 | 101 to 124; 201 to 248 | Childhood; islands bred to be hard |
 | 301 to 316 | Far island (stage 2): first measurements of floor, ceiling and first-island learners |
+| 317 to 332 | Far island: confirmation of the finder and its switches, chosen on 301 to 316 |
 | 1001 to 1005, 2001 to 2005, 3001 to 3005 | Judged runs of learners one, two and three |
 | 4001 to 4005 | Kept for the fourth learner |
 

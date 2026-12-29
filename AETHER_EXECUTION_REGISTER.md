@@ -11,7 +11,7 @@ Updated 2026-12-29T20:25:30Z (UTC). Now: **stage 1. Seven goals: one agent that 
 |---|---|---|
 | 0. The exam and the first island | **Finished** | Built, checked, bars fixed |
 | 1. An agent that holds the goals on the first island | **In progress** | Best agent holds 4 of 7; ideas are tried in groups |
-| 2. A richer island for memory and discovery | **In progress** | World and exam built; being measured; no bar yet |
+| 2. A richer island for memory and discovery | **In progress** | World built and measured; a finder learner tried; bars await the Owner |
 | 3. Laws of another form | **Not started** | Does what it learned in childhood carry over? |
 | 4. Long life with a price of thinking | **Parts written ahead** | Links and tests of a self exist from the earlier line |
 | 5. The agent changes its own ways, ten cycles | **Parts written ahead** | A first form, changing habits at night, is on trial |
@@ -32,11 +32,15 @@ Updated 2026-12-29T20:25:30Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **1.5** The guard against planted harm and changed laws | **Dropped** | Immune: no gain with harm or a changed law (goals 5 and 7 as without it on 13 and 14 of 16 islands); laid aside | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.6** The judge judged | **Finished** | Five planted defects of six caught on all 16 islands, forgetting on 11; one island is noisy | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md#7-the-judge-judged-29122026) |
 | **1.7** The breeder: a program proposes mixtures and settings | **Not yet** | Starts when the switches that help are known |  |
-| **2.1** Second island: specification, floor, ceiling, bars | **In progress (current focus)** | World and exam built; floor, ceiling and the share of one day are being measured; no bar yet |  |
+| **2.1** Second island: specification, floor, ceiling, bars | **In progress (current focus)** | Floor 3%, ceiling 100%, one day teaches 19%; draft bars wait for the Owner |  |
 | &nbsp;&nbsp;- subtask | Finished | World, laws and a 60-task exam built in Lab island/far_*.py, with tests | |
-| &nbsp;&nbsp;- subtask | In progress (current focus) | Floor (random) and ceiling (told) measured on development islands | |
-| &nbsp;&nbsp;- subtask | In progress (current focus) | Share of the exam that one day teaches a good first-island agent | |
-| &nbsp;&nbsp;- subtask | Next | Draft bars shown to the Owner in the morning; none is fixed before | |
+| &nbsp;&nbsp;- subtask | Finished | Floor (random) and ceiling (told) measured on development islands | |
+| &nbsp;&nbsp;- subtask | Finished | Share of the exam that one day teaches a good first-island agent | |
+| &nbsp;&nbsp;- subtask | In progress (current focus) | Draft bars wait for the Owner; none is fixed before he has seen them | |
+| **2.2** A learner for the second island: the finder | **In progress (current focus)** | Finds the kiln and the bog; switches against stale laws being confirmed |  |
+| &nbsp;&nbsp;- subtask | Finished | Finder: tries unknown places, takes up offered acts, returns for what it left | |
+| &nbsp;&nbsp;- subtask | Finished | Two endless loops found and ended (tired; pacing between two cells) | |
+| &nbsp;&nbsp;- subtask | In progress (current focus) | Re-asking old answers: confirm on fresh islands, weigh the cost on the first one | |
 
 ## Written ahead (passes no gate)
 
