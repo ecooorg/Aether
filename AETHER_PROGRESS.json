@@ -68,7 +68,7 @@
    "state": "now",
    "text": "Planted bad agents, clean copies, a harder control for goal 6",
    "evidence": null,
-   "how": "Built: island/planted.py, island/judgecheck.py. Series judge-base and judge-planted (seeds 49-64, started 29.12 about 19:45 UTC) keep lives.json in Aether-data lab/island/. Read with: python -m island.judgecheck base.json planted.json --learner ideas.hard+hunger+hindsight. Record the catch rates in docs/RESULTS.md and mark the step done with that link."
+   "how": "Built: island/planted.py, island/judgecheck.py. Series judge-base and judge-planted (seeds 49-64, started 29.12 about 19:28 UTC) keep lives.json in Aether-data lab/island/. Read with: python -m island.judgecheck base.json planted.json --learner ideas.hard+hunger+hindsight. Record the catch rates in docs/RESULTS.md and mark the step done with that link."
   },
   {
    "id": "1.7",
