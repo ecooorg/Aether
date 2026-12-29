@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-29T22:42:18Z",
+ "changed_at": "2026-12-29T22:46:47Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-29T22:32:09Z",
@@ -146,13 +146,13 @@
   {
    "title": "island near-stirred-confirm",
    "started": "2026-12-29T22:36:48Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52628908745"
   },
   {
    "title": "island far-stirred-confirm",
    "started": "2026-12-29T22:36:47Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52628906299"
   },
   {
