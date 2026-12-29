@@ -1,49 +1,49 @@
 {
   "schema_version": "2.0.0",
   "status": "verified",
-  "canonical_revision": "4145b59b34ab724865e6e909654ad23e7bce03bd",
+  "canonical_revision": "6d39acc380945dd34c7c8b99c26d768d4103735a",
   "shared_core": {
     "version": "v9",
     "sha256": "bd65d285a89231f033cff11a01c7393c7118fcc5e3a687c5a98802a6a54f42b8"
   },
   "mirrors": {
     "ecooorg/Aether_Genesis": {
-      "revision": "545877d95b7405393a324c61cef52fdf2f682a74",
+      "revision": "6937055e33508b1d4799462955c3a0fa552a770e",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         ".github/scripts/doc_paths_check.py": "85c3eaca180784b3be16f9ca350a94636861b34fe4de5e8a8576592d57f902c1",
-        "AGENTS.md": "e93363eeb2044669636f0face097c4a3f374a4285bf16f1d219a07b78b78e176",
+        "AGENTS.md": "17ee9b87cec645d0a872e9f4ed25d540ebdcb7adfcef23940b43bb06c6793b74",
         "aether_shared_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
         "docs/SELF_IMPROVEMENT_SYNC.json": "3e94cbabe90dd10117cd84e9dfc4b2897cb9d68734bde928386fd0264a122967",
-        "docs/SELF_IMPROVEMENT_SYNC.md": "e62785b4443e43a8a9fa759eca725682ee403e623786205935d8c0cc4f679ef9",
+        "docs/SELF_IMPROVEMENT_SYNC.md": "1d93737e6dd99ae8af66eeb9da43e4e1efdb12004226717f128490e426a34060",
         "scripts/health_check.py": "91e3cf785ab0bb827f14ee01f477ec3482f0257581f22bc7615e098f4af26eda",
         "scripts/world_record.py": "c889e14ee2b28be326c919c31099979d4bd78f4b5a085d873e9147f151ac0ac4",
         "src/aether_genesis/self_improvement_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d"
       }
     },
     "ecooorg/Aether_Reverse": {
-      "revision": "09deadf9bd34bcb4fa008e1797b05830f964eb38",
+      "revision": "329a40e225f07145bfebbe48d8a5a8220072c577",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         ".github/scripts/doc_paths_check.py": "85c3eaca180784b3be16f9ca350a94636861b34fe4de5e8a8576592d57f902c1",
-        "AGENTS.md": "67dd5b283cd617474656bccacac30b8df98e54bb4933c7ffae231ddaefe579d3",
+        "AGENTS.md": "b634667fb6bf30ac226e1f2e1851f2070889aefd6cd41942845d9e700543d57a",
         "aether/core/self_improvement_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
         "aether_shared_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
         "docs/SELF_IMPROVEMENT_SYNC.json": "3e94cbabe90dd10117cd84e9dfc4b2897cb9d68734bde928386fd0264a122967",
-        "docs/SELF_IMPROVEMENT_SYNC.md": "e62785b4443e43a8a9fa759eca725682ee403e623786205935d8c0cc4f679ef9",
+        "docs/SELF_IMPROVEMENT_SYNC.md": "1d93737e6dd99ae8af66eeb9da43e4e1efdb12004226717f128490e426a34060",
         "scripts/health_check.py": "91e3cf785ab0bb827f14ee01f477ec3482f0257581f22bc7615e098f4af26eda",
         "scripts/world_record.py": "c889e14ee2b28be326c919c31099979d4bd78f4b5a085d873e9147f151ac0ac4"
       }
     },
     "ecooorg/Aether_Lab": {
-      "revision": "52c67a87c793999e4a7083a4d60f6befc03d7a46",
+      "revision": "116213e209313240c6364e03968894e03c46dc0b",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         ".github/scripts/doc_paths_check.py": "85c3eaca180784b3be16f9ca350a94636861b34fe4de5e8a8576592d57f902c1",
-        "AGENTS.md": "57a1193b419322dc42c517adff3a0f8b7f3a8131da1180937e81a7c2783ed689",
+        "AGENTS.md": "767568046810276db21a6327ff190258735011cc57d9eb0a29061c944d030604",
         "aether_shared_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
         "docs/SELF_IMPROVEMENT_SYNC.json": "3e94cbabe90dd10117cd84e9dfc4b2897cb9d68734bde928386fd0264a122967",
-        "docs/SELF_IMPROVEMENT_SYNC.md": "e62785b4443e43a8a9fa759eca725682ee403e623786205935d8c0cc4f679ef9",
+        "docs/SELF_IMPROVEMENT_SYNC.md": "1d93737e6dd99ae8af66eeb9da43e4e1efdb12004226717f128490e426a34060",
         "polygon/self_improvement_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
         "scripts/health_check.py": "91e3cf785ab0bb827f14ee01f477ec3482f0257581f22bc7615e098f4af26eda",
         "world/schemas/board-message.schema.json": "b8fdfffb68bd2220316313ee0b3cffbd41d1dd8eb0cd3ffcef262f9a6a4469a9",
@@ -53,15 +53,15 @@
       }
     },
     "ecooorg/Aether-data": {
-      "revision": "5296f8a80703981ab923ea7c7ff886c79f859843",
+      "revision": "81d57f3e46e064d58e9ef5ed0479dad7dd895cd9",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
-        "AGENTS.md": "71e19ebf3c1b279845bb3295320011829a32d569efa31a2c44a6dbff96477058",
+        "AGENTS.md": "7d05838f7f171ba702917206fabfd34e9528ba0d93f329994a77986299b609ae",
         "aether_shared_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
         "docs/SELF_IMPROVEMENT_SYNC.json": "3e94cbabe90dd10117cd84e9dfc4b2897cb9d68734bde928386fd0264a122967",
-        "docs/SELF_IMPROVEMENT_SYNC.md": "e62785b4443e43a8a9fa759eca725682ee403e623786205935d8c0cc4f679ef9"
+        "docs/SELF_IMPROVEMENT_SYNC.md": "1d93737e6dd99ae8af66eeb9da43e4e1efdb12004226717f128490e426a34060"
       }
     }
   },
-  "workflow_run_id": "52577629706"
+  "workflow_run_id": "52579480882"
 }
