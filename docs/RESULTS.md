@@ -617,3 +617,16 @@ answers at the last exam, mean of three seeds.
 
 **Counts:** above in every seed of both worlds. `orchard` runs next: the same at the full library limit, in lives three times as long.
 
+## 19. Pruning at the full size: `orchard` (29.12.2026)
+
+12 lives of 2,700 s (run 52448123720), none failed. As `gardener` (section 18), at the full library limit. Right answers at the last
+exam, mean of three seeds.
+
+| World | Pruning | Stops when full |
+| --- | --- | --- |
+| `sequences` | 104 | 105 |
+| `blocks` | 543 | 481 |
+
+**Does not count:** above in all three seeds in `blocks` (13%), but below on average in `sequences` by one answer. Lives are three times
+longer than in sections 17 and 18, so the numbers do not compare with those. Next: the small pruned library in the same long lives.
+
