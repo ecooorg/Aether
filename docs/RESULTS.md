@@ -744,3 +744,19 @@ to 2005 with the same bars.
 - Exam in the same five worlds: first learner 0.71, second 0.82 on the mean. The first learner had solved 0.53 in worlds
   1001 to 1005, so much of the apparent jump is easier worlds.
 - A crash of the control without memory was fixed during the run; it changes no other life.
+
+## 26. The relay of own goals: 24 links (29.12.2026)
+
+Rule P5 of the [tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md), read after link 24. Twelve lives in every link, none failed.
+
+| World | Own goals, links 7-12 | Own goals, links 19-24 | Goals by chance, links 19-24 |
+| --- | --- | --- | --- |
+| `sequences` | 106.7 | 106.9 | 106.9 |
+| `blocks` | 520.3 | 520.4 | 499.7 |
+
+1. **It goes on by itself: holds.** 24 links ran with nothing done from outside.
+2. **It still finds new things late: fails.** No seed grew by more than 0.8% between links 7-12 and 19-24; 3 in a hundred were asked.
+3. **Its own goals count: holds, narrowly.** Above goals by chance for all three seeds in `blocks` (4% on the mean); in `sequences` the two
+   sums are equal (1,925 and 1,925), which is "not below".
+
+An agent that keeps running is not yet an agent that keeps growing. No second relay is started.

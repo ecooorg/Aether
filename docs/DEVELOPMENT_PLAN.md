@@ -13,7 +13,7 @@ the order of work; this plan keeps the record and the state of the older line.
 | Now | Work |
 | --- | --- |
 | Main | Check of the exam (done, see [Results](RESULTS.md)), then the [new world](NEW_WORLD.md): specification, building, floor and ceiling |
-| Side line, number sequences | Only finishing what was started: the running relay of own goals and the small network on Kaggle. No new prototype, relay or challenger |
+| Side line, number sequences | Only finishing what was started: the small network on Kaggle. The relay of own goals is judged ([Results](RESULTS.md), section 26). No new prototype, relay or challenger |
 
 **Sections 1 to 4 below describe the side line.** Where they speak of growth, three parts of the goal or shares of effort, they
 are the state before this decision.
@@ -69,7 +69,7 @@ rules of round 1 were fixed before its first full life.
 | --- | --- | --- | --- |
 | 1 | Ceiling of the language and the common bench | Finished | Two independent interpreters agree; planted cases judged correctly |
 | 2 | Nine prototypes of round 1 | Finished | Each lives and is examined without a fault on a short life |
-| 3 | **Round 1**, the second queue and the prototypes beside them ([Results](RESULTS.md), sections 6 to 21) | Round 1 and the queues finished; trials beside them and the relays running | Outcome stored; rules applied as written |
+| 3 | **Round 1**, the second queue and the prototypes beside them ([Results](RESULTS.md), sections 6 to 21) | Finished; the relay of own goals is judged in section 26 | Outcome stored; rules applied as written |
 | 4 | **Not started** (29.12.2026). Assembly: `team2` takes in the proven organs one at a time, each against the team without it ([agent map](AGENT_MAP.md), section 5) | Put off | The assembled agent beats `team2` by a rule fixed before |
 | 5 | Round 2: longer lives of the assembled agent and the best single ones | Put off | As fixed before its start |
 | 6 | Put off. Final: five seeds on an exam set that no earlier work has read | Later | Report to the Owner |
