@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-29T11:36:41Z",
+ "changed_at": "2026-12-29T11:40:38Z",
  "schema": "aether-state@1",
  "read_first": "docs/HANDOVER.md",
  "phase": 3,
@@ -226,6 +226,83 @@
   }
  ],
  "research": [
+  {
+   "label": "exam-check-2",
+   "run": 52504913288,
+   "at": "2026-12-29T11:40:36Z",
+   "lines": [
+    {
+     "name": "exam0",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 105.3
+    },
+    {
+     "name": "exam1",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 93.3
+    },
+    {
+     "name": "exam2",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 73.7
+    },
+    {
+     "name": "exam3",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 102.7
+    },
+    {
+     "name": "exam4",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 100.7
+    },
+    {
+     "name": "exam5",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 100.3
+    },
+    {
+     "name": "exam6",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 122.0
+    },
+    {
+     "name": "exam7",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 94.7
+    },
+    {
+     "name": "exam8",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 100.0
+    },
+    {
+     "name": "exam9",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 95.7
+    }
+   ]
+  },
   {
    "label": "relay-own-goals",
    "run": 52502093010,
@@ -1313,14 +1390,6 @@
  ],
  "last_points": [
   {
-   "at": "2026-12-28T14:03:33Z",
-   "right": 66.7,
-   "false": 14.0,
-   "who": "Rules that spare work",
-   "note": "best of round-1, mean of 3 lives",
-   "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52291236428"
-  },
-  {
    "at": "2026-12-28T16:00:43Z",
    "right": 96.7,
    "false": 10.7,
@@ -1351,6 +1420,14 @@
    "who": "Team with goals",
    "note": "best of combination-3, mean of 3 lives",
    "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52415312939"
+  },
+  {
+   "at": "2026-12-29T11:40:36Z",
+   "right": 105.3,
+   "false": 20.7,
+   "who": "exam0",
+   "note": "best of exam-check-2, mean of 3 lives",
+   "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52504913288"
   }
  ],
  "repositories": {
@@ -1406,8 +1483,8 @@
   },
   {
    "title": "Publish canonical files from Aether 9d4d8141a98a",
-   "status": "in_progress",
-   "result": null,
+   "status": "completed",
+   "result": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52509112741"
   },
   {
@@ -1448,8 +1525,8 @@
   },
   {
    "title": "tournament exam-check-2",
-   "status": "in_progress",
-   "result": null,
+   "status": "completed",
+   "result": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52504913288"
   },
   {

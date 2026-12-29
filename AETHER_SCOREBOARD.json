@@ -71,6 +71,14 @@
    "who": "Team with goals",
    "note": "best of combination-3, mean of 3 lives",
    "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52415312939"
+  },
+  {
+   "at": "2026-12-29T11:40:36Z",
+   "right": 105.3,
+   "false": 20.7,
+   "who": "exam0",
+   "note": "best of exam-check-2, mean of 3 lives",
+   "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52504913288"
   }
  ],
  "rounds": [
@@ -1563,6 +1571,175 @@
      "failed": 0
     }
    ]
+  },
+  {
+   "label": "exam-check-2",
+   "run": 52504913288,
+   "at": "2026-12-29T11:40:36Z",
+   "life": 900.0,
+   "lives": 30,
+   "rows": [
+    {
+     "name": "exam0",
+     "title": "exam0",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.3,
+      99.0,
+      100.7,
+      104.7,
+      105.3
+     ],
+     "false": 20.7,
+     "stays": false
+    },
+    {
+     "name": "exam1",
+     "title": "exam1",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.0,
+      91.7,
+      93.0,
+      93.7,
+      93.3
+     ],
+     "false": 18.3,
+     "stays": false
+    },
+    {
+     "name": "exam2",
+     "title": "exam2",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.0,
+      67.7,
+      72.3,
+      72.3,
+      73.7
+     ],
+     "false": 8.7,
+     "stays": false
+    },
+    {
+     "name": "exam3",
+     "title": "exam3",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.0,
+      98.3,
+      101.0,
+      102.3,
+      102.7
+     ],
+     "false": 25.7,
+     "stays": false
+    },
+    {
+     "name": "exam4",
+     "title": "exam4",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.0,
+      97.0,
+      100.3,
+      100.7,
+      100.7
+     ],
+     "false": 19.0,
+     "stays": false
+    },
+    {
+     "name": "exam5",
+     "title": "exam5",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.0,
+      97.0,
+      97.7,
+      100.3,
+      100.3
+     ],
+     "false": 17.3,
+     "stays": false
+    },
+    {
+     "name": "exam6",
+     "title": "exam6",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      57.0,
+      114.0,
+      118.0,
+      119.7,
+      122.0
+     ],
+     "false": 108.7,
+     "stays": false
+    },
+    {
+     "name": "exam7",
+     "title": "exam7",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      25.3,
+      87.3,
+      90.0,
+      93.7,
+      94.7
+     ],
+     "false": 29.7,
+     "stays": false
+    },
+    {
+     "name": "exam8",
+     "title": "exam8",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.0,
+      96.0,
+      100.0,
+      98.7,
+      100.0
+     ],
+     "false": 16.3,
+     "stays": false
+    },
+    {
+     "name": "exam9",
+     "title": "exam9",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      26.0,
+      92.3,
+      95.0,
+      95.0,
+      95.7
+     ],
+     "false": 19.3,
+     "stays": false
+    }
+   ]
   }
  ],
  "titles": {
@@ -1611,6 +1788,83 @@
   "chance": "Chance (control)"
  },
  "research": [
+  {
+   "label": "exam-check-2",
+   "run": 52504913288,
+   "at": "2026-12-29T11:40:36Z",
+   "lines": [
+    {
+     "name": "exam0",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 105.3
+    },
+    {
+     "name": "exam1",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 93.3
+    },
+    {
+     "name": "exam2",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 73.7
+    },
+    {
+     "name": "exam3",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 102.7
+    },
+    {
+     "name": "exam4",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 100.7
+    },
+    {
+     "name": "exam5",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 100.3
+    },
+    {
+     "name": "exam6",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 122.0
+    },
+    {
+     "name": "exam7",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 94.7
+    },
+    {
+     "name": "exam8",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 100.0
+    },
+    {
+     "name": "exam9",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 95.7
+    }
+   ]
+  },
   {
    "label": "relay-own-goals",
    "run": 52502093010,
@@ -2696,5 +2950,5 @@
    ]
   }
  ],
- "updated": "2026-12-29T11:24:54Z"
+ "updated": "2026-12-29T11:40:36Z"
 }
