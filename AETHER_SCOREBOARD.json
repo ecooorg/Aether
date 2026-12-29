@@ -1613,25 +1613,25 @@
  "research": [
   {
    "label": "relay-own-goals",
-   "run": 52495111369,
-   "at": "2026-12-29T10:35:34Z",
+   "run": 52502093010,
+   "at": "2026-12-29T11:24:54Z",
    "lines": [
     {
      "name": "seeker",
      "world": "blocks",
      "verdict": "measured",
      "seeds": 3,
-     "right": 518.7
+     "right": 520.3
     },
     {
      "name": "seeker",
      "world": "sequences",
      "verdict": "measured",
      "seeds": 3,
-     "right": 107.3
+     "right": 107.0
     }
    ],
-   "link": 17
+   "link": 18
   },
   {
    "label": "second-queue-1-plus-24",
@@ -2696,5 +2696,5 @@
    ]
   }
  ],
- "updated": "2026-12-29T10:35:34Z"
+ "updated": "2026-12-29T11:24:54Z"
 }
