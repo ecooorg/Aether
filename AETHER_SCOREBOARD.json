@@ -1591,6 +1591,7 @@
   "handbook": "Handbook from experience",
   "advised": "Handbook from a teacher",
   "tutored": "Teacher and experience",
+  "seeker": "Goals of its own",
   "library": "Library from experience",
   "neighbours": "Experience that resembles",
   "descent": "Descent to the simpler",
@@ -1607,10 +1608,31 @@
   "archive": "Archive of the unlike",
   "experimenter": "Experimenter",
   "analogy": "Analogy",
-  "chance": "Chance (control)",
-  "seeker": "Goals of its own"
+  "chance": "Chance (control)"
  },
  "research": [
+  {
+   "label": "relay-own-goals",
+   "run": 52487793212,
+   "at": "2026-12-29T09:52:32Z",
+   "lines": [
+    {
+     "name": "seeker",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 518.3
+    },
+    {
+     "name": "seeker",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 107.0
+    }
+   ],
+   "link": 16
+  },
   {
    "label": "second-queue-1-plus-24",
    "run": 52485712864,
@@ -1652,28 +1674,6 @@
      "without": 102.7
     }
    ]
-  },
-  {
-   "label": "relay-own-goals",
-   "run": 52481126518,
-   "at": "2026-12-29T09:07:00Z",
-   "lines": [
-    {
-     "name": "seeker",
-     "world": "blocks",
-     "verdict": "measured",
-     "seeds": 3,
-     "right": 519.0
-    },
-    {
-     "name": "seeker",
-     "world": "sequences",
-     "verdict": "measured",
-     "seeds": 3,
-     "right": 106.7
-    }
-   ],
-   "link": 15
   },
   {
    "label": "second-queue-1-plus-22",
@@ -2696,5 +2696,5 @@
    ]
   }
  ],
- "updated": "2026-12-29T09:43:56Z"
+ "updated": "2026-12-29T09:52:32Z"
 }
