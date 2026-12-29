@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-29T20:28:32Z",
+ "changed_at": "2026-12-29T20:35:38Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-29T20:25:30Z",
@@ -88,14 +88,14 @@
    "2026-12-29T19:25:15Z 2f6bfb3 Step 1.8 done: forecasts made from the memory's record of its own guesses"
   ],
   "Aether_Lab": [
+   "2026-12-29T20:32:41Z e6783ca far island: a copy arm, to measure how much identical agents differ",
    "2026-12-29T20:25:18Z f66a811 island: the far island (second island), under construction: laws, world, exam, floor and ceiling lives",
    "2026-12-29T20:12:20Z 9b297c4 island: the planted forgetting cannot be undone by the kept copy",
    "2026-12-29T19:43:27Z c3d54bc Long lives outside the Lab: does an agent get worse after its week",
    "2026-12-29T19:28:28Z 7c4a1ba Judge the judge: planted defects and clean copies; no lives are not a pass",
    "2026-12-29T19:16:38Z ef32e29 Switch hindsight: the forecast is made from what the memory says about each guessed step",
    "2026-12-29T18:54:06Z 5545986 Keep the memory behind the last forecasts, so that ways of forecasting are compared on the same lives",
-   "2026-12-29T18:43:03Z ade34db Note what stood behind every forecast of a life's last exam",
-   "2026-12-29T18:12:20Z 75f38ab Lines of island.compare within the limit"
+   "2026-12-29T18:43:03Z ade34db Note what stood behind every forecast of a life's last exam"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -113,6 +113,12 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island far-copies",
+   "started": "2026-12-29T20:32:45Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52607983501"
+  },
   {
    "title": "island far-first",
    "started": "2026-12-29T20:25:22Z",
@@ -166,12 +172,6 @@
    "started": "2026-12-29T18:43:10Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52588576454"
-  },
-  {
-   "title": "island ideas-confirm",
-   "started": "2026-12-29T17:54:25Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52579732845"
   }
  ]
 }
