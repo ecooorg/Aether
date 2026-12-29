@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-29T22:47:07Z",
+ "changed_at": "2026-12-29T22:49:48Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-29T22:46:50Z",
@@ -114,8 +114,7 @@
    "2026-12-29T22:32:09Z e6c7a1c progress: the finder is confirmed; a cheaper way to re-ask is screened",
    "2026-12-29T22:01:27Z e8d7e8a ideas: what helps against an outdated law, and what it costs on the first island",
    "2026-12-29T21:48:06Z a8cfd22 progress: the second island is measured; the finder learner is step 2.2",
-   "2026-12-29T21:19:25Z ae415af ideas: what the second island has shown so far",
-   "2026-12-29T20:25:31Z d68e379 plan: the far island is built and being measured (step 2.1)"
+   "2026-12-29T21:19:25Z ae415af ideas: what the second island has shown so far"
   ],
   "Aether_Lab": [
    "2026-12-29T22:31:57Z ac92182 the switch stirred: answers are old when the world has since shown something new",
@@ -146,7 +145,7 @@
   {
    "title": "island near-stirred-again",
    "started": "2026-12-29T22:47:04Z",
-   "status": "queued",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52630524598"
   },
   {
