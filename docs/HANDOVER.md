@@ -36,10 +36,10 @@ Goals held: first learner 1, 3, 6; second learner 1, 3, 5, 6; third learner 3, 6
 
 Last series on the islands:
 
-- 2026-12-29T20:51:33Z [island near-rested](https://github.com/ecooorg/Aether_Lab/actions/runs/52611253620): success
-- 2026-12-29T20:51:32Z [island far-rested](https://github.com/ecooorg/Aether_Lab/actions/runs/52611250102): success
-- 2026-12-29T20:51:31Z [island far-finder](https://github.com/ecooorg/Aether_Lab/actions/runs/52611247109): success
-- 2026-12-29T20:32:45Z [island far-copies](https://github.com/ecooorg/Aether_Lab/actions/runs/52607983501): success
+- 2026-12-29T21:08:59Z [island near-unstuck](https://github.com/ecooorg/Aether_Lab/actions/runs/52614270352): in_progress
+- 2026-12-29T21:08:58Z [island far-unstuck](https://github.com/ecooorg/Aether_Lab/actions/runs/52614266908): success
+- 2026-12-29T21:07:43Z [island near-unstuck](https://github.com/ecooorg/Aether_Lab/actions/runs/52614051861): cancelled
+- 2026-12-29T21:07:42Z [island far-unstuck](https://github.com/ecooorg/Aether_Lab/actions/runs/52614048264): cancelled
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone

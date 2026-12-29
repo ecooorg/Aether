@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-29T21:00:35Z",
+ "changed_at": "2026-12-29T21:13:47Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-29T20:25:30Z",
@@ -88,14 +88,14 @@
    "2026-12-29T19:25:15Z 2f6bfb3 Step 1.8 done: forecasts made from the memory's record of its own guesses"
   ],
   "Aether_Lab": [
+   "2026-12-29T21:08:51Z 852a4be the finder returns to the place; the switch unstuck breaks off pacing between a few cells",
    "2026-12-29T20:51:26Z 84f34db far island: the finder learner, and the switch rested against the tired loop",
    "2026-12-29T20:32:41Z e6783ca far island: a copy arm, to measure how much identical agents differ",
    "2026-12-29T20:25:18Z f66a811 island: the far island (second island), under construction: laws, world, exam, floor and ceiling lives",
    "2026-12-29T20:12:20Z 9b297c4 island: the planted forgetting cannot be undone by the kept copy",
    "2026-12-29T19:43:27Z c3d54bc Long lives outside the Lab: does an agent get worse after its week",
    "2026-12-29T19:28:28Z 7c4a1ba Judge the judge: planted defects and clean copies; no lives are not a pass",
-   "2026-12-29T19:16:38Z ef32e29 Switch hindsight: the forecast is made from what the memory says about each guessed step",
-   "2026-12-29T18:54:06Z 5545986 Keep the memory behind the last forecasts, so that ways of forecasting are compared on the same lives"
+   "2026-12-29T19:16:38Z ef32e29 Switch hindsight: the forecast is made from what the memory says about each guessed step"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -113,6 +113,30 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island near-unstuck",
+   "started": "2026-12-29T21:08:59Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52614270352"
+  },
+  {
+   "title": "island far-unstuck",
+   "started": "2026-12-29T21:08:58Z",
+   "status": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52614266908"
+  },
+  {
+   "title": "island near-unstuck",
+   "started": "2026-12-29T21:07:43Z",
+   "status": "cancelled",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52614051861"
+  },
+  {
+   "title": "island far-unstuck",
+   "started": "2026-12-29T21:07:42Z",
+   "status": "cancelled",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52614048264"
+  },
   {
    "title": "island near-rested",
    "started": "2026-12-29T20:51:33Z",
@@ -148,30 +172,6 @@
    "started": "2026-12-29T20:12:24Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52604341498"
-  },
-  {
-   "title": "island judge-planted",
-   "started": "2026-12-29T19:28:33Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52596646098"
-  },
-  {
-   "title": "island judge-base",
-   "started": "2026-12-29T19:28:31Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52596642576"
-  },
-  {
-   "title": "island hindsight-screen",
-   "started": "2026-12-29T19:16:42Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52594541330"
-  },
-  {
-   "title": "island cmp-d-screen",
-   "started": "2026-12-29T18:57:47Z",
-   "status": "cancelled",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52591155933"
   }
  ]
 }
