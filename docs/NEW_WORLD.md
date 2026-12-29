@@ -49,7 +49,10 @@ Goals 1 and 4 to 6 compare with a control named in the row; goal 7 compares with
 
 ## 4. How the numbers become fixed
 
-**These are starting values from judgement, not from measurement.** Before any agent is judged:
+**These are starting values from judgement, not from measurement.** The [check of the exam](RESULTS.md) showed that identical
+agents differ by up to 5% when time is counted in processor seconds. So on the island the agent's time is counted in steps (their
+number per week is chosen so that a week takes about seven hours), and clean copies are run to measure the noise.
+Before any agent is judged:
 
 1. A random agent is run (the floor).
 2. An agent that is told the laws is run (the ceiling).

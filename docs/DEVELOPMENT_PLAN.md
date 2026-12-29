@@ -12,7 +12,7 @@ the order of work; this plan keeps the record and the state of the older line.
 
 | Now | Work |
 | --- | --- |
-| Main | Check of the exam (running), then the [new world](NEW_WORLD.md): specification, building, floor and ceiling |
+| Main | Check of the exam (done, see [Results](RESULTS.md)), then the [new world](NEW_WORLD.md): specification, building, floor and ceiling |
 | Side line, number sequences | Only finishing what was started: the running relay of own goals and the small network on Kaggle. No new prototype, relay or challenger |
 
 **Sections 1 to 4 below describe the side line.** Where they speak of growth, three parts of the goal or shares of effort, they

@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-29T11:10:44Z",
+ "updated": "2026-12-29T11:41:03Z",
  "question": null,
  "phase": 3,
  "title": "Seven goals in a new world; number sequences are being finished",
@@ -139,14 +139,14 @@
   {
    "id": "03.31",
    "title": "Check of the exam with planted defects",
-   "state": "now",
-   "text": "Six defective and three clean copies; rule fixed before the run",
-   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/GOALS.md"
+   "state": "done",
+   "text": "5 of 6 defects caught, 1 of 3 clean copies blamed wrongly; noise of identical copies up to 5%",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
   },
   {
    "id": "03.32",
    "title": "New world: the island workshop",
-   "state": "later",
+   "state": "now",
    "text": "Design agreed with the Owner 29.12; specification and building next",
    "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/NEW_WORLD.md"
   },
