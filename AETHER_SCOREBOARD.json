@@ -50,9 +50,9 @@
   },
   {
    "at": "2026-12-28T18:35:35Z",
-   "right": 105.7,
-   "false": 17.0,
-   "who": "Pruning leaning to the long",
+   "right": 118.7,
+   "false": 39.3,
+   "who": "Doubting its answers",
    "note": "best of second-queue-1, mean of 3 lives",
    "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52345482458"
   },
@@ -71,14 +71,6 @@
    "who": "Team with goals",
    "note": "best of combination-3, mean of 3 lives",
    "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52415312939"
-  },
-  {
-   "at": "2026-12-29T07:40:00Z",
-   "right": 117.3,
-   "false": 15.3,
-   "who": "One goal for the team",
-   "note": "best of combination-4, mean of 3 lives",
-   "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52459365356"
   }
  ],
  "rounds": [
@@ -563,8 +555,40 @@
    "run": 52345482458,
    "at": "2026-12-28T18:35:35Z",
    "life": 900.0,
-   "lives": 210,
+   "lives": 288,
    "rows": [
+    {
+     "name": "advised",
+     "title": "Handbook from a teacher",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      11.3,
+      342.7,
+      422.0,
+      448.3,
+      458.3
+     ],
+     "false": 8.7,
+     "stays": false
+    },
+    {
+     "name": "advised",
+     "title": "Handbook from a teacher",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.0,
+      93.7,
+      100.0,
+      102.0,
+      101.7
+     ],
+     "false": 18.3,
+     "stays": false
+    },
     {
      "name": "aimer",
      "title": "Goals by its forecast",
@@ -770,6 +794,40 @@
      "without": 80.0
     },
     {
+     "name": "doubter",
+     "title": "Doubting its answers",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      11.3,
+      334.0,
+      426.7,
+      460.0,
+      472.7
+     ],
+     "false": 7.7,
+     "stays": true,
+     "without": 326.0
+    },
+    {
+     "name": "doubter",
+     "title": "Doubting its answers",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.3,
+      109.7,
+      114.3,
+      117.3,
+      118.7
+     ],
+     "false": 39.3,
+     "stays": false,
+     "without": 115.3
+    },
+    {
      "name": "frontier",
      "title": "Goals at the edge",
      "world": "blocks",
@@ -834,6 +892,152 @@
      ],
      "false": 14.3,
      "stays": false
+    },
+    {
+     "name": "granary",
+     "title": "Base of 1.2 million",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      19.0,
+      385.0,
+      459.7,
+      475.7,
+      481.0
+     ],
+     "false": 8.0,
+     "stays": false
+    },
+    {
+     "name": "granary",
+     "title": "Base of 1.2 million",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      31.0,
+      96.3,
+      101.7,
+      104.0,
+      105.0
+     ],
+     "false": 19.0,
+     "stays": false
+    },
+    {
+     "name": "granary3",
+     "title": "Base of 3 million",
+     "world": "blocks",
+     "seeds": 2,
+     "failed": 1,
+     "right": [
+      25.5,
+      346.0,
+      470.5,
+      531.0,
+      536.5
+     ],
+     "false": 13.0,
+     "stays": false
+    },
+    {
+     "name": "granary3",
+     "title": "Base of 3 million",
+     "world": "sequences",
+     "seeds": 1,
+     "failed": 2,
+     "right": [
+      46.0,
+      102.0,
+      103.0,
+      105.0,
+      107.0
+     ],
+     "false": 19.0,
+     "stays": false
+    },
+    {
+     "name": "granary5",
+     "title": "Base of 5 million",
+     "world": "blocks",
+     "seeds": 0,
+     "failed": 3
+    },
+    {
+     "name": "granary5",
+     "title": "Base of 5 million",
+     "world": "sequences",
+     "seeds": 0,
+     "failed": 3
+    },
+    {
+     "name": "handbook",
+     "title": "Handbook from experience",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      11.3,
+      349.3,
+      434.0,
+      460.3,
+      478.0
+     ],
+     "false": 7.3,
+     "stays": true,
+     "without": 223.3
+    },
+    {
+     "name": "handbook",
+     "title": "Handbook from experience",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.3,
+      99.7,
+      101.7,
+      104.0,
+      104.7
+     ],
+     "false": 17.7,
+     "stays": true,
+     "without": 81.3
+    },
+    {
+     "name": "kin",
+     "title": "Forecast by kin",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      11.3,
+      338.0,
+      414.3,
+      447.0,
+      464.0
+     ],
+     "false": 6.3,
+     "stays": true,
+     "without": 459.3
+    },
+    {
+     "name": "kin",
+     "title": "Forecast by kin",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.3,
+      95.7,
+      96.0,
+      99.0,
+      100.7
+     ],
+     "false": 18.3,
+     "stays": false,
+     "without": 101.3
     },
     {
      "name": "knower",
@@ -1072,6 +1276,40 @@
      "without": 98.3
     },
     {
+     "name": "relatives",
+     "title": "Forecast by relatives",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      11.3,
+      327.7,
+      415.7,
+      444.7,
+      455.0
+     ],
+     "false": 6.3,
+     "stays": false,
+     "without": 457.0
+    },
+    {
+     "name": "relatives",
+     "title": "Forecast by relatives",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.0,
+      97.0,
+      98.0,
+      97.7,
+      99.0
+     ],
+     "false": 17.7,
+     "stays": false,
+     "without": 102.7
+    },
+    {
      "name": "renewer",
      "title": "Library that renews itself",
      "world": "blocks",
@@ -1204,6 +1442,38 @@
      ],
      "false": 17.0,
      "stays": false
+    },
+    {
+     "name": "tutored",
+     "title": "Teacher and experience",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      11.3,
+      330.3,
+      411.7,
+      444.7,
+      467.3
+     ],
+     "false": 6.7,
+     "stays": false
+    },
+    {
+     "name": "tutored",
+     "title": "Teacher and experience",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.3,
+      95.0,
+      99.3,
+      103.0,
+      105.0
+     ],
+     "false": 16.3,
+     "stays": false
     }
    ]
   },
@@ -1298,42 +1568,24 @@
    "run": 52459365356,
    "at": "2026-12-29T07:40:00Z",
    "life": 900.0,
-   "lives": 12,
+   "lives": 6,
    "rows": [
     {
      "name": "team4",
      "title": "One goal for the team",
      "world": "blocks",
-     "seeds": 3,
-     "failed": 3,
-     "right": [
-      20.7,
-      409.0,
-      461.0,
-      483.7,
-      504.0
-     ],
-     "false": 12.7,
-     "stays": false
+     "seeds": 0,
+     "failed": 0
     },
     {
      "name": "team4",
      "title": "One goal for the team",
      "world": "sequences",
-     "seeds": 3,
-     "failed": 3,
-     "right": [
-      32.0,
-      108.7,
-      113.3,
-      114.3,
-      117.3
-     ],
-     "false": 15.3,
-     "stays": false
+     "seeds": 0,
+     "failed": 0
     }
    ]
   }
  ],
- "updated": "2026-12-29T07:40:00Z"
+ "updated": "2026-12-29T08:30:34Z"
 }
