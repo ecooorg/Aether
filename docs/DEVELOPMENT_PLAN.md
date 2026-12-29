@@ -147,8 +147,9 @@ Running foreign code needs stronger isolation than the interpreter of phase 0. T
 
 | When | What |
 | --- | --- |
-| When round 2 is ready | Start it with the button on the Control Center |
-| After the tournament | Decision about the winner |
+| Now | Discuss the design of the new world and the pass rules of the seven goals ([Goals](GOALS.md), section 5) |
+| Put off | Round 2 of the tournament |
+| Put off | Decision about the winner of the tournament |
 | Before 04.3 | Start of the week alone |
 | Phases 4 and 5 | Mark the weekly messages as useful or not |
 | After gate 4 | Approval of the second world |
