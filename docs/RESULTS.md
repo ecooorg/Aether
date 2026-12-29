@@ -563,3 +563,31 @@ mean of three seeds.
 
 **Goals do not help the team:** above in no world for every seed.
 
+## 15. A library that renews itself: `renewer` (29.12.2026)
+
+12 lives (run 52423402671), none failed. In the relay every library stopped at its size limit within the first link. Here a full
+library (half the usual limit) drops a tenth of what was of no use and grows again, against the same library that stops. Right answers
+at the last exam, mean of three seeds.
+
+| World | Renewing | Stops when full |
+| --- | --- | --- |
+| `sequences` | 97 | 99 |
+| `blocks` | 387 | 361 |
+
+**Does not count:** above in all three seeds in `blocks` (7%), but below on average in `sequences`. `pruner`, which drops the longest
+first, runs next.
+
+## 16. A network for language 3 (29.12.2026)
+
+Trained on Kaggle for nine hours from nothing on programs of its own language. Final exam: 500 rows, 256 tries.
+
+| | Right | False |
+| --- | --- | --- |
+| List of short programs alone | 14 | 5 |
+| The network | 43 | 31 |
+
+**Not a success by the rule fixed before:** 43 right were reached, but the false answers are more than a third of the answers. The rule
+for using more hours does not apply either: practice finds grew by less than a tenth in the last two hours. No more hours. It does show
+that the network finds about three times what the short list finds; whether to use it as a proposer that claims less is left to the
+Owner.
+
