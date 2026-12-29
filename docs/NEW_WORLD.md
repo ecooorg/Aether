@@ -41,6 +41,7 @@ Made because the first is learned in a day: memory over a week and discovery can
 | Causes that act days later | Causes in time (goal 2) | The told agent uses them, an agent without a diary cannot |
 | Laws hidden behind other laws: some acts exist only after a tool is found | Discovery (goal 6) | A purposeful agent without the tool stays under the bar |
 | False laws planted among true ones | Correcting what went out of date or was never true (goals 2, 7) | They hold on day 1 and are refuted by the world later |
+| Bars a perfect agent can reach | On the first island two bars fail a good agent ([Ideas](IDEAS.md), section 1) | The told agent passes every bar on every island |
 | Parts that can be switched off one by one | So that each goal has a control that can fail | The floor of each part is measured alone |
 
 ## 4. Candidate laws and things from the Owner's engineering works

@@ -3,7 +3,7 @@
 > Made from `AETHER_PROGRESS.json` by `scripts/render_execution_register.py`; never edited by hand. The
 > [Control Center](https://cc.ecooorg.workers.dev) shows the same file. What the stages mean: [development plan](docs/DEVELOPMENT_PLAN.md).
 
-Updated 2026-12-29T18:30:56Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
+Updated 2026-12-29T18:35:18Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
 
 ## Stages
 
@@ -25,10 +25,11 @@ Updated 2026-12-29T18:30:56Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **1.0** First learner | **Finished** | Judged: goals 1, 3, 6 pass; exam 0.46 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md) |
 | **1.1** Second learner: another model, two opinions | **Finished** | Judged: goals 1, 3, 5, 6 pass; exam 0.82. The best so far | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md) |
 | **1.2** Third learner: a childhood on other islands | **Finished** | Judged: goals 3, 6, 7 pass; exam 0.71, far below its development islands | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md) |
-| **1.3** Twelve ideas alone and in groups | **In progress (current focus)** | Groups with hunger and inquest solve 0.92 on 16 fresh islands, the second learner 0.69; now confirmed on 16 others | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
-| **1.4** Fourth learner: the best group, frozen, judged once | **Next** | Chosen by a rule written before the numbers (Ideas, section 1); seeds 4001 to 4005, bars unchanged |  |
-| **1.8** Self-forecasts of the better agents | **Next** | The best groups hold the forecast bar of goal 1 on 4 to 6 of 16 islands, the second learner on 14: the weak spot now |  |
-| **1.5** The guard against planted harm and changed laws | **Next** | Part of the confirmation that runs now: changed body, changed law, harmed memory |  |
+| **1.3** Twelve ideas alone and in groups | **Finished** | 2,488 lives. The third learner, mended, solves 0.86 to 0.87, best groups 0.92 to 0.93; none holds all bars often enough | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
+| **1.4** Fourth learner: the best group, frozen, judged once | **Not yet** | The rule froze none: the weakest bar had to hold on 13 of 16 islands, the best agent reached 9. Waits for 1.8 and 1.9 |  |
+| **1.8** Self-forecasts of the better agents | **In progress (current focus)** | The best agents rank their own chances hardly better than a coin; goal 1 holds on 4 to 10 of 16 islands: the weak spot |  |
+| **1.9** Own goals against goals drawn by chance | **Next** | Goal 4 holds on 6 to 9 of 16 islands. On 5 to 7 the agent with chance goals solves over two thirds: 1.5 times is out of reach |  |
+| **1.5** The guard against planted harm and changed laws | **Dropped** | Immune: no gain with harm or a changed law (goals 5 and 7 as without it on 13 and 14 of 16 islands); laid aside | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.6** The judge judged | **Next** | Planted bad agents, clean copies, a harder control for goal 6 |  |
 | **1.7** The breeder: a program proposes mixtures and settings | **Not yet** | Starts when the switches that help are known |  |
 | **2.1** Second island: specification, floor, ceiling, bars | **Next** | More laws than a day can teach; memory and discovery asked properly |  |

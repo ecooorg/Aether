@@ -18,13 +18,13 @@ Nothing here is judged; all numbers are the share of the exam solved on day 7 on
 | Switch | Idea | Goals | Alone | In mixtures | State |
 | --- | --- | --- | --- | --- | --- |
 | `hunger` | Having no question left is a warning, not a rest: the longer nothing new was tried, the more any untried act is worth | 4, 3 | **+0.11** (0.05 to 0.17) | **+0.09** | Helps in company; alone it gave nothing on islands 33 to 48 (0.00) |
-| `inquest` | Every failed forecast opens a case on its features; three right forecasts in a row close it | 5, 7 | - | - | In the two best groups |
-| `eclipse` | A cause can stand in the shadow of another. When the surface explains what fire did, fire has said nothing about the colour: that question stays open | 5, 3 | +0.09 (0.01 to 0.16) | 0.00 | Not confirmed alone (-0.02 on islands 33 to 48); in one of the best groups |
-| `letter` | Every night the shortest letter from which a newborn copy would know what it knows; what the newborn gets wrong is worth trying | 2, 1 | +0.02 (-0.02 to 0.06) | **+0.05** | Helps in mixtures; now tried in groups |
-| `hard` | A childhood on islands that a second algorithm bred to be hard for it | all | +0.06 (-0.01 to 0.12) | +0.01 | With `hunger` among the best groups |
+| `inquest` | Every failed forecast opens a case on its features; three right forecasts in a row close it | 5, 7 | - | - | Gain not confirmed on islands 49 to 64 |
+| `eclipse` | A cause can stand in the shadow of another. When the surface explains what fire did, fire has said nothing about the colour: that question stays open | 5, 3 | +0.09 (0.01 to 0.16) | 0.00 | Not confirmed, neither alone nor in groups |
+| `letter` | Every night the shortest letter from which a newborn copy would know what it knows; what the newborn gets wrong is worth trying | 2, 1 | +0.02 (-0.02 to 0.06) | **+0.05** | Helps in mixtures, not in the best groups |
+| `hard` | A childhood on islands that a second algorithm bred to be hard for it | all | +0.06 (-0.01 to 0.12) | +0.01 | **With `hunger` the best agent, confirmed on other islands** |
 | `dream` | At night it imagines islands that fit part of what it saw; where they differ, it tries by day | 2, 5 | +0.05 (0.00 to 0.11) | +0.02 | Not shown |
 | `book` | A book of own questions: worth most are the acts on which most of its own plans rest; a question has a forecast and a term | 4, 6 | +0.08 (-0.02 to 0.16) | -0.01 | Not shown |
-| `immune` | A saboteur of its own plants false memories in a copy, so it learns how well it finds them; it tells a rotten memory from a changed world | 7, 1 | 0.00 | -0.02 | Costs a little in an unharmed life; its use is asked with planted harm |
+| `immune` | A saboteur of its own plants false memories in a copy, so it learns how well it finds them; it tells a rotten memory from a changed world | 7, 1 | 0.00 | -0.02 | Laid aside: no gain with planted harm either |
 | `lone` | A belief that hangs on a single observation is loaded with a second | 2, 7 | +0.02 (-0.05 to 0.09) | -0.01 | Laid aside |
 | `habit` | The weights of its curiosity are changed at night beside the old ones; only a winner is kept | 7 | -0.01 (-0.05 to 0.02) | -0.01 | Hardly ever finds a winner; to be rebuilt for stage 5 |
 | `market` | Four kinds of mind stake capital on their forecasts | 1, 3 | -0.05 (-0.14 to 0.02) | -0.02 | Laid aside |
@@ -54,6 +54,26 @@ changed law and harmed memory (1,024 lives, series `ideas-confirm`). For each ag
 Chosen is the agent whose weakest bar, among goals 1, 3, 4, 5, 6 and 7, holds on the most islands; at a tie the higher exam of day 7; then the fewer switches.
 It is frozen and judged once on seeds 4001 to 4005. If no agent holds its weakest bar on at least 13 of 16 islands, none is frozen: five islands in a row would
 then fail more often than not, and the weakest bar is worked on first.
+
+**What came out (29.12.2026, 18:35 UTC; 1,024 lives, none failed).** On how many of the 16 islands each bar holds:
+
+| Agent | Day 7 | Against no switch, 95% interval | 1 forecast | 1 body | 2 | 4 | 5 | 7 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `hard+hunger` | 0.93 | +0.06 (0.00 to 0.13) | 5 | 16 | 9 | 8 | 14 | 11 |
+| `immune+letter+hard+eclipse+hunger+inquest` | 0.92 | +0.05 (0.01 to 0.08) | 4 | 14 | 6 | 9 | 15 | 14 |
+| `eclipse+hunger+inquest` | 0.89 | +0.02 (-0.05 to 0.07) | 5 | 13 | 12 | 8 | 13 | 14 |
+| `immune+eclipse+hunger+inquest` | 0.89 | +0.02 (-0.05 to 0.07) | 5 | 13 | 12 | 8 | 13 | 14 |
+| `letter+eclipse+hunger+inquest` | 0.88 | +0.01 (-0.06 to 0.07) | 5 | 16 | 11 | 6 | 13 | 10 |
+| `hunger+inquest` | 0.88 | +0.01 (-0.07 to 0.08) | 10 | 13 | 9 | 9 | 12 | 14 |
+| `letter+hunger+inquest` | 0.87 | 0.00 (-0.08 to 0.08) | 7 | 14 | 7 | 7 | 12 | 12 |
+| no switch | 0.87 | - | 9 | 16 | 9 | 9 | 12 | 14 |
+
+- **None is frozen.** The weakest bar holds on 9 of 16 islands at best; 13 were asked. Goals 3 and 6 were not measured (no random agent lived there).
+- `hard+hunger` keeps its gain of the groups (0.05 there, 0.06 here); the gain of `inquest` and `eclipse` was mostly luck of the first islands. `immune` changes nothing: laid aside.
+- **Goal 1:** ranking of the own chances falls as the agent gets better, for `eclipse+hunger+inquest` to 0.60 on the mean (0.50 is a coin), against 0.79 without a switch.
+- **Two bars of the first island cannot be reached by a good agent on every island,** a fault of the bars, written by the assistant: with all 60 tasks solved the ranking is
+  not defined and counts as failed (3 islands of `hard+hunger`); and where the agent with goals drawn by chance solves over two thirds, 1.5 times as much does not exist
+  (5 to 7 islands). They are not changed after the numbers; the second island gets bars without this fault, and until then such a mark is reported with this note.
 
 ## 2. Nearest relatives of the ideas made here
 
