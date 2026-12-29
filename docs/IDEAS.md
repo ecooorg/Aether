@@ -209,3 +209,25 @@ identical agents that differ only in their own chance). Nothing here is judged a
   stood, and a thing lay there); `unstuck` is the general way out. On the first island it gave nothing (0.93).
 - **An outdated law is the weakest part:** on tasks of the law that turns, the agent with memory (0.44 to 0.67) is not clearly better than one that
   forgets every night (0.33 to 0.45). Old records outvote the new ones.
+
+**Against the outdated law** (switches of `ideas.py`; finder with `rested` and `unstuck`; far islands 301 to 316; two copies each). The last
+column is the cost on the first island (seeds 49 to 64, exam of day 7 against the same agent with `rested` only, 0.955):
+
+| Switches added | Far: whole exam | Far: outdated-law tasks | First island |
+| --- | --- | --- | --- |
+| none | 0.80 | 0.54 | (base) |
+| `revise` | 0.80 | 0.54 | -0.00 |
+| `inquest` | 0.83 | 0.77 | -0.07 |
+| `recheck` | 0.86 | 0.79 | -0.04 |
+| `recheck` and `revise` | 0.87 | 0.85 | -0.04 |
+| `glance` and `revise` | 0.85 | 0.80 | -0.03 |
+| `glance`, `revise` and `inquest` | 0.86 | 0.84 | -0.07 |
+| `recheck`, `revise` and `wary` | 0.82 | 0.57 | -0.00 |
+
+Confirmed on islands 317 to 332, which played no part in the choice: finder with `rested` and `unstuck` 0.84, without memory 0.14; adding
+`recheck` and `revise` gives 0.86, and on the outdated law 0.85 against 0.70. The gain on the whole exam is smaller there than where it was
+chosen; the gain on the outdated law holds.
+
+- Dropping what was refuted does nothing alone: the agent does not look again, so nothing is refuted. Asking old answers again is what counts.
+- Asking again costs a little on an island whose laws do not change. Waiting for a contradiction first (`wary`) is free there and nearly useless
+  here, for the same reason as above.
