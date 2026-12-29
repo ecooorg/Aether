@@ -50,9 +50,9 @@
   },
   {
    "at": "2026-12-28T18:35:35Z",
-   "right": 118.7,
-   "false": 39.3,
-   "who": "Doubting its answers",
+   "right": 105.7,
+   "false": 17.0,
+   "who": "Pruning leaning to the long",
    "note": "best of second-queue-1, mean of 3 lives",
    "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52345482458"
   },
@@ -555,7 +555,7 @@
    "run": 52345482458,
    "at": "2026-12-28T18:35:35Z",
    "life": 900.0,
-   "lives": 288,
+   "lives": 276,
    "rows": [
     {
      "name": "advised",
@@ -797,35 +797,15 @@
      "name": "doubter",
      "title": "Doubting its answers",
      "world": "blocks",
-     "seeds": 3,
-     "failed": 0,
-     "right": [
-      11.3,
-      334.0,
-      426.7,
-      460.0,
-      472.7
-     ],
-     "false": 7.7,
-     "stays": true,
-     "without": 326.0
+     "seeds": 0,
+     "failed": 0
     },
     {
      "name": "doubter",
      "title": "Doubting its answers",
      "world": "sequences",
-     "seeds": 3,
-     "failed": 0,
-     "right": [
-      27.3,
-      109.7,
-      114.3,
-      117.3,
-      118.7
-     ],
-     "false": 39.3,
-     "stays": false,
-     "without": 115.3
+     "seeds": 0,
+     "failed": 0
     },
     {
      "name": "frontier",
@@ -1079,14 +1059,13 @@
      "failed": 0,
      "right": [
       11.3,
-      342.0,
-      417.3,
-      455.3,
-      467.3
+      342.3,
+      421.0,
+      458.0,
+      471.7
      ],
      "false": 6.7,
-     "stays": true,
-     "without": 220.7
+     "stays": false
     },
     {
      "name": "library",
@@ -1096,14 +1075,13 @@
      "failed": 0,
      "right": [
       27.0,
-      95.3,
-      98.7,
-      100.7,
-      100.3
+      94.7,
+      92.7,
+      94.3,
+      94.7
      ],
-     "false": 18.3,
-     "stays": true,
-     "without": 80.3
+     "false": 15.7,
+     "stays": false
     },
     {
      "name": "lists",
@@ -1587,5 +1565,5 @@
    ]
   }
  ],
- "updated": "2026-12-29T08:30:34Z"
+ "updated": "2026-12-29T09:15:31Z"
 }
