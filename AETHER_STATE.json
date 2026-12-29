@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-29T22:36:34Z",
+ "changed_at": "2026-12-29T22:42:18Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-29T22:32:09Z",
@@ -108,14 +108,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-29T22:36:48Z f355ae2 plan: islands used to confirm the switch stirred",
    "2026-12-29T22:32:09Z e6c7a1c progress: the finder is confirmed; a cheaper way to re-ask is screened",
    "2026-12-29T22:01:27Z e8d7e8a ideas: what helps against an outdated law, and what it costs on the first island",
    "2026-12-29T21:48:06Z a8cfd22 progress: the second island is measured; the finder learner is step 2.2",
    "2026-12-29T21:19:25Z ae415af ideas: what the second island has shown so far",
    "2026-12-29T20:25:31Z d68e379 plan: the far island is built and being measured (step 2.1)",
    "2026-12-29T20:14:02Z 996d379 results: the judge judged (step 1.6 done); the second island is under way",
-   "2026-12-29T20:06:43Z 34d3af3 Add files via upload",
-   "2026-12-29T20:00:06Z 48884ea plan: night subtasks of step 2.1"
+   "2026-12-29T20:06:43Z 34d3af3 Add files via upload"
   ],
   "Aether_Lab": [
    "2026-12-29T22:31:57Z ac92182 the switch stirred: answers are old when the world has since shown something new",
@@ -144,9 +144,21 @@
  },
  "island_runs": [
   {
+   "title": "island near-stirred-confirm",
+   "started": "2026-12-29T22:36:48Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52628908745"
+  },
+  {
+   "title": "island far-stirred-confirm",
+   "started": "2026-12-29T22:36:47Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52628906299"
+  },
+  {
    "title": "island near-stirred",
    "started": "2026-12-29T22:32:02Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52628145659"
   },
   {
@@ -190,18 +202,6 @@
    "started": "2026-12-29T21:26:20Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52617279949"
-  },
-  {
-   "title": "island far-recheck",
-   "started": "2026-12-29T21:26:19Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52617276763"
-  },
-  {
-   "title": "island near-revise",
-   "started": "2026-12-29T21:19:16Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52616067757"
   }
  ]
 }
