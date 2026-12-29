@@ -28,6 +28,15 @@ class OneSourceTests(unittest.TestCase):
             self.assertIn(f"\n| {stage['phase']} | ", plan)
         self.assertNotIn("| State |", plan)
 
+    def test_the_handover_says_where_the_plan_stands(self):
+        text = state.HANDOVER.read_text(encoding="utf-8")
+        self.assertEqual((text.count(state.BEGIN), text.count(state.END)), (1, 1))
+        made = {**state.of_the_plan(), "island_runs": []}
+        again = state.handed_over(text, made)
+        for step in made["steps_open"]:
+            self.assertIn(f"| {step['id']} ", again)
+        self.assertEqual(state.handed_over(again, made), again)
+
     def test_retired_second_sources_do_not_return(self):
         for name in ("AETHER_DEVELOPMENT_ROADMAP.md", "AETHER_EXECUTION_REGISTER.json", "control-center/board.json",
                      "control-center/ui/execution-register.json", "docs/EXECUTION_ARCHITECTURE.md"):

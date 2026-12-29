@@ -45,6 +45,12 @@ Nothing here is judged; all numbers are the share of the exam solved on day 7 on
 What this says: most of the gain over the second learner comes from the childhood and the two mended faults; the ideas add about 0.05 on top, and the
 groups cannot be told apart. Seventeen agents were compared, so the best of them looks better than it is; the confirmation on islands 49 to 64 decides.
 
+**How the fourth learner is chosen (written before the numbers of islands 49 to 64 were seen).** Eight agents live there with every control and with a changed body, a
+changed law and harmed memory (1,024 lives, series `ideas-confirm`). For each agent it is counted on how many of the 16 islands each bar of the judge holds.
+Chosen is the agent whose weakest bar, among goals 1, 3, 4, 5, 6 and 7, holds on the most islands; at a tie the higher exam of day 7; then the fewer switches.
+It is frozen and judged once on seeds 4001 to 4005. If no agent holds its weakest bar on at least 13 of 16 islands, none is frozen: five islands in a row would
+then fail more often than not, and the weakest bar is worked on first.
+
 ## 2. Nearest relatives of the ideas made here
 
 | Idea | Nearest known | What is different here |

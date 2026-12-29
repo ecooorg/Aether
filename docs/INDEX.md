@@ -19,7 +19,7 @@ private `Aether-data` under `archive/`.
 | Rules for assistants | `agents/` | `AGENTS.md` of all repositories |
 | Version of each repository | its `VERSION` ([standard](../VERSIONING_STANDARD.md)) | - |
 | What is copied to other repositories | [Synchronization](SELF_IMPROVEMENT_SYNC.md) and its [manifest](SELF_IMPROVEMENT_SYNC.json) | [Evidence](SYNC_EVIDENCE.json) |
-| What a new conversation needs | [Handover](HANDOVER.md), private `handover/NOTE.md` and `LOG.md` | - |
+| What a new conversation needs | [Handover](HANDOVER.md), private `handover/NOTE.md` and `LOG.md` | The state in the handover |
 
 A new document is added only if its question has no owner in this table. The state of work is never written into another document.
 

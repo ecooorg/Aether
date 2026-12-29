@@ -1,6 +1,31 @@
 # Handover
 
-For the assistant that continues the work in a new conversation. It says where to look; it repeats nothing. Rules are in `AGENTS.md`.
+For the assistant that continues the work in a new conversation. Rules are in `AGENTS.md`. The next section is written by a program after every change of the
+plan, when a series ends and once an hour; the rest says only where to look, so that it cannot grow old.
+
+## Where the work stands
+
+<!-- BEGIN STATE: written by scripts/state.py -->
+Plan of 2026-12-29T18:01:30Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
+
+| Open step | State | What |
+| --- | --- | --- |
+| 1.3 Twelve ideas alone and in groups | **under way** | Groups with hunger and inquest solve 0.92 on 16 fresh islands, the second learner 0.69; now confirmed on 16 others |
+| 1.4 Fourth learner: the best group, frozen, judged once | next | Seeds 4001 to 4005, bars unchanged |
+| 1.5 The guard against planted harm and changed laws | next | Part of the confirmation that runs now: changed body, changed law, harmed memory |
+| 1.6 The judge judged | next | Planted bad agents, clean copies, a harder control for goal 6 |
+| 1.7 The breeder: a program proposes mixtures and settings | later | Starts when the switches that help are known |
+| 2.1 Second island: specification, floor, ceiling, bars | next | More laws than a day can teach; memory and discovery asked properly |
+
+Goals held: first learner 1, 3, 6; second learner 1, 3, 5, 6; third learner 3, 6, 7.
+
+Last series on the islands:
+
+- 2026-12-29T17:54:25Z [island ideas-confirm](https://github.com/ecooorg/Aether_Lab/actions/runs/52579732845): in_progress
+- 2026-12-29T17:40:50Z [island ideas-groups](https://github.com/ecooorg/Aether_Lab/actions/runs/52577290428): success
+- 2026-12-29T16:44:55Z [island ideas-singles](https://github.com/ecooorg/Aether_Lab/actions/runs/52566957079): success
+- 2026-12-29T16:44:54Z [island ideas-design](https://github.com/ecooorg/Aether_Lab/actions/runs/52566953367): success
+<!-- END STATE -->
 
 ## First steps
 

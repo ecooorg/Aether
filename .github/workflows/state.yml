@@ -1,6 +1,7 @@
 name: Live state
 
-# Rebuilds what is made from AETHER_PROGRESS.json: the register for reading and AETHER_STATE.json. Started by a change of the plan, and by
+# Rebuilds what is made from AETHER_PROGRESS.json: the register for reading, AETHER_STATE.json
+# and the state in docs/HANDOVER.md. Started by a change of the plan, and by
 # the scheduler (Worker ecooorg-scheduler) when a run has ended and once an hour; commits only when something changed.
 on:
   workflow_dispatch:
@@ -10,6 +11,7 @@ on:
       - AETHER_PROGRESS.json
       - control-center/goals.json
       - scripts/state.py
+      - docs/HANDOVER.md
       - scripts/render_execution_register.py
       - .github/workflows/state.yml
 
@@ -37,7 +39,7 @@ jobs:
             python scripts/render_execution_register.py
             python scripts/state.py
             python scripts/state.py --check
-            git add AETHER_EXECUTION_REGISTER.md AETHER_STATE.json
+            git add AETHER_EXECUTION_REGISTER.md AETHER_STATE.json docs/HANDOVER.md
             if git diff --cached --quiet; then exit 0; fi
             git -c user.name=aether-state -c user.email=aether-state@users.noreply.github.com commit -q -m "Update the live state"
             if git push -q origin HEAD:main; then exit 0; fi

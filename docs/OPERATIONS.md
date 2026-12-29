@@ -9,7 +9,7 @@
 | Lives on the islands: up to 14 machines, 90 minutes each | `island.yml` in Aether_Lab | the assistant | one or two series at a time |
 | Judging a frozen learner | the same workflow with the judge's seeds | the assistant, once per learner | when a learner is frozen |
 | Publication of shared rules | `publish-mirrors.yml` in Aether | a change of a file that is copied | by itself |
-| Live state for a new conversation: `AETHER_STATE.json` | `state.yml` in Aether | a change of the plan file or a push of the scheduler | at once and hourly |
+| Live state for a new conversation: `AETHER_STATE.json` and the state in [Handover](HANDOVER.md) | `state.yml` in Aether | a change of the plan file or a push of the scheduler | at once and hourly |
 | Checks of documents, register and versions | `checks.yml` in Aether | a change | by itself |
 | Archive check | `data-archive-integrity.yml` in Aether | the clock | daily |
 | State of the page | Worker `ecooorg-scheduler` | the clock | every minute |

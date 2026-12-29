@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Writes AETHER_STATE.json: the live state of the project for a new conversation, from public sources only.
+"""Writes AETHER_STATE.json, the live state of the project for a new conversation, and the part of docs/HANDOVER.md that says where
+the work stands, from public sources only.
 
 It is made from AETHER_PROGRESS.json, control-center/goals.json and GitHub, and holds nothing of its own. Run by ``state.yml`` after
 every change of the plan, when a run has ended and once an hour; also usable by hand. ``--check``: is it as new as the plan?
@@ -16,6 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PATH = ROOT / "AETHER_STATE.json"
+HANDOVER = ROOT / "docs" / "HANDOVER.md"
+BEGIN, END = "<!-- BEGIN STATE: written by scripts/state.py -->\n", "<!-- END STATE -->\n"
 REPOSITORIES = ("Aether", "Aether_Lab", "Aether_Genesis", "Aether_Reverse")
 OWN = ("Update the live state", "Update the scoreboard", "Publish canonical", "Record verified publication")
 
@@ -65,17 +68,38 @@ def state() -> dict:
     return made
 
 
+def in_words(made: dict) -> str:
+    """Where the work stands, for the first page a new conversation reads."""
+    words = {"now": "**under way**", "next": "next", "later": "later"}
+    runs = made["island_runs"] if isinstance(made.get("island_runs"), list) else []
+    return "\n".join([
+        f"Plan of {made['plan_updated']} (UTC). Stage {made['stage']}.", "",
+        "| Open step | State | What |", "| --- | --- | --- |",
+        *(f"| {s['id']} {s['title']} | {words[s['state']]} | {s['text']} |" for s in made["steps_open"]), "",
+        "Goals held: " + "; ".join(f"{name.lower()} {', '.join(map(str, held))}" for name, held in made["goals_held"].items()) + ".", "",
+        "Last series on the islands:", "", *(f"- {r['started']} [{r['title']}]({r['url']}): {r['status']}" for r in runs[:4]), "",
+    ])
+
+
+def handed_over(text: str, made: dict) -> str:
+    head, rest = text.split(BEGIN)
+    return head + BEGIN + in_words(made) + END + rest.split(END)[1]
+
+
 def main() -> int:
     old = json.loads(PATH.read_text(encoding="utf-8")) if PATH.exists() else {}
     if "--check" in sys.argv:
         stale = [key for key, value in of_the_plan().items() if old.get(key) != value]
-        print(f"AETHER_STATE.json differs from the plan in {stale}" if stale else "AETHER_STATE.json agrees with the plan.")
+        text = HANDOVER.read_text(encoding="utf-8")
+        stale += [] if stale or text == handed_over(text, old) else ["docs/HANDOVER.md"]
+        print(f"Differs from the plan: {stale}" if stale else "AETHER_STATE.json and docs/HANDOVER.md agree with the plan.")
         return bool(stale)
     old.pop("changed_at", None)
     made = state()
     if made != old:
         stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         PATH.write_text(json.dumps({"changed_at": stamp, **made}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    HANDOVER.write_text(handed_over(HANDOVER.read_text(encoding="utf-8"), made), encoding="utf-8")
     return 0
 
 
