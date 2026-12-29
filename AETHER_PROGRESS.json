@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-29T22:57:21Z",
+ "updated": "2026-12-29T23:34:04Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -53,6 +53,13 @@
    "title": "Own goals against goals drawn by chance",
    "state": "done",
    "text": "Own goals are faster, chance catches up in a week: day 1 0.81 against 0.45, day 7 0.87 against 0.61. The island is too small",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md"
+  },
+  {
+   "id": "1.10",
+   "title": "Long lives: does an agent get worse after its week?",
+   "state": "done",
+   "text": "28 days: no decline; nothing new after day 19, the first island is used up",
    "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md"
   },
   {

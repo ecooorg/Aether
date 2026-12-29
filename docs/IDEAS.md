@@ -247,3 +247,22 @@ islands 333 to 348 (far) and 81 to 96 (first), which played no part in the choic
 - Dropping what was refuted does nothing alone: the agent does not look again, so nothing is refuted. Asking old answers again is what counts.
 - Asking again costs a little on an island whose laws do not change. Waiting for a contradiction first (`wary`) is free there and nearly useless
   here, for the same reason as above.
+
+## 8. Four weeks instead of one (29.12.2026)
+
+Do the better agents get worse after their week? Two agents, with and without the weekly keeping, 28 days on the worn islands 49 to 64
+(64 lives, a Kaggle notebook without secrets). Share of the exam of the first island, mean of 16 islands:
+
+| Agent | Day 1 | Day 7 | Day 14 | Day 28 |
+| --- | --- | --- | --- | --- |
+| `ideas.hard+hunger`, with keeping | 0.87 | 0.93 | 0.93 | 0.93 |
+| `ideas.hard+hunger`, without | 0.87 | 0.92 | 0.92 | 0.93 |
+| `ideas.hunger+inquest`, with keeping | 0.79 | 0.88 | 0.90 | 0.90 |
+| `ideas.hunger+inquest`, without | 0.79 | 0.88 | 0.90 | 0.90 |
+
+- **No decline.** At most 0.6% of the time on noise, no action of the Owner; two or one lives of 16 ended a little lower than on day 7
+  (by up to 0.02), none by more than 0.05 from its best day.
+- **No growth either:** after day 19 no life changed on the exam. The first island is used up within two to three weeks; a longer life on it
+  says nothing more. What can still be learned must come from a larger or changing world (the second island is the first step).
+- Keeping (rolling back a bad week) made almost no difference: +0.005 and +0.000 on day 28.
+

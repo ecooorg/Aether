@@ -3,7 +3,7 @@
 > Made from `AETHER_PROGRESS.json` by `scripts/render_execution_register.py`; never edited by hand. The
 > [Control Center](https://cc.ecooorg.workers.dev) shows the same file. What the stages mean: [development plan](docs/DEVELOPMENT_PLAN.md).
 
-Updated 2026-12-29T22:57:21Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
+Updated 2026-12-29T23:34:04Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
 
 ## Stages
 
@@ -29,6 +29,7 @@ Updated 2026-12-29T22:57:21Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **1.4** Fourth learner: the best group, frozen, judged once | **Not yet** | The rule froze none: the weakest bar had to hold on 13 of 16 islands, the best agent reached 9; goal 4 cannot reach 13 on this island |  |
 | **1.8** Self-forecasts of the better agents | **Finished** | Hindsight forecast: its bar holds on 11 and 12 of 16 fresh islands (was 3 and 10); acts unchanged. Freezing asks 13 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.9** Own goals against goals drawn by chance | **Finished** | Own goals are faster, chance catches up in a week: day 1 0.81 against 0.45, day 7 0.87 against 0.61. The island is too small | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
+| **1.10** Long lives: does an agent get worse after its week? | **Finished** | 28 days: no decline; nothing new after day 19, the first island is used up | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.5** The guard against planted harm and changed laws | **Dropped** | Immune: no gain with harm or a changed law (goals 5 and 7 as without it on 13 and 14 of 16 islands); laid aside | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.6** The judge judged | **Finished** | Five planted defects of six caught on all 16 islands, forgetting on 11; one island is noisy | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md#7-the-judge-judged-29122026) |
 | **1.7** The breeder: a program proposes mixtures and settings | **Not yet** | Starts when the switches that help are known |  |
