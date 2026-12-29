@@ -14,9 +14,10 @@ Read in this order; a new assistant starts with the [handover](HANDOVER.md).
 
 1. [Strategy](AGENT_DEVELOPMENT_STRATEGY.md) — why and what, with the change of course of 28.12.2026.
 2. [Development plan](DEVELOPMENT_PLAN.md) — what is under way, next and waiting.
-3. [Results](RESULTS.md) — what was built, measured and decided so far.
-4. [Tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md) (Aether_Lab) — the bench, the prototypes and the rules of the rounds.
-5. [Ideas](ASYMMETRIC_IDEAS.md) — untested ideas and what became of the tested ones.
+3. [Agent map](AGENT_MAP.md) — every old and new part, what it is for and where it goes.
+4. [Results](RESULTS.md) — what was built, measured and decided so far.
+5. [Tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md) (Aether_Lab) — the bench, the prototypes and the rules of the rounds.
+6. [Ideas](ASYMMETRIC_IDEAS.md) — untested ideas and what became of the tested ones.
 
 The present agent, now the paused yardstick:
 
