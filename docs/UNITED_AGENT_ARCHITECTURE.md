@@ -1,7 +1,7 @@
 # Architecture of the united agent Aether
 
 **Topic owner:** this document. **Parent:** [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md), sections 4, 5, 8, 9 and 12.
-**Applies to:** the champion (Genesis version 7, Reverse version 2), paused since 28.12.2026. The prototypes of the
+**Applies to:** the champion (Genesis version 7, Reverse version 2), paused 28.12.2026 and open to challengers again since 29.12.2026. The prototypes of the
 [tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md) are built differently and are described there; what each part is for in the new agent is in the
 [agent map](AGENT_MAP.md).
 **Status:** built and in use are the session frame, board, recording, archive, Solver with its own network, Explorer, Dreamer

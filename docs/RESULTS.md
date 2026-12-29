@@ -658,3 +658,17 @@ three seeds. Both are compared with `knower`, which passed earlier.
 | `relatives`: by whether a known program comes close | 0.67, 0.63 | 0.61, 0.62 | does not count |
 
 `kin` is the best self-forecast so far: it says beforehand noticeably better what it will solve.
+
+## 22. Book of decisions, doubting, big base and the fourth team (29.12.2026)
+
+Right answers at the last exam, mean of three seeds. The first controls of `doubter` and `handbook` were wrong and were run again.
+
+| Prototype | `sequences` | `blocks` | Outcome |
+| --- | --- | --- | --- |
+| `handbook` against `library` | 105, 95 | 478, 472 | counts: the book of which way to search next, learned from its own lives |
+| `tutored` against `advised` | 105, 102 | 467, 458 | learning over a teacher does not count |
+| `doubter` against itself without | 119, 103 | 473, 456 | does not count: false answers not a quarter fewer |
+| `team4` against `team2` | 117, 115 | 504, 504 | does not count |
+
+Of the big bases, 1.2 million lives (105 and 481); 3 and 5 million end over time or memory and are reworked.
+

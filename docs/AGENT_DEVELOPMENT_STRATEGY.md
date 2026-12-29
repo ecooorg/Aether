@@ -39,7 +39,8 @@ practice and better sharing of effort hardly raise the number of right answers o
 question is no longer how to steer this agent better, but which idea makes knowledge accumulate at all.
 
 - **Goal and principles stay** (sections 1 and 3). Growth is measured as right answers on unseen sequences, with false ones counted.
-- **The present agent is the yardstick.** Its development is paused; its code and memory do not change.
+- **The present agent is the yardstick.** Its development was paused and resumed on 29.12.2026 (Owner): parts proven in the
+  tournament enter it one at a time through `challenger/` and a comparison; the accepted version is kept so that the way back is open.
 - **Several concepts compete** as small prototypes on one bench, each also against itself without its idea. This is the
   [tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md).
 - **The outcome decides** which parts of sections 4 to 9 remain. Until then they hold for the champion, not for the prototypes.
@@ -388,6 +389,7 @@ Phases 1 to 3 allow three serious attempts each. A serious attempt changes the m
 | Order: Dreamer, Critic and own tasks first, then motivation, projects and sleep, limits for own challengers in phase 5 | Agreed 2026-12-26 |
 | What only shares out effort is frozen until the agent grows by itself; ceilings are measured first | Decided 28.12.2026 |
 | Champion paused; tournament of nine prototypes with a richer language, own tasks by the rule of PowerPlay and a measure of initiative | Decided 28.12.2026 |
+| Development of the champion resumed: proven parts enter it through challengers, code changes allowed | Decided 29.12.2026 |
 | Automatic sessions every 30 minutes (phase 4) | Open, asked when phase 3 closes |
 | Second world, transfer into the originals | Open, later |
 

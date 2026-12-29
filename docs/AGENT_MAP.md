@@ -7,7 +7,7 @@ architecture, and what happens to it next. Numbers are in [Results](RESULTS.md),
 
 ## 1. The picture in short
 
-The champion (two halves, Genesis and Reverse) is paused and serves as the yardstick: 171 right answers on 2,000 unseen
+The champion (two halves, Genesis and Reverse) serves as the yardstick and, since 29.12.2026, takes in proven parts through challengers: 171 right answers on 2,000 unseen
 sequences. The new agent is not assembled yet. It exists as separate organs, each proven or not in the tournament on the same
 bench. The best assembled piece is `team2` (113 right). Parts that passed on their own have not yet been tried together.
 
@@ -18,9 +18,9 @@ bench. The best assembled piece is `team2` (113 right). Parts that passed on the
 | Memory | Keeps what was useful, forgets the rest, keeps growing | 1 | `library`, `thinner` (bases under it: `renewer`, `pruner`, `orchard`) | `granary` 1.2, 3 and 5 million: the bigger two die over time or memory | `breeding` | Make the big bases live, then compare sizes |
 | Ways of solving | Different methods of finding a program | 1 | `laws`, `repair`, `archive`, `descent`, `lists` (`network` under `chooser`) | - | `rules`, `language`, `analogy`, `neighbours`, `networks`, `rewrite`, `double`, `compose` | Stay as members of the team |
 | Team | Many ways on one shared memory | 1 | `team2` (`team` under it) | - | `team3`, `team4` | The frame into which the other organs are put |
-| Self-knowledge | Says beforehand what it can solve and what to claim | 2 | `knower`, `kin` (best) | `doubter` | `relatives` | `kin` steers goals or effort: a new, registered trial |
+| Self-knowledge | Says beforehand what it can solve and what to claim | 2 | `knower`, `kin` (best) | `doubter` (rework) | `relatives` | `kin` steers goals or effort: a new, registered trial |
 | Own goals | Chooses its work without being asked | 3 | `chooser` (one world), `gardener` | `seeker` in the first relay; `gardener` in the second relay | `play`, `aimer`, `sifter`, `frontier` | The relays decide whether growth goes on |
-| Book of decisions | In this situation do that | 1 and 3 | - | `handbook`, `advised`, `tutored` | - | Read against the corrected control |
+| Book of decisions | In this situation do that | 1 and 3 | `handbook` | `advised`, `tutored` | - | First candidate for the champion's challenger |
 | Second world | Chooses experiments on devices | 1 | `experimenter` | - | - | Kept until a second world is needed (phase 6) |
 | Staying alive | Runs for days without the Owner | 3 | - | Relays (`relay.yml`) | - | Start by itself from inside is not possible: an outside clock starts it |
 
@@ -48,8 +48,10 @@ bench. The best assembled piece is `team2` (113 right). Parts that passed on the
 
 ## 5. Lines of development, in order
 
-1. Read the running trials (`doubter`, book of decisions, both relays) and make the big bases live.
-2. **Assemble the new agent:** `team2`, then add one organ at a time (`thinner` forgetting, `kin` forecast, `gardener` goals),
+1. **Champion:** take proven parts into challengers, one at a time: first the book of decisions (which way to search next), then a
+   library chosen by use in place of the table of shortest programs.
+2. Read the running relays and make the big bases live.
+3. **Assemble the new agent:** `team2`, then add one organ at a time (`thinner` forgetting, `kin` forecast, `gardener` goals),
    each against the team without it.
-3. Let `kin` choose where effort goes: the forecast is good but has never yet steered work with success.
-4. Round 2 and the final on an unread exam set, then the decision whether the new agent replaces the champion.
+4. Let `kin` choose where effort goes: the forecast is good but has never yet steered work with success.
+5. Round 2 and the final on an unread exam set, then the decision whether the new agent replaces the champion.

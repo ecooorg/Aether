@@ -8,14 +8,15 @@ The state of every step with its proof is in [AETHER_PROGRESS.json](../AETHER_PR
 ## 1. Where the work stands (29.12.2026)
 
 The champion (Genesis version 7, Reverse version 2) stopped growing at 171 right answers on 2,000 sequences it has never seen (two
-runs, 176 and 166, with 30 and 36 false ones) and is paused as the yardstick. The new agent is being grown as separate organs in the
+runs, 176 and 166, with 30 and 36 false ones) and was paused as the yardstick until 29.12, when the Owner resumed its development. The new agent is being grown as separate organs in the
 tournament; the best assembled one, `team2`, gives 113. Which organ is proven, which is in trial and which is closed is in the
 [agent map](AGENT_MAP.md).
 
 **Owner decisions of 28.12.2026, in force:**
 
 1. Growth means right answers on unseen sequences, with false answers counted.
-2. Development of the champion is paused. It is the yardstick; its code and memory stay as they are.
+2. Development of the champion is paused. It is the yardstick; its code and memory stay as they are. **Replaced on 29.12.2026:** development
+   is resumed. Proven parts enter it one at a time as challengers ([evaluation protocol](EVALUATION_PROTOCOL.md), section 4).
 3. The way forward is a **tournament of prototypes**: several different ideas about how knowledge accumulates compete on one bench.
 4. The two specifications and two strategy proposals of that day are stores of ideas, not plans of work.
 
