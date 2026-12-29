@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-29T13:41:32Z",
+ "changed_at": "2026-12-29T14:29:45Z",
  "schema": "aether-state@1",
  "read_first": "docs/HANDOVER.md",
  "phase": 3,
@@ -84,7 +84,7 @@
    "id": "03.32",
    "title": "New world: the island workshop",
    "state": "now",
-   "text": "Built and judged once on 29.12: goals 1, 3, 6 pass, 2, 4, 5, 7 fail; second learner next",
+   "text": "Second learner judged on 29.12: goals 1, 3, 5, 6 pass, 2, 4, 7 fail",
    "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/NEW_WORLD.md"
   },
   {
@@ -205,15 +205,15 @@
    "title": "The island world: first test of the seven goals",
    "about": "an agent lives seven days on an island whose laws it does not know",
    "state": "done",
-   "result": "Passed: self-forecast, curiosity, discovery. Not passed: memory, initiative, understanding, growth. A second learner is next.",
-   "updated": "2026-12-29T12:50:00Z",
+   "result": "Second learner passes self-forecast, curiosity, understanding, discovery. Not passed: memory, initiative, growth.",
+   "updated": "2026-12-29T14:25:00Z",
    "url": "https://github.com/ecooorg/Aether_Lab/blob/main/island/README.md"
   },
   {
    "title": "Own small network, rounds 5 to 8 (Kaggle)",
    "about": "a network of our own that writes programs; kept only if it solves at least 6 rows the champion does not",
    "state": "running",
-   "result": "Running since about 10:50 UTC on 29 December after waiting for a free card; about 7 hours of GPU time.",
+   "result": "Running since about 10:50 UTC on 29 December; round 6 of 8 done at 13:49 (6 of 200 probe rows).",
    "updated": "2026-12-29T10:56:00Z",
    "url": "https://www.kaggle.com/code/econgo/aether"
   },
@@ -229,25 +229,25 @@
  "research": [
   {
    "label": "relay-own-goals",
-   "run": 52525146496,
-   "at": "2026-12-29T13:41:30Z",
+   "run": 52533001160,
+   "at": "2026-12-29T14:29:43Z",
    "lines": [
     {
      "name": "seeker",
      "world": "blocks",
      "verdict": "measured",
      "seeds": 3,
-     "right": 519.3
+     "right": 519.0
     },
     {
      "name": "seeker",
      "world": "sequences",
      "verdict": "measured",
      "seeds": 3,
-     "right": 106.7
+     "right": 107.0
     }
    ],
-   "link": 21
+   "link": 22
   },
   {
    "label": "exam-check-2",
@@ -1434,6 +1434,8 @@
  "repositories": {
   "Aether": {
    "recent_commits": [
+    "2026-12-29T14:09:23Z 893dc2c Record verified publication evidence [skip ci]",
+    "2026-12-29T14:08:17Z c394df9 Record the island's second learner",
     "2026-12-29T12:45:01Z 1a1549f Record verified publication evidence [skip ci]",
     "2026-12-29T12:43:56Z 73708c1 Record the island's first judged run",
     "2026-12-29T11:50:10Z c6d8158 Record verified publication evidence [skip ci]",
@@ -1443,13 +1445,12 @@
     "2026-12-29T11:18:20Z 68ef787 Record verified publication evidence [skip ci]",
     "2026-12-29T11:16:04Z 9d4d814 Known methods and the Owner's ideas, goal by goal (search of 29.12.2026)",
     "2026-12-29T11:14:33Z cbb2768 Record verified publication evidence [skip ci]",
-    "2026-12-29T11:10:57Z 13f0775 New world: the one row that allows four worlds of five",
-    "2026-12-29T11:10:45Z c62695f New world agreed: the island workshop, its time and success numbers",
-    "2026-12-29T11:05:17Z 75972d2 Record verified publication evidence [skip ci]"
+    "2026-12-29T11:10:57Z 13f0775 New world: the one row that allows four worlds of five"
    ]
   },
   "Aether_Lab": {
    "recent_commits": [
+    "2026-12-29T14:08:12Z c55bb68 Island: second learner judged on seeds 2001-2005 (goals 1, 3, 5, 6 pass; 2, 4, 7 fail); crash fixed",
     "2026-12-29T13:37:38Z 40ca6d9 Island: second learner, frozen before seeds 2001-2005",
     "2026-12-29T12:43:35Z 106e167 Island: first judged run on seeds 1001-1005: goals 1, 3, 6 pass; 2, 4, 5, 7 fail",
     "2026-12-29T12:22:46Z cd7c15e Island: floor and ceiling on seeds 1001-1005, walking no longer stuck at a closed gate",
@@ -1460,8 +1461,7 @@
     "2026-12-29T10:43:51Z 26d06e0 Tournament: check of the exam - copies with planted defects, clean copies and the rule, fixed before the run",
     "2026-12-29T09:40:54Z 44af3f7 Register: the handbook is not carried into the champion",
     "2026-12-29T09:28:55Z acce141 Archive retired code and closed prototypes; record the handbook outcome",
-    "2026-12-29T08:56:13Z bd04c46 Add the register of prototypes and the test that keeps it complete",
-    "2026-12-29T08:53:21Z 6fed266 Give doubter's own exam the right arm; record granary and team4"
+    "2026-12-29T08:56:13Z bd04c46 Add the register of prototypes and the test that keeps it complete"
    ]
   },
   "Aether_Genesis": {
@@ -1477,15 +1477,33 @@
  },
  "lab_runs": [
   {
-   "title": "relay own-goals link 22",
+   "title": "relay own-goals link 23",
    "status": "in_progress",
    "result": null,
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52541511055"
+  },
+  {
+   "title": "Publish canonical files from Aether c394df9236cd",
+   "status": "in_progress",
+   "result": null,
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52537877911"
+  },
+  {
+   "title": "Island: second learner judged on seeds 2001-2005 (goals 1, 3, 5, 6 pa…",
+   "status": "completed",
+   "result": "cancelled",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52537775127"
+  },
+  {
+   "title": "relay own-goals link 22",
+   "status": "completed",
+   "result": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52533001160"
   },
   {
    "title": "Island: second learner, frozen before seeds 2001-2005",
-   "status": "in_progress",
-   "result": null,
+   "status": "completed",
+   "result": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52532401675"
   },
   {
@@ -1547,24 +1565,6 @@
    "status": "completed",
    "result": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52510135707"
-  },
-  {
-   "title": "Publish canonical files from Aether 9d4d8141a98a",
-   "status": "completed",
-   "result": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52509112741"
-  },
-  {
-   "title": "Publish canonical files from Aether 13f077529951",
-   "status": "completed",
-   "result": "cancelled",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52508539716"
-  },
-  {
-   "title": "Publish canonical files from Aether c62695f44a3a",
-   "status": "completed",
-   "result": "cancelled",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52508285148"
   }
  ]
 }
