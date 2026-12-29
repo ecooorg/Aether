@@ -4,10 +4,11 @@ on:
   push:
     branches: [main]
     paths:
+      # Only what is copied: a change to any other document used to start every check of four repositories.
       - AGENTS.md
       - 'agents/**'
-      - 'docs/**'
-      - '!docs/SYNC_EVIDENCE.json'
+      - docs/SELF_IMPROVEMENT_SYNC.md
+      - docs/SELF_IMPROVEMENT_SYNC.json
       - 'mirror-assets/**'
       - 'schemas/world/**'
       - aether_shared_outcomes.py

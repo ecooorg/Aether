@@ -36,7 +36,7 @@ HEALTH_CHECK = {
 DOC_PATHS = ".github/scripts/doc_paths_check.py"  # code repositories only: Aether-data runs no checks
 WORLD_SCHEMAS = "schemas/world"  # formats of the united agent; the Lab checks messages against its mirror of them
 HALVES = {"ecooorg/Aether_Genesis", "ecooorg/Aether_Reverse"}  # both record sessions with the same tool
-INPUTS = ["agents", "docs", "mirror-assets", WORLD_SCHEMAS, "aether_shared_outcomes.py", "scripts/publish.py", ":!docs/SYNC_EVIDENCE.json"]
+FIXED_INPUTS = ["agents", "mirror-assets", WORLD_SCHEMAS, "aether_shared_outcomes.py", "scripts/publish.py"]
 CORE_RE = re.compile(r"<!-- BEGIN SHARED CORE (v\d+) -->.*?<!-- END SHARED CORE \1 -->\n", re.S)
 ATTEMPTS = 5
 
@@ -103,11 +103,16 @@ def managed_files(repository: str) -> dict[str, bytes]:
     return files
 
 
+def inputs() -> list[str]:
+    """What can change a mirror. Other documents are linked, not copied: a change to them must not touch four repositories."""
+    return [*FIXED_INPUTS, *manifest()["shared_files"]]
+
+
 def canonical_revision() -> str:
     """Last commit that changed a publication input, so unrelated commits do not churn mirrors."""
     if git(ROOT, "rev-parse", "--is-shallow-repository") == "true":
         raise RuntimeError("Canonical checkout needs full history (fetch-depth: 0)")
-    return git(ROOT, "log", "-1", "--format=%H", "--", *INPUTS)
+    return git(ROOT, "log", "-1", "--format=%H", "--", *inputs())
 
 
 def lock_document(files: dict[str, bytes]) -> bytes:

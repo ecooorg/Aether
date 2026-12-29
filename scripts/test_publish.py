@@ -18,6 +18,12 @@ class PublishTests(unittest.TestCase):
             self.assertEqual(text.count("\n## Project rules"), 1, repository)
             self.assertNotIn("{repository}", text)
 
+    def test_the_workflow_starts_for_every_input_and_for_no_other_document(self):
+        workflow = publish.read(".github/workflows/publish-mirrors.yml")
+        for path in publish.inputs():
+            self.assertTrue(f"- {path}\n" in workflow or f"- '{path}/**'" in workflow, path)
+        self.assertNotIn("'docs/**'", workflow)
+
     def test_publish_then_check_and_checker_detect_drift(self):
         with tempfile.TemporaryDirectory() as temporary:
             target = Path(temporary)
