@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-29T11:40:38Z",
+ "changed_at": "2026-12-29T12:13:39Z",
  "schema": "aether-state@1",
  "read_first": "docs/HANDOVER.md",
  "phase": 3,
@@ -81,16 +81,9 @@
    "evidence": null
   },
   {
-   "id": "03.31",
-   "title": "Check of the exam with planted defects",
-   "state": "now",
-   "text": "Six defective and three clean copies; rule fixed before the run",
-   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/GOALS.md"
-  },
-  {
    "id": "03.32",
    "title": "New world: the island workshop",
-   "state": "later",
+   "state": "now",
    "text": "Design agreed with the Owner 29.12; specification and building next",
    "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/NEW_WORLD.md"
   },
@@ -227,6 +220,28 @@
  ],
  "research": [
   {
+   "label": "relay-own-goals",
+   "run": 52510135707,
+   "at": "2026-12-29T12:13:36Z",
+   "lines": [
+    {
+     "name": "seeker",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 518.7
+    },
+    {
+     "name": "seeker",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 106.7
+    }
+   ],
+   "link": 19
+  },
+  {
    "label": "exam-check-2",
    "run": 52504913288,
    "at": "2026-12-29T11:40:36Z",
@@ -302,28 +317,6 @@
      "right": 95.7
     }
    ]
-  },
-  {
-   "label": "relay-own-goals",
-   "run": 52502093010,
-   "at": "2026-12-29T11:24:54Z",
-   "lines": [
-    {
-     "name": "seeker",
-     "world": "blocks",
-     "verdict": "measured",
-     "seeds": 3,
-     "right": 520.3
-    },
-    {
-     "name": "seeker",
-     "world": "sequences",
-     "verdict": "measured",
-     "seeds": 3,
-     "right": 107.0
-    }
-   ],
-   "link": 18
   },
   {
    "label": "second-queue-1-plus-24",
@@ -1433,6 +1426,10 @@
  "repositories": {
   "Aether": {
    "recent_commits": [
+    "2026-12-29T11:50:10Z c6d8158 Record verified publication evidence [skip ci]",
+    "2026-12-29T11:48:45Z d8041c1 Add ideas from the Owner's other works: known methods and candidate island laws",
+    "2026-12-29T11:42:12Z f34c24d Record verified publication evidence [skip ci]",
+    "2026-12-29T11:41:05Z acef95c Check of the exam: 5 of 6 planted defects caught, 1 of 3 clean copies blamed; time on the island counted in steps",
     "2026-12-29T11:18:20Z 68ef787 Record verified publication evidence [skip ci]",
     "2026-12-29T11:16:04Z 9d4d814 Known methods and the Owner's ideas, goal by goal (search of 29.12.2026)",
     "2026-12-29T11:14:33Z cbb2768 Record verified publication evidence [skip ci]",
@@ -1440,15 +1437,12 @@
     "2026-12-29T11:10:45Z c62695f New world agreed: the island workshop, its time and success numbers",
     "2026-12-29T11:05:17Z 75972d2 Record verified publication evidence [skip ci]",
     "2026-12-29T11:02:18Z 5db8bbc Plan: what is needed from the Owner now",
-    "2026-12-29T11:02:04Z 5818fa1 Handover and board follow the direction of 29.12",
-    "2026-12-29T11:01:43Z 0f2b993 Direction of 29.12: the seven goals are the main work, in a new world; sequences are a side line being finished; documents aligned",
-    "2026-12-29T10:55:19Z 91a29c1 Control Center: the network training is running",
-    "2026-12-29T10:52:19Z 9ca9833 Record verified publication evidence [skip ci]",
-    "2026-12-29T10:47:32Z 17c2d2a Handover: public entry point, hourly live state file and the rule that keeps the private note current"
+    "2026-12-29T11:02:04Z 5818fa1 Handover and board follow the direction of 29.12"
    ]
   },
   "Aether_Lab": {
    "recent_commits": [
+    "2026-12-29T11:41:07Z 56db090 Tournament: result of the check of the exam",
     "2026-12-29T11:02:06Z 2a945bb Tournament: a side line being finished",
     "2026-12-29T10:51:56Z e368713 Tournament: exam4 takes its third from any clock; short lives of the exam-check copies are tested",
     "2026-12-29T10:43:51Z 26d06e0 Tournament: check of the exam - copies with planted defects, clean copies and the rule, fixed before the run",
@@ -1459,8 +1453,7 @@
     "2026-12-29T08:04:31Z bed34f5 Record kin and relatives; give the test job 60 minutes, which the growing lives need",
     "2026-12-29T06:46:29Z 12738a1 Record the outcome of P12, P13 and P14",
     "2026-12-29T06:45:16Z 4f6f4b4 Add the handbook of decisions: learned, taught and both (Owner idea), with its rules",
-    "2026-12-29T06:40:43Z 19fd6cd Add the big-base trial: granary at 1.2, 3 and 5 million, memory up to 100 MiB for the named ones (Owner approval)",
-    "2026-12-29T06:28:14Z dcf7bac Fix team4 without goals and record that only those lives run again"
+    "2026-12-29T06:40:43Z 19fd6cd Add the big-base trial: granary at 1.2, 3 and 5 million, memory up to 100 MiB for the named ones (Owner approval)"
    ]
   },
   "Aether_Genesis": {
@@ -1476,9 +1469,33 @@
  },
  "lab_runs": [
   {
-   "title": "relay own-goals link 19",
+   "title": "relay own-goals link 20",
    "status": "in_progress",
    "result": null,
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52518014797"
+  },
+  {
+   "title": "Publish canonical files from Aether d8041c1e9424",
+   "status": "completed",
+   "result": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52514272231"
+  },
+  {
+   "title": "Publish canonical files from Aether acef95c39193",
+   "status": "completed",
+   "result": "cancelled",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52513011452"
+  },
+  {
+   "title": "Tournament: result of the check of the exam",
+   "status": "completed",
+   "result": "cancelled",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52512946106"
+  },
+  {
+   "title": "relay own-goals link 19",
+   "status": "completed",
+   "result": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52510135707"
   },
   {
@@ -1540,30 +1557,6 @@
    "status": "completed",
    "result": "cancelled",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52503753217"
-  },
-  {
-   "title": "Tournament: check of the exam - copies with planted defects, clean co…",
-   "status": "completed",
-   "result": "cancelled",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52503624702"
-  },
-  {
-   "title": "relay own-goals link 18",
-   "status": "completed",
-   "result": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52502093010"
-  },
-  {
-   "title": "Publish canonical files from Aether 1eaf48f8ce7c",
-   "status": "completed",
-   "result": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52500113871"
-  },
-  {
-   "title": "relay own-goals link 17",
-   "status": "completed",
-   "result": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52495111369"
   }
  ]
 }
