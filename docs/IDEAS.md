@@ -21,7 +21,7 @@ Nothing here is judged; all numbers are the share of the exam solved on day 7 on
 | `inquest` | Every failed forecast opens a case on its features; three right forecasts in a row close it | 5, 7 | - | - | Gain not confirmed on islands 49 to 64 |
 | `eclipse` | A cause can stand in the shadow of another. When the surface explains what fire did, fire has said nothing about the colour: that question stays open | 5, 3 | +0.09 (0.01 to 0.16) | 0.00 | Not confirmed, neither alone nor in groups |
 | `letter` | Every night the shortest letter from which a newborn copy would know what it knows; what the newborn gets wrong is worth trying | 2, 1 | +0.02 (-0.02 to 0.06) | **+0.05** | Helps in mixtures, not in the best groups |
-| `hard` | A childhood on islands that a second algorithm bred to be hard for it | all | +0.06 (-0.01 to 0.12) | +0.01 | **With `hunger` the best agent, confirmed on other islands** |
+| `hard` | A childhood on islands that a second algorithm bred to be hard for it | all | +0.06 (-0.01 to 0.12) | +0.01 | **With `hunger` the best agent:** the same gain on two sets of islands, the interval just touches zero |
 | `dream` | At night it imagines islands that fit part of what it saw; where they differ, it tries by day | 2, 5 | +0.05 (0.00 to 0.11) | +0.02 | Not shown |
 | `book` | A book of own questions: worth most are the acts on which most of its own plans rest; a question has a forecast and a term | 4, 6 | +0.08 (-0.02 to 0.16) | -0.01 | Not shown |
 | `immune` | A saboteur of its own plants false memories in a copy, so it learns how well it finds them; it tells a rotten memory from a changed world | 7, 1 | 0.00 | -0.02 | Laid aside: no gain with planted harm either |
