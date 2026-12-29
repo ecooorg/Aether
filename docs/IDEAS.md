@@ -92,6 +92,11 @@ islands 65 to 80, not used before (64 lives, none failed; series `hindsight-scre
 
 The work of the assistant, not found by the agent. Still below the 13 of 16 that freezing asks.
 
+**Own goals against goals drawn by chance (29.12.2026, step 1.9; series `ideas-confirm`, 16 islands).** Exam share with own goals and with chance goals,
+without switches: day 1 0.81 against 0.45, day 4 0.86 against 0.53, day 7 0.87 against 0.61; `hard+hunger`: 0.87 / 0.43 and 0.93 / 0.65. Own goals give the
+skills early, a week of chance catches up, so the bar "1.5 times on day 7" asks more of the island than of the agent: without switches it holds on 12 of 16
+islands on day 1 and on 9 on day 7. The bar of the first island stays; the second one measures the speed.
+
 ## 2. Nearest relatives of the ideas made here
 
 | Idea | Nearest known | What is different here |
