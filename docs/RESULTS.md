@@ -646,3 +646,15 @@ Runs 52457919564, 52459360556 and 52459362999, none failed. Right answers at the
 
 `thinner` drops any program of no use, the longer the more likely. It is 7% above in `blocks` in every seed; in `sequences` it is level.
 It is the first pruning that does not lose in either world at the full library size.
+
+## 21. Two more ways of knowing what it can: `kin` and `relatives` (29.12.2026)
+
+Runs 52463002767 and 52463005346, none failed. Ranking score of the forecast made before solving (0.5 is a coin), last exam, mean of
+three seeds. Both are compared with `knower`, which passed earlier.
+
+| Prototype | `sequences`: it, `knower` | `blocks`: it, `knower` | Outcome |
+| --- | --- | --- | --- |
+| `kin`: by the most similar own cases | 0.70, 0.64 | 0.70, 0.61 | counts |
+| `relatives`: by whether a known program comes close | 0.67, 0.63 | 0.61, 0.62 | does not count |
+
+`kin` is the best self-forecast so far: it says beforehand noticeably better what it will solve.
