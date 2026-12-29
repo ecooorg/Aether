@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-29T12:13:39Z",
+ "changed_at": "2026-12-29T12:35:36Z",
  "schema": "aether-state@1",
  "read_first": "docs/HANDOVER.md",
  "phase": 3,
@@ -1442,6 +1442,8 @@
   },
   "Aether_Lab": {
    "recent_commits": [
+    "2026-12-29T12:22:46Z cd7c15e Island: floor and ceiling on seeds 1001-1005, walking no longer stuck at a closed gate",
+    "2026-12-29T12:19:09Z bfe0e8a Island workshop: world, exam, marks and first learner",
     "2026-12-29T11:41:07Z 56db090 Tournament: result of the check of the exam",
     "2026-12-29T11:02:06Z 2a945bb Tournament: a side line being finished",
     "2026-12-29T10:51:56Z e368713 Tournament: exam4 takes its third from any clock; short lives of the exam-check copies are tested",
@@ -1451,9 +1453,7 @@
     "2026-12-29T08:56:13Z bd04c46 Add the register of prototypes and the test that keeps it complete",
     "2026-12-29T08:53:21Z 6fed266 Give doubter's own exam the right arm; record granary and team4",
     "2026-12-29T08:04:31Z bed34f5 Record kin and relatives; give the test job 60 minutes, which the growing lives need",
-    "2026-12-29T06:46:29Z 12738a1 Record the outcome of P12, P13 and P14",
-    "2026-12-29T06:45:16Z 4f6f4b4 Add the handbook of decisions: learned, taught and both (Owner idea), with its rules",
-    "2026-12-29T06:40:43Z 19fd6cd Add the big-base trial: granary at 1.2, 3 and 5 million, memory up to 100 MiB for the named ones (Owner approval)"
+    "2026-12-29T06:46:29Z 12738a1 Record the outcome of P12, P13 and P14"
    ]
   },
   "Aether_Genesis": {
@@ -1468,6 +1468,18 @@
   }
  },
  "lab_runs": [
+  {
+   "title": "Island: floor and ceiling on seeds 1001-1005, walking no longer stuck…",
+   "status": "in_progress",
+   "result": null,
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52519696246"
+  },
+  {
+   "title": "Island workshop: world, exam, marks and first learner",
+   "status": "completed",
+   "result": "cancelled",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52519088650"
+  },
   {
    "title": "relay own-goals link 20",
    "status": "in_progress",
@@ -1545,18 +1557,6 @@
    "status": "completed",
    "result": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52504913288"
-  },
-  {
-   "title": "Publish canonical files from Aether 17c2d2a79215",
-   "status": "completed",
-   "result": "cancelled",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52504769562"
-  },
-  {
-   "title": "tournament exam-check-1",
-   "status": "completed",
-   "result": "cancelled",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52503753217"
   }
  ]
 }
