@@ -1,10 +1,10 @@
 ## Project rules — Aether
 
-### Current program (Owner decisions, 2026-12-26 to 2026-12-29)
+### Current program (Owner decisions, 2026-12-29)
 
-**Direction (Owner, 29.12.2026):** the main work is the seven goals in [Goals](https://github.com/ecooorg/Aether/blob/main/docs/GOALS.md), checked in [the new world](https://github.com/ecooorg/Aether/blob/main/docs/NEW_WORLD.md) (design agreed, to be built); read both before planning any work. Number sequences, the tournament and champion challengers are a side line: what was started is finished, nothing new is started there. Where the paragraph below differs, this one holds.
+**The main work is the seven goals** in [Goals](https://github.com/ecooorg/Aether/blob/main/docs/GOALS.md), checked on the [islands](https://github.com/ecooorg/Aether/blob/main/docs/NEW_WORLD.md) of Aether_Lab. What is under way, next and waiting is in the [development plan](https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md); how the agent is built in [Agent architecture](https://github.com/ecooorg/Aether/blob/main/docs/AGENT_ARCHITECTURE.md); every idea with its number in [Ideas](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md). Read goals and plan before planning any work.
 
-The only active program is the [agent development strategy](https://github.com/ecooorg/Aether/blob/main/docs/AGENT_DEVELOPMENT_STRATEGY.md). Genesis and Reverse are the two halves of one agent, Aether; versions of a half compete (`champion/`, `challenger/`), not the agents. This repository publishes the strategy, the decisions, the message format between the halves and the Control Center. Development of the champion was paused on 2026-12-28 and resumed on 2026-12-29 (Owner): a change goes into `challenger/`, one mechanism at a time, and becomes the champion only by a won and confirmed comparison; until then the champion stays as it is. New concepts compete as prototypes in the [tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md) of Aether_Lab. What is under way and next is in the [development plan](https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md); read it before planning any work. The strategy overrides any older passage below. The preparatory stage with twin copies is closed and kept in `ecooorg/Aether-data` under `archive/twin-stage-2026-12-26/`. Do not restart any retired program or process.
+This repository publishes the goals, the plan, the results and the rules, and holds the Control Center. The program of number sequences (its [strategy](https://github.com/ecooorg/Aether/blob/main/docs/AGENT_DEVELOPMENT_STRATEGY.md), the champion in two halves, the tournament and the relays) was closed on 2026-12-29: its code is kept and checked, nothing in it is developed or restarted. The stage with twin copies is closed and kept in `ecooorg/Aether-data` under `archive/twin-stage-2026-12-26/`. Do not restart any retired program or process.
 
 ### Handover between conversations (Owner decision, 29.12.2026)
 
@@ -14,7 +14,7 @@ true in `handover/NOTE.md`, in the same turn.
 
 ## Repository role
 
-`ecooorg/Aether` is the canonical publication and governance source for shared Aether ecosystem documentation. It is not a fourth research implementation, an evaluator, a runtime host or an operational data store. Genesis and Reverse hold the two halves of the agent Aether; Lab is the world and the neutral evaluator; private Aether-data remains the operational data and archive repository.
+`ecooorg/Aether` is the canonical publication and governance source for shared Aether ecosystem documentation. It is not a fourth research implementation, an evaluator, a runtime host or an operational data store. Lab holds the islands, their judge and the workshop of the agent; Genesis and Reverse are frozen; private Aether-data remains the operational data and archive repository.
 
 ## Canonical publication
 
@@ -27,9 +27,9 @@ true in `handover/NOTE.md`, in the same turn.
 
 ## Ecosystem architecture
 
-- Genesis and Reverse hold the two halves of the agent Aether in `champion/`, `challenger/` and `journal/`; everything else there is the frozen original of the earlier agents.
-- Lab is the world and the neutral judge. It runs sessions, comparisons and the tournament and never makes a version the champion itself.
-- A mechanism enters the champion only by a promised, won and confirmed comparison, or after the tournament by an Owner decision.
+- Lab is where the agent of the seven goals grows (`island/`) and where it is judged. World and judge are separate files from the learners; a learner is frozen in a commit before the islands of the judge are drawn, and is judged once.
+- Genesis and Reverse are frozen: the originals of the earlier agents and the champion of number sequences.
+- An idea becomes part of the agent only in the order of the [development plan](https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md), section 4.
 
 ## Change and verification rules
 
@@ -53,10 +53,13 @@ true in `handover/NOTE.md`, in the same turn.
 |---|---|
 | `AGENTS.md` | Generated canonical-publication repository rules and ecosystem-level document boundaries |
 | `AETHER_DEVELOPMENT_ROADMAP.md` | Cross-project development sequence, milestones and dependencies |
+| `docs/GOALS.md` | The seven goals and how each is checked; the top document |
 | `docs/DEVELOPMENT_PLAN.md` | What is under way, next and waiting |
+| `docs/AGENT_ARCHITECTURE.md`, `docs/IDEAS.md` | How the agent is built; every idea with its number |
 | `docs/RESULTS.md` | What was built, measured and decided |
 | `AETHER_PROGRESS.json` | State of every step with its proof; shown by the register and the Control Center |
-| `AETHER_SCOREBOARD.json` | Exams and rounds, written only by `scoreboard.yml` |
+| `control-center/goals.json` | Marks of the judged agents, copied from the judge of the island |
+| `AETHER_SCOREBOARD.json` | Exams and rounds of number sequences, written only by `scoreboard.yml` |
 | `docs/` shared normative documents | Canonical shared contracts and requirements |
 | Project `AGENTS.md` | Project mission, architecture, authority, safety and local development rules |
 | Project `NEXT.md` | Project-local execution queue and evidence-backed task status |
@@ -75,11 +78,10 @@ true in `handover/NOTE.md`, in the same turn.
 
 ## Goal and approach (Owner, 2026-12-25, updated 2026-12-26)
 
-The two halves of Aether are to develop, together, initiative and motivation and through them ideas of their own, up to
-meaningful autonomy under the Owner's control. While they are weak, outside models build mechanisms; such help is marked as
+Aether is to develop initiative and motivation and through them ideas of its own, up to meaningful autonomy under the
+Owner's control. While it is weak, outside models build mechanisms; such help is marked as
 outside work, counted apart and shrinks as the agent's own results grow. The goal is to be reached frugally, by local
 algorithms without huge language models inside. Before a new mechanism is built, open sources are checked for the best current
 methods. The world, not a model, tells a right solution from a lucky one. Every mechanism stays only if it wins its own
-comparison ([strategy](https://github.com/ecooorg/Aether/blob/main/docs/AGENT_DEVELOPMENT_STRATEGY.md),
-[rules of comparison](https://github.com/ecooorg/Aether/blob/main/docs/EVALUATION_PROTOCOL.md)). When and how an outside model may be
+comparison ([development plan](https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md), section 4). When and how an outside model may be
 asked is in [Operations](https://github.com/ecooorg/Aether/blob/main/docs/OPERATIONS.md), section 6.

@@ -1,102 +1,65 @@
 # Operations: running, watching, stopping and repairing
 
-**Topic owner:** this document. **Parent:** [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md), sections 10 and 12.
-**Status:** sections 1 to 4 and 7 describe what works today unless a phase is named. No session starts by itself. What runs without
-a hand: publication, register, scoreboard and archive check in Aether, and the scheduler that reads the state every minute.
+**Topic owner:** this document. **Parent:** [development plan](DEVELOPMENT_PLAN.md). What the page shows is in [Control Center](AETHER_CONTROL_CENTER.md).
 
-## 1. Ways of running
+## 1. What runs, and who starts it
 
-| Way | Phase | Started by | Frequency |
+| What | Workflow | Started by | How often |
 | --- | --- | --- | --- |
-| Round of the tournament | 3 | The Owner's button for a prepared round, or the assistant (`tournament.yml` in Aether_Lab) | one at a time |
-| By hand | 0 to 3 | The assistant during work | as needed |
-| Series of the champion | 1 to 3, now paused | The Owner's buttons: 1 or 10 sessions, one after another | up to 48 a day |
-| Comparison | from 2 | The assistant, later the agent's proposal | one at a time |
-| Alone | from 4 | Start button of the Owner | every 30 minutes for up to seven days |
+| Lives on the islands: up to 20 machines, 90 minutes each | `island.yml` in Aether_Lab | the assistant | one or two series at a time |
+| Judging a frozen learner | the same workflow with the judge's seeds | the assistant, once per learner | when a learner is frozen |
+| Publication of shared rules | `publish-mirrors.yml` in Aether | a change of a file that is copied | by itself |
+| Register, scoreboard, archive check | workflows of Aether | a change, or the clock | by itself |
+| State of the page | Worker `ecooorg-scheduler` | the clock | every minute |
 
-A session has at most 20 minutes and a fixed step budget. Two sessions never overlap.
+A series of lives: `gh workflow run island.yml -f label=<name> -f plan="<arguments of python -m island.trial>" -f parts=20`. Outcomes go to
+`lab/island/<name>-<run>/lives.json` in `Aether-data`. A failed life is reported, never silently left out.
 
-## 2. Control Center
+Not started any more: rounds of the tournament, relays, practice sessions and comparisons of the champion. Their workflows and buttons still work.
 
-The page opens with one word – progress, standstill, regress or no signal – decided by exams alone, then shows what needs the
-Owner, what runs now and which idea learns best. What it shows, where each number comes from and what the buttons do is
-described in one place: [architecture](AETHER_CONTROL_CENTER.md).
-
-## 3. Stop and undo
+## 2. Stop and undo
 
 | Need | Way |
 | --- | --- |
-| Stop everything | Stop button; a running round, session or comparison is cancelled and nothing new starts |
-| Undo a session | Return both memories to the commit before it; both halves together |
-| Undo a champion | Return `champion/` to the commit named in the last comparison |
-| Doubt about the world | Freeze: no comparison counts until the planted cases pass again |
+| Stop everything | The Stop button: lives on islands, rounds, sessions and comparisons are cancelled, nothing new starts |
+| Undo a learner | Its weights and settings are files in a commit: return to the commit before |
+| Doubt about the island or its judge | Freeze: no mark counts until the planted bad agents are caught again |
 
 Undo is always a new commit. History is never rewritten.
 
-## 4. When something breaks
+## 3. When something breaks
 
-| Sign | Automatic reaction | Then |
-| --- | --- | --- |
-| Session failed | Memory unchanged, repeated once with the same seed | Second failure stops the series |
-| Halves show different session numbers | No new session | Repeat the missing record from the bundle |
-| Verified results differ from claimed ones | Session discarded, series stopped | Find the cause before anything else; it is a fault of the interpreter or a leak |
-| Malformed message on the board | Session stopped | Fix the chain, add a test |
-| Memory larger than its share | Next session cleans hypotheses first, then moves old records | Report if still too large |
-| Planted cases fail | Everything stops | Results since the last pass are marked as doubtful |
-| No learning for 100 sessions | Boredom rises, outside help may be asked | First look at the share of sequences never tried; if it is used up, the pack is the cause, not the agent. At the next gate: review |
-| Own tasks above 15% of the steps, or found among real results | Session discarded | Fault of the session frame: repair it with a test |
+| Sign | What to do |
+| --- | --- |
+| A life fails | Its error is in the outcome file. Find the cause; the comparison is repeated with all its partners, not only the failed one |
+| A learner does better than the one that was told the laws | A leak or a fault of the judge until shown otherwise |
+| Result on development islands is not confirmed by the judge | Too few islands were used for the choice: say so, use more, take fresh ones |
+| Checks of a repository are red | Repair before new work; a fault in our code gets a test that would have caught it |
+| The page is silent for 40 minutes | Look at the log of the scheduler; the work itself does not depend on it |
 
-A fault in our code is repaired with a test that would have caught it. Tests and thresholds are not loosened to make
-something pass.
+Tests and thresholds are not loosened to make something pass.
 
-## 5. Budgets
+## 4. Limits
 
 | Item | Limit |
 | --- | --- |
-| Session | 20 minutes, 1,000,000,000 steps |
-| Actions runs of the program | one session or one comparison at a time; a round of the tournament up to 256 lives, about 18 side by side |
-| Outside model | at most 2 requests a week, only under the boredom rule; 0 on the Owner's word |
-| Repository | 20 MiB now; up to 20 MiB per version and 60 MiB in total by a separate change when needed |
+| GitHub machines | 20 at once, shared by all six repositories |
+| One job | 90 minutes |
+| Paid runs, training runs, outside models | only on the Owner's word |
 | `Aether-data` | the ceiling set in Shared Core |
-| Cloudflare | working copy of the state only |
 
-## 6. Asking an outside model
+## 5. Data and safety
 
-1. The rule is met: boredom above 0.8 for three sessions.
-2. The request is built from a template: stuck families by their computed signs, kinds of programs tried, what was
-   refuted. No tuning or final-test data, no private data.
-3. The answer must be pieces or slot formulas in the language, or a described idea. Anything else is discarded.
-4. Accepted items enter the board as `source: outside` and are tested like own ideas.
-5. The journal records model, date, request and what became of it.
+- Jobs that run learners have no secrets and cannot write. Only the job that keeps outcomes has a token, and it runs no learner.
+- Learners cannot import the laws, the judge or the exam; a test checks it.
+- Private data never goes into a public repository; public documents hold totals only.
 
-The prompt templates among the Owner's concept papers (`archive/new_concept/` in `Aether-data`) serve as a starting point for this template.
-
-## 7. Data and safety
-
-- Jobs that load agent code have no secrets and cannot write. Jobs with secrets never load agent code.
-- The pack is read only by the `prepare` and comparison jobs.
-- Links are checked on practice sequences only; the answer never names a position or a term.
-- Every new kind of file is added to the backup in the same change.
-- Full boards go to `Aether-data` after each session; the restore from there is rehearsed once in phase 1 and before
-  phase 4.
-- Journals in public repositories contain sequence numbers, programs and numbers, no private data.
-
-## 8. Reports to the Owner
+## 6. Reports to the Owner
 
 | When | What |
 | --- | --- |
-| After each step of the plan | Two or three sentences: done, seen, next |
-| At a gate | One page: promised, measured, passed or not, recommendation |
-| During phase 4 | One short message a day, at once if something stops |
-| Weekly from phase 4 | Growth, findings, own share, costs, level |
+| While the assistant works | A short message every 10 to 15 minutes: what is happening, what was found |
+| After a series or a judgement | The numbers, what they mean for which goal, what is next |
+| During the big experiment | One short message a day, at once if something stops |
 
 Reports are in Russian in the chat; records in the repositories are in English. Bad news comes first.
-
-## 9. Who does what
-
-| Role | Task |
-| --- | --- |
-| Owner | Direction, gates, access, start of autonomous running, end |
-| Assistant (outside model) | Builds, repairs, plans comparisons, reports; its work is marked as outside work |
-| Aether | Everything inside a session; from phase 5 proposals for its own change |
-| Lab | Judges, by fixed rules |

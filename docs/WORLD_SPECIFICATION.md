@@ -1,5 +1,8 @@
 # World specification: number sequences and the language of programs
 
+> **Closed line (29.12.2026).** This describes the world of number sequences. Its code is kept and checked, not developed. The work is in the
+> [plan](DEVELOPMENT_PLAN.md).
+
 **Topic owner:** this document. **Parent:** [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md), sections 6 and 7.
 **Status:** contract of the world. Everything in it is built and tested. In use: pack 2 (section 12) and pack 4 (section 14),
 language 2 (section 4). Language 3 belongs to the [tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md)

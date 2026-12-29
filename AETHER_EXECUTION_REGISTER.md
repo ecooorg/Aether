@@ -4,84 +4,44 @@
 
 ## Current program: state of phases, steps and subtasks
 
-Updated 2026-12-29T11:41:03Z (UTC). Source: `AETHER_PROGRESS.json`; the Control Center shows the same.
+Updated 2026-12-29T17:49:01Z (UTC). Source: `AETHER_PROGRESS.json`; the Control Center shows the same.
 
 | Phase | State | Note |
 |---|---|---|
-| 0. Foundation | **Finished** | All steps |
-| 1. Solver and Explorer | **Finished** | All steps, gate 1 passed |
-| 2. Dreamer and Critic | **Finished** | All steps, gate 2 accepted by the Owner |
-| 3. Homeostat | **In progress** | Since 29.12 the main work is the seven goals; the tournament is a side line being finished |
-| 4. Alone | **Parts written ahead** | Not counted; all but 04.3 written ahead, nothing switched on |
-| 5. The agent changes itself | **Parts written ahead** | Not counted; all but 05.7 written ahead, 05.2 closed without gain |
-| 6. Second world | **Not started** | Needs gate 4 and the Owner's approval |
-| 7. The originals | **Not started** | Not started |
+| 0. The exam and the first island | **Finished** | Built, checked, bars fixed |
+| 1. An agent that holds the goals on the first island | **In progress** | Best agent holds 4 of 7; ideas are tried in groups |
+| 2. A richer island for memory and discovery | **In progress** | Being designed beside stage 1 |
+| 3. Laws of another form | **Not started** | Does what it learned in childhood carry over? |
+| 4. Long life with a price of thinking | **Parts written ahead** | Links and tests of a self exist from the earlier line |
+| 5. The agent changes its own ways, ten cycles | **Parts written ahead** | A first form, changing habits at night, is on trial |
+| 6. The big experiment: a week without a command | **Not started** | Needs stage 5 and the Owner's word |
+| 7. Language | **Not started** | Needs stage 6 and the Owner's word |
 
-### Phase 3: steps and subtasks
+### Phase 1: steps and subtasks
 
 | Step | State | What |
 |---|---|---|
-| **03.0** A larger set of tasks | **Finished** | Encyclopedia pack 2, first measurement: 218-224 matches of 3,480 (plain search 116) |
-| **03.1** Review of the old code for drives and self-model | **Finished** | Old code reviewed: ideas of boredom, surprise and information gain are reused; the rest is left |
-| **03.2** Four inner values, computed and shown | **Finished** | Boredom, tension, curiosity and energy are computed and shown after each session; they decide nothing yet |
-| **03.9** How much does more practice give today | **Finished** | Measured then, on the encyclopedia: no growth with more practice (211 after 10 sessions, 212 after 30) |
-| **03.13** Ladders of made tasks to learn on | **Finished** | Built; the second one has shared parts. It is the test bench for the next steps |
-| **03.14** The search meets its own finds half way | **Finished** | Confirmed on two sets: about 17% more on the ladder from empty memory; no change on the encyclopedia |
-| **03.11** The Solver's own neural network | **Finished** | The Solver has its own small network: from empty memory 4-5% more matches, from the champion's memory almost none yet |
-| **03.15** Growth over three rounds | **Not yet** | Longer rules accepted (strict form): about 28% more encyclopedia matches, Genesis version 7 |
-| &nbsp;&nbsp;- subtask | Finished | Rules over up to six earlier terms accepted (Genesis version 7) |
-| &nbsp;&nbsp;- subtask | Finished | Polynomial-coefficient rules: measured, small gain, kept for study |
-| &nbsp;&nbsp;- subtask | Finished | Two rules taking turns: measured, no gain, kept for study |
-| &nbsp;&nbsp;- subtask | Finished | Outside programs (QSynt) in the network school: no clear gain, kept for study |
-| &nbsp;&nbsp;- subtask | Finished | Larger table share of the budget: the gain is in weak answers only, kept for study |
-| &nbsp;&nbsp;- subtask | Not yet | Growth shown over three rounds: not yet |
-| **03.16** Free running on the encyclopedia | **Not yet** | No self-growth in 30 sessions; repeated only after an accepted change |
-| &nbsp;&nbsp;- subtask | Finished | Trial of 30 sessions on practice sequences: no self-growth |
-| &nbsp;&nbsp;- subtask | Finished | Network learning from its own finds: no change |
-| &nbsp;&nbsp;- subtask | Not yet | Looking for another source of growth |
-| **03.17** Own small network proposes programs (not yet part of the agent) | **Dropped** | All 8 rounds done on 29.12.2026: 5 of 200 probe rows; dropped by the stop rule of 03.19 |
-| **03.18** A tiny router that divides the step budget | **Dropped** | Measured: no division of the steps solves more, so not built |
-| **03.19** Own network as a teacher outside the session | **Dropped** | Stop rule met: 5 of 200 probe rows in all, 6 beyond champion 7 were asked |
-| **03.20** Map of what is missed | **Finished** | The language can write about 12% of unseen rows, the champion solves 8.8%; a richer one at least 22% |
-| **03.31** Check of the exam with planted defects | **Finished** | 5 of 6 defects caught, 1 of 3 clean copies blamed wrongly; noise of identical copies up to 5% |
-| **03.32** New world: the island workshop | **In progress (current focus)** | Best so far, the second learner: goals 1, 3, 5, 6 pass. Third learner judged on 29.12: 3, 6, 7 pass, 1, 2, 4, 5 fail |
-| **03.30** Tournament of prototypes on number sequences (side line) | **In progress** | Finished: the relay of own goals and the small network are judged; nothing new is started |
-| **03.21** Own ideas with their own measure | **Dropped** | Measured: links add 54 practice rows; exact rules +20% in practice, too many false on unseen; off |
-| **03.22** Every program against every sequence | **Dropped** | Ceiling measured: small on rows tried in vain (about 50) |
-| **03.23** Wave: variants of every find | **Dropped** | Built and compared: +4-6% solved in practice, fails two right per wrong on unseen rows; off |
-| **03.24** Patterns with holes | **Dropped** | Ceiling measured: about 1% more practice rows; not built |
-| **03.25** Near misses as stepping stones | **Not yet** | Idea of 28.12.2026: waits for the outcome of the tournament |
-| **03.26** Learn from all that was built | **Not yet** | Idea of 28.12.2026: waits for the outcome of the tournament |
-| **03.27** Guess, run, repair | **Not yet** | Idea of 28.12.2026: waits for the outcome of the tournament |
-| **03.28** Curiosity by compression | **Not yet** | Idea of 28.12.2026: waits for the outcome of the tournament |
-| **03.29** Pieces for what stays unsolved | **Not yet** | Idea of 28.12.2026: waits for the outcome of the tournament |
-| **03.3** Chooses what to study by curiosity | **Not yet** | Frozen until the agent grows by itself (Owner, 28.12.2026) |
-| **03.4** Boredom, tension and energy divide the session | **Not yet** | Frozen until the agent grows by itself (Owner, 28.12.2026) |
-| **03.5** More effort where the outcome is open | **Not yet** | Frozen until the agent grows by itself (Owner, 28.12.2026) |
-| **03.10** Skills built from earlier skills | **Not yet** | Frozen until the agent grows by itself (Owner, 28.12.2026) |
-| **03.6** Projects over several sessions | **Finished** | Built and compared; stays switched off: more false answers |
-| **03.8** Outside help when bored | **Not yet** | Frozen until the agent grows by itself (Owner, 28.12.2026) |
-| **03.12** Sleep sessions | **Dropped** | Merged into 03.15: learning between rounds is the agent's sleep |
+| **1.0** First learner | **Finished** | Judged: goals 1, 3, 6 pass; exam 0.46 |
+| **1.1** Second learner: another model, two opinions | **Finished** | Judged: goals 1, 3, 5, 6 pass; exam 0.82. The best so far |
+| **1.2** Third learner: a childhood on other islands | **Finished** | Judged: goals 3, 6, 7 pass; exam 0.71, far below its development islands |
+| **1.3** Twelve ideas alone and in groups | **In progress (current focus)** | Hunger +0.11 and eclipse +0.09 help on 12 fresh islands; births harms; groups are running |
+| **1.4** Fourth learner: the best group, frozen, judged once | **In progress** | Seeds 4001 to 4005, bars unchanged |
+| **1.5** The guard against planted harm and changed laws | **In progress** | Immune and inquest tried where memory is harmed or a law changes |
+| **1.6** The judge judged | **In progress** | Planted bad agents, clean copies, a harder control for goal 6 |
+| **1.7** The breeder: a program proposes mixtures and settings | **Not yet** | Starts when the switches that help are known |
+| **2.1** Second island: specification, floor, ceiling, bars | **In progress** | More laws than a day can teach; memory and discovery asked properly |
 
 ### Parallel work written ahead (passes no gate)
 
 | Step | State | What |
 |---|---|---|
-| **04.1** Start signal, daily message, stop rules | **Written ahead** | Code and tests in the Lab; not switched on, the Stop button does not reach it |
-| **04.2** Restore rehearsed | **Written ahead** | Rehearsed once by hand on the champion memory; not yet from the state in Aether-data |
-| **04.4** Switch-off test | **Written ahead** | Scoring rules with controls in the Lab; no records exist yet |
-| **04.5** Self-model and mirror test | **Written ahead** | Self-model in Reverse, scoring in the Lab; not called by sessions, no repetition run |
-| **04.6** Interruption and damage tests | **Written ahead** | Tests in the Lab; not yet rehearsed in the live workflows |
-| **04.7** Weekly message | **Written ahead** | Templates, random control and verdict in the Lab; nothing sends a message |
-| **05.1** Decisions moved into slots | **Written ahead** | Decisions read from slot formulas in both champions; identical sessions and probe sheet |
-| **05.3** The Lab takes a challenger from the agent | **Written ahead** | Rules and tests in the Lab; no workflow starts it and the agent writes no proposals yet |
-| **05.4** Own challengers | **Written ahead** | Limits and scoring in the Lab; the agent writes no proposals |
-| **05.5** Reasons from the self-model | **Written ahead** | Weakest families first, with a random control; no change uses it |
-| **05.6** Stranger and continuity tests | **Written ahead** | Scoring rules with controls in the Lab; no records exist yet |
+| **4.1** Links that hand over the memory | **Written ahead** | Used in the relay of number sequences for 24 links; to be fitted to the island |
+| **4.2** Tests of a self: interruption, mirror, damage, stranger | **Written ahead** | Scoring rules with controls in the Lab; to be fitted to the island agent |
+| **5.1** Limits for own changes and scored forecasts of winning | **Written ahead** | Rules and tests in the Lab, made for number sequences; the idea is taken over |
 
 ## Register of the earlier program (retired work and older tasks)
 
-**Snapshot:** 2026-12-26  |  **Tasks:** 97  |  **Register version:** 2.0.0
+**Snapshot:** 2026-12-29  |  **Tasks:** 105  |  **Register version:** 2.0.0
 
 ## Portfolio overview
 
@@ -92,8 +52,8 @@ Updated 2026-12-29T11:41:03Z (UTC). Source: `AETHER_PROGRESS.json`; the Control 
 | **R** | Aether_Reverse | 22 | 9 | 0 | 0 | 0 | 0 | 13 |
 | **L** | Aether_Lab | 26 | 0 | 0 | 0 | 0 | 0 | 26 |
 | **D** | Aether-data | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
-| **P** | Cross-project | 26 | 3 | 1 | 4 | 0 | 0 | 18 |
-| **Total** | **All repositories** | **97** | **15** | **1** | **4** | **0** | **0** | **77** |
+| **P** | Cross-project | 34 | 4 | 2 | 5 | 0 | 0 | 23 |
+| **Total** | **All repositories** | **105** | **16** | **2** | **5** | **0** | **0** | **82** |
 
 ## Task index standard
 
@@ -204,11 +164,19 @@ Indexes are permanent and are not derived from row numbers. Existing `id`, `proj
 | **P-019** | `WORLD-00` | `Aether` | Foundation: data pack, split, interpreter, checker, message format, new folders, baseline. | **Completed** | — | `RM-WORLD` |
 | **P-020** | `WORLD-01` | `Aether` | Solver and Explorer on real sequences, sessions with memory. | **Completed** | `WORLD-00` | `RM-WORLD` |
 | **P-021** | `WORLD-02` | `Aether` | Dreamer and Critic, the board, first comparison; then the old copies are taken out. | **Completed** | `WORLD-01` | `RM-WORLD` |
-| **P-022** | `WORLD-03` | `Aether` | Homeostat decides what to do; every drive compared with and without. | **In progress** | `WORLD-02` | `RM-WORLD` |
-| **P-023** | `WORLD-04` | `Aether` | Seven days alone, then the switch-off test. | **Queued** | `WORLD-03` | `RM-WORLD` |
-| **P-024** | `WORLD-05` | `Aether` | The agent proposes its own challengers. | **Queued** | `WORLD-04` | `RM-WORLD` |
-| **P-025** | `WORLD-06` | `Aether` | Second world: small open-source functions with tests. | **Queued** | `WORLD-04` | `RM-WORLD` |
-| **P-026** | `WORLD-07` | `Aether` | Owner decision: the new Aether in place of the frozen originals. | **Queued** | `WORLD-05` | `RM-WORLD` |
+| **P-022** | `WORLD-03` | `Aether` | Homeostat decides what to do; every drive compared with and without. | **Retired** | `WORLD-02` | `RM-WORLD` |
+| **P-023** | `WORLD-04` | `Aether` | Seven days alone, then the switch-off test. | **Retired** | `WORLD-03` | `RM-WORLD` |
+| **P-024** | `WORLD-05` | `Aether` | The agent proposes its own challengers. | **Retired** | `WORLD-04` | `RM-WORLD` |
+| **P-025** | `WORLD-06` | `Aether` | Second world: small open-source functions with tests. | **Retired** | `WORLD-04` | `RM-WORLD` |
+| **P-026** | `WORLD-07` | `Aether` | Owner decision: the new Aether in place of the frozen originals. | **Retired** | `WORLD-05` | `RM-WORLD` |
+| **P-027** | `GOALS-00` | `Aether` | Exam checked; first island, judge, floor, ceiling and bars. | **Completed** | — | `RM-GOALS` |
+| **P-028** | `GOALS-01` | `Aether` | One agent that holds goals 1, 3, 4, 5, 6 and 7 on the first island. | **In progress** | `GOALS-00` | `RM-GOALS` |
+| **P-029** | `GOALS-02` | `Aether` | A richer island on which memory and discovery can be asked. | **In progress** | `GOALS-00` | `RM-GOALS` |
+| **P-030** | `GOALS-03` | `Aether` | Laws of another form than those of the childhood. | **Queued** | `GOALS-01`, `GOALS-02` | `RM-GOALS` |
+| **P-031** | `GOALS-04` | `Aether` | Long life with a price of thinking. | **Queued** | `GOALS-01` | `RM-GOALS` |
+| **P-032** | `GOALS-05` | `Aether` | Ten cycles of changing itself without getting worse. | **Queued** | `GOALS-03`, `GOALS-04` | `RM-GOALS` |
+| **P-033** | `GOALS-06` | `Aether` | The big experiment: a week without a command. | **Queued** | `GOALS-05` | `RM-GOALS` |
+| **P-034** | `GOALS-07` | `Aether` | Language stage. | **Queued** | `GOALS-06` | `RM-GOALS` |
 
 ## Reading and maintenance
 

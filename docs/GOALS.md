@@ -1,17 +1,17 @@
 # Goals of the agent, the direction of the work and how each goal is checked
 
-**Topic owner:** this document. **Parent:** [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md), section 1.
-**Status:** agreed with the Owner on 29.12.2026. What is done when is in the [plan](DEVELOPMENT_PLAN.md).
+**Topic owner:** this document. **Parent:** none; this is the top document.
+**Status:** agreed with the Owner on 29.12.2026. What is done when is in the [plan](DEVELOPMENT_PLAN.md), how the agent is built in
+[Agent architecture](AGENT_ARCHITECTURE.md).
 
 **Where this document and an older one differ about where the project is going, this one holds.**
 
 ## 1. Direction (Owner decision, 29.12.2026)
 
 1. **The main work is the seven goals below.** Progress of the project is progress on them.
-2. **They are checked in a new world**, [the island workshop](NEW_WORLD.md), agreed with the Owner on 29.12.2026 and not yet
-   built. One week of the agent's life there is seven hours.
-3. **Number sequences are a side line.** What was already started is finished and recorded. No new prototype, relay or
-   champion challenger on sequences is started. The champion stays as it is, as the yardstick of that line.
+2. **They are checked in a new world**, [the island workshop](NEW_WORLD.md), agreed with the Owner and built on 29.12.2026.
+3. **Number sequences were a side line and are closed.** What was started was finished and recorded on 29.12.2026. No new prototype,
+   relay or champion challenger on sequences is started. The champion stays as it is.
 4. **Right answers on unseen sequences** measure that side line only. They are not the growth of the agent.
 5. **The former three parts of the goal and their shares (about 70, 20 and 10) no longer hold.** Where they went: "grows from
    its own experience" into goals 2, 5, 6 and 7; "knows what it can" into goal 1; "sets its own goals" into goals 3 and 4.
@@ -66,15 +66,9 @@ the project. Today the second is kept by hand ([handover](HANDOVER.md)); the aim
 
 ## 5. Order of work
 
-| Step | Work | State on 29.12.2026 |
-| --- | --- | --- |
-| 1 | **Check the exam itself:** known defects in copies of an agent, clean copies mixed in; count what is caught and what is blamed wrongly. It runs on sequences, where an exam already exists | Done: 5 of 6 caught, 1 of 3 clean blamed ([Results](RESULTS.md)) |
-| 2 | **The new world:** specification, building, floor and ceiling, fixing the numbers ([New world](NEW_WORLD.md)) | Built; floor and ceiling run, bars fixed ([specification](https://github.com/ecooorg/Aether_Lab/blob/main/island/README.md)) |
-| 3 | Goals 1, 2 and 3 in the new world; goal 7 (kept copy, fixed set of old tasks, way back) from the first day | Second learner: goals 1, 3 pass; 2, 7 fail. Third learner: 3, 7 pass; 1, 2 fail ([Results](RESULTS.md), sections 25 and 28) |
-| 4 | Goal 4, then goals 5 and 6 | Second learner: 5 and 6 (a weak bar) pass, 4 fails. Third learner: 6 passes, 4 and 5 fail |
-| 5 | **The big experiment:** the agent lives a week without a single command | After 4 |
-
-A week of the agent's life is seven hours ([New world](NEW_WORLD.md), section 2).
+The stages, their order and their state are in the [development plan](DEVELOPMENT_PLAN.md), section 1. In short: hold the goals on the
+first island; ask memory and discovery properly on a richer one; laws of another form; long life; the agent changes its own ways; then
+**the big experiment:** the agent lives a week without a single command.
 
 **The big experiment** is judged from outside by four questions: did it set goals nobody put into it; did it foretell rightly
 what it would and could not manage; did it use on day seven what it met before; did its abilities grow or stand still. Pass
@@ -94,8 +88,7 @@ already known: [Known methods](KNOWN_METHODS.md). **Own ideas are made where a k
 
 ## 7. Not decided yet, and left for later
 
-- **Agreed:** the world and the starting numbers ([New world](NEW_WORLD.md)). **Still open:** the exact specification and how
-  each number is counted; the numbers are fixed after floor and ceiling are measured.
+- **Still open:** the second island and its bars; the bars of the first are fixed ([New world](NEW_WORLD.md)).
 - **Later stage:** human language (following a project, the Owner's preferences, an audit of other agents) needs a language
   model; it is not connected now.
 - **Not a goal:** felt experience (qualia) and "real wishing" cannot be told from imitation by any test known to us. What is

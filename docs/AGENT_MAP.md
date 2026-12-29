@@ -1,5 +1,8 @@
 # Agent map: what every part is for and where it goes
 
+> **Closed line (29.12.2026).** This describes the parts of the closed line of number sequences. Its code is kept and checked, not developed. The work is in the
+> [plan](DEVELOPMENT_PLAN.md).
+
 **Topic owner:** this document. **Question it answers:** which old and new parts exist, what each is for in the new
 architecture, and what happens to it next. Numbers are in [Results](RESULTS.md), the order of work in the
 [development plan](DEVELOPMENT_PLAN.md). The per-module list is

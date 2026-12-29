@@ -321,11 +321,11 @@ false answers, slot formulas gave no gain. So:
 | 03.21 | G, R, L | Own ideas with their own measure: guesses of the agent that the world confirms, against random guesses | Measure fixed before the first run; its cost in matches reported |
 | 04.5 (earlier) | R, L | Mirror test of the self-model; needs no growth | As in phase 4 |
 
-Ideas that do not buy results with size, and the daily watch for new methods: [ideas](ASYMMETRIC_IDEAS.md).
+Ideas that do not buy results with size, and the daily watch for new methods: archived in private `Aether-data` on 29.12.2026.
 
 ### The ideas of 28.12.2026, in the order of work (Owner: all of them, the most promising first)
 
-Each idea ([ideas](ASYMMETRIC_IDEAS.md)) starts with its ceiling measurement; a step with no ceiling is recorded and closed.
+Each idea starts with its ceiling measurement; a step with no ceiling is recorded and closed.
 Accepted only by a won comparison.
 
 | Order | Step | Idea | Where | Done when |

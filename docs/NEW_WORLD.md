@@ -1,6 +1,6 @@
 # The new world: the island workshop
 
-**Topic owner:** this document. **Parent:** [Goals](GOALS.md). **Status:** agreed with the Owner on 29.12.2026; not built yet.
+**Topic owner:** this document. **Parent:** [Goals](GOALS.md). **Status:** agreed with the Owner on 29.12.2026; the first island is built.
 If something proves to be missing, it is added as the work goes, with the Owner told.
 
 ## 1. What it is
@@ -59,27 +59,24 @@ Before any agent is judged:
 3. The numbers are corrected where the floor already passes them or the ceiling cannot reach them, the Owner is told, and
    **from then on they are not changed**.
 
-## 5. What is next
+## 5. What was done, and what is next
 
 The bar for each goal and the ideas from the Owner's works are in [Known methods](KNOWN_METHODS.md).
 
-| Step | Work |
-| --- | --- |
-| 1 | Write the exact specification of the world (cells, actions, laws, what the agent senses) and how each number is counted |
-| 2 | Build the world and the judge in Aether_Lab, with tests |
-| 3 | Floor and ceiling; fix the numbers |
-| 4 | First agent: goals 1, 2, 3, with the kept copy and the fixed old tasks of goal 7 from the first day |
-
-**29.12.2026: steps 1 to 4 are done once.** The [specification of the Lab](https://github.com/ecooorg/Aether_Lab/blob/main/island/README.md) says what is built, the floor and ceiling and
+**The first island is built and used (29.12.2026).** The [specification of the Lab](https://github.com/ecooorg/Aether_Lab/blob/main/island/README.md) says what is built, the floor and ceiling and
 the first judged run. Two things differ from the design above, decided by the assistant under the Owner's approval of the same
 day: a day is 2400 steps, so a week of a simple agent computes in under a minute, not in seven hours (the design asked for about
 seven hours; an agent that thinks longer needs thinking to be priced first); and the noise bar is 2 in a hundred instead of 5,
 because the random floor passed 5. Goals 1, 3 and 6 pass; 2, 4, 5 and 7 do not ([Results](RESULTS.md), section 24). A second learner passes 1, 3, 5 and 6 (section 25), a third 3, 6 and 7 (section 28).
 
+**The second island** (stage 2 of the [plan](DEVELOPMENT_PLAN.md)) is made because the first is learned in a day: memory over a week and
+discovery cannot be asked there. Asked of it: more laws than a day can teach, causes that act days later, laws hidden behind other laws,
+false laws planted among true ones. Its floor, ceiling and bars are fixed before any agent lives on it; the Owner is told them.
+
 ## 6. Candidate laws and things from the Owner's engineering works
 
-Proposals from the works, **not yet part of the agreed design**. The specification (step 1 above) takes or drops each; the Owner
-is told which. The numbers and the form of each law are drawn anew for every world.
+Proposals from the works. The first island took most of them in a simple form (its [specification](https://github.com/ecooorg/Aether_Lab/blob/main/island/README.md) says which); the
+second takes them up again where they were left out. The numbers and the form of each law are drawn anew for every world.
 
 | Law or thing | Source work | What it asks of the agent |
 | --- | --- | --- |

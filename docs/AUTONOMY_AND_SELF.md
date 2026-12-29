@@ -1,5 +1,8 @@
 # Autonomy and self: from a solver to an agent with ideas of its own
 
+> **Since 29.12.2026** the levels are no longer the measure of progress: the seven [goals](GOALS.md) are. The tests of a self in section 4 are taken
+> over as harder tests of goals 1 and 4 ([plan](DEVELOPMENT_PLAN.md), stage 4).
+
 **Topic owner:** this document. **Parent:** [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md), section 1.
 **Status:** target ladder and tests. L0 is reached. No higher level is counted: its test has not been passed twice, a week apart,
 and after three to ten sessions the champion stops getting better through its own practice ([Results](RESULTS.md)).

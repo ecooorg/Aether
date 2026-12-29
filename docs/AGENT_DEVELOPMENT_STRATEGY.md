@@ -1,7 +1,8 @@
 # Agent development strategy: agents that learn from a world that answers
 
-**Status:** the active program since 2026-12-26 (Owner decision). Phases 0 to 2 are finished, phase 3 is under way as a
-tournament of prototypes (section 1a). The state is kept in the [plan](DEVELOPMENT_PLAN.md) only.
+**Status: closed as a program on 29.12.2026.** It was the program of number sequences from 2026-12-26 on. The direction is now in
+[Goals](GOALS.md), the work in the [plan](DEVELOPMENT_PLAN.md), the agent in [Agent architecture](AGENT_ARCHITECTURE.md). This document stays because the champion
+and the code around it are built by it, and because it holds the Owner's decisions of those days. **Read nothing here as work to do.**
 **Replaces:** the preparatory stage with twin copies, stopped on 2026-12-26 at 04:45 UTC and archived in private `Aether-data`
 under `archive/twin-stage-2026-12-26/`.
 **Unchanged:** the originals of both agents, Shared Core and Owner control.
@@ -20,7 +21,7 @@ named here counts.
 | How do own ideas and a self come about, and how are they tested? | [Autonomy and self](AUTONOMY_AND_SELF.md) |
 | How is it run, stopped and repaired? | [Operations](OPERATIONS.md) |
 | What was measured and decided so far? | [Results](RESULTS.md) |
-| Which untested ideas are there? | [Ideas](ASYMMETRIC_IDEAS.md) |
+| Which untested ideas are there? | [Ideas](IDEAS.md) |
 | How far is every step? | [Execution register](../AETHER_EXECUTION_REGISTER.md) |
 
 ## 1. Goal

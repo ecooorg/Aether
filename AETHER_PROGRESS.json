@@ -1,415 +1,151 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-29T11:41:03Z",
+ "updated": "2026-12-29T17:49:01Z",
  "question": null,
- "phase": 3,
- "title": "Seven goals in a new world; number sequences are being finished",
+ "phase": 1,
+ "title": "Seven goals: one agent that holds them on the first island",
  "steps": [
   {
-   "id": "03.0",
-   "title": "A larger set of tasks",
+   "id": "1.0",
+   "title": "First learner",
    "state": "done",
-   "text": "Encyclopedia pack 2, first measurement: 218-224 matches of 3,480 (plain search 116)",
-   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0021.json"
-  },
-  {
-   "id": "03.1",
-   "title": "Review of the old code for drives and self-model",
-   "state": "done",
-   "text": "Old code reviewed: ideas of boredom, surprise and information gain are reused; the rest is left",
-   "evidence": "https://github.com/ecooorg/Aether_Reverse/blob/main/journal/review-old-code.json"
-  },
-  {
-   "id": "03.2",
-   "title": "Four inner values, computed and shown",
-   "state": "done",
-   "text": "Boredom, tension, curiosity and energy are computed and shown after each session; they decide nothing yet",
-   "evidence": "https://github.com/ecooorg/Aether_Reverse/blob/main/champion/homeostat/__init__.py"
-  },
-  {
-   "id": "03.9",
-   "title": "How much does more practice give today",
-   "state": "done",
-   "text": "Measured then, on the encyclopedia: no growth with more practice (211 after 10 sessions, 212 after 30)",
-   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0024.json"
-  },
-  {
-   "id": "03.13",
-   "title": "Ladders of made tasks to learn on",
-   "state": "done",
-   "text": "Built; the second one has shared parts. It is the test bench for the next steps",
-   "evidence": "https://github.com/ecooorg/Aether_Lab/actions/runs/51970455960"
-  },
-  {
-   "id": "03.14",
-   "title": "The search meets its own finds half way",
-   "state": "done",
-   "text": "Confirmed on two sets: about 17% more on the ladder from empty memory; no change on the encyclopedia",
-   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0029.json"
-  },
-  {
-   "id": "03.11",
-   "title": "The Solver's own neural network",
-   "state": "done",
-   "text": "The Solver has its own small network: from empty memory 4-5% more matches, from the champion's memory almost none yet",
-   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0033.json"
-  },
-  {
-   "id": "03.15",
-   "title": "Growth over three rounds",
-   "state": "later",
-   "text": "Longer rules accepted (strict form): about 28% more encyclopedia matches, Genesis version 7",
-   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0040.json",
-   "sub": [
-    {
-     "state": "done",
-     "text": "Rules over up to six earlier terms accepted (Genesis version 7)"
-    },
-    {
-     "state": "done",
-     "text": "Polynomial-coefficient rules: measured, small gain, kept for study"
-    },
-    {
-     "state": "done",
-     "text": "Two rules taking turns: measured, no gain, kept for study"
-    },
-    {
-     "state": "done",
-     "text": "Outside programs (QSynt) in the network school: no clear gain, kept for study"
-    },
-    {
-     "state": "done",
-     "text": "Larger table share of the budget: the gain is in weak answers only, kept for study"
-    },
-    {
-     "state": "later",
-     "text": "Growth shown over three rounds: not yet"
-    }
-   ]
-  },
-  {
-   "id": "03.16",
-   "title": "Free running on the encyclopedia",
-   "state": "later",
-   "text": "No self-growth in 30 sessions; repeated only after an accepted change",
-   "evidence": null,
-   "sub": [
-    {
-     "state": "done",
-     "text": "Trial of 30 sessions on practice sequences: no self-growth"
-    },
-    {
-     "state": "done",
-     "text": "Network learning from its own finds: no change"
-    },
-    {
-     "state": "later",
-     "text": "Looking for another source of growth"
-    }
-   ]
-  },
-  {
-   "id": "03.17",
-   "title": "Own small network proposes programs (not yet part of the agent)",
-   "state": "dropped",
-   "text": "All 8 rounds done on 29.12.2026: 5 of 200 probe rows; dropped by the stop rule of 03.19",
-   "evidence": "https://github.com/ecooorg/Aether_Lab/actions/runs/52102742126"
-  },
-  {
-   "id": "03.18",
-   "title": "A tiny router that divides the step budget",
-   "state": "dropped",
-   "text": "Measured: no division of the steps solves more, so not built",
+   "text": "Judged: goals 1, 3, 6 pass; exam 0.46",
    "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
   },
   {
-   "id": "03.19",
-   "title": "Own network as a teacher outside the session",
-   "state": "dropped",
-   "text": "Stop rule met: 5 of 200 probe rows in all, 6 beyond champion 7 were asked",
+   "id": "1.1",
+   "title": "Second learner: another model, two opinions",
+   "state": "done",
+   "text": "Judged: goals 1, 3, 5, 6 pass; exam 0.82. The best so far",
    "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
   },
   {
-   "id": "03.20",
-   "title": "Map of what is missed",
+   "id": "1.2",
+   "title": "Third learner: a childhood on other islands",
    "state": "done",
-   "text": "The language can write about 12% of unseen rows, the champion solves 8.8%; a richer one at least 22%",
-   "evidence": "https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md"
-  },
-  {
-   "id": "03.31",
-   "title": "Check of the exam with planted defects",
-   "state": "done",
-   "text": "5 of 6 defects caught, 1 of 3 clean copies blamed wrongly; noise of identical copies up to 5%",
+   "text": "Judged: goals 3, 6, 7 pass; exam 0.71, far below its development islands",
    "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
   },
   {
-   "id": "03.32",
-   "title": "New world: the island workshop",
+   "id": "1.3",
+   "title": "Twelve ideas alone and in groups",
    "state": "now",
-   "text": "Best so far, the second learner: goals 1, 3, 5, 6 pass. Third learner judged on 29.12: 3, 6, 7 pass, 1, 2, 4, 5 fail",
-   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/NEW_WORLD.md"
+   "text": "Hunger +0.11 and eclipse +0.09 help on 12 fresh islands; births harms; groups are running",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md"
   },
   {
-   "id": "03.30",
-   "title": "Tournament of prototypes on number sequences (side line)",
+   "id": "1.4",
+   "title": "Fourth learner: the best group, frozen, judged once",
    "state": "next",
-   "text": "Finished: the relay of own goals and the small network are judged; nothing new is started",
-   "evidence": "https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md"
-  },
-  {
-   "id": "03.21",
-   "title": "Own ideas with their own measure",
-   "state": "dropped",
-   "text": "Measured: links add 54 practice rows; exact rules +20% in practice, too many false on unseen; off",
-   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
-  },
-  {
-   "id": "03.22",
-   "title": "Every program against every sequence",
-   "state": "dropped",
-   "text": "Ceiling measured: small on rows tried in vain (about 50)",
-   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
-  },
-  {
-   "id": "03.23",
-   "title": "Wave: variants of every find",
-   "state": "dropped",
-   "text": "Built and compared: +4-6% solved in practice, fails two right per wrong on unseen rows; off",
-   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
-  },
-  {
-   "id": "03.24",
-   "title": "Patterns with holes",
-   "state": "dropped",
-   "text": "Ceiling measured: about 1% more practice rows; not built",
-   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
-  },
-  {
-   "id": "03.25",
-   "title": "Near misses as stepping stones",
-   "state": "later",
-   "text": "Idea of 28.12.2026: waits for the outcome of the tournament",
+   "text": "Seeds 4001 to 4005, bars unchanged",
    "evidence": null
   },
   {
-   "id": "03.26",
-   "title": "Learn from all that was built",
-   "state": "later",
-   "text": "Idea of 28.12.2026: waits for the outcome of the tournament",
+   "id": "1.5",
+   "title": "The guard against planted harm and changed laws",
+   "state": "next",
+   "text": "Immune and inquest tried where memory is harmed or a law changes",
    "evidence": null
   },
   {
-   "id": "03.27",
-   "title": "Guess, run, repair",
-   "state": "later",
-   "text": "Idea of 28.12.2026: waits for the outcome of the tournament",
+   "id": "1.6",
+   "title": "The judge judged",
+   "state": "next",
+   "text": "Planted bad agents, clean copies, a harder control for goal 6",
    "evidence": null
   },
   {
-   "id": "03.28",
-   "title": "Curiosity by compression",
+   "id": "1.7",
+   "title": "The breeder: a program proposes mixtures and settings",
    "state": "later",
-   "text": "Idea of 28.12.2026: waits for the outcome of the tournament",
+   "text": "Starts when the switches that help are known",
    "evidence": null
   },
   {
-   "id": "03.29",
-   "title": "Pieces for what stays unsolved",
-   "state": "later",
-   "text": "Idea of 28.12.2026: waits for the outcome of the tournament",
+   "id": "2.1",
+   "title": "Second island: specification, floor, ceiling, bars",
+   "state": "next",
+   "text": "More laws than a day can teach; memory and discovery asked properly",
    "evidence": null
-  },
-  {
-   "id": "03.3",
-   "title": "Chooses what to study by curiosity",
-   "state": "later",
-   "text": "Frozen until the agent grows by itself (Owner, 28.12.2026)",
-   "evidence": "https://github.com/ecooorg/Aether_Reverse/blob/main/journal/cmp-0022.json"
-  },
-  {
-   "id": "03.4",
-   "title": "Boredom, tension and energy divide the session",
-   "state": "later",
-   "text": "Frozen until the agent grows by itself (Owner, 28.12.2026)",
-   "evidence": "https://github.com/ecooorg/Aether_Reverse/blob/main/journal/drives-30-sessions.json"
-  },
-  {
-   "id": "03.5",
-   "title": "More effort where the outcome is open",
-   "state": "later",
-   "text": "Frozen until the agent grows by itself (Owner, 28.12.2026)",
-   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0023.json"
-  },
-  {
-   "id": "03.10",
-   "title": "Skills built from earlier skills",
-   "state": "later",
-   "text": "Frozen until the agent grows by itself (Owner, 28.12.2026)",
-   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/dev-pieces-and-ceiling.json"
-  },
-  {
-   "id": "03.6",
-   "title": "Projects over several sessions",
-   "state": "done",
-   "text": "Built and compared; stays switched off: more false answers",
-   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
-  },
-  {
-   "id": "03.8",
-   "title": "Outside help when bored",
-   "state": "later",
-   "text": "Frozen until the agent grows by itself (Owner, 28.12.2026)",
-   "evidence": null
-  },
-  {
-   "id": "03.12",
-   "title": "Sleep sessions",
-   "state": "dropped",
-   "text": "Merged into 03.15: learning between rounds is the agent's sleep",
-   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
   }
  ],
  "past": [
   {
    "phase": 0,
-   "title": "The world and the judge",
-   "text": "60,000 sequences and a judge that made no mistake in 400 planted cases"
-  },
-  {
-   "phase": 1,
-   "title": "Solver and Explorer",
-   "text": "solves 63% more unseen sequences than the plain search and foretells its own success"
-  },
-  {
-   "phase": 2,
-   "title": "Dreamer and Critic",
-   "text": "solves about 10% more with its own pieces and doubts itself; accepted by the Owner with two numbers short by little"
+   "title": "The exam checked and the first island built",
+   "text": "5 of 6 planted defects caught; random agent 0.03 to 0.07, agent told the laws 1.00"
   }
  ],
  "ahead": [
   {
-   "id": "04.1",
-   "title": "Start signal, daily message, stop rules",
+   "id": "4.1",
+   "title": "Links that hand over the memory",
    "state": "written",
-   "text": "Code and tests in the Lab; not switched on, the Stop button does not reach it"
+   "text": "Used in the relay of number sequences for 24 links; to be fitted to the island"
   },
   {
-   "id": "04.2",
-   "title": "Restore rehearsed",
+   "id": "4.2",
+   "title": "Tests of a self: interruption, mirror, damage, stranger",
    "state": "written",
-   "text": "Rehearsed once by hand on the champion memory; not yet from the state in Aether-data"
+   "text": "Scoring rules with controls in the Lab; to be fitted to the island agent",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/AUTONOMY_AND_SELF.md"
   },
   {
-   "id": "04.4",
-   "title": "Switch-off test",
+   "id": "5.1",
+   "title": "Limits for own changes and scored forecasts of winning",
    "state": "written",
-   "text": "Scoring rules with controls in the Lab; no records exist yet",
-   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
-  },
-  {
-   "id": "04.5",
-   "title": "Self-model and mirror test",
-   "state": "written",
-   "text": "Self-model in Reverse, scoring in the Lab; not called by sessions, no repetition run",
-   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
-  },
-  {
-   "id": "04.6",
-   "title": "Interruption and damage tests",
-   "state": "written",
-   "text": "Tests in the Lab; not yet rehearsed in the live workflows"
-  },
-  {
-   "id": "04.7",
-   "title": "Weekly message",
-   "state": "written",
-   "text": "Templates, random control and verdict in the Lab; nothing sends a message",
-   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
-  },
-  {
-   "id": "05.1",
-   "title": "Decisions moved into slots",
-   "state": "written",
-   "text": "Decisions read from slot formulas in both champions; identical sessions and probe sheet",
-   "evidence": "https://github.com/ecooorg/Aether_Genesis/commit/ebd6eca"
-  },
-  {
-   "id": "05.3",
-   "title": "The Lab takes a challenger from the agent",
-   "state": "written",
-   "text": "Rules and tests in the Lab; no workflow starts it and the agent writes no proposals yet"
-  },
-  {
-   "id": "05.4",
-   "title": "Own challengers",
-   "state": "written",
-   "text": "Limits and scoring in the Lab; the agent writes no proposals",
-   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
-  },
-  {
-   "id": "05.5",
-   "title": "Reasons from the self-model",
-   "state": "written",
-   "text": "Weakest families first, with a random control; no change uses it",
-   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
-  },
-  {
-   "id": "05.6",
-   "title": "Stranger and continuity tests",
-   "state": "written",
-   "text": "Scoring rules with controls in the Lab; no records exist yet",
+   "text": "Rules and tests in the Lab, made for number sequences; the idea is taken over",
    "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
   }
  ],
  "overview": [
   {
    "phase": 0,
-   "title": "Foundation",
+   "title": "The exam and the first island",
    "state": "finished",
-   "text": "All steps"
+   "text": "Built, checked, bars fixed"
   },
   {
    "phase": 1,
-   "title": "Solver and Explorer",
-   "state": "finished",
-   "text": "All steps, gate 1 passed"
+   "title": "An agent that holds the goals on the first island",
+   "state": "progress",
+   "text": "Best agent holds 4 of 7; ideas are tried in groups"
   },
   {
    "phase": 2,
-   "title": "Dreamer and Critic",
-   "state": "finished",
-   "text": "All steps, gate 2 accepted by the Owner"
+   "title": "A richer island for memory and discovery",
+   "state": "progress",
+   "text": "Being designed beside stage 1"
   },
   {
    "phase": 3,
-   "title": "Homeostat",
-   "state": "progress",
-   "text": "Since 29.12 the main work is the seven goals; the tournament is a side line being finished"
+   "title": "Laws of another form",
+   "state": "not_started",
+   "text": "Does what it learned in childhood carry over?"
   },
   {
    "phase": 4,
-   "title": "Alone",
+   "title": "Long life with a price of thinking",
    "state": "ahead",
-   "text": "Not counted; all but 04.3 written ahead, nothing switched on"
+   "text": "Links and tests of a self exist from the earlier line"
   },
   {
    "phase": 5,
-   "title": "The agent changes itself",
+   "title": "The agent changes its own ways, ten cycles",
    "state": "ahead",
-   "text": "Not counted; all but 05.7 written ahead, 05.2 closed without gain"
+   "text": "A first form, changing habits at night, is on trial"
   },
   {
    "phase": 6,
-   "title": "Second world",
+   "title": "The big experiment: a week without a command",
    "state": "not_started",
-   "text": "Needs gate 4 and the Owner's approval"
+   "text": "Needs stage 5 and the Owner's word"
   },
   {
    "phase": 7,
-   "title": "The originals",
+   "title": "Language",
    "state": "not_started",
-   "text": "Not started"
+   "text": "Needs stage 6 and the Owner's word"
   }
  ]
 }

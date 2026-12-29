@@ -1,5 +1,8 @@
 # Evaluation protocol: how a result is told from chance
 
+> **Closed line (29.12.2026).** This describes comparisons of the champion. Its code is kept and checked, not developed. The work is in the
+> [plan](DEVELOPMENT_PLAN.md).
+
 **Topic owner:** this document. **Parent:** [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md), sections 5 and 11.
 **Applies to:** versions of the champion. The [tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md) has its
 own exam and rules, fixed there before each round; sections 1 and 8 hold for both.

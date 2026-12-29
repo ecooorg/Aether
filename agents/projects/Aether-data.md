@@ -1,8 +1,10 @@
 ## Project rules — Aether-data
 
-### Current program (Owner decisions, 2026-12-26 to 2026-12-29)
+### Current program (Owner decisions, 2026-12-29)
 
-The only active program is the [agent development strategy](https://github.com/ecooorg/Aether/blob/main/docs/AGENT_DEVELOPMENT_STRATEGY.md). Genesis and Reverse are the two halves of one agent, Aether; versions of a half compete (`champion/`, `challenger/`), not the agents. This repository stores the full history and the archive. Development of the champion was paused on 2026-12-28 and resumed on 2026-12-29 (Owner): a change goes into `challenger/`, one mechanism at a time, and becomes the champion only by a won and confirmed comparison; until then the champion stays as it is. New concepts compete as prototypes in the [tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md) of Aether_Lab. What is under way and next is in the [development plan](https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md); read it before planning any work. The strategy overrides any older passage below. The preparatory stage with twin copies is closed and kept in `ecooorg/Aether-data` under `archive/twin-stage-2026-12-26/`. Do not restart any retired program or process.
+**The main work is the seven goals** in [Goals](https://github.com/ecooorg/Aether/blob/main/docs/GOALS.md), checked on the [islands](https://github.com/ecooorg/Aether/blob/main/docs/NEW_WORLD.md) of Aether_Lab. What is under way, next and waiting is in the [development plan](https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md); how the agent is built in [Agent architecture](https://github.com/ecooorg/Aether/blob/main/docs/AGENT_ARCHITECTURE.md); every idea with its number in [Ideas](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md). Read goals and plan before planning any work.
+
+This repository stores the outcomes of all lives, the full history and the archive. The program of number sequences (its [strategy](https://github.com/ecooorg/Aether/blob/main/docs/AGENT_DEVELOPMENT_STRATEGY.md), the champion in two halves, the tournament and the relays) was closed on 2026-12-29: its code is kept and checked, nothing in it is developed or restarted. The stage with twin copies is closed and kept in `ecooorg/Aether-data` under `archive/twin-stage-2026-12-26/`. Do not restart any retired program or process.
 
 - `EXECUTION_REGISTER_VIEW.json` is a generated, read-only private operational summary from `ecooorg/Aether/AETHER_EXECUTION_REGISTER.json`. This repository MUST NOT maintain an execution queue or submit task-status proposals; it remains a data/archive store, not an execution host.
 - The canonical register publisher may materialize only `EXECUTION_REGISTER_VIEW.json` and update `MANIFEST.json` metadata for that file; it must not read, copy, or modify operational payloads.
@@ -37,6 +39,8 @@ The only active program is the [agent development strategy](https://github.com/e
 | `lab/world-pack/` | Frozen sequence packs of the united agent with licence and manifest (CC BY-SA 4.0, OEIS); never changed after freezing | Assistant, once per version; read by Lab jobs `prepare` and comparison |
 | `lab/world-planted/` | Planted right and wrong answers that test the checker and the Critic | Assistant, once |
 | `lab/world-boards/` | Full boards of sessions | Lab `archive` job through `ops/store.py` |
+| `lab/island/` | Lives on the islands: one folder for each run | Lab `keep` job of `island.yml` through `ops/store.py` |
+| `handover/` | Note, log, notes of reading and prototypes for the next conversation | Assistant |
 | `lab/tournament/` | Outcomes of the tournament of prototypes: one folder for each round and run | Lab `judge` job of `tournament.yml` through `ops/store.py` |
 | `lab/ace-ledger/`, `lab/ace-history/` | ACE learning state and change history | nobody since ACE was retired; kept as history |
 | `reverse/`, `reverse/memory-slices/` | Reverse live memory database and daily memory slices | nobody since the workflows of the original were retired; kept as history |

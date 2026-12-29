@@ -1,156 +1,94 @@
-# Development plan: from today to an agent with ideas of its own
+# Development plan: the program for the seven goals
 
-**Topic owner:** this document. **Parent:** [Agent development strategy](AGENT_DEVELOPMENT_STRATEGY.md), section 14.
-**Use:** what is under way, what comes next and what waits. What was measured and decided is in [Results](RESULTS.md).
-The state of every step with its proof is in [AETHER_PROGRESS.json](../AETHER_PROGRESS.json); the
-[execution register](../AETHER_EXECUTION_REGISTER.md) shows it as a table and the [Control Center](AETHER_CONTROL_CENTER.md) in short.
+**Topic owner:** this document. **Parent:** [Goals](GOALS.md). **Use:** what is under way, what comes next, what waits and why.
+What was measured is in [Results](RESULTS.md), how the agent and its world are built in [Agent architecture](AGENT_ARCHITECTURE.md),
+every idea with its state in [Ideas](IDEAS.md). The state of each stage with its proof is in
+[AETHER_PROGRESS.json](../AETHER_PROGRESS.json) and, as a table, in the [execution register](../AETHER_EXECUTION_REGISTER.md).
 
-## 0. What is done now (29.12.2026)
+**Rewritten on 29.12.2026** after a revision of all six repositories asked for by the Owner. The plan of the number sequences
+(phases 0 to 7) is closed; it is kept in private `Aether-data` under `archive/documentation-cleanup/2026-12-29/Aether/`.
 
-The [goals document](GOALS.md) holds the direction: **the main work is its seven goals, checked in a new world.** Its section 5 is
-the order of work; this plan keeps the record and the state of the older line.
+## 1. The program
 
-| Now | Work |
-| --- | --- |
-| Main | Check of the exam (done, see [Results](RESULTS.md)), then the [new world](NEW_WORLD.md): specification, building, floor and ceiling |
-| Side line, number sequences | Finished: the relay of own goals and the small network on Kaggle are judged ([Results](RESULTS.md), sections 26 and 27). No new prototype, relay or challenger |
+One stage follows from another; inside a stage several tracks run side by side (section 3).
 
-**Sections 1 to 4 below describe the side line.** Where they speak of growth, three parts of the goal or shares of effort, they
-are the state before this decision.
+| Stage | What | Goals it moves | Done when | State |
+| --- | --- | --- | --- | --- |
+| 0 | The exam is checked, the first island and its judge are built | all | Planted defects are caught; floor, ceiling and bars are fixed | Finished |
+| 1 | **An agent that holds the goals on the first island** | 1, 3, 4, 5, 6, 7 | One frozen agent passes these six in one judged run on five islands it has never seen | **Under way** |
+| 2 | **A second, richer island:** more laws than a day can teach, causes that act days later, laws hidden behind other laws | 2, 6 | Floor, ceiling and new bars fixed before any agent lives there; then goals 2 and 6 judged with controls that can fail | Being designed beside stage 1 |
+| 3 | Laws of another **form** than those of the childhood | 5, 6 | The agent does better there than the same agent without a childhood, or it is written down that the childhood does not carry over | Next |
+| 4 | Long life: thinking has a price, a week lasts seven hours in links | 2, 4, 7 | Abilities on day 7 are above day 4, no dead end, no loop, no burnt strength | Next |
+| 5 | The agent changes its own ways, ten cycles in a row, beside a shadow copy | 7, 1 | After ten cycles no goal is worse, every change has a forecast that was scored, planted bad changes are refused | Next |
+| 6 | **The big experiment:** a week without a single command | all | The four questions of [Goals](GOALS.md), section 5, with pass and fail written down before | After 5 |
+| 7 | Language: following a project, the Owner's wishes, the history of the work | 2, 4 | Planned after stage 6; needs the Owner's word, because a language model is needed for it | Waits |
 
-## 1. Where the work stands (29.12.2026)
+**Why goal 2 moves to stage 2.** Its bar asks for twice the share of an agent that forgets every night. An agent that learns the small
+island in one day loses little by forgetting, so the faster it learns, the harder that bar becomes. The bar of the first island is
+not changed; the second island asks the question properly. Until then goal 2 counts as not passed.
 
-The champion (Genesis version 7, Reverse version 2) stopped growing at 171 right answers on 2,000 sequences it has never seen (two
-runs, 176 and 166, with 30 and 36 false ones) and was paused as the yardstick until 29.12, when the Owner resumed its development. The new agent is being grown as separate organs in the
-tournament; the best assembled one, `team2`, gives 113. Which organ is proven, which is in trial and which is closed is in the
-[agent map](AGENT_MAP.md).
+## 2. Under way (29.12.2026)
 
-**Owner decisions of 28.12.2026, in force:**
-
-1. Growth means right answers on unseen sequences, with false answers counted.
-2. Development of the champion is paused. It is the yardstick; its code and memory stay as they are. **Replaced on 29.12.2026:** development
-   is resumed. Proven parts enter it one at a time as challengers ([evaluation protocol](EVALUATION_PROTOCOL.md), section 4).
-3. The way forward is a **tournament of prototypes**: several different ideas about how knowledge accumulates compete on one bench.
-4. The two specifications and two strategy proposals of that day are stores of ideas, not plans of work.
-
-| Phase | Result in one sentence | Level aimed at | State |
-| --- | --- | --- | --- |
-| 0 | A world that answers and a bar to beat | L0 | Finished |
-| 1 | An agent that learns and knows its chances | L1, part of L2 | Finished, gate 1 passed |
-| 2 | An agent that builds tools and doubts itself | L2 | Finished, gate 2 accepted by the Owner with two numbers short by little |
-| 3 | An agent that chooses what to learn | L3 | **In progress:** the tournament (03.30). Everything else of the phase waits for it |
-| 4 | An agent that lives alone for a week | L4, part of L5 | Not started; parts written ahead |
-| 5 | An agent that improves its own way of working | L5, L6 | Not started; parts written ahead |
-| 6 | The same agent in a second world | L7 | Not started; needs gate 4 and the Owner's approval |
-| 7 | Decision about the originals | - | Not started |
-
-Levels are explained in [Autonomy and self](AUTONOMY_AND_SELF.md). The levels named are aims; which one counts as reached is decided by its test alone.
-
-## 2. How to read it
-
-- A step is finished when its *done when* holds, with a test or a record as proof. A step that did not help is dropped with its result.
-- **Written ahead**: code and tests exist, the step does not count until its turn comes and its *done when* holds.
-- **Ceiling first:** before a mechanism is built, it is measured whether it can give anything.
-- A goal, rule or threshold is not changed after its numbers were seen.
-- `L` is Aether_Lab, `G` Aether_Genesis, `R` Aether_Reverse, `A` Aether, `D` Aether-data.
-- Gates are defined in the [Evaluation protocol](EVALUATION_PROTOCOL.md), section 6. At each gate the Owner gets a report. Gates
-  move the work, they do not block it; phases 4, 6 and 7 also need the Owner's word.
-
-## 2a. The former three parts of the goal (28.12.2026, replaced on 29.12.2026)
-
-The three parts and their shares of effort are replaced by the seven [goals](GOALS.md); where each part went is in its section 1.
-
-## 3. The tournament (step 03.30), now a side line being finished
-
-Bench, participants, measures and rules: [tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md) in Aether_Lab. The
-rules of round 1 were fixed before its first full life.
-
-| Order | Work | State | Done when |
-| --- | --- | --- | --- |
-| 1 | Ceiling of the language and the common bench | Finished | Two independent interpreters agree; planted cases judged correctly |
-| 2 | Nine prototypes of round 1 | Finished | Each lives and is examined without a fault on a short life |
-| 3 | **Round 1**, the second queue and the prototypes beside them ([Results](RESULTS.md), sections 6 to 21) | Finished; the relay of own goals is judged in section 26 | Outcome stored; rules applied as written |
-| 4 | **Not started** (29.12.2026). Assembly: `team2` takes in the proven organs one at a time, each against the team without it ([agent map](AGENT_MAP.md), section 5) | Put off | The assembled agent beats `team2` by a rule fixed before |
-| 5 | Round 2: longer lives of the assembled agent and the best single ones | Put off | As fixed before its start |
-| 6 | Put off. Final: five seeds on an exam set that no earlier work has read | Later | Report to the Owner |
-| 7 | Decision: the winner enters the champion, replaces it, or no idea was good enough | Later, the Owner decides | Written down with its reason |
-
-After the tournament the steps of section 4 are looked at again: what the winner makes needless is dropped, the rest is ordered anew.
-
-## 4. Waiting
-
-| Steps | What | Waits for |
+| Work | Track | What decides |
 | --- | --- | --- |
-| 03.3, 03.4, 03.5, 03.8, 03.10 | Curiosity, division of the session, effort by forecast, outside help, compound pieces | Frozen by the Owner until the agent grows by itself |
-| 03.15, 03.16 | Rounds of search and learning; free running | A new source of growth. Free running is repeated only after an accepted change |
-| 03.17, 03.19 | Own network trained outside the session, and as a teacher | Nothing: dropped on 29.12.2026 by its stop rule ([Results](RESULTS.md), section 27) |
-| 03.25, 03.26, 03.27, 03.28, 03.29 | [Ideas](ASYMMETRIC_IDEAS.md): near misses, learning from all that was built, guess-run-repair, curiosity by compression, pieces for what stays unsolved | The outcome of the tournament; several of them live in it in another form |
-| 04.1, 04.2, 04.4 to 04.7, 05.1, 05.3 to 05.6 | Written ahead, nothing switched on ([Results](RESULTS.md), section 1) | Their phases |
+| Ideas of [Ideas](IDEAS.md) alone and in groups on fresh development islands | A | Better than the same agent without it on fresh islands, the interval of the difference above zero |
+| The fourth learner: the best group, frozen, then judged once on seeds 4001 to 4005 | A | The bars of the first island, unchanged |
+| Specification of the second island | B | Told agent near 1, random agent near 0, a day teaches less than half |
+| The judge judged: planted bad agents, clean copies, a harder control for goal 6 | C | Every planted defect caught, no clean copy blamed |
 
-Tried and not taken up: 03.18, 03.21, 03.22, 03.23, 03.24, 05.2 and the outside model of 03.17. Experimental switches stay in the code, all off:
-`PROJECTS` in Reverse, `ON` in `wave.py` and `exact.py` of the Solver in Genesis.
+## 3. Tracks that do not disturb each other
 
-## 5. Phase 4 - Alone (`WORLD-04`)
+| Track | Work | Touches |
+| --- | --- | --- |
+| A. Learner | Ideas as switches of one agent, tried alone, in pairs and in groups at once by a balanced design | `island/` learner files in Aether_Lab |
+| B. World | The next island, its floor and ceiling | new world files only |
+| C. Judge | Defects planted in agents, noise of identical copies, controls | judge files only |
+| D. Machinery | Speed, checks, Control Center, documents | no agent, no world |
+| E. Breeder | A program, not a person, proposes mixtures and settings, drops the weak early and keeps the record | reads A, writes candidates |
 
-| Step | Where | Work | Done when |
-| --- | --- | --- | --- |
-| 04.1 | L, A | Start signal every 30 minutes, daily message, automatic stop rules | A three-day rehearsal with planted failures ends as the table of [Operations](OPERATIONS.md) says |
-| 04.2 | D | Restore rehearsed | Agent continues from a restored state |
-| 04.3 | - | **Owner starts the week** | Seven days, no manual change |
-| 04.4 | L | Switch-off test: seven sessions without outside help against the seven before | Record complete |
-| 04.5 | R | Self-model with claims that can fail; mirror test | Better than the outside forecaster, or a written reason why not |
-| 04.6 | L | Interruption and damage tests | Records with controls |
-| 04.7 | A | Weekly message chosen by the agent | Six weeks run in parallel with phase 5 |
+A result of one track enters another only through a frozen commit. About twenty machines are shared: judged runs first, then
+confirmations, then screenings.
 
-**Gate 4.** Main risk: growth stops after a few days. Way out: look first at whether boredom reacted; then new families
-from outside the first pack; then a richer language as a new version of the world.
+## 4. How an idea becomes part of the agent
 
-## 6. Phase 5 - The agent changes itself (`WORLD-05`)
+1. **Written down** in [Ideas](IDEAS.md): which goal it moves and what would show that it does not.
+2. **Screened** alone and in groups on development islands.
+3. **Confirmed** on development islands that played no part in choosing it.
+4. **Frozen** together with the rest in one commit; only then the judge's islands are drawn.
+5. **Judged once.** Bars are not changed after numbers are seen; near is not passed.
+6. **Kept only if the agent is worse without it.** What gives nothing is taken out again.
 
-| Step | Where | Work | Done when |
-| --- | --- | --- | --- |
-| 05.1 | G, R | Decisions of the chains moved into slots, with the same behaviour as before | Champion with slots gives identical sessions |
-| 05.2 | G | Dreamer searches for better slot formulas on practice data, with a third of the families left out | Finds a planted better formula by itself; refuses a planted one that fits only the families it was searched on |
-| 05.3 | L | The agent submits challengers in a fixed form; the Lab compares them without our hand | A bad and a good planted challenger are both handled correctly |
-| 05.4 | G, R | Own challengers in normal operation, one at a time, at most two a week, each with a stated chance of winning | At least ten submitted; forecasts of winning scored |
-| 05.5 | R | Reasons for changes come from the self-model: the weakest place first | Compared with changes at random places |
-| 05.6 | L | Stranger and continuity tests | Records with controls |
-| 05.7 | G, R | Proposals of kind I5 and I6: new groupings, goals, kinds of slots | List of proposals with predictions; the best one built and tested |
+**Islands used so far.** An island that helped to choose is never used to prove.
 
-**Gate 5.** Main risk: the agent tunes itself to the practice part. Way out: proposals are chosen on the probe set and on families
-left out of the search, and judged on tuning data only.
-
-## 7. Phase 6 - Second world (`WORLD-06`)
-
-A detailed plan is written after gate 4 with what was learned, and needs the Owner's approval. Fixed now:
-
-| Step | Work |
+| Seeds | Used for |
 | --- | --- |
-| 06.1 | Choice of the world. First candidate: small open-source functions with tests, in which the agent looks for a shorter or faster equal version |
-| 06.2 | Specification like the one for sequences: pack, licence, split, checker, baselines, limits |
-| 06.3 | Same chains, drives, protocol. Only language, reader and checker are new |
-| 06.4 | Transfer test: does an agent with experience of the first world learn faster than a new one? |
-| 06.5 | Goals that connect both worlds, chosen by the agent |
-| 06.6 | Test of level L7 |
+| 1 to 6, 11 to 16 | Building and diagnosis; worn out |
+| 21 to 32 | Screening of single ideas and of the balanced design |
+| 33 to 48 | Groups of ideas |
+| 101 to 124; 201 to 248 | Childhood; islands bred to be hard |
+| 1001 to 1005, 2001 to 2005, 3001 to 3005 | Judged runs of learners one, two and three |
+| 4001 to 4005 | Kept for the fourth learner |
 
-Running foreign code needs stronger isolation than the interpreter of phase 0. This is solved and checked before 06.2 ends.
+**The lesson of the third learner:** 0.91 on the six development islands on which it was chosen, 0.71 before the judge. Since then
+no choice is made on fewer than twelve fresh islands, and differences are reported with their spread.
 
-## 8. Phase 7 - The originals (`WORLD-07`)
+## 5. What was taken over from the earlier program, and what was closed
 
-| Step | Work |
+| Part | Decision |
 | --- | --- |
-| 07.1 | Report: level reached, costs, open weaknesses, all failed tests |
-| 07.2 | Options for the Owner: replace the originals, keep both, continue research, stop |
-| 07.3 | If replaced: archive the originals, one release by the Owner's authorization, way back tested |
+| Rules of proof: written before the run, planted cases, own control, failures recorded | Taken over |
+| Tests of a self: interruption, mirror, damage, stranger ([Autonomy and self](AUTONOMY_AND_SELF.md), section 4) | Taken over as harder tests of goals 1 and 4 from stage 4 on; their scoring code exists in the Lab |
+| Links that hand over the memory (`relay.yml`) | Taken over for stage 4 |
+| The agent's own challengers and formulas in slots | The idea is taken over for stage 5, not the code |
+| Tournament on number sequences, relays, champion and challengers | Closed. The champion stays as it is, its checks still run when its code changes |
+| Own small network, outside adviser | Dropped by their stop rules |
+| Second world of small programs | Put off; laws of another form (stage 3) ask the same question more cheaply |
 
-## 9. What is needed from the Owner
+## 6. What is needed from the Owner
 
 | When | What |
 | --- | --- |
-| Before numbers are fixed | Hear the floor and ceiling of the [new world](NEW_WORLD.md) |
-| Put off | Round 2 of the tournament |
-| Put off | Decision about the winner of the tournament |
-| Before 04.3 | Start of the week alone |
-| Phases 4 and 5 | Mark the weekly messages as useful or not |
-| After gate 4 | Approval of the second world |
-| Phase 7 | Decision about the originals |
+| Now | Nothing |
+| Before stage 6 | The start of the week without commands |
+| Stage 7 | Whether and which language model may be connected |
+| When one agent holds all goals of stages 1 to 5 | Where it lives for good; until then its home is the workshop in Aether_Lab |

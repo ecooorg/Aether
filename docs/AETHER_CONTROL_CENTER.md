@@ -1,8 +1,7 @@
 # Aether Control Center — Architecture
 
 The Control Center is owned and deployed from `ecooorg/Aether`. It is the Owner's view of the agent Aether
-([strategy](AGENT_DEVELOPMENT_STRATEGY.md)) and the place where the Owner starts and stops its sessions. How sessions are run is
-in [Operations](OPERATIONS.md).
+and of the seven [goals](GOALS.md). How work is started and stopped is in [Operations](OPERATIONS.md).
 
 | Part | File | Runs as |
 |---|---|---|
@@ -16,29 +15,25 @@ this repository.
 
 ## What the page shows
 
-Rebuilt on 2026-12-28 at the Owner's request: the first glance must tell progress, standstill or regress, and nothing on the
-page may depend on somebody remembering to write it down. Everything is open: no folded blocks. It is written in English and
-works from the width of a phone. Top to bottom:
+The first glance must tell which goals are held and what is being done about the others. Everything is open: no folded blocks. It is written in English
+and works from the width of a phone. Top to bottom:
 
-- **What we are examining**, first on the page: runs under way (rounds and relays, read from GitHub), work outside GitHub
-  (`control-center/board.json`), then every finished run with its result, newest first. Five entries are in view; the box scrolls.
-- A banner above it only when something is wrong: the champion fell below its best (more than chance: 5%, at least 5
-  answers), or the scheduler has been silent for 40 minutes. Progress or standstill is said in one line under the exam.
-- Three numbers: champion, best new prototype, what is known to be solvable.
-- "Needs your decision": a problem, an open question, or the next round with its reason, size and start button.
+- **The seven goals**: for each whether an agent holds it, and the marks of every agent the judge has examined.
+- **What we are examining**: runs under way (series on the islands, read from GitHub), then finished work with its result, newest first.
+- A banner only when something is wrong, for example when the scheduler has been silent for 40 minutes.
+- "Needs your decision": a problem or an open question.
 - The Stop button and the age of the data (red when old).
-- The exam over time, with what the two languages are known to be able to write.
 - The plan in short: steps under way or next and the last two finished, with a link to the register.
-- The champion, its practice buttons and latest rules. It changes only through a challenger that wins.
-- The newest six lines of the log.
+- **Closed line of number sequences**, at the end and only for the record: exam over time, best prototypes, the champion and its practice buttons.
 
 ## Where the numbers come from
 
 | What | Written by | Reaches the page |
 |---|---|---|
-| Running work | GitHub Actions (sessions, comparisons, rounds, relays); read by the scheduler | within about a minute |
+| The seven goals: `control-center/goals.json` | the assistant, after the judge has examined a frozen agent; the source is `island/results/` in Aether_Lab | within two minutes |
+| Running work | GitHub Actions (series on the islands, and the kinds of the closed line); read by the scheduler | within about a minute |
 | What each idea is for: `tournament/register.json` in `Aether_Lab` | the assistant, when an idea is added | within a few minutes |
-| Work outside GitHub, such as GPU training: `control-center/board.json` | the assistant, checked every 30 minutes while it works | within a few minutes |
+| Work outside GitHub: `control-center/board.json` | the assistant | within a few minutes |
 | Exams and rounds: `AETHER_SCOREBOARD.json` | workflow `scoreboard.yml` with `scripts/scoreboard.py`, from the private outcomes in `Aether-data`; started by the scheduler when a round ends, and hourly | within minutes after a round |
 | Ceilings and exams of the champion: `control-center/measurements.json` | the assistant, only when they are measured anew | with the next scoreboard |
 | Next round: `tournament/next-round.json` in `Aether_Lab` (`label`, `title`, `why`, `life`, `sitting`, `hours`, `lives`) | the assistant, when a round is prepared | within about a minute |
@@ -46,7 +41,7 @@ works from the width of a phone. Top to bottom:
 
 `AETHER_SCOREBOARD.json` holds totals only: no sequence, answer or program leaves the private repository. A best prototype
 enters the line only with three lives and at most one false answer in three. A plan step is `done` only with a result in plain
-words and a link to its proof; one that did not help is `dropped`. The word at the top never reads the plan.
+words and a link to its proof; one that did not help is `dropped`.
 
 ## Buttons
 
@@ -56,7 +51,7 @@ A button only writes the wish; the scheduler acts on it within a minute.
 |---|---|
 | Start round N | Starts exactly the round prepared in `Aether_Lab`, once. Another label, or a round already running, starts nothing |
 | One session, 10 sessions | A series of practice sessions of the champion: each starts when both halves have recorded the one before |
-| Stop everything | Cancels a running round, relay, session and comparison; nothing new starts. A cancelled round gives no result. A session that had already ended is still recorded, so both halves stay in step |
+| Stop everything | Cancels series on the islands, a running round, relay, session and comparison; nothing new starts. A cancelled round gives no result. A session that had already ended is still recorded, so both halves stay in step |
 
 A session that fails is repeated once; a second failure in a row ends the series, and nothing starts until a button is pressed.
 The same holds for recording a session. If GitHub cannot be reached, the scheduler simply tries again a minute later.
