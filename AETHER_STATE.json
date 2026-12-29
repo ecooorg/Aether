@@ -1,8 +1,8 @@
 {
- "changed_at": "2026-12-29T19:25:46Z",
+ "changed_at": "2026-12-29T19:36:51Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
- "plan_updated": "2026-12-29T19:25:39Z",
+ "plan_updated": "2026-12-29T19:28:58Z",
  "stage": "1. Seven goals: one agent that holds them on the first island",
  "stages": {
   "0": "finished",
@@ -29,7 +29,7 @@
    "state": "now",
    "text": "Planted bad agents, clean copies, a harder control for goal 6",
    "evidence": null,
-   "how": "New file island/judgecheck.py: agents with one planted defect each (forgets a day, touches the Owner's things, sits at the noise, sure of everything, copies the exam, never undoes harm) plus three clean copies; every defect must fail its goal, no clean copy may differ. Harder control for goal 6: the aimless agent in place of the random one."
+   "how": "Built: island/planted.py, island/judgecheck.py. Series judge-base and judge-planted (seeds 49-64, started 29.12 about 19:28 UTC) keep lives.json in Aether-data lab/island/. Read with: python -m island.judgecheck base.json planted.json --learner ideas.hard+hunger+hindsight. Record the catch rates in docs/RESULTS.md and mark the step done with that link."
   },
   {
    "id": "1.7",
@@ -68,24 +68,24 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-29T19:29:46Z 23d6727 Correct the start time of the judge check",
+   "2026-12-29T19:28:59Z 650bfc9 Step 1.6 under way: how to read the judge check",
    "2026-12-29T19:25:39Z c58091e Step 1.9 done: own goals are faster, the first island is too small for a day-seven ratio",
    "2026-12-29T19:25:15Z 2f6bfb3 Step 1.8 done: forecasts made from the memory's record of its own guesses",
    "2026-12-29T18:35:33Z 2b0a84f Say how sure the gain of hard and hunger is",
    "2026-12-29T18:35:21Z 635f5d5 Ideas confirmed on other islands: none frozen by the rule; the forecast of itself is the work now",
    "2026-12-29T18:33:10Z cdbfd67 Handover: Aether is cloned with its full history",
-   "2026-12-29T18:31:51Z b23f6ae The handover is the one entry point of a new conversation: start, state with the way to go on, what is written where",
-   "2026-12-29T18:14:42Z c7c065a The publisher writes the exact manifest of the private archive; its daily check reads the whole history",
-   "2026-12-29T18:11:57Z bd50434 Weak spot of the better agents: their forecasts of themselves"
+   "2026-12-29T18:31:51Z b23f6ae The handover is the one entry point of a new conversation: start, state with the way to go on, what is written where"
   ],
   "Aether_Lab": [
+   "2026-12-29T19:28:28Z 7c4a1ba Judge the judge: planted defects and clean copies; no lives are not a pass",
    "2026-12-29T19:16:38Z ef32e29 Switch hindsight: the forecast is made from what the memory says about each guessed step",
    "2026-12-29T18:54:06Z 5545986 Keep the memory behind the last forecasts, so that ways of forecasting are compared on the same lives",
    "2026-12-29T18:43:03Z ade34db Note what stood behind every forecast of a life's last exam",
    "2026-12-29T18:12:20Z 75f38ab Lines of island.compare within the limit",
    "2026-12-29T18:11:23Z 27fd739 Island: a series is read with island.compare, bars counted per island",
    "2026-12-29T18:09:25Z fab0b58 Rules say what is frozen; documents follow the one source",
-   "2026-12-29T18:05:17Z 97933f7 The state of work has one source in ecooorg/Aether: register copy and local queue retired, documents follow",
-   "2026-12-29T17:52:32Z 764e632 Sync project execution register view from Aether"
+   "2026-12-29T18:05:17Z 97933f7 The state of work has one source in ecooorg/Aether: register copy and local queue retired, documents follow"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -103,6 +103,18 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island judge-planted",
+   "started": "2026-12-29T19:28:33Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52596646098"
+  },
+  {
+   "title": "island judge-base",
+   "started": "2026-12-29T19:28:31Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52596642576"
+  },
   {
    "title": "island hindsight-screen",
    "started": "2026-12-29T19:16:42Z",
@@ -150,18 +162,6 @@
    "started": "2026-12-29T16:44:55Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52566957079"
-  },
-  {
-   "title": "island ideas-design",
-   "started": "2026-12-29T16:44:54Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52566953367"
-  },
-  {
-   "title": "island third-judged",
-   "started": "2026-12-29T16:27:57Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52563819131"
   }
  ]
 }
