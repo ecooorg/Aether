@@ -228,6 +228,21 @@ Confirmed on islands 317 to 332, which played no part in the choice: finder with
 `recheck` and `revise` gives 0.86, and on the outdated law 0.85 against 0.70. The gain on the whole exam is smaller there than where it was
 chosen; the gain on the outdated law holds.
 
+**Asking again only when the world has changed** (`stirred`: an answer is old once a value nobody has seen or made turns up on a thing
+lying about). Screened on 301 to 316 with `recheck` and `revise`: whole exam 0.85 (base 0.80), outdated law 0.84 (base 0.54). Then fresh
+islands 333 to 348 (far) and 81 to 96 (first), which played no part in the choice:
+
+| Finder with `rested`, `unstuck` | Far: whole exam | Far: outdated-law tasks | First island (cost) |
+| --- | --- | --- | --- |
+| nothing added | 0.84 | 0.66 | (base) |
+| `recheck` and `revise` | 0.84 | 0.68 | about -0.04, measured above |
+| `recheck`, `revise` and `stirred` | 0.86 | 0.82 | -0.006 (95% interval -0.019 to 0.000) |
+
+- **The earlier confirmation of `recheck` did not repeat:** on 317 to 332 it took the outdated law from 0.70 to 0.85, on 333 to 348 from
+  0.66 to 0.68. One set of 16 islands is too few to trust a gain on one part of the exam.
+- `stirred` gained on both sets it was tried on (20 lives up, 3 down on the fresh one) and costs almost nothing where no law changes. It has
+  had one confirmation only.
+- One life of the finder without these switches (island 335) spent 31% of its time on noise; all others stayed under 3%.
 - Dropping what was refuted does nothing alone: the agent does not look again, so nothing is refuted. Asking old answers again is what counts.
 - Asking again costs a little on an island whose laws do not change. Waiting for a contradiction first (`wary`) is free there and nearly useless
   here, for the same reason as above.

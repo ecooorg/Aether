@@ -3,7 +3,7 @@
 > Made from `AETHER_PROGRESS.json` by `scripts/render_execution_register.py`; never edited by hand. The
 > [Control Center](https://cc.ecooorg.workers.dev) shows the same file. What the stages mean: [development plan](docs/DEVELOPMENT_PLAN.md).
 
-Updated 2026-12-29T22:32:09Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
+Updated 2026-12-29T22:46:50Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
 
 ## Stages
 
@@ -37,11 +37,11 @@ Updated 2026-12-29T22:32:09Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | &nbsp;&nbsp;- subtask | Finished | Floor (random) and ceiling (told) measured on development islands | |
 | &nbsp;&nbsp;- subtask | Finished | Share of the exam that one day teaches a good first-island agent | |
 | &nbsp;&nbsp;- subtask | In progress (current focus) | Draft bars wait for the Owner; none is fixed before he has seen them | |
-| **2.2** A learner for the second island: the finder | **In progress (current focus)** | Finds the kiln and the bog (0.84 on fresh islands); cost of re-asking being lowered |  |
+| **2.2** A learner for the second island: the finder | **In progress (current focus)** | Exam 0.86 on fresh islands; re-asks only after something new, at almost no cost |  |
 | &nbsp;&nbsp;- subtask | Finished | Finder: tries unknown places, takes up offered acts, returns for what it left | |
 | &nbsp;&nbsp;- subtask | Finished | Two endless loops found and ended (tired; pacing between two cells) | |
-| &nbsp;&nbsp;- subtask | Finished | Re-asking old answers confirmed on fresh islands: outdated-law tasks 0.70 to 0.85, 4% cost on island one | |
-| &nbsp;&nbsp;- subtask | In progress (current focus) | Re-ask only when the world shows something new (switch stirred): screening | |
+| &nbsp;&nbsp;- subtask | Finished | Re-ask when the world shows something new (stirred): outdated-law tasks 0.66 to 0.82 on fresh islands | |
+| &nbsp;&nbsp;- subtask | In progress (current focus) | Confirm stirred on one more set of islands | |
 | &nbsp;&nbsp;- subtask | Next | Freeze and judge once on new seeds, after the Owner has seen the bars | |
 
 ## Written ahead (passes no gate)
