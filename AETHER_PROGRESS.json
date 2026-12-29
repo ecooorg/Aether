@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-29T19:25:39Z",
+ "updated": "2026-12-29T19:28:58Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -68,7 +68,7 @@
    "state": "now",
    "text": "Planted bad agents, clean copies, a harder control for goal 6",
    "evidence": null,
-   "how": "New file island/judgecheck.py: agents with one planted defect each (forgets a day, touches the Owner's things, sits at the noise, sure of everything, copies the exam, never undoes harm) plus three clean copies; every defect must fail its goal, no clean copy may differ. Harder control for goal 6: the aimless agent in place of the random one."
+   "how": "Built: island/planted.py, island/judgecheck.py. Series judge-base and judge-planted (seeds 49-64, started 29.12 about 19:45 UTC) keep lives.json in Aether-data lab/island/. Read with: python -m island.judgecheck base.json planted.json --learner ideas.hard+hunger+hindsight. Record the catch rates in docs/RESULTS.md and mark the step done with that link."
   },
   {
    "id": "1.7",
