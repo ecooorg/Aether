@@ -30,6 +30,8 @@ asked, knows what it can and cannot do, and improves through it. It does this lo
 language model inside.
 Outside models are builders and, rarely, advisers.
 
+The goal is spelled out as seven goals, each with its check, in [Goals](GOALS.md) (29.12.2026).
+
 Feeling and consciousness cannot be measured here and are not claimed. What is measured is behaviour (section 11).
 
 ## 1a. Change of course, 28.12.2026 (Owner decision)

@@ -58,6 +58,12 @@ Shares are of new prototypes and lives, as a guide: about 70, 20 and 10 in a hun
 The assistant proposed the numbers. A step is taken at the report after a finished round or queue, when the part that receives more has
 a measure that can fail and an idea worth a life; the Owner can change the numbers at any time.
 
+## 2b. Seven goals (agreed 29.12.2026)
+
+The [goal](GOALS.md) is now spelled out as seven goals with their checks and an order of work. The first new work is a check of
+the exam itself: known defects are put into copies of the agent, clean copies are mixed in, and what the exam catches is
+counted. Its cases and pass rule are fixed before it runs; it runs beside the tournament and changes nothing in the champion.
+
 ## 3. Now: the tournament (step 03.30)
 
 Bench, participants, measures and rules: [tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md) in Aether_Lab. The
