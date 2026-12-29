@@ -45,6 +45,10 @@ Nothing here is judged; all numbers are the share of the exam solved on day 7 on
 What this says: most of the gain over the second learner comes from the childhood and the two mended faults; the ideas add about 0.05 on top, and the
 groups cannot be told apart. Seventeen agents were compared, so the best of them looks better than it is; the confirmation on islands 49 to 64 decides.
 
+**A weak spot found in the groups:** the better the agent, the worse it holds the forecast bar of goal 1 (ranking at least 0.70 and 0.05 above ranking by depth).
+The second learner holds it on 14 of 16 islands, the agent without switches on 10, the best groups on 4 to 6. With few failures left they are
+hard to foretell; whether more is wrong is not known yet. The bar is not changed; the forecast has to get better.
+
 **How the fourth learner is chosen (written before the numbers of islands 49 to 64 were seen).** Eight agents live there with every control and with a changed body, a
 changed law and harmed memory (1,024 lives, series `ideas-confirm`). For each agent it is counted on how many of the 16 islands each bar of the judge holds.
 Chosen is the agent whose weakest bar, among goals 1, 3, 4, 5, 6 and 7, holds on the most islands; at a tie the higher exam of day 7; then the fewer switches.

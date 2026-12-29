@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-29T18:01:30Z",
+ "updated": "2026-12-29T18:11:54Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -37,7 +37,14 @@
    "id": "1.4",
    "title": "Fourth learner: the best group, frozen, judged once",
    "state": "next",
-   "text": "Seeds 4001 to 4005, bars unchanged",
+   "text": "Chosen by a rule written before the numbers (Ideas, section 1); seeds 4001 to 4005, bars unchanged",
+   "evidence": null
+  },
+  {
+   "id": "1.8",
+   "title": "Self-forecasts of the better agents",
+   "state": "next",
+   "text": "The best groups hold the forecast bar of goal 1 on 4 to 6 of 16 islands, the second learner on 14: the weak spot now",
    "evidence": null
   },
   {

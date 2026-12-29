@@ -6,12 +6,13 @@ plan, when a series ends and once an hour; the rest says only where to look, so 
 ## Where the work stands
 
 <!-- BEGIN STATE: written by scripts/state.py -->
-Plan of 2026-12-29T18:01:30Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
+Plan of 2026-12-29T18:11:54Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
 
 | Open step | State | What |
 | --- | --- | --- |
 | 1.3 Twelve ideas alone and in groups | **under way** | Groups with hunger and inquest solve 0.92 on 16 fresh islands, the second learner 0.69; now confirmed on 16 others |
-| 1.4 Fourth learner: the best group, frozen, judged once | next | Seeds 4001 to 4005, bars unchanged |
+| 1.4 Fourth learner: the best group, frozen, judged once | next | Chosen by a rule written before the numbers (Ideas, section 1); seeds 4001 to 4005, bars unchanged |
+| 1.8 Self-forecasts of the better agents | next | The best groups hold the forecast bar of goal 1 on 4 to 6 of 16 islands, the second learner on 14: the weak spot now |
 | 1.5 The guard against planted harm and changed laws | next | Part of the confirmation that runs now: changed body, changed law, harmed memory |
 | 1.6 The judge judged | next | Planted bad agents, clean copies, a harder control for goal 6 |
 | 1.7 The breeder: a program proposes mixtures and settings | later | Starts when the switches that help are known |
