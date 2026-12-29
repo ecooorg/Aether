@@ -125,7 +125,7 @@ function renderResearch() {
   const running = (data.state?.running || []).map((r) => ({
     at: r.since, live: true,
     node: entry('now', '●', `${r.names.map(title).join(', ') || r.title}`,
-      [aims(r.names) && `For: ${aims(r.names)}`, `Running (${r.title}): ${r.done} of ${r.total} lives finished${r.failed ? `, ${r.failed} failed` : ''}${r.left ? `, about ${r.left} minutes left` : ''}`], r.since, r.url),
+      [aims(r.names) && `For: ${aims(r.names)}`, `Running (${r.title}): ${r.done} of ${r.total} ${r.island ? 'machines' : 'lives'} finished${r.failed ? `, ${r.failed} failed` : ''}${r.left ? `, about ${r.left} minutes left` : ''}`], r.since, r.url),
   }));
   const outside = (data.state?.board || []).map((b) => ({
     at: b.updated, live: b.state === 'running',
@@ -153,6 +153,24 @@ function renderResearch() {
   // five entries in view, whatever their length
   const five = [...$('research').children].slice(0, 5).reduce((sum, node) => sum + node.offsetHeight, 0);
   if (five) $('research').style.maxHeight = `${five}px`;
+}
+
+// The main work: which of the seven goals the best agent holds. Marks come from the judge of the island, not from this page.
+function renderGoals() {
+  const { goals, agents, about } = data.state?.goals || {};
+  if (!agents?.length) return put('best', 'No agent has been judged yet.');
+  const best = agents.reduce((a, b) => (b.passed.length > a.passed.length ? b : a));
+  put('best', `Best agent: ${best.name.toLowerCase()}, ${best.passed.length} of ${goals.length}. ${about}`);
+  return put('goals', ...goals.map((g) => {
+    const by = agents.filter((a) => a.passed.includes(g.number));
+    const held = best.passed.includes(g.number);
+    const item = el('li', null, { class: held ? 'done' : by.length ? 'now' : 'later' });
+    const text = el('div');
+    text.append(el('b', `${g.number}. ${g.title}`), el('em', held ? 'Held by the best agent' : by.length ? 'Held by another agent' : 'Not held yet'),
+      el('span', `${g.about}${by.length ? ` · passed by: ${by.map((a) => a.name.toLowerCase()).join(', ')}` : ''}`));
+    item.append(el('i', held ? '✓' : by.length ? '●' : '✕', { 'aria-hidden': 'true' }), text);
+    return item;
+  }));
 }
 
 function renderAttention() {
@@ -292,6 +310,7 @@ function renderChampion() {
 function render() {
   const { control, state } = data;
   renderTop();
+  renderGoals();
   renderResearch();
   renderAttention();
   renderState();

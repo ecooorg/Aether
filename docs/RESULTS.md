@@ -741,7 +741,7 @@ to 2005 with the same bars.
 
 - **Pass:** goals 1, 3, 5, 6 (6 is a weak bar). **Fail:** goal 2 (memory under twice in three worlds, 1.8 to 1.9), goal 4
   (own goals 1.27 to 1.61 times those by chance, 1.5 reached in one world), goal 7 (one fall of 0.067, over 0.05).
-- Exam in the same five worlds: first learner 0.71, second 0.82 on the mean. The first learner had solved 0.53 in worlds
+- Exam in the same five worlds: first learner 0.71, second 0.82 on the mean. The first learner had solved 0.46 (corrected on 29.12.2026; 0.53 stood here, the number of the development seeds) in worlds
   1001 to 1005, so much of the apparent jump is easier worlds.
 - A crash of the control without memory was fixed during the run; it changes no other life.
 

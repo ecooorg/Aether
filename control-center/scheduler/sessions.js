@@ -3,6 +3,7 @@
 // One session: world-session.yml in the Lab, then world-record.yml in both halves. The next session starts only
 // when both halves have recorded the last one. Rules for failures: docs/OPERATIONS.md, section 4.
 export const LAB = 'Aether_Lab';
+const ISLAND = 'island.yml'; // the main work: lives on the island
 export const HALVES = { genesis: 'Aether_Genesis', reverse: 'Aether_Reverse' };
 const LOST_MS = 10 * 60e3; // a started workflow that does not appear within this time is an error
 const RETRY = 2; // a session or a record may fail once
@@ -20,7 +21,7 @@ export const newState = () => ({
   asked: null, // { at, label, after }: a round started by the owner's button, until it appears
   rounded: null, // the last press of that button that was dealt with
   next: null, scoreboard: null,
-  running: [], ideas: {}, board: [], // what is being examined now, what each idea is for, and work outside GitHub
+  running: [], ideas: {}, board: [], goals: null, // what is being examined now, what each idea is for, and work outside GitHub
   comparing: null, heads: {}, halves: {}, sessions: [], findings: [], solved: 0, comparisons: [], progress: null, events: [], tick_at: null,
 });
 
@@ -91,15 +92,16 @@ async function rounds(gh, state, control, now) {
   note(state, now, `Round ${plan.label} was started`);
 }
 
-// Every run of the tournament that is under way, rounds and relays alike. Numbers are asked for when one has ended.
+// Every run that is under way: the island, rounds and relays alike. The numbers of the old exam are asked for when a round or
+// relay has ended; the island has its own judge.
 async function examined(gh, state, now) {
   const open = [];
-  for (const workflow of ['tournament.yml', 'relay.yml']) {
+  for (const workflow of [ISLAND, 'tournament.yml', 'relay.yml']) {
     for (const run of (await gh.runs(LAB, workflow, 10)).filter((r) => !ended(r))) open.push(run);
   }
   const running = [];
-  for (const run of open.slice(0, 6)) running.push(await lives(gh, run, now));
-  const gone = state.running.filter((r) => !open.some((run) => run.id === r.id));
+  for (const run of open.slice(0, 6)) running.push({ ...(await lives(gh, run, now)), island: run.display_title.startsWith('island ') });
+  const gone = state.running.filter((r) => !r.island && !open.some((run) => run.id === r.id));
   if (gone.some((r) => r.id !== state.scored)) await gh.dispatch('Aether', 'scoreboard.yml');
   state.running = running;
 }
@@ -125,7 +127,7 @@ async function record(gh, state, now) {
 }
 
 async function carryOutStop(gh, state, control, now) {
-  for (const workflow of ['world-session.yml', 'world-compare.yml', 'tournament.yml', 'relay.yml']) {
+  for (const workflow of ['world-session.yml', 'world-compare.yml', ISLAND, 'tournament.yml', 'relay.yml']) {
     for (const run of (await gh.runs(LAB, workflow)).filter((r) => !ended(r))) {
       await gh.cancel(LAB, run.id);
       note(state, now, `Stopped: ${run.display_title}`);
@@ -184,10 +186,11 @@ const lines = (text) => (text || '').split('\n').filter(Boolean).map((line) => J
 // What the repositories say. Read only after a new commit.
 async function look(gh, state) {
   const main = (await gh.get('Aether/commits/main')).sha;
-  if (state.heads.aether !== main || !state.scoreboard) {
+  if (state.heads.aether !== main || !state.scoreboard || !state.goals) {
     state.progress = JSON.parse(await gh.text('Aether', 'AETHER_PROGRESS.json'));
     state.scoreboard = JSON.parse((await gh.text('Aether', 'AETHER_SCOREBOARD.json')) || 'null');
     state.board = JSON.parse((await gh.text('Aether', 'control-center/board.json')) || '[]');
+    state.goals = JSON.parse((await gh.text('Aether', 'control-center/goals.json')) || 'null');
     state.heads.aether = main;
   }
   const lab = (await gh.get(`${LAB}/commits/main`)).sha;
