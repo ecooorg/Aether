@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-29T20:25:30Z",
+ "updated": "2026-12-29T22:32:09Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -108,7 +108,7 @@
    "id": "2.2",
    "title": "A learner for the second island: the finder",
    "state": "now",
-   "text": "Finds the kiln and the bog; switches against stale laws being confirmed",
+   "text": "Finds the kiln and the bog (0.84 on fresh islands); cost of re-asking being lowered",
    "evidence": null,
    "how": "Lab island/finder.py and the switches rested, unstuck, revise, recheck, glance, inquest of ideas.py. Screened on 301 to 316, confirmed on 317 to 332; what a switch costs on the first island is measured on 49 to 64. Freeze only after the bars are fixed, then judge once on new seeds.",
    "sub": [
@@ -121,8 +121,16 @@
      "text": "Two endless loops found and ended (tired; pacing between two cells)"
     },
     {
+     "state": "done",
+     "text": "Re-asking old answers confirmed on fresh islands: outdated-law tasks 0.70 to 0.85, 4% cost on island one"
+    },
+    {
      "state": "now",
-     "text": "Re-asking old answers: confirm on fresh islands, weigh the cost on the first one"
+     "text": "Re-ask only when the world shows something new (switch stirred): screening"
+    },
+    {
+     "state": "next",
+     "text": "Freeze and judge once on new seeds, after the Owner has seen the bars"
     }
    ]
   }
