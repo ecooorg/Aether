@@ -634,3 +634,15 @@ exam, mean of three seeds.
 **Does not count:** above in all three seeds in `blocks` (13%), but below on average in `sequences` by one answer. Lives are three times
 longer than in sections 17 and 18, so the numbers do not compare with those. Next: the small pruned library in the same long lives.
 
+## 20. Leaning to the long, goals at the edge, and long lives of `gardener` (29.12.2026)
+
+Runs 52457919564, 52459360556 and 52459362999, none failed. Right answers at the last exam, mean of three seeds.
+
+| Prototype | `sequences` | `blocks` | Compared with | Outcome |
+| --- | --- | --- | --- | --- |
+| `gardener`, 2,700 s | 98 | 475 | full-size library that stops: 105, 481 | does not count |
+| `thinner`, 2,700 s | 105.7 | 515 | full-size library that stops: 105, 481 | counts |
+| `frontier`, 900 s | 99 | 453 | `seeker`: 102, 465 | does not count |
+
+`thinner` drops any program of no use, the longer the more likely. It is 7% above in `blocks` in every seed; in `sequences` it is level.
+It is the first pruning that does not lose in either world at the full library size.
