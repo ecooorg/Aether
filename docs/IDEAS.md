@@ -240,8 +240,9 @@ islands 333 to 348 (far) and 81 to 96 (first), which played no part in the choic
 
 - **The earlier confirmation of `recheck` did not repeat:** on 317 to 332 it took the outdated law from 0.70 to 0.85, on 333 to 348 from
   0.66 to 0.68. One set of 16 islands is too few to trust a gain on one part of the exam.
-- `stirred` gained on both sets it was tried on (20 lives up, 3 down on the fresh one) and costs almost nothing where no law changes. It has
-  had one confirmation only.
+- **A second confirmation** (far 349 to 364, first 97 to 112) gave a smaller gain: whole exam 0.83 against 0.85 (base), outdated law 0.74
+  against 0.66 (16 lives up, 5 down), first island +0.002. Over both fresh sets: outdated law about 0.78 against 0.66, **whole exam the same
+  (0.84)**, first island unchanged. `stirred` helps what it was made for, not the exam as a whole.
 - One life of the finder without these switches (island 335) spent 31% of its time on noise; all others stayed under 3%.
 - Dropping what was refuted does nothing alone: the agent does not look again, so nothing is refuted. Asking old answers again is what counts.
 - Asking again costs a little on an island whose laws do not change. Waiting for a contradiction first (`wary`) is free there and nearly useless

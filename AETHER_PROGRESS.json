@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-29T22:46:50Z",
+ "updated": "2026-12-29T22:57:21Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -108,7 +108,7 @@
    "id": "2.2",
    "title": "A learner for the second island: the finder",
    "state": "now",
-   "text": "Exam 0.86 on fresh islands; re-asks only after something new, at almost no cost",
+   "text": "Exam 0.84 on fresh islands; outdated law 0.66 to 0.78 with stirred, no first-island cost",
    "evidence": null,
    "how": "Lab island/finder.py and the switches rested, unstuck, revise, recheck, glance, inquest of ideas.py. Screened on 301 to 316, confirmed on 317 to 332; what a switch costs on the first island is measured on 49 to 64. Freeze only after the bars are fixed, then judge once on new seeds.",
    "sub": [
@@ -122,11 +122,7 @@
     },
     {
      "state": "done",
-     "text": "Re-ask when the world shows something new (stirred): outdated-law tasks 0.66 to 0.82 on fresh islands"
-    },
-    {
-     "state": "now",
-     "text": "Confirm stirred on one more set of islands"
+     "text": "stirred confirmed twice: outdated law 0.66 to 0.78; whole exam unchanged; first island unchanged"
     },
     {
      "state": "next",
