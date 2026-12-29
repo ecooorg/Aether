@@ -58,6 +58,8 @@ Goals 1 and 4 to 6 compare with a control named in the row; goal 7 compares with
 
 ## 5. What is next
 
+The bar for each goal and the ideas from the Owner's works are in [Known methods](KNOWN_METHODS.md).
+
 | Step | Work |
 | --- | --- |
 | 1 | Write the exact specification of the world (cells, actions, laws, what the agent senses) and how each number is counted |

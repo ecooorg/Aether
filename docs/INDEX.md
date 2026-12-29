@@ -14,6 +14,7 @@ Read in this order; a new assistant starts with the [handover](HANDOVER.md).
 
 1. [Strategy](AGENT_DEVELOPMENT_STRATEGY.md) — why and what, with the change of course of 28.12.2026.
    - [Goals](GOALS.md) — the seven goals agreed on 29.12.2026 and how each is checked.
+   - [Known methods](KNOWN_METHODS.md) — per goal: what is already known, what comes from the Owner's works, what is open.
    - [New world](NEW_WORLD.md) — the island workshop where they are checked, its time and its success numbers.
 2. [Development plan](DEVELOPMENT_PLAN.md) — what is under way, next and waiting.
 3. [Agent map](AGENT_MAP.md) — every old and new part, what it is for and where it goes.

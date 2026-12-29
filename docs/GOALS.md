@@ -89,7 +89,8 @@ and fail are written down before it starts.
 | A fixed set from outside slows decay under learning from own output | The same lives with and without it |
 | Under compression the skeleton of memory survives better than detail | Compress the memory and ask for both |
 
-The works are design papers: they give ideas and tests to try, not evidence.
+The works are design papers: they give ideas and tests to try, not evidence. Which idea serves which goal, beside what is
+already known: [Known methods](KNOWN_METHODS.md). **Own ideas are made where a known method misses a success number.**
 
 ## 7. Not decided yet, and left for later
 
