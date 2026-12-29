@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-29T16:35:41Z",
+ "changed_at": "2026-12-29T17:35:36Z",
  "schema": "aether-state@1",
  "read_first": "docs/HANDOVER.md",
  "phase": 3,
@@ -62,8 +62,8 @@
   {
    "id": "03.17",
    "title": "Own small network proposes programs (not yet part of the agent)",
-   "state": "later",
-   "text": "Paused by the Owner on 28.12.2026 after round 4; the stored state resumes it",
+   "state": "dropped",
+   "text": "All 8 rounds done on 29.12.2026: 5 of 200 probe rows; dropped by the stop rule of 03.19",
    "evidence": "https://github.com/ecooorg/Aether_Lab/actions/runs/52102742126"
   },
   {
@@ -76,22 +76,22 @@
   {
    "id": "03.19",
    "title": "Own network as a teacher outside the session",
-   "state": "later",
-   "text": "Stop rule: fewer than 6 probe rows beyond champion 7 after all rounds",
-   "evidence": null
+   "state": "dropped",
+   "text": "Stop rule met: 5 of 200 probe rows in all, 6 beyond champion 7 were asked",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
   },
   {
    "id": "03.32",
    "title": "New world: the island workshop",
    "state": "now",
-   "text": "Second learner judged on 29.12: goals 1, 3, 5, 6 pass, 2, 4, 7 fail",
+   "text": "Best so far, the second learner: goals 1, 3, 5, 6 pass. Third learner judged on 29.12: 3, 6, 7 pass, 1, 2, 4, 5 fail",
    "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/NEW_WORLD.md"
   },
   {
    "id": "03.30",
    "title": "Tournament of prototypes on number sequences (side line)",
    "state": "next",
-   "text": "Being finished: the small network only; the relay of own goals is judged; nothing new is started",
+   "text": "Finished: the relay of own goals and the small network are judged; nothing new is started",
    "evidence": "https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md"
   },
   {
@@ -204,17 +204,17 @@
   {
    "title": "The island world: first test of the seven goals",
    "about": "an agent lives seven days on an island whose laws it does not know",
-   "state": "done",
-   "result": "Second learner passes self-forecast, curiosity, understanding, discovery. Not passed: memory, initiative, growth.",
-   "updated": "2026-12-29T14:25:00Z",
+   "state": "running",
+   "result": "Best: second learner, 4 of 7 goals. Third learner (childhood on other islands) passed 3 of 7, growth for the first time. Now 12 ideas are tried alone and in groups.",
+   "updated": "2026-12-29T17:20:00Z",
    "url": "https://github.com/ecooorg/Aether_Lab/blob/main/island/README.md"
   },
   {
    "title": "Own small network, rounds 5 to 8 (Kaggle)",
    "about": "a network of our own that writes programs; kept only if it solves at least 6 rows the champion does not",
-   "state": "running",
-   "result": "Running since about 10:50 UTC on 29 December; round 6 of 8 done at 13:49 (6 of 200 probe rows).",
-   "updated": "2026-12-29T10:56:00Z",
+   "state": "done",
+   "result": "Finished: 5 of 200 rows after all 8 rounds, 6 were asked. Dropped by its own rule.",
+   "updated": "2026-12-29T17:20:00Z",
    "url": "https://www.kaggle.com/code/econgo/aether"
   },
   {
@@ -1434,6 +1434,8 @@
  "repositories": {
   "Aether": {
    "recent_commits": [
+    "2026-12-29T17:23:51Z 0815395 Record verified publication evidence [skip ci]",
+    "2026-12-29T17:20:42Z addea04 Small network dropped by its stop rule; third island learner judged (RESULTS 27, 28)",
     "2026-12-29T16:13:41Z 318e40e Record verified publication evidence [skip ci]",
     "2026-12-29T16:12:33Z 3f0a791 Relay of own goals judged: goes on by itself, no late growth (RESULTS 26)",
     "2026-12-29T14:09:23Z 893dc2c Record verified publication evidence [skip ci]",
@@ -1443,13 +1445,13 @@
     "2026-12-29T11:50:10Z c6d8158 Record verified publication evidence [skip ci]",
     "2026-12-29T11:48:45Z d8041c1 Add ideas from the Owner's other works: known methods and candidate island laws",
     "2026-12-29T11:42:12Z f34c24d Record verified publication evidence [skip ci]",
-    "2026-12-29T11:41:05Z acef95c Check of the exam: 5 of 6 planted defects caught, 1 of 3 clean copies blamed; time on the island counted in steps",
-    "2026-12-29T11:18:20Z 68ef787 Record verified publication evidence [skip ci]",
-    "2026-12-29T11:16:04Z 9d4d814 Known methods and the Owner's ideas, goal by goal (search of 29.12.2026)"
+    "2026-12-29T11:41:05Z acef95c Check of the exam: 5 of 6 planted defects caught, 1 of 3 clean copies blamed; time on the island counted in steps"
    ]
   },
   "Aether_Lab": {
    "recent_commits": [
+    "2026-12-29T17:20:46Z f196cf8 Island: third learner judged (goals 3, 6, 7 pass); inquest, collapse no longer read as a changed body",
+    "2026-12-29T16:44:50Z f8b69cb Island workshop: eleven ideas as switches, the carried tables, no more standing before an unripe crop",
     "2026-12-29T16:27:18Z 6a95f22 Island: third learner with a childhood on other islands, frozen; workshop of nine ideas; lives over many machines",
     "2026-12-29T16:12:31Z 17a04f1 Relay of own goals judged by P5",
     "2026-12-29T16:04:59Z c976bae Island: screening of ideas for a third learner",
@@ -1459,9 +1461,7 @@
     "2026-12-29T12:43:35Z 106e167 Island: first judged run on seeds 1001-1005: goals 1, 3, 6 pass; 2, 4, 5, 7 fail",
     "2026-12-29T12:22:46Z cd7c15e Island: floor and ceiling on seeds 1001-1005, walking no longer stuck at a closed gate",
     "2026-12-29T12:19:09Z bfe0e8a Island workshop: world, exam, marks and first learner",
-    "2026-12-29T11:41:07Z 56db090 Tournament: result of the check of the exam",
-    "2026-12-29T11:02:06Z 2a945bb Tournament: a side line being finished",
-    "2026-12-29T10:51:56Z e368713 Tournament: exam4 takes its third from any clock; short lives of the exam-check copies are tested"
+    "2026-12-29T11:41:07Z 56db090 Tournament: result of the check of the exam"
    ]
   },
   "Aether_Genesis": {
@@ -1477,6 +1477,36 @@
  },
  "lab_runs": [
   {
+   "title": "Publish canonical files from Aether addea04ad3b7",
+   "status": "in_progress",
+   "result": null,
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52573721780"
+  },
+  {
+   "title": "Island: third learner judged (goals 3, 6, 7 pass); inquest, collapse …",
+   "status": "completed",
+   "result": "cancelled",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52573619427"
+  },
+  {
+   "title": "island ideas-singles",
+   "status": "completed",
+   "result": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52566957079"
+  },
+  {
+   "title": "Island workshop: eleven ideas as switches, the carried tables, no mor…",
+   "status": "completed",
+   "result": "cancelled",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52566956416"
+  },
+  {
+   "title": "island ideas-design",
+   "status": "in_progress",
+   "result": null,
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52566953367"
+  },
+  {
    "title": "island third-judged",
    "status": "completed",
    "result": "success",
@@ -1484,8 +1514,8 @@
   },
   {
    "title": "Island: third learner with a childhood on other islands, frozen; work…",
-   "status": "in_progress",
-   "result": null,
+   "status": "completed",
+   "result": "cancelled",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52563712323"
   },
   {
@@ -1535,36 +1565,6 @@
    "status": "completed",
    "result": "cancelled",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52537775127"
-  },
-  {
-   "title": "relay own-goals link 22",
-   "status": "completed",
-   "result": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52533001160"
-  },
-  {
-   "title": "Island: second learner, frozen before seeds 2001-2005",
-   "status": "completed",
-   "result": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52532401675"
-  },
-  {
-   "title": "relay own-goals link 21",
-   "status": "completed",
-   "result": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52525146496"
-  },
-  {
-   "title": "Publish canonical files from Aether 73708c125baf",
-   "status": "completed",
-   "result": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52523304625"
-  },
-  {
-   "title": "Island: first judged run on seeds 1001-1005: goals 1, 3, 6 pass; 2, 4…",
-   "status": "completed",
-   "result": "cancelled",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52523165650"
   }
  ]
 }
