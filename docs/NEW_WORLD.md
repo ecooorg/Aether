@@ -32,7 +32,7 @@ relay that exists.
 
 ## 3. What counts as success
 
-Every number is measured in **five different worlds and must hold in all five**. "Better than without" means against the same
+Every number is measured in **five different worlds and must hold in all five**, unless its row says otherwise. "Better than without" means against the same
 agent with the part under test switched off.
 
 | Goal | Success |
