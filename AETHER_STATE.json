@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-29T21:17:52Z",
+ "changed_at": "2026-12-29T21:23:37Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-29T20:25:30Z",
@@ -78,24 +78,24 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-29T21:19:25Z ae415af ideas: what the second island has shown so far",
    "2026-12-29T20:25:31Z d68e379 plan: the far island is built and being measured (step 2.1)",
    "2026-12-29T20:14:02Z 996d379 results: the judge judged (step 1.6 done); the second island is under way",
    "2026-12-29T20:06:43Z 34d3af3 Add files via upload",
    "2026-12-29T20:00:06Z 48884ea plan: night subtasks of step 2.1",
    "2026-12-29T19:29:46Z 23d6727 Correct the start time of the judge check",
    "2026-12-29T19:28:59Z 650bfc9 Step 1.6 under way: how to read the judge check",
-   "2026-12-29T19:25:39Z c58091e Step 1.9 done: own goals are faster, the first island is too small for a day-seven ratio",
-   "2026-12-29T19:25:15Z 2f6bfb3 Step 1.8 done: forecasts made from the memory's record of its own guesses"
+   "2026-12-29T19:25:39Z c58091e Step 1.9 done: own goals are faster, the first island is too small for a day-seven ratio"
   ],
   "Aether_Lab": [
+   "2026-12-29T21:19:12Z d65c558 the switch revise: a change that contradicts older ones on what counts drops them",
    "2026-12-29T21:08:51Z 852a4be the finder returns to the place; the switch unstuck breaks off pacing between a few cells",
    "2026-12-29T20:51:26Z 84f34db far island: the finder learner, and the switch rested against the tired loop",
    "2026-12-29T20:32:41Z e6783ca far island: a copy arm, to measure how much identical agents differ",
    "2026-12-29T20:25:18Z f66a811 island: the far island (second island), under construction: laws, world, exam, floor and ceiling lives",
    "2026-12-29T20:12:20Z 9b297c4 island: the planted forgetting cannot be undone by the kept copy",
    "2026-12-29T19:43:27Z c3d54bc Long lives outside the Lab: does an agent get worse after its week",
-   "2026-12-29T19:28:28Z 7c4a1ba Judge the judge: planted defects and clean copies; no lives are not a pass",
-   "2026-12-29T19:16:38Z ef32e29 Switch hindsight: the forecast is made from what the memory says about each guessed step"
+   "2026-12-29T19:28:28Z 7c4a1ba Judge the judge: planted defects and clean copies; no lives are not a pass"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -113,6 +113,18 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island near-revise",
+   "started": "2026-12-29T21:19:16Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52616067757"
+  },
+  {
+   "title": "island far-revise",
+   "started": "2026-12-29T21:19:15Z",
+   "status": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52616064585"
+  },
   {
    "title": "island near-unstuck",
    "started": "2026-12-29T21:08:59Z",
@@ -160,18 +172,6 @@
    "started": "2026-12-29T20:32:45Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52607983501"
-  },
-  {
-   "title": "island far-first",
-   "started": "2026-12-29T20:25:22Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52606676711"
-  },
-  {
-   "title": "island judge-forgets",
-   "started": "2026-12-29T20:12:24Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52604341498"
   }
  ]
 }
