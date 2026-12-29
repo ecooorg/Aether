@@ -146,6 +146,12 @@ The Owner communicates requirements and decisions only through AI chat. AI agent
 
 The only active program is the [agent development strategy](https://github.com/ecooorg/Aether/blob/main/docs/AGENT_DEVELOPMENT_STRATEGY.md). Genesis and Reverse are the two halves of one agent, Aether; versions of a half compete (`champion/`, `challenger/`), not the agents. This repository publishes the strategy, the decisions, the message format between the halves and the Control Center. Development of the champion was paused on 2026-12-28 and resumed on 2026-12-29 (Owner): a change goes into `challenger/`, one mechanism at a time, and becomes the champion only by a won and confirmed comparison; until then the champion stays as it is. New concepts compete as prototypes in the [tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md) of Aether_Lab. What is under way and next is in the [development plan](https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md); read it before planning any work. The strategy overrides any older passage below. The preparatory stage with twin copies is closed and kept in `ecooorg/Aether-data` under `archive/twin-stage-2026-12-26/`. Do not restart any retired program or process.
 
+### Handover between conversations (Owner decision, 29.12.2026)
+
+An assistant starts with [the handover](https://github.com/ecooorg/Aether/blob/main/docs/HANDOVER.md). After each significant step,
+and always before ending its work, it adds an entry to `handover/LOG.md` in private `Aether-data` and rewrites what is no longer
+true in `handover/NOTE.md`, in the same turn.
+
 ## Repository role
 
 `ecooorg/Aether` is the canonical publication and governance source for shared Aether ecosystem documentation. It is not a fourth research implementation, an evaluator, a runtime host or an operational data store. Genesis and Reverse hold the two halves of the agent Aether; Lab is the world and the neutral evaluator; private Aether-data remains the operational data and archive repository.

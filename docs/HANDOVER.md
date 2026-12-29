@@ -3,6 +3,17 @@
 For the assistant that continues the work in a new conversation, kept current. It says where to look and records what is
 written nowhere else. Rules are in `AGENTS.md`, the work in the [plan](DEVELOPMENT_PLAN.md), the past in [Results](RESULTS.md).
 
+## Where the history is
+
+| What | Where | Kept current by |
+| --- | --- | --- |
+| Full note: project, history, decisions, what runs, what is next, how to work | private `Aether-data`, `handover/NOTE.md` | the assistant, after each significant step |
+| Dated log of steps | private `Aether-data`, `handover/LOG.md` | the assistant |
+| Live state: open steps, runs, recent commits, scoreboard | [AETHER_STATE.json](../AETHER_STATE.json) | automatic, hourly (`scoreboard.yml`) |
+| Goals and their checks | [Goals](GOALS.md) | the assistant with the Owner |
+
+A new conversation reads these four in this order: note, log, state, goals. Then it does the steps below.
+
 ## First steps
 
 1. Read the plan, sections 1 to 4, and the rules of the
@@ -21,7 +32,7 @@ written nowhere else. Rules are in `AGENTS.md`, the work in the [plan](DEVELOPME
 
 ## Constraints in force
 
-- The champion, its memory and its switches are not touched. No session, schedule or daily watch is started for it.
+- The champion changes only through `challenger/` and a won and confirmed comparison (resumed on 29.12.2026).
 - The probe rows are only read: never used to build training data or memory. Tuning and final sets are not read.
 - The assistant writes prototypes and challengers, so it does not open the final test. Every opening is logged.
 - Code of a prototype or challenger runs only in the Lab's jobs without secrets.

@@ -1,0 +1,1478 @@
+{
+ "changed_at": "2026-12-29T10:47:18Z",
+ "schema": "aether-state@1",
+ "read_first": "docs/HANDOVER.md",
+ "phase": 3,
+ "phase_title": "A strong solver first, then free running and motivation",
+ "steps_open": [
+  {
+   "id": "03.15",
+   "title": "Growth over three rounds",
+   "state": "later",
+   "text": "Longer rules accepted (strict form): about 28% more encyclopedia matches, Genesis version 7",
+   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0040.json",
+   "sub": [
+    {
+     "state": "done",
+     "text": "Rules over up to six earlier terms accepted (Genesis version 7)"
+    },
+    {
+     "state": "done",
+     "text": "Polynomial-coefficient rules: measured, small gain, kept for study"
+    },
+    {
+     "state": "done",
+     "text": "Two rules taking turns: measured, no gain, kept for study"
+    },
+    {
+     "state": "done",
+     "text": "Outside programs (QSynt) in the network school: no clear gain, kept for study"
+    },
+    {
+     "state": "done",
+     "text": "Larger table share of the budget: the gain is in weak answers only, kept for study"
+    },
+    {
+     "state": "later",
+     "text": "Growth shown over three rounds: not yet"
+    }
+   ]
+  },
+  {
+   "id": "03.16",
+   "title": "Free running on the encyclopedia",
+   "state": "later",
+   "text": "No self-growth in 30 sessions; repeated only after an accepted change",
+   "evidence": null,
+   "sub": [
+    {
+     "state": "done",
+     "text": "Trial of 30 sessions on practice sequences: no self-growth"
+    },
+    {
+     "state": "done",
+     "text": "Network learning from its own finds: no change"
+    },
+    {
+     "state": "later",
+     "text": "Looking for another source of growth"
+    }
+   ]
+  },
+  {
+   "id": "03.17",
+   "title": "Own small network proposes programs (not yet part of the agent)",
+   "state": "later",
+   "text": "Paused by the Owner on 28.12.2026 after round 4; the stored state resumes it",
+   "evidence": "https://github.com/ecooorg/Aether_Lab/actions/runs/52102742126"
+  },
+  {
+   "id": "03.18",
+   "title": "A tiny router that divides the step budget",
+   "state": "dropped",
+   "text": "Measured: no division of the steps solves more, so not built",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
+  },
+  {
+   "id": "03.19",
+   "title": "Own network as a teacher outside the session",
+   "state": "later",
+   "text": "Stop rule: fewer than 6 probe rows beyond champion 7 after all rounds",
+   "evidence": null
+  },
+  {
+   "id": "03.30",
+   "title": "Tournament of nine new ideas, each against itself without the idea",
+   "state": "now",
+   "text": "Best team 114 right, champion 171. Now: goals of its own, and what the champion can take from the prototypes",
+   "evidence": "https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md"
+  },
+  {
+   "id": "03.21",
+   "title": "Own ideas with their own measure",
+   "state": "dropped",
+   "text": "Measured: links add 54 practice rows; exact rules +20% in practice, too many false on unseen; off",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
+  },
+  {
+   "id": "03.22",
+   "title": "Every program against every sequence",
+   "state": "dropped",
+   "text": "Ceiling measured: small on rows tried in vain (about 50)",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
+  },
+  {
+   "id": "03.23",
+   "title": "Wave: variants of every find",
+   "state": "dropped",
+   "text": "Built and compared: +4-6% solved in practice, fails two right per wrong on unseen rows; off",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
+  },
+  {
+   "id": "03.24",
+   "title": "Patterns with holes",
+   "state": "dropped",
+   "text": "Ceiling measured: about 1% more practice rows; not built",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
+  },
+  {
+   "id": "03.25",
+   "title": "Near misses as stepping stones",
+   "state": "later",
+   "text": "Idea of 28.12.2026: waits for the outcome of the tournament",
+   "evidence": null
+  },
+  {
+   "id": "03.26",
+   "title": "Learn from all that was built",
+   "state": "later",
+   "text": "Idea of 28.12.2026: waits for the outcome of the tournament",
+   "evidence": null
+  },
+  {
+   "id": "03.27",
+   "title": "Guess, run, repair",
+   "state": "later",
+   "text": "Idea of 28.12.2026: waits for the outcome of the tournament",
+   "evidence": null
+  },
+  {
+   "id": "03.28",
+   "title": "Curiosity by compression",
+   "state": "later",
+   "text": "Idea of 28.12.2026: waits for the outcome of the tournament",
+   "evidence": null
+  },
+  {
+   "id": "03.29",
+   "title": "Pieces for what stays unsolved",
+   "state": "later",
+   "text": "Idea of 28.12.2026: waits for the outcome of the tournament",
+   "evidence": null
+  },
+  {
+   "id": "03.3",
+   "title": "Chooses what to study by curiosity",
+   "state": "later",
+   "text": "Frozen until the agent grows by itself (Owner, 28.12.2026)",
+   "evidence": "https://github.com/ecooorg/Aether_Reverse/blob/main/journal/cmp-0022.json"
+  },
+  {
+   "id": "03.4",
+   "title": "Boredom, tension and energy divide the session",
+   "state": "later",
+   "text": "Frozen until the agent grows by itself (Owner, 28.12.2026)",
+   "evidence": "https://github.com/ecooorg/Aether_Reverse/blob/main/journal/drives-30-sessions.json"
+  },
+  {
+   "id": "03.5",
+   "title": "More effort where the outcome is open",
+   "state": "later",
+   "text": "Frozen until the agent grows by itself (Owner, 28.12.2026)",
+   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/cmp-0023.json"
+  },
+  {
+   "id": "03.10",
+   "title": "Skills built from earlier skills",
+   "state": "later",
+   "text": "Frozen until the agent grows by itself (Owner, 28.12.2026)",
+   "evidence": "https://github.com/ecooorg/Aether_Genesis/blob/main/journal/dev-pieces-and-ceiling.json"
+  },
+  {
+   "id": "03.8",
+   "title": "Outside help when bored",
+   "state": "later",
+   "text": "Frozen until the agent grows by itself (Owner, 28.12.2026)",
+   "evidence": null
+  },
+  {
+   "id": "03.12",
+   "title": "Sleep sessions",
+   "state": "dropped",
+   "text": "Merged into 03.15: learning between rounds is the agent's sleep",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "waiting_and_outside_github": [
+  {
+   "title": "Own small network, rounds 5 to 8 (Kaggle)",
+   "about": "a network of our own that writes programs; kept only if it solves at least 6 rows the champion does not",
+   "state": "running",
+   "result": "Started 29 December, about 7 hours of GPU time; waiting for a free card.",
+   "updated": "2026-12-29T09:45:00Z",
+   "url": "https://www.kaggle.com/code/econgo/aether"
+  },
+  {
+   "title": "What the champion can take from the prototypes",
+   "about": "find parts that raise the main agent",
+   "state": "waiting",
+   "result": "Checked: the book of decisions and a library by use give next to nothing to the champion. Next: count the rows the best prototypes solve and the champion does not.",
+   "updated": "2026-12-29T09:40:00Z",
+   "url": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
+  }
+ ],
+ "research": [
+  {
+   "label": "relay-own-goals",
+   "run": 52495111369,
+   "at": "2026-12-29T10:35:34Z",
+   "lines": [
+    {
+     "name": "seeker",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 518.7
+    },
+    {
+     "name": "seeker",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 107.3
+    }
+   ],
+   "link": 17
+  },
+  {
+   "label": "second-queue-1-plus-24",
+   "run": 52485712864,
+   "at": "2026-12-29T09:14:20Z",
+   "lines": [
+    {
+     "name": "library",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 471.7
+    },
+    {
+     "name": "library",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 94.7
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-23",
+   "run": 52485709751,
+   "at": "2026-12-29T09:15:05Z",
+   "lines": [
+    {
+     "name": "doubter",
+     "world": "blocks",
+     "verdict": "control",
+     "seeds": 0,
+     "without": 456.0
+    },
+    {
+     "name": "doubter",
+     "world": "sequences",
+     "verdict": "control",
+     "seeds": 0,
+     "without": 102.7
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-22",
+   "run": 52466956416,
+   "at": "2026-12-29T08:30:13Z",
+   "lines": [
+    {
+     "name": "tutored",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 467.3
+    },
+    {
+     "name": "tutored",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 105.0
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-21",
+   "run": 52466953444,
+   "at": "2026-12-29T08:26:51Z",
+   "lines": [
+    {
+     "name": "advised",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 458.3
+    },
+    {
+     "name": "advised",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 101.7
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-20",
+   "run": 52466950287,
+   "at": "2026-12-29T08:20:37Z",
+   "lines": [
+    {
+     "name": "handbook",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 478.0,
+     "without": 223.3
+    },
+    {
+     "name": "handbook",
+     "world": "sequences",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 104.7,
+     "without": 81.3
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-19",
+   "run": 52466328048,
+   "at": "2026-12-29T08:15:37Z",
+   "lines": [
+    {
+     "name": "granary5",
+     "world": "blocks",
+     "verdict": "unfinished",
+     "seeds": 3
+    },
+    {
+     "name": "granary5",
+     "world": "sequences",
+     "verdict": "unfinished",
+     "seeds": 3
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-18",
+   "run": 52466325600,
+   "at": "2026-12-29T08:15:33Z",
+   "lines": [
+    {
+     "name": "granary3",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 536.5
+    },
+    {
+     "name": "granary3",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 107.0
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-17",
+   "run": 52466323173,
+   "at": "2026-12-29T08:15:27Z",
+   "lines": [
+    {
+     "name": "granary",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 481.0
+    },
+    {
+     "name": "granary",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 105.0
+    }
+   ]
+  },
+  {
+   "label": "combination-4-again",
+   "run": 52464603591,
+   "at": "2026-12-29T08:15:14Z",
+   "lines": [
+    {
+     "name": "team4",
+     "world": "blocks",
+     "verdict": "control",
+     "seeds": 0,
+     "without": 504.0
+    },
+    {
+     "name": "team4",
+     "world": "sequences",
+     "verdict": "control",
+     "seeds": 0,
+     "without": 115.0
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-16",
+   "run": 52463007939,
+   "at": "2026-12-29T08:15:08Z",
+   "lines": [
+    {
+     "name": "doubter",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 472.7,
+     "without": 326.0
+    },
+    {
+     "name": "doubter",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 118.7,
+     "without": 115.3
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-15",
+   "run": 52463005346,
+   "at": "2026-12-29T07:52:03Z",
+   "lines": [
+    {
+     "name": "relatives",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 455.0,
+     "without": 457.0
+    },
+    {
+     "name": "relatives",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 99.0,
+     "without": 102.7
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-14",
+   "run": 52463002767,
+   "at": "2026-12-29T07:51:31Z",
+   "lines": [
+    {
+     "name": "kin",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 464.0,
+     "without": 459.3
+    },
+    {
+     "name": "kin",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 100.7,
+     "without": 101.3
+    }
+   ]
+  },
+  {
+   "label": "combination-4",
+   "run": 52459365356,
+   "at": "2026-12-29T07:27:39Z",
+   "lines": [
+    {
+     "name": "team4",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 504.0
+    },
+    {
+     "name": "team4",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 117.3
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-13",
+   "run": 52459362999,
+   "at": "2026-12-29T06:41:45Z",
+   "lines": [
+    {
+     "name": "frontier",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 453.0,
+     "without": 465.3
+    },
+    {
+     "name": "frontier",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 99.0,
+     "without": 102.0
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-12",
+   "run": 52459360556,
+   "at": "2026-12-29T06:41:55Z",
+   "lines": [
+    {
+     "name": "thinner",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 515.0
+    },
+    {
+     "name": "thinner",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 105.7
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-11",
+   "run": 52457919564,
+   "at": "2026-12-29T06:41:35Z",
+   "lines": [
+    {
+     "name": "gardener",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 475.0
+    },
+    {
+     "name": "gardener",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 98.3
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-10",
+   "run": 52448123720,
+   "at": "2026-12-29T05:37:33Z",
+   "lines": [
+    {
+     "name": "orchard",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 542.7,
+     "without": 481.3
+    },
+    {
+     "name": "orchard",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 104.0,
+     "without": 105.0
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-9",
+   "run": 52439003474,
+   "at": "2026-12-29T03:47:33Z",
+   "lines": [
+    {
+     "name": "gardener",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 468.7,
+     "without": 373.7
+    },
+    {
+     "name": "gardener",
+     "world": "sequences",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 102.0,
+     "without": 94.7
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-8",
+   "run": 52431252328,
+   "at": "2026-12-29T02:46:48Z",
+   "lines": [
+    {
+     "name": "pruner",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 447.0,
+     "without": 362.7
+    },
+    {
+     "name": "pruner",
+     "world": "sequences",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 102.7,
+     "without": 98.3
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-7",
+   "run": 52423402671,
+   "at": "2026-12-29T01:36:56Z",
+   "lines": [
+    {
+     "name": "renewer",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 387.3,
+     "without": 360.7
+    },
+    {
+     "name": "renewer",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 96.7,
+     "without": 99.0
+    }
+   ]
+  },
+  {
+   "label": "combination-3",
+   "run": 52415312939,
+   "at": "2026-12-29T00:48:40Z",
+   "lines": [
+    {
+     "name": "team3",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 512.3,
+     "without": 509.7
+    },
+    {
+     "name": "team3",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 113.7,
+     "without": 116.3
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-6",
+   "run": 52404254952,
+   "at": "2026-12-28T23:23:10Z",
+   "lines": [
+    {
+     "name": "sifter",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 460.0,
+     "without": 493.3
+    },
+    {
+     "name": "sifter",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 103.7,
+     "without": 100.0
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-5",
+   "run": 52393605305,
+   "at": "2026-12-28T22:19:52Z",
+   "lines": [
+    {
+     "name": "aimer",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 465.0,
+     "without": 459.0
+    },
+    {
+     "name": "aimer",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 100.3,
+     "without": 104.3
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-4",
+   "run": 52376230774,
+   "at": "2026-12-28T20:32:04Z",
+   "lines": [
+    {
+     "name": "knower",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 463.0
+    },
+    {
+     "name": "knower",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 104.3
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-3",
+   "run": 52368032194,
+   "at": "2026-12-28T19:56:01Z",
+   "lines": [
+    {
+     "name": "chooser",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 477.3
+    },
+    {
+     "name": "chooser",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 103.7
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-2",
+   "run": 52364329347,
+   "at": "2026-12-28T19:45:33Z",
+   "lines": [
+    {
+     "name": "breeding",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 429.7,
+     "without": 452.7
+    },
+    {
+     "name": "breeding",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 101.0,
+     "without": 104.3
+    }
+   ]
+  },
+  {
+   "label": "combination-2",
+   "run": 52364325509,
+   "at": "2026-12-28T19:24:27Z",
+   "lines": [
+    {
+     "name": "team2",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 511.7,
+     "without": 411.7
+    },
+    {
+     "name": "team2",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 113.3,
+     "without": 113.0
+    }
+   ]
+  },
+  {
+   "label": "trial-long-library",
+   "run": 52364023394,
+   "at": "2026-12-28T19:49:39Z",
+   "lines": [
+    {
+     "name": "library",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 488.3
+    },
+    {
+     "name": "library",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 104.3
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1-plus-1",
+   "run": 52351937274,
+   "at": "2026-12-28T18:43:04Z",
+   "lines": [
+    {
+     "name": "compose",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 2.0,
+     "without": 1.7
+    },
+    {
+     "name": "compose",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 19.3,
+     "without": 8.0
+    }
+   ]
+  },
+  {
+   "label": "second-queue-1",
+   "run": 52345482458,
+   "at": "2026-12-28T18:35:23Z",
+   "lines": [
+    {
+     "name": "descent",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 193.0,
+     "without": 128.7
+    },
+    {
+     "name": "descent",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 68.7,
+     "without": 63.0
+    },
+    {
+     "name": "double",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 202.3,
+     "without": 203.0
+    },
+    {
+     "name": "double",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 80.0,
+     "without": 80.0
+    },
+    {
+     "name": "library",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 467.3,
+     "without": 220.7
+    },
+    {
+     "name": "library",
+     "world": "sequences",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 100.3,
+     "without": 80.3
+    },
+    {
+     "name": "lists",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 56.0,
+     "without": 55.0
+    },
+    {
+     "name": "lists",
+     "world": "sequences",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 75.7,
+     "without": 67.0
+    },
+    {
+     "name": "neighbours",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 58.3,
+     "without": 58.3
+    },
+    {
+     "name": "neighbours",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 71.3,
+     "without": 76.7
+    },
+    {
+     "name": "networks",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 13.0,
+     "without": 15.0
+    },
+    {
+     "name": "networks",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 46.3,
+     "without": 45.3
+    },
+    {
+     "name": "rewrite",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 0.0,
+     "without": 0.0
+    },
+    {
+     "name": "rewrite",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 50.3,
+     "without": 50.7
+    }
+   ]
+  },
+  {
+   "label": "trial-long-exam",
+   "run": 52332058585,
+   "at": "2026-12-28T16:32:27Z",
+   "lines": [
+    {
+     "name": "team",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 342.7
+    },
+    {
+     "name": "team",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 97.3
+    }
+   ]
+  },
+  {
+   "label": "trial-long-life",
+   "run": 52332054418,
+   "at": "2026-12-28T16:48:26Z",
+   "lines": [
+    {
+     "name": "team",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 338.3
+    },
+    {
+     "name": "team",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 97.3
+    }
+   ]
+  },
+  {
+   "label": "combination-1",
+   "run": 52325510369,
+   "at": "2026-12-28T15:59:56Z",
+   "lines": [
+    {
+     "name": "archive",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 9.0
+    },
+    {
+     "name": "archive",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 32.3
+    },
+    {
+     "name": "laws",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 178.7
+    },
+    {
+     "name": "laws",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 81.3
+    },
+    {
+     "name": "repair",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 201.3
+    },
+    {
+     "name": "repair",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 3,
+     "right": 81.3
+    },
+    {
+     "name": "team",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 334.7,
+     "without": 286.7
+    },
+    {
+     "name": "team",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 96.7,
+     "without": 96.0
+    }
+   ]
+  },
+  {
+   "label": "round-1-again",
+   "run": 52313740605,
+   "at": "2026-12-28T14:39:14Z",
+   "lines": [
+    {
+     "name": "repair",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 206.3,
+     "without": 81.7
+    },
+    {
+     "name": "repair",
+     "world": "sequences",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 63.0,
+     "without": 46.0
+    }
+   ]
+  },
+  {
+   "label": "round-1",
+   "run": 52291236428,
+   "at": "2026-12-28T14:02:36Z",
+   "lines": [
+    {
+     "name": "analogy",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 0.0,
+     "without": 22.7
+    },
+    {
+     "name": "analogy",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 35.7,
+     "without": 40.7
+    },
+    {
+     "name": "archive",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 7.7,
+     "without": 1.7
+    },
+    {
+     "name": "archive",
+     "world": "sequences",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 27.3,
+     "without": 3.7
+    },
+    {
+     "name": "experimenter",
+     "world": "devices",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 72.7,
+     "without": 43.0
+    },
+    {
+     "name": "language",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 9.0,
+     "without": 11.3
+    },
+    {
+     "name": "language",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 28.0,
+     "without": 27.7
+    },
+    {
+     "name": "laws",
+     "world": "blocks",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 182.3,
+     "without": 0.3
+    },
+    {
+     "name": "laws",
+     "world": "sequences",
+     "verdict": "helps",
+     "seeds": 3,
+     "right": 50.3,
+     "without": 1.7
+    },
+    {
+     "name": "network",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 11.7,
+     "without": 13.0
+    },
+    {
+     "name": "network",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 25.3,
+     "without": 30.7
+    },
+    {
+     "name": "play",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 16.7,
+     "without": 55.7
+    },
+    {
+     "name": "play",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 27.3,
+     "without": 47.3
+    },
+    {
+     "name": "repair",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 81.0,
+     "without": 82.3
+    },
+    {
+     "name": "repair",
+     "world": "sequences",
+     "verdict": "unfinished",
+     "seeds": 3,
+     "without": 46.0
+    },
+    {
+     "name": "rules",
+     "world": "blocks",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 117.7,
+     "without": 122.0
+    },
+    {
+     "name": "rules",
+     "world": "sequences",
+     "verdict": "no gain",
+     "seeds": 3,
+     "right": 66.7,
+     "without": 73.0
+    }
+   ]
+  },
+  {
+   "label": "trial",
+   "run": 52290499025,
+   "at": "2026-12-28T12:03:48Z",
+   "lines": [
+    {
+     "name": "experimenter",
+     "world": "devices",
+     "verdict": "unfinished",
+     "seeds": 0
+    },
+    {
+     "name": "laws",
+     "world": "sequences",
+     "verdict": "measured",
+     "seeds": 1,
+     "right": 18.0
+    },
+    {
+     "name": "network",
+     "world": "blocks",
+     "verdict": "control",
+     "seeds": 0,
+     "without": 4.0
+    },
+    {
+     "name": "rules",
+     "world": "blocks",
+     "verdict": "measured",
+     "seeds": 1,
+     "right": 35.0
+    }
+   ]
+  }
+ ],
+ "last_points": [
+  {
+   "at": "2026-12-28T14:03:33Z",
+   "right": 66.7,
+   "false": 14.0,
+   "who": "Rules that spare work",
+   "note": "best of round-1, mean of 3 lives",
+   "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52291236428"
+  },
+  {
+   "at": "2026-12-28T16:00:43Z",
+   "right": 96.7,
+   "false": 10.7,
+   "who": "Team of three ideas",
+   "note": "best of combination-1, mean of 3 lives",
+   "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52325510369"
+  },
+  {
+   "at": "2026-12-28T18:35:35Z",
+   "right": 105.7,
+   "false": 17.0,
+   "who": "Pruning leaning to the long",
+   "note": "best of second-queue-1, mean of 3 lives",
+   "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52345482458"
+  },
+  {
+   "at": "2026-12-28T19:28:09Z",
+   "right": 113.3,
+   "false": 16.0,
+   "who": "Team of six ideas",
+   "note": "best of combination-2, mean of 3 lives",
+   "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52364325509"
+  },
+  {
+   "at": "2026-12-29T00:49:30Z",
+   "right": 113.7,
+   "false": 19.7,
+   "who": "Team with goals",
+   "note": "best of combination-3, mean of 3 lives",
+   "source": "https://github.com/ecooorg/Aether_Lab/actions/runs/52415312939"
+  }
+ ],
+ "repositories": {
+  "Aether": {
+   "recent_commits": [
+    "2026-12-29T10:22:50Z d33ae1d Record verified publication evidence [skip ci]",
+    "2026-12-29T10:21:47Z 1eaf48f Docs: the seven goals agreed with the Owner, with their checks and order of work",
+    "2026-12-29T09:46:23Z 521e4b6 Record verified publication evidence [skip ci]",
+    "2026-12-29T09:45:55Z 3b61697 Refresh owner-facing Markdown execution register",
+    "2026-12-29T09:45:20Z 1e2a848 Control Center: open with the list of what is examined, fed by the runs themselves",
+    "2026-12-29T09:42:05Z fdf1d23 Record verified publication evidence [skip ci]",
+    "2026-12-29T09:40:52Z ae23702 Record the ceiling check of the first champion challenger candidates",
+    "2026-12-29T09:22:53Z c3b8cc4 Record verified publication evidence [skip ci]",
+    "2026-12-29T09:18:02Z 4aab581 Resume development of the champion through challengers; record the handbook outcome (Owner decision 2026-12-29)",
+    "2026-12-29T09:06:35Z 4833631 Record verified publication evidence [skip ci]",
+    "2026-12-29T09:02:56Z 6397b17 Stop publishing into ACE; record the archived parts in the agent map and the Lab rules",
+    "2026-12-29T08:56:38Z f346191 Add the agent map and bring the development plan up to date"
+   ]
+  },
+  "Aether_Lab": {
+   "recent_commits": [
+    "2026-12-29T10:43:51Z 26d06e0 Tournament: check of the exam - copies with planted defects, clean copies and the rule, fixed before the run",
+    "2026-12-29T09:40:54Z 44af3f7 Register: the handbook is not carried into the champion",
+    "2026-12-29T09:28:55Z acce141 Archive retired code and closed prototypes; record the handbook outcome",
+    "2026-12-29T08:56:13Z bd04c46 Add the register of prototypes and the test that keeps it complete",
+    "2026-12-29T08:53:21Z 6fed266 Give doubter's own exam the right arm; record granary and team4",
+    "2026-12-29T08:04:31Z bed34f5 Record kin and relatives; give the test job 60 minutes, which the growing lives need",
+    "2026-12-29T06:46:29Z 12738a1 Record the outcome of P12, P13 and P14",
+    "2026-12-29T06:45:16Z 4f6f4b4 Add the handbook of decisions: learned, taught and both (Owner idea), with its rules",
+    "2026-12-29T06:40:43Z 19fd6cd Add the big-base trial: granary at 1.2, 3 and 5 million, memory up to 100 MiB for the named ones (Owner approval)",
+    "2026-12-29T06:28:14Z dcf7bac Fix team4 without goals and record that only those lives run again",
+    "2026-12-29T06:16:32Z 05cb65a Add three prototypes of knowing what it can: kin, relatives, doubter, with their rules",
+    "2026-12-29T05:48:58Z 2f2099c Three improved prototypes after the night: pruning leaning to the long, goals at the edge of the forecast, one goal for the team; rules of a second relay fixed"
+   ]
+  },
+  "Aether_Genesis": {
+   "recent_commits": [
+    "2026-12-29T09:29:20Z 368f312 Reopen the champion to challengers (Owner decision 2026-12-29)"
+   ]
+  },
+  "Aether_Reverse": {
+   "recent_commits": [
+    "2026-12-29T09:29:24Z 0cb5176 Reopen the champion to challengers (Owner decision 2026-12-29)"
+   ]
+  }
+ },
+ "lab_runs": [
+  {
+   "title": "tournament exam-check-1",
+   "status": "queued",
+   "result": null,
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52503753217"
+  },
+  {
+   "title": "Tournament: check of the exam - copies with planted defects, clean co…",
+   "status": "in_progress",
+   "result": null,
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52503624702"
+  },
+  {
+   "title": "relay own-goals link 18",
+   "status": "in_progress",
+   "result": null,
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52502093010"
+  },
+  {
+   "title": "Publish canonical files from Aether 1eaf48f8ce7c",
+   "status": "completed",
+   "result": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52500113871"
+  },
+  {
+   "title": "relay own-goals link 17",
+   "status": "completed",
+   "result": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52495111369"
+  },
+  {
+   "title": "Publish canonical files from Aether 1e2a848e71b8",
+   "status": "completed",
+   "result": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52494151645"
+  },
+  {
+   "title": "Publish canonical files from Aether ae23702206fb",
+   "status": "completed",
+   "result": "cancelled",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52493434722"
+  },
+  {
+   "title": "Register: the handbook is not carried into the champion",
+   "status": "completed",
+   "result": "cancelled",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52493336622"
+  },
+  {
+   "title": "Graph Update: pip in /., /cognitive #1833362278",
+   "status": "completed",
+   "result": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52491385536"
+  },
+  {
+   "title": "Archive retired code and closed prototypes; record the handbook outcome",
+   "status": "completed",
+   "result": "cancelled",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52491375363"
+  },
+  {
+   "title": "Archive retired code and closed prototypes; record the handbook outcome",
+   "status": "completed",
+   "result": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52491375359"
+  },
+  {
+   "title": "Publish canonical files from Aether 4aab5812fd7f",
+   "status": "completed",
+   "result": "cancelled",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52490190422"
+  },
+  {
+   "title": "relay own-goals link 16",
+   "status": "completed",
+   "result": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52487793212"
+  },
+  {
+   "title": "Publish canonical files from Aether 6397b17e4859",
+   "status": "completed",
+   "result": "cancelled",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52487651078"
+  },
+  {
+   "title": "Publish canonical files from Aether f346191dcc7f",
+   "status": "completed",
+   "result": "cancelled",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52486636604"
+  }
+ ]
+}
