@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-29T18:47:34Z",
+ "changed_at": "2026-12-29T18:58:54Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-29T18:35:18Z",
@@ -94,14 +94,14 @@
    "2026-12-29T18:09:21Z c541cd5 Rules say what is frozen in Genesis and Reverse; series on the islands leave machines free"
   ],
   "Aether_Lab": [
+   "2026-12-29T18:54:06Z 5545986 Keep the memory behind the last forecasts, so that ways of forecasting are compared on the same lives",
    "2026-12-29T18:43:03Z ade34db Note what stood behind every forecast of a life's last exam",
    "2026-12-29T18:12:20Z 75f38ab Lines of island.compare within the limit",
    "2026-12-29T18:11:23Z 27fd739 Island: a series is read with island.compare, bars counted per island",
    "2026-12-29T18:09:25Z fab0b58 Rules say what is frozen; documents follow the one source",
    "2026-12-29T18:05:17Z 97933f7 The state of work has one source in ecooorg/Aether: register copy and local queue retired, documents follow",
    "2026-12-29T17:52:32Z 764e632 Sync project execution register view from Aether",
-   "2026-12-29T17:52:08Z 0feeb20 Queue and documents follow the seven goals; a test keeps learners away from the laws, the judge and the exam",
-   "2026-12-29T17:44:23Z fbe7b8e Main check takes a minute: the tournament's lives are tested when their code changes; stopped outside adviser archived"
+   "2026-12-29T17:52:08Z 0feeb20 Queue and documents follow the seven goals; a test keeps learners away from the laws, the judge and the exam"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -119,6 +119,24 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island cmp-d-screen",
+   "started": "2026-12-29T18:57:47Z",
+   "status": "cancelled",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52591155933"
+  },
+  {
+   "title": "island cmp-d-dev",
+   "started": "2026-12-29T18:57:45Z",
+   "status": "cancelled",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52591152257"
+  },
+  {
+   "title": "island memory-design",
+   "started": "2026-12-29T18:54:10Z",
+   "status": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52590533061"
+  },
   {
    "title": "island cases-design",
    "started": "2026-12-29T18:43:10Z",

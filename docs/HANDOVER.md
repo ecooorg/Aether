@@ -42,10 +42,10 @@ Goals held: first learner 1, 3, 6; second learner 1, 3, 5, 6; third learner 3, 6
 
 Last series on the islands:
 
+- 2026-12-29T18:57:47Z [island cmp-d-screen](https://github.com/ecooorg/Aether_Lab/actions/runs/52591155933): cancelled
+- 2026-12-29T18:57:45Z [island cmp-d-dev](https://github.com/ecooorg/Aether_Lab/actions/runs/52591152257): cancelled
+- 2026-12-29T18:54:10Z [island memory-design](https://github.com/ecooorg/Aether_Lab/actions/runs/52590533061): success
 - 2026-12-29T18:43:10Z [island cases-design](https://github.com/ecooorg/Aether_Lab/actions/runs/52588576454): success
-- 2026-12-29T17:54:25Z [island ideas-confirm](https://github.com/ecooorg/Aether_Lab/actions/runs/52579732845): success
-- 2026-12-29T17:40:50Z [island ideas-groups](https://github.com/ecooorg/Aether_Lab/actions/runs/52577290428): success
-- 2026-12-29T16:44:55Z [island ideas-singles](https://github.com/ecooorg/Aether_Lab/actions/runs/52566957079): success
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone
