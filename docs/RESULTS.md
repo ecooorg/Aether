@@ -672,3 +672,16 @@ Right answers at the last exam, mean of three seeds. The first controls of `doub
 
 Of the big bases, 1.2 million lives (105 and 481); 3 and 5 million end over time or memory and are reworked.
 
+## 23. First champion challenger: ceiling checked before building (29.12.2026)
+
+- **Book of decisions (which way to search next).** The champion's counterpart is how it divides its steps between the
+  table, the rules and the meeting search. Step 03.18 (28.12.2026) measured eight divisions on 990 practice rows: none
+  solved a row beyond the 53 solved already, and four times the steps gave 54. Nothing to choose between, so no
+  challenger is built.
+- **Library chosen by use.** The meeting search takes the solved programs (839 in the champion's memory), the pieces and
+  the 1,000 shortest programs, far fewer than its cap of 40,000. Nothing is left out, so choosing by use has almost
+  nothing to choose (an inference from these numbers, not a run).
+- Both results of the tournament stay true for the tournament's agents; they do not carry over to the champion as it is.
+- **Next:** count the unseen rows that the best prototypes solve and the champion does not. Only that shows whether a part
+  of theirs can raise the champion.
+

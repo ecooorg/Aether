@@ -48,8 +48,9 @@ bench. The best assembled piece is `team2` (113 right). Parts that passed on the
 
 ## 5. Lines of development, in order
 
-1. **Champion:** take proven parts into challengers, one at a time: first the book of decisions (which way to search next), then a
-   library chosen by use in place of the table of shortest programs.
+1. **Champion:** proven parts enter through challengers, one at a time, and only after their ceiling is measured. Checked
+   on 29.12.2026: the book of decisions and a library chosen by use have next to no ceiling in the champion
+   ([results](RESULTS.md)). Next: count how many unseen rows the best prototypes solve that the champion does not.
 2. Read the running relays and make the big bases live.
 3. **Assemble the new agent:** `team2`, then add one organ at a time (`thinner` forgetting, `kin` forecast, `gardener` goals),
    each against the team without it.
