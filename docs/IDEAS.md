@@ -182,3 +182,30 @@ Shortest explanation in place of the tree (0.21 against 0.53); five changes of t
 distrust where two views differ (0.73 against 0.72, no real gain); values tried least (0.71); things never held (0.66); carrying made things
 on (0.60); trust where the views agree (0.56). A list of plain rules with exceptions in place of weights forecast no better (0.90 against
 0.93 right on natural and made things). Ideas for number sequences are in the archive.
+
+## 7. Found on the second island (29.12.2026)
+
+Development islands 301 to 316, a week each, share of the far exam on day 7 (mean of all islands; where two numbers stand, they are two
+identical agents that differ only in their own chance). Nothing here is judged and no bar is written. Code and commands:
+[Lab](https://github.com/ecooorg/Aether_Lab/blob/main/island/README.md), "The far island".
+
+| Who | Day 1 | Day 7 |
+| --- | --- | --- |
+| Random acts (floor) | 0.03 | 0.03 |
+| Told the laws (ceiling) | 1.00 | 1.00 |
+| Best agent of the first island as it is | 0.19 | 0.63 and 0.54 |
+| The same, forgetting every night | 0.19 | 0.14 |
+| **Finder** with `rested`: tries unknown places, takes up offered acts | 0.26 | 0.74 and 0.81 |
+| Finder with `rested`, forgetting every night | 0.25 | 0.11 |
+| Finder with `rested` and `unstuck` | 0.27 | 0.78 and 0.82 |
+
+- The finder lit the kiln and used the bog on all 16 islands, in every life; the earlier agent on none.
+- **Identical agents differ widely on one island** (by up to 0.33 on the whole exam and from 0 to 1 on a part of it). Bars of the second island
+  therefore have to hold on the mean of many islands, not on each.
+- **A tired loop, in every learner since the first:** a spent agent rested just long enough to set out, fell under the line after a few steps and
+  turned home, for days. One life never saw the second season this way. `rested` ends it; on the first island (seeds 49 to 64) it gave 0.955
+  against 0.930 (difference +0.025, 95% interval -0.000 to +0.057).
+- **A pacing loop:** two aims that undo each other's steps between two cells. The finder's case had its own cause (it went back to where it had
+  stood, and a thing lay there); `unstuck` is the general way out. On the first island it gave nothing (0.93).
+- **An outdated law is the weakest part:** on tasks of the law that turns, the agent with memory (0.44 to 0.67) is not clearly better than one that
+  forgets every night (0.33 to 0.45). Old records outvote the new ones.
