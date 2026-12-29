@@ -266,3 +266,6 @@ Do the better agents get worse after their week? Two agents, with and without th
   says nothing more. What can still be learned must come from a larger or changing world (the second island is the first step).
 - Keeping (rolling back a bad week) made almost no difference: +0.005 and +0.000 on day 28.
 
+- **Self-forecast after four weeks** (the same lives run again with their memory kept; ranking of what the agent will manage, asked again
+  from the memory of day 28): the agent's own forecast 0.70 and 0.75, the forecast by hindsight 0.80 and 0.88 (better on 10 and 9 lives,
+  worse on 3 and 2; ranking by the number of steps 0.61 and 0.64). The same memory, a better judgement of itself.
