@@ -591,3 +591,17 @@ for using more hours does not apply either: practice finds grew by less than a t
 that the network finds about three times what the short list finds; whether to use it as a proposer that claims less is left to the
 Owner.
 
+## 17. Pruning the longest: `pruner` (29.12.2026)
+
+12 lives (run 52431252328), none failed. As `renewer` (section 15), but a full library drops the longest of its programs of no use.
+Right answers at the last exam, mean of three seeds.
+
+| World | Pruning | Stops when full |
+| --- | --- | --- |
+| `sequences` | 103 | 98 |
+| `blocks` | 447 | 363 |
+
+**Counts:** above in every seed of both worlds. The limit here is half that of `library`, so this shows that pruning helps a library
+that is full; it does not yet show a result above the full-size library (467 in `blocks`, section 8). `gardener` joins pruning with goals
+of its own and runs next.
+
