@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-29T19:40:36Z",
+ "changed_at": "2026-12-29T19:56:33Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-29T19:28:58Z",
@@ -78,14 +78,14 @@
    "2026-12-29T18:31:51Z b23f6ae The handover is the one entry point of a new conversation: start, state with the way to go on, what is written where"
   ],
   "Aether_Lab": [
+   "2026-12-29T19:43:27Z c3d54bc Long lives outside the Lab: does an agent get worse after its week",
    "2026-12-29T19:28:28Z 7c4a1ba Judge the judge: planted defects and clean copies; no lives are not a pass",
    "2026-12-29T19:16:38Z ef32e29 Switch hindsight: the forecast is made from what the memory says about each guessed step",
    "2026-12-29T18:54:06Z 5545986 Keep the memory behind the last forecasts, so that ways of forecasting are compared on the same lives",
    "2026-12-29T18:43:03Z ade34db Note what stood behind every forecast of a life's last exam",
    "2026-12-29T18:12:20Z 75f38ab Lines of island.compare within the limit",
    "2026-12-29T18:11:23Z 27fd739 Island: a series is read with island.compare, bars counted per island",
-   "2026-12-29T18:09:25Z fab0b58 Rules say what is frozen; documents follow the one source",
-   "2026-12-29T18:05:17Z 97933f7 The state of work has one source in ecooorg/Aether: register copy and local queue retired, documents follow"
+   "2026-12-29T18:09:25Z fab0b58 Rules say what is frozen; documents follow the one source"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -106,7 +106,7 @@
   {
    "title": "island judge-planted",
    "started": "2026-12-29T19:28:33Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52596646098"
   },
   {
