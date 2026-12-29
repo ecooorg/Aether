@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-29T10:47:18Z",
+ "changed_at": "2026-12-29T10:50:53Z",
  "schema": "aether-state@1",
  "read_first": "docs/HANDOVER.md",
  "phase": 3,
@@ -1342,6 +1342,7 @@
  "repositories": {
   "Aether": {
    "recent_commits": [
+    "2026-12-29T10:47:32Z 17c2d2a Handover: public entry point, hourly live state file and the rule that keeps the private note current",
     "2026-12-29T10:22:50Z d33ae1d Record verified publication evidence [skip ci]",
     "2026-12-29T10:21:47Z 1eaf48f Docs: the seven goals agreed with the Owner, with their checks and order of work",
     "2026-12-29T09:46:23Z 521e4b6 Record verified publication evidence [skip ci]",
@@ -1352,8 +1353,7 @@
     "2026-12-29T09:22:53Z c3b8cc4 Record verified publication evidence [skip ci]",
     "2026-12-29T09:18:02Z 4aab581 Resume development of the champion through challengers; record the handbook outcome (Owner decision 2026-12-29)",
     "2026-12-29T09:06:35Z 4833631 Record verified publication evidence [skip ci]",
-    "2026-12-29T09:02:56Z 6397b17 Stop publishing into ACE; record the archived parts in the agent map and the Lab rules",
-    "2026-12-29T08:56:38Z f346191 Add the agent map and bring the development plan up to date"
+    "2026-12-29T09:02:56Z 6397b17 Stop publishing into ACE; record the archived parts in the agent map and the Lab rules"
    ]
   },
   "Aether_Lab": {
@@ -1386,8 +1386,8 @@
  "lab_runs": [
   {
    "title": "tournament exam-check-1",
-   "status": "queued",
-   "result": null,
+   "status": "completed",
+   "result": "cancelled",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52503753217"
   },
   {
