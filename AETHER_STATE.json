@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-29T18:32:06Z",
+ "changed_at": "2026-12-29T18:33:42Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-29T18:30:56Z",
@@ -92,14 +92,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-29T18:33:10Z cdbfd67 Handover: Aether is cloned with its full history",
    "2026-12-29T18:31:51Z b23f6ae The handover is the one entry point of a new conversation: start, state with the way to go on, what is written where",
    "2026-12-29T18:14:42Z c7c065a The publisher writes the exact manifest of the private archive; its daily check reads the whole history",
    "2026-12-29T18:11:57Z bd50434 Weak spot of the better agents: their forecasts of themselves",
    "2026-12-29T18:11:54Z 01ce586 The handover says by itself where the work stands; how the fourth learner is chosen, written before the numbers",
    "2026-12-29T18:09:21Z c541cd5 Rules say what is frozen in Genesis and Reverse; series on the islands leave machines free",
    "2026-12-29T18:08:11Z 6dd5a65 Checks read the full history, as the publisher's test needs it",
-   "2026-12-29T18:07:54Z 5e1b734 Control Center: the closed line without buttons, the best prototype instead of the newest; series on the islands leave machines for the checks",
-   "2026-12-29T18:02:22Z e7be269 One source for each thing: the state of work only in AETHER_PROGRESS.json; roadmap, JSON register, scoreboard builder and the documents of the closed line retired"
+   "2026-12-29T18:07:54Z 5e1b734 Control Center: the closed line without buttons, the best prototype instead of the newest; series on the islands leave machines for the checks"
   ],
   "Aether_Lab": [
    "2026-12-29T18:12:20Z 75f38ab Lines of island.compare within the limit",
@@ -130,7 +130,7 @@
   {
    "title": "island ideas-confirm",
    "started": "2026-12-29T17:54:25Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52579732845"
   },
   {
