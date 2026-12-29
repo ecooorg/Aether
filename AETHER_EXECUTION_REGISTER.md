@@ -3,7 +3,7 @@
 > Made from `AETHER_PROGRESS.json` by `scripts/render_execution_register.py`; never edited by hand. The
 > [Control Center](https://cc.ecooorg.workers.dev) shows the same file. What the stages mean: [development plan](docs/DEVELOPMENT_PLAN.md).
 
-Updated 2026-12-29T19:28:58Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
+Updated 2026-12-29T19:59:52Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
 
 ## Stages
 
@@ -33,6 +33,10 @@ Updated 2026-12-29T19:28:58Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **1.6** The judge judged | **In progress (current focus)** | Planted bad agents, clean copies, a harder control for goal 6 |  |
 | **1.7** The breeder: a program proposes mixtures and settings | **Not yet** | Starts when the switches that help are known |  |
 | **2.1** Second island: specification, floor, ceiling, bars | **Next** | More laws than a day can teach; memory and discovery asked properly |  |
+| &nbsp;&nbsp;- subtask | Next | Laws and world of the second island in new files, with tests (night of 29-30.12) | |
+| &nbsp;&nbsp;- subtask | Next | Floor (random) and ceiling (told) measured on development islands | |
+| &nbsp;&nbsp;- subtask | Next | Share of the exam that one day teaches a good first-island agent | |
+| &nbsp;&nbsp;- subtask | Next | Draft bars shown to the Owner in the morning; none is fixed before | |
 
 ## Written ahead (passes no gate)
 
