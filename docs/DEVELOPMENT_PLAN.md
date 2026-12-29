@@ -5,6 +5,19 @@
 The state of every step with its proof is in [AETHER_PROGRESS.json](../AETHER_PROGRESS.json); the
 [execution register](../AETHER_EXECUTION_REGISTER.md) shows it as a table and the [Control Center](AETHER_CONTROL_CENTER.md) in short.
 
+## 0. What is done now (29.12.2026)
+
+The [goals document](GOALS.md) holds the direction: **the main work is its seven goals, checked in a new world.** Its section 5 is
+the order of work; this plan keeps the record and the state of the older line.
+
+| Now | Work |
+| --- | --- |
+| Main | Check of the exam (running), then design of the new world and of the pass rules, discussed with the Owner before building |
+| Side line, number sequences | Only finishing what was started: the running relay of own goals and the small network on Kaggle. No new prototype, relay or challenger |
+
+**Sections 1 to 4 below describe the side line.** Where they speak of growth, three parts of the goal or shares of effort, they
+are the state before this decision.
+
 ## 1. Where the work stands (29.12.2026)
 
 The champion (Genesis version 7, Reverse version 2) stopped growing at 171 right answers on 2,000 sequences it has never seen (two
@@ -43,28 +56,11 @@ Levels are explained in [Autonomy and self](AUTONOMY_AND_SELF.md). The levels na
 - Gates are defined in the [Evaluation protocol](EVALUATION_PROTOCOL.md), section 6. At each gate the Owner gets a report. Gates
   move the work, they do not block it; phases 4, 6 and 7 also need the Owner's word.
 
-## 2a. All parts of the goal at once (Owner decision, 28.12.2026)
+## 2a. The former three parts of the goal (28.12.2026, replaced on 29.12.2026)
 
-The parts of the [goal](AGENT_DEVELOPMENT_STRATEGY.md) are developed side by side, not one after another. Most effort goes to the first,
-and the shares are planned to even out step by step.
+The three parts and their shares of effort are replaced by the seven [goals](GOALS.md); where each part went is in its section 1.
 
-| Part of the goal | Effort now | Measured by | Running now (details in the [agent map](AGENT_MAP.md)) |
-| --- | --- | --- | --- |
-| 1. Grows from its own experience | Most | Right answers on unseen sequences, with and without its memory | Book of decisions read against a corrected control; the bigger bases of ready programs to be made to live |
-| 2. Knows what it can and cannot do | Medium | A forecast made before trying ranks held-out sequences by being solved better than simplicity does | `doubter` read against a corrected control; `kin` is the best forecast so far |
-| 3. Sets its own goals and acts without being asked | Least | Its own choice of work beats the same work chosen by chance | `seeker` in the first relay; `gardener` in the second relay after it |
-
-Shares are of new prototypes and lives, as a guide: about 70, 20 and 10 in a hundred now; then 60, 25, 15; then 50, 30, 20; then even.
-The assistant proposed the numbers. A step is taken at the report after a finished round or queue, when the part that receives more has
-a measure that can fail and an idea worth a life; the Owner can change the numbers at any time.
-
-## 2b. Seven goals (agreed 29.12.2026)
-
-The [goal](GOALS.md) is now spelled out as seven goals with their checks and an order of work. The first new work is a check of
-the exam itself: known defects are put into copies of the agent, clean copies are mixed in, and what the exam catches is
-counted. Its cases and pass rule are fixed before it runs; it runs beside the tournament and changes nothing in the champion.
-
-## 3. Now: the tournament (step 03.30)
+## 3. The tournament (step 03.30), now a side line being finished
 
 Bench, participants, measures and rules: [tournament](https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md) in Aether_Lab. The
 rules of round 1 were fixed before its first full life.
@@ -74,9 +70,9 @@ rules of round 1 were fixed before its first full life.
 | 1 | Ceiling of the language and the common bench | Finished | Two independent interpreters agree; planted cases judged correctly |
 | 2 | Nine prototypes of round 1 | Finished | Each lives and is examined without a fault on a short life |
 | 3 | **Round 1**, the second queue and the prototypes beside them ([Results](RESULTS.md), sections 6 to 21) | Round 1 and the queues finished; trials beside them and the relays running | Outcome stored; rules applied as written |
-| 4 | Assembly: `team2` takes in the proven organs one at a time, each against the team without it ([agent map](AGENT_MAP.md), section 5) | Next | The assembled agent beats `team2` by a rule fixed before |
-| 5 | Round 2: longer lives of the assembled agent and the best single ones | Later, started by the Owner's button on the Control Center | As fixed before its start |
-| 6 | Final: five seeds on an exam set that no earlier work has read | Later | Report to the Owner |
+| 4 | **Not started** (29.12.2026). Assembly: `team2` takes in the proven organs one at a time, each against the team without it ([agent map](AGENT_MAP.md), section 5) | Put off | The assembled agent beats `team2` by a rule fixed before |
+| 5 | Round 2: longer lives of the assembled agent and the best single ones | Put off | As fixed before its start |
+| 6 | Put off. Final: five seeds on an exam set that no earlier work has read | Later | Report to the Owner |
 | 7 | Decision: the winner enters the champion, replaces it, or no idea was good enough | Later, the Owner decides | Written down with its reason |
 
 After the tournament the steps of section 4 are looked at again: what the winner makes needless is dropped, the rest is ordered anew.

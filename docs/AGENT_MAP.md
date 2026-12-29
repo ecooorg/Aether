@@ -48,6 +48,9 @@ bench. The best assembled piece is `team2` (113 right). Parts that passed on the
 
 ## 5. Lines of development, in order
 
+**Since 29.12.2026 these lines are a side line and are not continued** beyond what already runs; the main work is in
+[Goals](GOALS.md). They are kept as the record of where the line stood.
+
 1. **Champion:** proven parts enter through challengers, one at a time, and only after their ceiling is measured. Checked
    on 29.12.2026: the book of decisions and a library chosen by use have next to no ceiling in the champion
    ([results](RESULTS.md)). Next: count how many unseen rows the best prototypes solve that the champion does not.

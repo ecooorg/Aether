@@ -1,9 +1,9 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-29T09:45:00Z",
+ "updated": "2026-12-29T11:01:42Z",
  "question": null,
  "phase": 3,
- "title": "A strong solver first, then free running and motivation",
+ "title": "Seven goals in a new world; number sequences are being finished",
  "steps": [
   {
    "id": "03.0",
@@ -137,10 +137,24 @@
    "evidence": "https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md"
   },
   {
-   "id": "03.30",
-   "title": "Tournament of nine new ideas, each against itself without the idea",
+   "id": "03.31",
+   "title": "Check of the exam with planted defects",
    "state": "now",
-   "text": "Best team 114 right, champion 171. Now: goals of its own, and what the champion can take from the prototypes",
+   "text": "Six defective and three clean copies; rule fixed before the run",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/GOALS.md"
+  },
+  {
+   "id": "03.32",
+   "title": "Design of the new world and pass rules of the seven goals",
+   "state": "later",
+   "text": "Next; discussed with the Owner before building",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/GOALS.md"
+  },
+  {
+   "id": "03.30",
+   "title": "Tournament of prototypes on number sequences (side line)",
+   "state": "next",
+   "text": "Being finished: the running relay and network only; nothing new is started",
    "evidence": "https://github.com/ecooorg/Aether_Lab/blob/main/tournament/README.md"
   },
   {
@@ -371,7 +385,7 @@
    "phase": 3,
    "title": "Homeostat",
    "state": "progress",
-   "text": "The tournament of prototypes; other steps wait for it"
+   "text": "Since 29.12 the main work is the seven goals; the tournament is a side line being finished"
   },
   {
    "phase": 4,

@@ -16,6 +16,9 @@ A milestone is complete only when its acceptance criteria are satisfied by imple
 
 ## 2. Current program
 
+Owner decision, 29.12.2026: the main work is the seven [goals](docs/GOALS.md), checked in a new world that is designed first.
+The milestones below belong to the world of number sequences, now a side line being finished.
+
 Owner decisions, 2026-12-26 and 2026-12-28: the only active program is the [agent development strategy](docs/AGENT_DEVELOPMENT_STRATEGY.md).
 Genesis and Reverse become the two halves of one agent, Aether, which learns from a world that answers. Versions of a half
 compete, not agents. Steps are in the [development plan](docs/DEVELOPMENT_PLAN.md), gates in the

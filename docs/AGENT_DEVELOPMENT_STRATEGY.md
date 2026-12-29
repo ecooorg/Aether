@@ -25,6 +25,9 @@ named here counts.
 
 ## 1. Goal
 
+**Since 29.12.2026 the direction, the goals and the order of work are in [Goals](GOALS.md); where this strategy differs, that
+document holds.** The world of number sequences (sections 6 to 9 and the tournament) is now a side line being finished.
+
 One agent, Aether, made of two halves, Genesis and Reverse (section 4). It sets goals of its own, pursues them without being
 asked, knows what it can and cannot do, and improves through it. It does this locally, with its own algorithms and no large
 language model inside.
