@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-29T10:50:53Z",
+ "changed_at": "2026-12-29T10:51:50Z",
  "schema": "aether-state@1",
  "read_first": "docs/HANDOVER.md",
  "phase": 3,
@@ -1385,6 +1385,12 @@
  },
  "lab_runs": [
   {
+   "title": "Publish canonical files from Aether 17c2d2a79215",
+   "status": "in_progress",
+   "result": null,
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52504769562"
+  },
+  {
    "title": "tournament exam-check-1",
    "status": "completed",
    "result": "cancelled",
@@ -1392,8 +1398,8 @@
   },
   {
    "title": "Tournament: check of the exam - copies with planted defects, clean co…",
-   "status": "in_progress",
-   "result": null,
+   "status": "completed",
+   "result": "cancelled",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52503624702"
   },
   {
@@ -1467,12 +1473,6 @@
    "status": "completed",
    "result": "cancelled",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52487651078"
-  },
-  {
-   "title": "Publish canonical files from Aether f346191dcc7f",
-   "status": "completed",
-   "result": "cancelled",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52486636604"
   }
  ]
 }
