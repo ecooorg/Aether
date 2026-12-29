@@ -555,7 +555,7 @@
    "run": 52345482458,
    "at": "2026-12-28T18:35:35Z",
    "life": 900.0,
-   "lives": 150,
+   "lives": 162,
    "rows": [
     {
      "name": "aimer",
@@ -930,6 +930,40 @@
      "without": 45.3
     },
     {
+     "name": "renewer",
+     "title": "Library that renews itself",
+     "world": "blocks",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      11.3,
+      316.7,
+      355.7,
+      380.0,
+      387.3
+     ],
+     "false": 6.3,
+     "stays": true,
+     "without": 360.7
+    },
+    {
+     "name": "renewer",
+     "title": "Library that renews itself",
+     "world": "sequences",
+     "seeds": 3,
+     "failed": 0,
+     "right": [
+      27.0,
+      91.7,
+      92.7,
+      94.7,
+      96.7
+     ],
+     "false": 18.7,
+     "stays": false,
+     "without": 99.0
+    },
+    {
      "name": "rewrite",
      "title": "Learns to rewrite",
      "world": "blocks",
@@ -1086,5 +1120,5 @@
    ]
   }
  ],
- "updated": "2026-12-29T00:49:30Z"
+ "updated": "2026-12-29T01:55:53Z"
 }
