@@ -605,3 +605,15 @@ Right answers at the last exam, mean of three seeds.
 that is full; it does not yet show a result above the full-size library (467 in `blocks`, section 8). `gardener` joins pruning with goals
 of its own and runs next.
 
+## 18. Goals with pruning: `gardener` (29.12.2026)
+
+12 lives (run 52439003474), none failed. The agent of the relay (`seeker`) with the pruning of section 17, at the same half limit. Right
+answers at the last exam, mean of three seeds.
+
+| World | Pruning | Stops when full |
+| --- | --- | --- |
+| `sequences` | 102 | 95 |
+| `blocks` | 469 | 374 |
+
+**Counts:** above in every seed of both worlds. `orchard` runs next: the same at the full library limit, in lives three times as long.
+
