@@ -1,8 +1,8 @@
 {
- "changed_at": "2026-12-29T22:57:32Z",
+ "changed_at": "2026-12-29T23:34:37Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
- "plan_updated": "2026-12-29T22:57:21Z",
+ "plan_updated": "2026-12-29T23:34:04Z",
  "stage": "1. Seven goals: one agent that holds them on the first island",
  "stages": {
   "0": "finished",
@@ -104,24 +104,24 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-29T23:34:05Z 6bd640d long lives: no decline over four weeks, and nothing new after day 19",
    "2026-12-29T22:57:21Z 8529664 stirred, second confirmation: a smaller gain on the outdated law, none on the whole exam",
    "2026-12-29T22:47:00Z a7e48b6 plan: a second set of islands for the switch stirred",
    "2026-12-29T22:46:51Z 01acb39 stirred confirmed once on fresh islands; the earlier recheck gain did not repeat",
    "2026-12-29T22:36:48Z f355ae2 plan: islands used to confirm the switch stirred",
    "2026-12-29T22:32:09Z e6c7a1c progress: the finder is confirmed; a cheaper way to re-ask is screened",
    "2026-12-29T22:01:27Z e8d7e8a ideas: what helps against an outdated law, and what it costs on the first island",
-   "2026-12-29T21:48:06Z a8cfd22 progress: the second island is measured; the finder learner is step 2.2",
-   "2026-12-29T21:19:25Z ae415af ideas: what the second island has shown so far"
+   "2026-12-29T21:48:06Z a8cfd22 progress: the second island is measured; the finder learner is step 2.2"
   ],
   "Aether_Lab": [
+   "2026-12-29T23:33:38Z 3d378d7 trial: --cases kept nothing since the job grew by the days of a life",
    "2026-12-29T22:31:57Z ac92182 the switch stirred: answers are old when the world has since shown something new",
    "2026-12-29T21:56:09Z eb8a235 the switch wary: old answers are asked again only after one was contradicted",
    "2026-12-29T21:37:34Z 65e1918 the switch glance: ask old answers again only where it stands",
    "2026-12-29T21:26:36Z 05d2513 far island: draft bars for the Owner, nothing fixed",
    "2026-12-29T21:26:15Z 307c8f2 the switch recheck: what was answered long ago is worth asking again",
    "2026-12-29T21:25:15Z 63fab4a the finder lives with inquest: an offered act gets numbers there too",
-   "2026-12-29T21:19:12Z d65c558 the switch revise: a change that contradicts older ones on what counts drops them",
-   "2026-12-29T21:08:51Z 852a4be the finder returns to the place; the switch unstuck breaks off pacing between a few cells"
+   "2026-12-29T21:19:12Z d65c558 the switch revise: a change that contradicts older ones on what counts drops them"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -139,6 +139,12 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island long-cases",
+   "started": "2026-12-29T23:33:42Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52637761068"
+  },
   {
    "title": "island near-stirred-again",
    "started": "2026-12-29T22:47:04Z",
@@ -192,12 +198,6 @@
    "started": "2026-12-29T21:37:40Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52619201256"
-  },
-  {
-   "title": "island near-glance",
-   "started": "2026-12-29T21:37:39Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52619198453"
   }
  ]
 }
