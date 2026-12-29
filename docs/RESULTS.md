@@ -538,3 +538,16 @@ Right answers at the last exam, mean of three seeds.
 **Steering by the forecast does not count:** not above in all three seeds in either world. A forecast that passes as a forecast is not
 yet a good guide to what to work on.
 
+## 13. Leaving the hopeless: `sifter` (29.12.2026)
+
+12 lives (run 52404254952), none failed. The third of the unsolved sequences the model believes in least gets no practice, against
+`seeker` as it is. Right answers at the last exam, mean of three seeds.
+
+| World | With | Without |
+| --- | --- | --- |
+| `sequences` | 104 | 100 |
+| `blocks` | 460 | 493 |
+
+**Does not count:** not above in every seed in `sequences`, worse in `blocks`. With `aimer` (section 12) this is the second time the
+forecast passes as a forecast and fails as a guide to work.
+
