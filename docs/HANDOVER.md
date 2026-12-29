@@ -24,22 +24,24 @@ Plan of 2026-12-29T20:25:30Z (UTC). Stage 1. Seven goals: one agent that holds t
 | --- | --- | --- |
 | 1.4 Fourth learner: the best group, frozen, judged once | later | The rule froze none: the weakest bar had to hold on 13 of 16 islands, the best agent reached 9; goal 4 cannot reach 13 on this island |
 | 1.7 The breeder: a program proposes mixtures and settings | later | Starts when the switches that help are known |
-| 2.1 Second island: specification, floor, ceiling, bars | **under way** | World and exam built; floor, ceiling and the share of one day are being measured; no bar yet |
+| 2.1 Second island: specification, floor, ceiling, bars | **under way** | Floor 3%, ceiling 100%, one day teaches 19%; draft bars wait for the Owner |
+| 2.2 A learner for the second island: the finder | **under way** | Finds the kiln and the bog; switches against stale laws being confirmed |
 
 How to go on with each:
 
 - **1.4** Rule: docs/IDEAS.md section 1, "How the fourth learner is chosen", applied exactly, to agents with the switch hindsight on (step 1.8); the choice needs a set of 16 islands not yet used (65 to 80 screened hindsight). Freeze = island/fourth.py plus name in run.py LEARNERS, one commit. Then island.yml with --learners fourth --seeds 4001-4005 --lives random.none,told.none,learner.none,forgetful.none,unguarded.none,aimless.none,rote.none,learner.body,learner.rule,learner.harm,unkept.harm; marks by python -m island.judge. Record in docs/RESULTS.md and control-center/goals.json.
 - **1.7** After 1.4. A program proposes mixtures and settings, drops the weak after 4 islands, keeps a record; it must beat the best mixture chosen by hand on fresh islands.
-- **2.1** Design: docs/NEW_WORLD.md section 3. New files beside the old ones, the first island is not changed. Floor (random), ceiling (told) and the share one day teaches are measured before any bar is written; the Owner is told the bars. Bar for own goals (from step 1.9): measure how fast the exam share rises (day 1 and the mean of the week), not only day 7, and keep the bar reachable where the control does well (a share of the gap to 1.0, not 1.5 times). Built 29.12: Lab island/far_laws.py, far_world.py, far_exam.py, far_run.py; series far-first (seeds 301-316, random, told, learner, forgetful; lives in Aether-data lab/island/far-first-*). Read it, take from it the floor, ceiling, the share of one day and how copies differ; then draft bars for the Owner, fix none before he has seen them.
+- **2.1** Design: docs/NEW_WORLD.md section 3. New files beside the old ones, the first island is not changed. Floor (random), ceiling (told) and the share one day teaches are measured before any bar is written; the Owner is told the bars. Bar for own goals (from step 1.9): measure how fast the exam share rises (day 1 and the mean of the week), not only day 7, and keep the bar reachable where the control does well (a share of the gap to 1.0, not 1.5 times). Built 29.12: Lab island/far_laws.py, far_world.py, far_exam.py, far_run.py; series far-first (seeds 301-316, random, told, learner, forgetful; lives in Aether-data lab/island/far-first-*). Read it, take from it the floor, ceiling, the share of one day and how copies differ; then draft bars for the Owner, fix none before he has seen them. Measured on 29.12: see docs/IDEAS.md section 7; identical agents differ widely on one island, so bars hold on the mean of many islands; the draft is in Lab island/README.md, The far island.
+- **2.2** Lab island/finder.py and the switches rested, unstuck, revise, recheck, glance, inquest of ideas.py. Screened on 301 to 316, confirmed on 317 to 332; what a switch costs on the first island is measured on 49 to 64. Freeze only after the bars are fixed, then judge once on new seeds.
 
 Goals held: first learner 1, 3, 6; second learner 1, 3, 5, 6; third learner 3, 6, 7.
 
 Last series on the islands:
 
+- 2026-12-29T21:37:40Z [island far-confirm](https://github.com/ecooorg/Aether_Lab/actions/runs/52619201256): success
+- 2026-12-29T21:37:39Z [island near-glance](https://github.com/ecooorg/Aether_Lab/actions/runs/52619198453): in_progress
+- 2026-12-29T21:37:38Z [island far-combine](https://github.com/ecooorg/Aether_Lab/actions/runs/52619195625): in_progress
 - 2026-12-29T21:26:20Z [island near-recheck](https://github.com/ecooorg/Aether_Lab/actions/runs/52617279949): success
-- 2026-12-29T21:26:19Z [island far-recheck](https://github.com/ecooorg/Aether_Lab/actions/runs/52617276763): success
-- 2026-12-29T21:19:16Z [island near-revise](https://github.com/ecooorg/Aether_Lab/actions/runs/52616067757): success
-- 2026-12-29T21:19:15Z [island far-revise](https://github.com/ecooorg/Aether_Lab/actions/runs/52616064585): success
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone
