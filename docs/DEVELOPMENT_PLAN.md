@@ -50,7 +50,7 @@ and the shares are planned to even out step by step.
 
 | Part of the goal | Effort now | Measured by | Running now |
 | --- | --- | --- | --- |
-| 1. Grows from its own experience | Most | Right answers on unseen sequences, with and without its memory | Prototypes and teams of the tournament; `team3` did not count; `renewer` helped in one world only; `pruner`, which drops the longest first, counts ([Results](RESULTS.md), section 17); `gardener`, the same with goals, counts too (section 18); `orchard`, at the full limit, helped in one world only (section 19) |
+| 1. Grows from its own experience | Most | Right answers on unseen sequences, with and without its memory | Prototypes and teams of the tournament; `team3` did not count; `renewer` helped in one world only; `pruner`, which drops the longest first, counts ([Results](RESULTS.md), section 17); `gardener`, the same with goals, counts too (section 18); `orchard`, at the full limit, helped in one world only (section 19). Approved by the Owner on 2026-12-29 and queued: improved versions of what did not count (`thinner`, `frontier`, `team4`), the network as a proposer that claims less, and a second relay with `gardener` after the first one ends |
 | 2. Knows what it can and cannot do | Medium | A forecast made before trying ranks held-out sequences by being solved better than simplicity does | `knower`: passed (0.64 and 0.62); `aimer` and `sifter` did not count: the forecast does not yet steer work |
 | 3. Sets its own goals and acts without being asked | Least | Its own choice of work beats the same work chosen by chance | `chooser`: counted in `blocks`, not in `sequences`; `seeker`, goals of its own, in a relay of up to a day (`relay.yml`) |
 

@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TITLES = {
-    "team": "Team of three ideas", "team2": "Team of six ideas", "compose": "Composed programs", "breeding": "Breeding library", "chooser": "Own choice", "knower": "Knows what it can", "aimer": "Goals by its forecast", "sifter": "Leaving the hopeless", "team3": "Team with goals", "renewer": "Library that renews itself", "pruner": "Pruning the longest", "gardener": "Goals with pruning", "orchard": "Pruning at the full size",
+    "team": "Team of three ideas", "team2": "Team of six ideas", "compose": "Composed programs", "breeding": "Breeding library", "chooser": "Own choice", "knower": "Knows what it can", "aimer": "Goals by its forecast", "sifter": "Leaving the hopeless", "team3": "Team with goals", "renewer": "Library that renews itself", "pruner": "Pruning the longest", "gardener": "Goals with pruning", "orchard": "Pruning at the full size", "thinner": "Pruning leaning to the long", "frontier": "Goals at the edge", "team4": "One goal for the team",
     "library": "Library from experience", "neighbours": "Experience that resembles", "descent": "Descent to the simpler",
     "lists": "Language with lists", "networks": "Three networks", "rewrite": "Learns to rewrite", "double": "Two solutions",
     "laws": "Conjecture and sceptic", "rules": "Rules that spare work", "language": "Growing language",
