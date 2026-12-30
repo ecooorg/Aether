@@ -39,7 +39,7 @@ Last series on the islands:
 
 - 2026-12-30T14:31:55Z [island winner-confirm](https://github.com/ecooorg/Aether_Lab/actions/runs/52770735301): in_progress
 - 2026-12-30T13:29:54Z [island leaders-a-check](https://github.com/ecooorg/Aether_Lab/actions/runs/52760097285): success
-- 2026-12-30T13:29:53Z [island conveyor-b](https://github.com/ecooorg/Aether_Lab/actions/runs/52760094310): in_progress
+- 2026-12-30T13:29:53Z [island conveyor-b](https://github.com/ecooorg/Aether_Lab/actions/runs/52760094310): success
 - 2026-12-30T13:11:50Z [island chorus-kin-twice](https://github.com/ecooorg/Aether_Lab/actions/runs/52757079991): success
 <!-- END STATE -->
 
