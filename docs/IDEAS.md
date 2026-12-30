@@ -136,7 +136,7 @@ frozen.
 **What came out (30.12.2026, 10:05 UTC; 352 lives, none failed). None is frozen.** Islands of 481 to 496 on which each bar failed, without and with
 `letgo`: ranking 3 and 2 (2 not counted), body 0 and 0, curiosity 2 and 2, initiative 3 and 4, understanding 5 and 4, discovery 0 and 0, growth 3
 and 4. The weakest fails on 5 and 4 islands; 3 were allowed. 4001 to 4005 stay unused. Every island lost by understanding is lost on the changed law:
-five days in, the agent holds 0.64 to 0.80 of what it holds in the unchanged life. `letgo` against the same agent without it: exam of day 7 -0.01
+five days in, the agent holds 0.65 to 0.80 of what it holds in the unchanged life. `letgo` against the same agent without it: exam of day 7 -0.01
 (95% -0.05 to 0.02) on these islands and -0.02 (-0.06 to 0.01) on 461 to 476, steps beside the noise no fewer; it ends the loop it was made for
 and gains nothing that the bars see.
 
