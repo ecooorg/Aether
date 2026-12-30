@@ -281,6 +281,8 @@ to 364, 64 lives, all on the same laws as the week):
 
 - No decline with memory: one life of 32 ended more than 0.05 under its day 7. A small gain in the second week, none after it.
 - `stirred` keeps its gain on the outdated law to the end of the fourth week.
-- **A new weak point:** 3 lives of 32 spent 11 to 22% of all their time by the noise stone (none of the forgetting ones; in week-long
-  lives this was rare). When in the four weeks this happens is being measured.
+- **A new weak point, and it was not the noise:** 3 lives of 32 spent 11 to 22% of all their time by the noise stone, one of them the last
+  six days without a break. One such life replayed (island 350): the agent stood in a **pocket of loose things** beside the stone, with no
+  way home and a full bag, and walked about inside for days. The counter of time by the noise stone only showed where the pocket was.
+  Switch `out` (lay one thing down, take the one that bars the way) ends it in a test; its measurement on the islands follows.
 
