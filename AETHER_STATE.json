@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T19:03:18Z",
+ "changed_at": "2026-12-30T19:17:42Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -27,9 +27,9 @@
    "id": "1.7",
    "title": "The breeder: a program proposes mixtures and settings",
    "state": "now",
-   "text": "Runs without waiting for generations. No mixture of it has yet beaten the hand-made one on islands it was not chosen on",
+   "text": "Best so far: Mizar, assembled from what helped each bar; 4 of 8 marks. No agent holds all seven goals",
    "evidence": null,
-   "how": "After 1.4. A program proposes mixtures and settings, drops the weak after 4 islands, keeps a record; it must beat the best mixture chosen by hand on fresh islands."
+   "how": "Read docs/AGENT_LEADERS.md. Read series mizar-check (2101-2132) and conveyor-e (2001+) with python -m island.report and island.rating; record in docs/IDEAS.md, AGENT_LEADERS.md, AGENT_RATING.md. Then mend, by replaying failed lives, memory, initiative, falls, relearning; separate the four switches of the initiative best. Ask every winner again on 32 fresh islands. Keep a series running always."
   }
  ],
  "goals_held": {
@@ -59,14 +59,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-30T19:11:40Z 3923749 Leading agents documented; handover for the next conversation",
    "2026-12-30T19:00:50Z ec850af Assembled agents: Mizar holds four marks; rating",
    "2026-12-30T18:13:07Z bf91fb1 tuner did not hold; rating after the fourth conveyor and tuner-leaders",
    "2026-12-30T16:54:02Z 22d5b8c Seeds 1901 to 1924: the assembled agents",
    "2026-12-30T16:39:21Z 640e588 The leaders on all goals, the switch tuner, the other goals in the rating",
    "2026-12-30T16:29:22Z 090d78e Rating: the leaders on the same 24 islands, and the conveyor's third run",
    "2026-12-30T15:59:16Z bdad9ba Index the agent rating",
-   "2026-12-30T15:51:46Z 2cc11af Rating: how near each bar was reached and what was missing",
-   "2026-12-30T15:40:27Z 5f014f7 Names for the leaders in the agent rating"
+   "2026-12-30T15:51:46Z 2cc11af Rating: how near each bar was reached and what was missing"
   ],
   "Aether_Lab": [
    "2026-12-30T16:53:40Z af17408 Rating: the other goals, for agents whose every life was lived",
