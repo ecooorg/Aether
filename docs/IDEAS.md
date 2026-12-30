@@ -97,6 +97,12 @@ without switches: day 1 0.81 against 0.45, day 4 0.86 against 0.53, day 7 0.87 a
 skills early, a week of chance catches up, so the bar "1.5 times on day 7" asks more of the island than of the agent: without switches it holds on 12 of 16
 islands on day 1 and on 9 on day 7. The bar of the first island stays; the second one measures the speed.
 
+**Diary and barren (30.12.2026, island of late causes).** `diary` (of `finder.py`): pit tasks 0.01 to 0.91 judged (Results, section 9). It then collapsed
+4.5 times a week: it tasted every new surface its acts made, and what is not food hurts. `barren`: a surface of which two tastes gave nothing is not
+tasted again. Fresh islands 681 to 696, sixteen lives each, `barren` against `diary` alone: collapses 1.9 against 4.5 (difference -2.6, 95% -3.2 to -2.0),
+whole exam 0.87 against 0.83 (+0.04, -0.01 to 0.09), pit tasks 0.89 against 0.95 (-0.06, -0.12 to 0.00; bar 0.75). Far island 429 to 444: collapses 1.4
+against 2.6, exam 0.88 against 0.89. First island 445 to 460: exam 0.91 against 0.90. Both made by the assistant.
+
 ## 2. Nearest relatives of the ideas made here
 
 | Idea | Nearest known | What is different here |

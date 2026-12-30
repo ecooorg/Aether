@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-30T08:15:41Z",
+ "updated": "2026-12-30T08:35:12Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -155,10 +155,17 @@
   {
    "id": "2.4",
    "title": "Keeper stays on its feet",
+   "state": "done",
+   "text": "Switch barren: 1.9 collapses a week instead of 4.5 (16 fresh islands); exam not worse, pit tasks 0.89 (bar 0.75)",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md"
+  },
+  {
+   "id": "1.10",
+   "title": "The newest agent on all marks of the first island",
    "state": "now",
-   "text": "It collapses 4.6 times a week against about 1.8 without the diary",
+   "text": "Development islands 461-476; nothing is judged",
    "evidence": null,
-   "how": "Island late, development islands 665-680 (not used). Find in the life of a collapse what the diary's errands (finder.fetch, put_down, here_and_now) do while the agent is spent; the late part must stay over 0.75; keeper stays frozen, the mended one gets a new name."
+   "how": "Series stage1-dev of island.yml (learner: voyager switches + diary + barren, 11 arms). Count on how many islands each bar holds, as in IDEAS section 1; goals 1 and 4 have faulty bars: put the decision to the Owner with numbers."
   }
  ],
  "past": [

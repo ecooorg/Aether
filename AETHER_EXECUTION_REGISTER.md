@@ -3,7 +3,7 @@
 > Made from `AETHER_PROGRESS.json` by `scripts/render_execution_register.py`; never edited by hand. The
 > [Control Center](https://cc.ecooorg.workers.dev) shows the same file. What the stages mean: [development plan](docs/DEVELOPMENT_PLAN.md).
 
-Updated 2026-12-30T08:15:41Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
+Updated 2026-12-30T08:35:12Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
 
 ## Stages
 
@@ -46,7 +46,8 @@ Updated 2026-12-30T08:15:41Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | &nbsp;&nbsp;- subtask | Finished | out mended: never shuts itself in, eats to free a hand. Worst far lives 0.55 to 0.72 | |
 | &nbsp;&nbsp;- subtask | Finished | Frozen and judged once on islands 5001 to 5016 | |
 | **2.3** Causes that act days later on the second island | **Finished** | Keeper with a diary passed the bar written beforehand: 0.91 on tasks that need the pit (bar 0.75, forgetting 0.00) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md) |
-| **2.4** Keeper stays on its feet | **In progress (current focus)** | It collapses 4.6 times a week against about 1.8 without the diary |  |
+| **2.4** Keeper stays on its feet | **Finished** | Switch barren: 1.9 collapses a week instead of 4.5 (16 fresh islands); exam not worse, pit tasks 0.89 (bar 0.75) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
+| **1.10** The newest agent on all marks of the first island | **In progress (current focus)** | Development islands 461-476; nothing is judged |  |
 
 ## Written ahead (passes no gate)
 
