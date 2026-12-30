@@ -127,6 +127,12 @@ Own goals teach more everywhere; a bar on the ratio of scores cannot say so wher
 the other once the other was carried. Beside the noise stone it counted against curiosity. With `letgo` the share of steps beside the noise fell
 from 0.031 to 0.012 and from 0.021 to 0.011 on the two lives looked at. Made by the assistant; series on all marks under way.
 
+**The choice of the fourth learner under the reworded bars (written 30.12.2026 before any result of islands 481 to 496 was seen).** On that day the
+Owner reworded three bars (Lab `island/README.md`, "Marks and bars"). The rule of "How the fourth learner is chosen" stands. It is applied to two
+agents, the voyager switches with `diary+barren`, with and without `letgo`, on islands 481 to 496, which no earlier series used. An island that the
+ranking bar does not count is not a failure: the weakest bar among goals 1, 3, 4, 5, 6 and 7 must fail on at most 3 of the 16 islands, or none is
+frozen.
+
 ## 2. Nearest relatives of the ideas made here
 
 | Idea | Nearest known | What is different here |
