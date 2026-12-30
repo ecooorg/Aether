@@ -91,7 +91,7 @@
     "state": "now",
     "text": "Approved by the Owner. Stop rule written; training on generated worlds comes next",
     "evidence": null,
-    "how": "Rule: docs/IDEAS.md section 9, applied exactly. Code island/intuition*.py of Aether_Lab; train on a Kaggle GPU; test islands 4301-4332 once."
+    "how": "Rule: IDEAS.md section 9. Code island/intuition*.py; two sizes training on Kaggle (aether-intuition); choose on 4333-4348, judge 4301 once."
   },
   {
    "id": "2.1",
