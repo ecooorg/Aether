@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T04:32:34Z",
+ "changed_at": "2026-12-30T06:00:51Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T02:29:04Z",
@@ -112,24 +112,24 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-30T05:55:26Z e3d8f59 Plan: seeds 5001 to 5016 are the far island's judged islands",
+   "2026-12-30T05:47:22Z 81baf26 Plan: the development seeds used overnight",
    "2026-12-30T03:51:39Z fbed764 The learner no longer shuts itself in: two more traps found and mended",
    "2026-12-30T02:29:05Z 221b2a9 the mended switch out, measured again: clear gain on both islands",
    "2026-12-30T02:04:14Z f54f59c plan: islands for the mended switch out",
    "2026-12-30T01:58:53Z bea97a5 switch out confirmed on fresh islands: walled-in lives end",
    "2026-12-30T01:49:57Z be9a57b plan: islands used for the switch out",
-   "2026-12-30T01:31:40Z 3364c6b the noisy lives were walled in by loose things; switch out",
-   "2026-12-30T01:02:11Z 95a3f63 long lives on the second island: no decline; three lives turn to noise",
-   "2026-12-29T23:48:31Z c636842 long lives: hindsight judges itself better from the same memory"
+   "2026-12-30T01:31:40Z 3364c6b the noisy lives were walled in by loose things; switch out"
   ],
   "Aether_Lab": [
+   "2026-12-30T05:55:23Z 2486c94 Freeze the far island's first learner (voyager), fix its bars and write their judge",
+   "2026-12-30T05:47:19Z 162c4c7 Docstring: what the switch out does now",
    "2026-12-30T03:38:18Z 582536f Out: with no place to lay anything down, eat one to free a hand",
    "2026-12-30T02:40:13Z b066d6b Out: never lay down the thing that would wall it in; see the walls at home too",
    "2026-12-30T02:04:08Z 36ce10e out: walk away after opening a way, so that the gap is not filled and opened over and over",
    "2026-12-30T01:31:28Z 96a5d86 the switch out: walled in by loose things, it takes one down and leaves",
    "2026-12-30T01:02:06Z 6546bde far lives: tell the steps spent by the noise stone day by day",
-   "2026-12-29T23:33:38Z 3d378d7 trial: --cases kept nothing since the job grew by the days of a life",
-   "2026-12-29T22:31:57Z ac92182 the switch stirred: answers are old when the world has since shown something new",
-   "2026-12-29T21:56:09Z eb8a235 the switch wary: old answers are asked again only after one was contradicted"
+   "2026-12-29T23:33:38Z 3d378d7 trial: --cases kept nothing since the job grew by the days of a life"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -147,6 +147,18 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island far-judged",
+   "started": "2026-12-30T05:59:54Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52691011333"
+  },
+  {
+   "title": "island far-judged-floor",
+   "started": "2026-12-30T05:57:34Z",
+   "status": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52690727875"
+  },
   {
    "title": "island far-forget",
    "started": "2026-12-30T04:30:43Z",
@@ -194,18 +206,6 @@
    "started": "2026-12-30T02:40:42Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52664757001"
-  },
-  {
-   "title": "island far-out3",
-   "started": "2026-12-30T02:40:41Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52664754264"
-  },
-  {
-   "title": "island far-out2-long",
-   "started": "2026-12-30T02:04:13Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52659709386"
   }
  ]
 }
