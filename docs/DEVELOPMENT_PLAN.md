@@ -71,7 +71,12 @@ confirmations, then screenings.
 | 801 to 1200 | The conveyor's second run |
 | 1201 to 1216 | The first conveyor's leaders beside the best hand-made mixture |
 | 1217 to 1248 | The leader of those asked again |
-| 1301 and up | The conveyor's third run |
+| 1301 to 1400 | The conveyor's third run |
+| 1401 to 1424 | The switch `tuner` beside the best hand-made mixture |
+| 1501 to 1524 | The leaders of the rating asked again, side by side |
+| 1601 to 1616 | Three leaders on all eleven arms |
+| 1701 and up | The conveyor's fourth run |
+| 1801 to 1832 | `tuner` on three leaders |
 | 4001 to 4005 | Kept for the fourth learner |
 | late 601 to 632 | Island of late causes: floor, ceiling, controls |
 | late 633 to 648; 649 to 664 | The switch `diary` chosen; confirmed |

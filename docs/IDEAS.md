@@ -415,3 +415,25 @@ hundreds of times in one life. It now walks a few steps home first (3 to 6 takes
 - The second mend changes nothing on the first island and in 24 far lives of 32; it saves the lives that were shut in.
 - On these newest first islands the gain of `out` is small (+0.012, standard error 0.009 by island), less than on 145 to 176 (+0.028).
 
+
+**The leaders of the rating, side by side and on all goals (30.12.2026).** Six leaders lived 24 new islands (1501 to 1524): Rigel 0.903,
+Sirius 0.902, Vega 0.896, Capella 0.885, Deneb 0.884, Altair 0.847 by the rating's score. Three of them then lived all eleven arms on
+16 more (1601 to 1616). A goal counts only if it is held on every island (a changed body may be missed once):
+
+| Islands held of 16 | Vega | Sirius | Capella |
+| --- | --- | --- | --- |
+| 1 ranks what it will manage (of the islands that have an order) | 12 of 13 | 10 of 14 | 15 of 16 |
+| 1 notices a changed body | 16 | 16 | 14 |
+| 2 memory | 10 | 14 | 14 |
+| 3 curiosity | 16 | 14 | 15 |
+| 4 initiative | 13 | 12 | 7 |
+| 5 unseen cases; day 5 after the rule changed | 16; 12 | 16; 13 | 16; 13 |
+| 6 discovery | 16 | 16 | 16 |
+| 7 no share falls; planted harm undone | 13; 16 | 11; 16 | 12; 16 |
+
+No agent holds all goals. Vega holds a changed body, curiosity and discovery whole. What is nearest and still open: ranking (one island),
+memory, initiative, falls of a day's exam and relearning.
+
+**`tuner`, the agent choosing its own manner of foretelling** (1401 to 1424, beside the best hand-made mixture): ranking held on 18 of 21
+islands against 14 of 19, day 5 after the rule change +0.014, exam -0.004, falls held on 19 against 21. Not established; asked again on
+three leaders (1801 to 1832).
