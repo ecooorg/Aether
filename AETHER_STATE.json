@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T08:27:33Z",
+ "changed_at": "2026-12-30T08:31:37Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:15:41Z",
@@ -73,8 +73,7 @@
    "2026-12-30T05:55:26Z e3d8f59 Plan: seeds 5001 to 5016 are the far island's judged islands",
    "2026-12-30T05:47:22Z 81baf26 Plan: the development seeds used overnight",
    "2026-12-30T03:51:39Z fbed764 The learner no longer shuts itself in: two more traps found and mended",
-   "2026-12-30T02:29:05Z 221b2a9 the mended switch out, measured again: clear gain on both islands",
-   "2026-12-30T02:04:14Z f54f59c plan: islands for the mended switch out"
+   "2026-12-30T02:29:05Z 221b2a9 the mended switch out, measured again: clear gain on both islands"
   ],
   "Aether_Lab": [
    "2026-12-30T08:18:54Z 5906d64 Switch barren: stop tasting a surface that twice gave nothing (keeper's collapses were poison from tasting what it made)",
@@ -102,6 +101,18 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island barren-confirm",
+   "started": "2026-12-30T08:27:49Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52711852876"
+  },
+  {
+   "title": "island barren-near",
+   "started": "2026-12-30T08:27:43Z",
+   "status": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52711840278"
+  },
   {
    "title": "island barren-far",
    "started": "2026-12-30T08:18:59Z",
@@ -149,18 +160,6 @@
    "started": "2026-12-30T07:09:38Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52700554886"
-  },
-  {
-   "title": "island late-dev",
-   "started": "2026-12-30T06:48:08Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52697592617"
-  },
-  {
-   "title": "island far-judged",
-   "started": "2026-12-30T05:59:54Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52691011333"
   }
  ]
 }
