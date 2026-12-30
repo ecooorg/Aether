@@ -1,6 +1,9 @@
 # Rating of agents
 
-Made by the Lab's `island/rating.py` from every life kept; do not edit by hand. **Score** is the mean of the exam and the five bars' shares. **Exam** is the exam of day 7 with each island's hardness taken out. The other columns are islands held of islands measured. A place here chooses whom to ask again, it proves nothing by itself: series were lived by different versions of the code, and many agents on few islands.
+Made by the Lab's `island/rating.py` from every life kept; do not edit by hand. **Score** is the mean of
+the exam and the five bars' shares. **Exam** is the exam of day 7 with each island's hardness taken out.
+The other columns are islands held of islands measured. A place here chooses whom to ask again, it proves
+nothing by itself: series were lived by different versions of the code, and many agents on few islands.
 
 Lives counted: 10655. Agents on the first island: 364, of them rated: 22.
 
@@ -8,9 +11,9 @@ Lives counted: 10655. Agents on the first island: 364, of them rated: 22.
 
 | # | Agent | Score | Exam | ranking | noise | no fall | anew | initiative | Islands |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | A1 | 0.861 | 0.898 | 22/28 | 28/28 | 26/28 | 21/28 | 26/28 | 28 |
-| 2 | A2 | 0.848 | 0.929 | 15/16 | 19/20 | 17/20 | 16/20 | 16/20 | 20 |
-| 3 | A3 | 0.843 | 0.926 | 40/50 | 51/56 | 44/56 | 46/56 | 49/56 | 56 |
+| 1 | Vega | 0.861 | 0.898 | 22/28 | 28/28 | 26/28 | 21/28 | 26/28 | 28 |
+| 2 | Altair | 0.848 | 0.929 | 15/16 | 19/20 | 17/20 | 16/20 | 16/20 | 20 |
+| 3 | Sirius | 0.843 | 0.926 | 40/50 | 51/56 | 44/56 | 46/56 | 49/56 | 56 |
 | 4 | A4 | 0.842 | 0.881 | 21/28 | 32/32 | 30/32 | 14/16 | 12/16 | 32 |
 | 5 | A5 | 0.838 | 0.909 | 109/130 | 121/144 | 118/144 | 114/136 | 84/104 | 144 |
 | 6 | A6 | 0.830 | 0.885 | 25/26 | 27/28 | 19/28 | 25/28 | 20/28 | 28 |
@@ -35,10 +38,10 @@ Lives counted: 10655. Agents on the first island: 364, of them rated: 22.
 
 | # | Agent | Score | Exam | ranking | noise | no fall | anew | initiative | Islands |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | A23 | 0.899 | 0.916 | 74/90 | 94/96 | 91/96 | 83/96 | - | 96 |
-| 2 | A24 | 0.887 | 0.894 | 122/135 | 134/144 | 123/144 | 126/144 | - | 144 |
+| 1 | Rigel | 0.899 | 0.916 | 74/90 | 94/96 | 91/96 | 83/96 | - | 96 |
+| 2 | Capella | 0.887 | 0.894 | 122/135 | 134/144 | 123/144 | 126/144 | - | 144 |
 | 3 | A25 | 0.884 | 0.879 | 13/14 | 16/16 | 15/16 | 14/16 | - | 16 |
-| 4 | A26 | 0.884 | 0.947 | 10/12 | 11/12 | 12/12 | 12/12 | 11/12 | 12 |
+| 4 | Deneb | 0.884 | 0.947 | 10/12 | 11/12 | 12/12 | 12/12 | 11/12 | 12 |
 | 5 | A27 | 0.873 | 0.780 | 12/12 | 12/12 | 11/12 | - | - | 12 |
 | 6 | A28 | 0.873 | 0.888 | 12/14 | 16/16 | 14/16 | 15/16 | - | 16 |
 | 7 | A29 | 0.869 | 0.935 | 11/11 | 12/12 | 11/12 | 10/12 | 10/12 | 12 |
@@ -83,9 +86,9 @@ Lives counted: 10655. Agents on the first island: 364, of them rated: 22.
 
 ## Who is who
 
-- **A1**: `finder.barren+births+diary+habit+hard+hindsight+hunger+out+recheck+revise+stirred+unstuck`
-- **A2**: `finder.barren+diary+eclipse+hard+hindsight+hunger+inquest+letgo+out+recheck+rested+revise+stirred+unstuck`
-- **A3**: `finder.barren+diary+glance+hard+hindsight+hunger+inquest+out+recheck+rested+silence+stirred+unstuck`
+- **Vega**: `finder.barren+births+diary+habit+hard+hindsight+hunger+out+recheck+revise+stirred+unstuck`
+- **Altair**: `finder.barren+diary+eclipse+hard+hindsight+hunger+inquest+letgo+out+recheck+rested+revise+stirred+unstuck`
+- **Sirius**: `finder.barren+diary+glance+hard+hindsight+hunger+inquest+out+recheck+rested+silence+stirred+unstuck`
 - **A4**: `ideas.hard+hindsight+hunger`
 - **A5**: `finder.barren+diary+hard+hindsight+hunger+out+recheck+rested+revise+stirred+unstuck`
 - **A6**: `finder.births+diary+dream+hard+hindsight+hunger+out+recheck+rested+revise+stirred`
@@ -105,10 +108,10 @@ Lives counted: 10655. Agents on the first island: 364, of them rated: 22.
 - **A20**: `ideas.hunger+inquest`
 - **A21**: `ideas.hunger+inquest+letter`
 - **A22**: `third`
-- **A23**: `ideas.hard+hindsight+hunger+out+rested`
-- **A24**: `ideas.hard+hindsight+hunger+rested`
+- **Rigel**: `ideas.hard+hindsight+hunger+out+rested`
+- **Capella**: `ideas.hard+hindsight+hunger+rested`
 - **A25**: `planted.copy-3.ideas.hard+hindsight+hunger`
-- **A26**: `finder.diary+hindsight+hunger+inquest+letter+out+recheck+revise+stirred+unstuck`
+- **Deneb**: `finder.diary+hindsight+hunger+inquest+letter+out+recheck+revise+stirred+unstuck`
 - **A27**: `ideas.letter`
 - **A28**: `ideas.glance+hard+hindsight+hunger+rested+revise`
 - **A29**: `finder.barren+diary+hindsight+hunger+out+recheck+revise+stirred+unstuck`
