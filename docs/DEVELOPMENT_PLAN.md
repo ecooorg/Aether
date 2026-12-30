@@ -82,6 +82,7 @@ confirmations, then screenings.
 | 2101 to 2132 | Mizar, the best assembled agent, and its crosses, on all arms |
 | 2301 and up | The conveyor's sixth run, from Mizar and the assembled ones |
 | 4001 to 4005 | Kept for the fourth learner |
+| 4101 to 4132 | The four switches of "initiative best" asked apart (series initiative-split) |
 | late 601 to 632 | Island of late causes: floor, ceiling, controls |
 | late 633 to 648; 649 to 664 | The switch `diary` chosen; confirmed |
 | late 6001 to 6016 | The judged islands of late causes: bar fixed and `keeper` frozen before any life there |

@@ -76,8 +76,10 @@ are different islands.
 
 ## What stands between them and seven goals
 
-1. **Memory** (bar: on day-1 laws twice what an agent that forgets every night has): best 19 of 24. Not yet looked into life by life. Start by
-   replaying the failed islands: is the learner low, or is the forgetting one high (it can relearn a law at once)? These need different mends.
+1. **Memory** (bar: on day-1 laws twice what an agent that forgets every night has): best 19 of 24. Looked into on 30.12.2026 over all
+   near lives kept that have both arms: 135 of 405 failed, and in 104 of them the forgetting agent already had over half, so the bar asked for
+   more than all the tasks. The learner itself was below 0.8 in 17. **Stage 1 does not ask goal 2** ([plan](DEVELOPMENT_PLAN.md), section 1):
+   no series is spent on this bar; goal 2 is asked on the far island, where it passed.
 2. **Initiative** (at most half the errors of chance goals): best 22 of 24. It is measured against errors, so on an island where both do well
    one or two tasks decide. Separate the four switches of "initiative best".
 3. **Falls of a day's exam** (at most 0.05): best 31 of 32. Smoothing the vote with yesterday's models was tried and helped only in part.
