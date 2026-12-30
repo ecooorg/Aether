@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T18:35:37Z",
+ "changed_at": "2026-12-30T19:03:18Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -59,14 +59,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-30T19:00:50Z ec850af Assembled agents: Mizar holds four marks; rating",
    "2026-12-30T18:13:07Z bf91fb1 tuner did not hold; rating after the fourth conveyor and tuner-leaders",
    "2026-12-30T16:54:02Z 22d5b8c Seeds 1901 to 1924: the assembled agents",
    "2026-12-30T16:39:21Z 640e588 The leaders on all goals, the switch tuner, the other goals in the rating",
    "2026-12-30T16:29:22Z 090d78e Rating: the leaders on the same 24 islands, and the conveyor's third run",
    "2026-12-30T15:59:16Z bdad9ba Index the agent rating",
    "2026-12-30T15:51:46Z 2cc11af Rating: how near each bar was reached and what was missing",
-   "2026-12-30T15:40:27Z 5f014f7 Names for the leaders in the agent rating",
-   "2026-12-30T15:33:08Z b239005 Rating of every agent over all lives kept"
+   "2026-12-30T15:40:27Z 5f014f7 Names for the leaders in the agent rating"
   ],
   "Aether_Lab": [
    "2026-12-30T16:53:40Z af17408 Rating: the other goals, for agents whose every life was lived",
@@ -95,6 +95,12 @@
  },
  "island_runs": [
   {
+   "title": "island mizar-check",
+   "started": "2026-12-30T19:00:47Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52818792504"
+  },
+  {
    "title": "island conveyor-e",
    "started": "2026-12-30T18:12:57Z",
    "status": "in_progress",
@@ -103,7 +109,7 @@
   {
    "title": "island assembled",
    "started": "2026-12-30T16:53:56Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52796388185"
   },
   {
@@ -147,12 +153,6 @@
    "started": "2026-12-30T14:31:55Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52770735301"
-  },
-  {
-   "title": "island leaders-a-check",
-   "started": "2026-12-30T13:29:54Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52760097285"
   }
  ]
 }
