@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T20:23:11Z",
+ "changed_at": "2026-12-30T20:52:26Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -37,7 +37,7 @@
    "state": "now",
    "text": "Approved by the Owner. Stop rule written; training on generated worlds comes next",
    "evidence": null,
-   "how": "Rule: docs/IDEAS.md section 9, applied exactly. Code island/intuition*.py of Aether_Lab; train on a Kaggle GPU; test islands 4301-4332 once."
+   "how": "Rule: IDEAS.md section 9. Code island/intuition*.py; two sizes training on Kaggle (aether-intuition); choose on 4333-4348, judge 4301 once."
   }
  ],
  "goals_held": {
@@ -67,24 +67,24 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-30T20:35:50Z bc9b5da Night of 30.12: islands used by the overnight series; intuition network in training",
    "2026-12-30T20:19:15Z 0b3f55f 1.12: intuition network, stop rule written before training",
    "2026-12-30T19:55:20Z 346e09a 1.7: series initiative-split and conveyor-e-leaders started",
    "2026-12-30T19:55:04Z b4b924f Memory bar looked into; seeds of initiative-split",
    "2026-12-30T19:45:27Z d956e55 Update HANDOVER.md",
    "2026-12-30T19:19:39Z b5a1700 conveyor-f queued for the time of the move",
    "2026-12-30T19:11:40Z 3923749 Leading agents documented; handover for the next conversation",
-   "2026-12-30T19:00:50Z ec850af Assembled agents: Mizar holds four marks; rating",
-   "2026-12-30T18:13:07Z bf91fb1 tuner did not hold; rating after the fourth conveyor and tuner-leaders"
+   "2026-12-30T19:00:50Z ec850af Assembled agents: Mizar holds four marks; rating"
   ],
   "Aether_Lab": [
+   "2026-12-30T20:35:14Z 273f151 island: train the intuition network in full precision",
+   "2026-12-30T20:34:55Z ac26d9b island: a small network for intuition about laws, its made-up lives and its comparison with the regression (step 1.12)",
    "2026-12-30T20:12:27Z edf301e island: tell what there is to ask once per inputs; lives are the same and about a quarter shorter",
    "2026-12-30T19:53:29Z 2c73dcd island README: link the rating, the path check failed",
    "2026-12-30T19:19:21Z 0653ea0 report: islands held per bar, agent by agent; Mizar named",
    "2026-12-30T16:53:40Z af17408 Rating: the other goals, for agents whose every life was lived",
    "2026-12-30T15:51:52Z dacd743 island: the rating keeps how near each bar was reached and what was missing",
-   "2026-12-30T15:46:50Z 353ce34 island: the rating of every agent over all lives kept, with names for its leaders",
-   "2026-12-30T15:46:50Z 23b9b00 Switch tuner: it tries ways of drawing its laws on its own memory and keeps the best",
-   "2026-12-30T13:29:34Z 14e8ba4 island: the conveyor shares out its given mixtures, and machines revisit on islands of their own"
+   "2026-12-30T15:46:50Z 353ce34 island: the rating of every agent over all lives kept, with names for its leaders"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
