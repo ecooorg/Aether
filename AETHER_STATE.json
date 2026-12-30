@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-29T23:47:33Z",
+ "changed_at": "2026-12-30T00:35:50Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-29T23:34:04Z",
@@ -104,14 +104,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-29T23:48:31Z c636842 long lives: hindsight judges itself better from the same memory",
    "2026-12-29T23:34:05Z 6bd640d long lives: no decline over four weeks, and nothing new after day 19",
    "2026-12-29T22:57:21Z 8529664 stirred, second confirmation: a smaller gain on the outdated law, none on the whole exam",
    "2026-12-29T22:47:00Z a7e48b6 plan: a second set of islands for the switch stirred",
    "2026-12-29T22:46:51Z 01acb39 stirred confirmed once on fresh islands; the earlier recheck gain did not repeat",
    "2026-12-29T22:36:48Z f355ae2 plan: islands used to confirm the switch stirred",
    "2026-12-29T22:32:09Z e6c7a1c progress: the finder is confirmed; a cheaper way to re-ask is screened",
-   "2026-12-29T22:01:27Z e8d7e8a ideas: what helps against an outdated law, and what it costs on the first island",
-   "2026-12-29T21:48:06Z a8cfd22 progress: the second island is measured; the finder learner is step 2.2"
+   "2026-12-29T22:01:27Z e8d7e8a ideas: what helps against an outdated law, and what it costs on the first island"
   ],
   "Aether_Lab": [
    "2026-12-29T23:33:38Z 3d378d7 trial: --cases kept nothing since the job grew by the days of a life",
@@ -139,6 +139,12 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island far-long",
+   "started": "2026-12-30T00:30:51Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52646389973"
+  },
   {
    "title": "island long-cases",
    "started": "2026-12-29T23:33:42Z",
@@ -192,12 +198,6 @@
    "started": "2026-12-29T21:56:13Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52622271872"
-  },
-  {
-   "title": "island far-confirm",
-   "started": "2026-12-29T21:37:40Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52619201256"
   }
  ]
 }
