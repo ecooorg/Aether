@@ -77,6 +77,7 @@ confirmations, then screenings.
 | 1601 to 1616 | Three leaders on all eleven arms |
 | 1701 and up | The conveyor's fourth run |
 | 1801 to 1832 | `tuner` on three leaders |
+| 1901 to 1924 | Agents assembled from the switches that helped each goal |
 | 4001 to 4005 | Kept for the fourth learner |
 | late 601 to 632 | Island of late causes: floor, ceiling, controls |
 | late 633 to 648; 649 to 664 | The switch `diary` chosen; confirmed |
