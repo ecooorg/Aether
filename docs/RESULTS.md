@@ -174,8 +174,10 @@ What this does **not** show:
   before any agent lived on the island.
 - Causes that act **days** later, which the stage asks for, are not on the island yet: the longest wait is about a day.
 - The switches were made by the assistant while it watched lives on islands of this kind; it also wrote the world and the judge.
-- No planted defect has checked this judge (the first island's was checked in section 7). The controls that fail are the floor and the
-  forgetting agent.
+- Planted defects checked this judge only afterwards (30.12.2026, development islands 445 to 460, sixteen lives each with a forgetting
+  twin; the bars unchanged). Three clean copies of Voyager pass all four bars (causes 0.87 to 0.91, out of date 0.85 to 0.96). The agent
+  that does not revise or recheck fails only "out of date" (0.67, needs 0.75). The agent that never uses places fails causes and discovery
+  (0.00) and, by 0.01, "out of date". The two defects are switches taken away, planted by the assistant.
 - Goals 1, 3, 4, 5 and 7 were not asked here.
 
 ## 9. Keeper: causes that act days later (30.12.2026)
