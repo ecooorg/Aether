@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T10:18:35Z",
+ "changed_at": "2026-12-30T10:20:38Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -95,6 +95,12 @@
  },
  "island_runs": [
   {
+   "title": "island breeder-g2",
+   "started": "2026-12-30T10:19:13Z",
+   "status": "failure",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52729473705"
+  },
+  {
    "title": "island breeder-g1",
    "started": "2026-12-30T10:09:59Z",
    "status": "success",
@@ -147,12 +153,6 @@
    "started": "2026-12-30T08:35:21Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52713029671"
-  },
-  {
-   "title": "island stage1-dev",
-   "started": "2026-12-30T08:35:11Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52713002239"
   }
  ]
 }
