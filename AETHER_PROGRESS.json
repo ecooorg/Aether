@@ -115,7 +115,7 @@
    "id": "2.2",
    "title": "A learner for the second island: the finder",
    "state": "now",
-   "text": "Far exam 0.86, first island 0.90 on fresh islands with out; awaits the bars",
+   "text": "Far exam 0.87, first island 0.84 on the newest fresh islands (0.84 and 0.83 without out); awaits the bars",
    "evidence": null,
    "how": "Lab island/finder.py and the switches rested, unstuck, revise, recheck, glance, inquest of ideas.py. Screened on 301 to 316, confirmed on 317 to 332; what a switch costs on the first island is measured on 49 to 64. Freeze only after the bars are fixed, then judge once on new seeds.",
    "sub": [
@@ -134,6 +134,10 @@
     {
      "state": "done",
      "text": "out: no longer walled in by loose things. Far 0.82 to 0.86, first island 0.87 to 0.90"
+    },
+    {
+     "state": "done",
+     "text": "out mended: never shuts itself in, eats to free a hand. Worst far lives 0.55 to 0.72"
     },
     {
      "state": "next",

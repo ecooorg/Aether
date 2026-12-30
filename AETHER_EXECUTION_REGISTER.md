@@ -38,11 +38,12 @@ Updated 2026-12-30T02:29:04Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | &nbsp;&nbsp;- subtask | Finished | Floor (random) and ceiling (told) measured on development islands | |
 | &nbsp;&nbsp;- subtask | Finished | Share of the exam that one day teaches a good first-island agent | |
 | &nbsp;&nbsp;- subtask | In progress (current focus) | Draft bars wait for the Owner; none is fixed before he has seen them | |
-| **2.2** A learner for the second island: the finder | **In progress (current focus)** | Far exam 0.86, first island 0.90 on fresh islands with out; awaits the bars |  |
+| **2.2** A learner for the second island: the finder | **In progress (current focus)** | Far exam 0.87, first island 0.84 on the newest fresh islands (0.84 and 0.83 without out); awaits the bars |  |
 | &nbsp;&nbsp;- subtask | Finished | Finder: tries unknown places, takes up offered acts, returns for what it left | |
 | &nbsp;&nbsp;- subtask | Finished | Two endless loops found and ended (tired; pacing between two cells) | |
 | &nbsp;&nbsp;- subtask | Finished | stirred confirmed twice: outdated law 0.66 to 0.78; whole exam unchanged; first island unchanged | |
 | &nbsp;&nbsp;- subtask | Finished | out: no longer walled in by loose things. Far 0.82 to 0.86, first island 0.87 to 0.90 | |
+| &nbsp;&nbsp;- subtask | Finished | out mended: never shuts itself in, eats to free a hand. Worst far lives 0.55 to 0.72 | |
 | &nbsp;&nbsp;- subtask | Next | Freeze and judge once on new seeds, after the Owner has seen the bars | |
 
 ## Written ahead (passes no gate)

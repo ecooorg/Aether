@@ -313,3 +313,19 @@ hundreds of times in one life. It now walks a few steps home first (3 to 6 takes
 - The first-island gain is now clear of zero; "ranks what it will manage" held on 27 of 32 islands (29 without): the drop seen before was
   smaller here.
 
+**Two more ways of being shut in** (found by replaying the weakest lives of the series after the mend, 30.12):
+
+- At home `out` did not look for walls, so the agent could lay down the thing that closed it in and stay five days, season C unlearned.
+  It now sees walls at home too and never lays down the thing that would close them (Lab b066d6b).
+- When a season turns, the sea lays new loose things down, sometimes all round an agent whose bag is full: nothing can be taken and there
+  is nowhere to put. It now eats the least interesting thing it holds, food or not, and takes one with the free hand (Lab 582536f).
+
+| Where | Lives | Before | After |
+| --- | --- | --- | --- |
+| Far 397 to 412, second mend: exam, worst life, worst life on season C | 32 | 0.86, 0.55, 0.00 | 0.88, 0.72, 0.67 |
+| Far, fresh 413 to 428, both mends: without `out`, with it (exam, worst life) | 32 | 0.84, 0.53 | 0.87, 0.65 |
+| First, fresh 413 to 444: without `out`, with it (exam) | 96 | 0.83 | 0.84 |
+
+- The second mend changes nothing on the first island and in 24 far lives of 32; it saves the lives that were shut in.
+- On these newest first islands the gain of `out` is small (+0.012, standard error 0.009 by island), less than on 145 to 176 (+0.028).
+
