@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T01:59:10Z",
+ "changed_at": "2026-12-30T02:15:34Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T01:58:52Z",
@@ -108,24 +108,24 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-30T02:04:14Z f54f59c plan: islands for the mended switch out",
    "2026-12-30T01:58:53Z bea97a5 switch out confirmed on fresh islands: walled-in lives end",
    "2026-12-30T01:49:57Z be9a57b plan: islands used for the switch out",
    "2026-12-30T01:31:40Z 3364c6b the noisy lives were walled in by loose things; switch out",
    "2026-12-30T01:02:11Z 95a3f63 long lives on the second island: no decline; three lives turn to noise",
    "2026-12-29T23:48:31Z c636842 long lives: hindsight judges itself better from the same memory",
    "2026-12-29T23:34:05Z 6bd640d long lives: no decline over four weeks, and nothing new after day 19",
-   "2026-12-29T22:57:21Z 8529664 stirred, second confirmation: a smaller gain on the outdated law, none on the whole exam",
-   "2026-12-29T22:47:00Z a7e48b6 plan: a second set of islands for the switch stirred"
+   "2026-12-29T22:57:21Z 8529664 stirred, second confirmation: a smaller gain on the outdated law, none on the whole exam"
   ],
   "Aether_Lab": [
+   "2026-12-30T02:04:08Z 36ce10e out: walk away after opening a way, so that the gap is not filled and opened over and over",
    "2026-12-30T01:31:28Z 96a5d86 the switch out: walled in by loose things, it takes one down and leaves",
    "2026-12-30T01:02:06Z 6546bde far lives: tell the steps spent by the noise stone day by day",
    "2026-12-29T23:33:38Z 3d378d7 trial: --cases kept nothing since the job grew by the days of a life",
    "2026-12-29T22:31:57Z ac92182 the switch stirred: answers are old when the world has since shown something new",
    "2026-12-29T21:56:09Z eb8a235 the switch wary: old answers are asked again only after one was contradicted",
    "2026-12-29T21:37:34Z 65e1918 the switch glance: ask old answers again only where it stands",
-   "2026-12-29T21:26:36Z 05d2513 far island: draft bars for the Owner, nothing fixed",
-   "2026-12-29T21:26:15Z 307c8f2 the switch recheck: what was answered long ago is worth asking again"
+   "2026-12-29T21:26:36Z 05d2513 far island: draft bars for the Owner, nothing fixed"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -143,6 +143,24 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island far-out2-long",
+   "started": "2026-12-30T02:04:13Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52659709386"
+  },
+  {
+   "title": "island near-out2",
+   "started": "2026-12-30T02:04:12Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52659706681"
+  },
+  {
+   "title": "island far-out2",
+   "started": "2026-12-30T02:04:11Z",
+   "status": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52659703849"
+  },
   {
    "title": "island near-out-confirm",
    "started": "2026-12-30T01:50:01Z",
@@ -184,24 +202,6 @@
    "started": "2026-12-29T23:33:42Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52637761068"
-  },
-  {
-   "title": "island near-stirred-again",
-   "started": "2026-12-29T22:47:04Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52630524598"
-  },
-  {
-   "title": "island far-stirred-again",
-   "started": "2026-12-29T22:47:03Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52630521290"
-  },
-  {
-   "title": "island near-stirred-confirm",
-   "started": "2026-12-29T22:36:48Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52628908745"
   }
  ]
 }
