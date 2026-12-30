@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T10:08:37Z",
+ "changed_at": "2026-12-30T10:10:29Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -18,8 +18,8 @@
   {
    "id": "1.4",
    "title": "Fourth learner: the best group, frozen, judged once",
-   "state": "now",
-   "text": "Bars 1, 4 and 7 reworded by the Owner; choosing on islands 481-496, judged once if the rule allows",
+   "state": "later",
+   "text": "481-496: weakest bar failed on 4 and 5 of 16 (3 allowed); none frozen. Working on relearning",
    "evidence": null,
    "how": "Rule: docs/IDEAS.md section 1, \"How the fourth learner is chosen\", applied exactly, to agents with the switch hindsight on (step 1.8); the choice needs a set of 16 islands not yet used (65 to 80 screened hindsight). Freeze = island/fourth.py plus name in run.py LEARNERS, one commit. Then island.yml with --learners fourth --seeds 4001-4005 --lives random.none,told.none,learner.none,forgetful.none,unguarded.none,aimless.none,rote.none,learner.body,learner.rule,learner.harm,unkept.harm; marks by python -m island.judge. Record in docs/RESULTS.md and control-center/goals.json."
   },
@@ -59,24 +59,24 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-30T10:10:18Z a5fbfc3 Correct the range of what is held after a changed law",
+   "2026-12-30T10:10:12Z 6cb9257 Fourth learner: none frozen on islands 481 to 496; letgo gains nothing the bars see",
    "2026-12-30T09:58:54Z 0075c3e Step 1.7 started: the breeder; record the islands used",
    "2026-12-30T09:51:04Z d3605d6 Step 1.4 under way: choosing the fourth learner under the reworded bars",
    "2026-12-30T09:43:36Z e3f5eb8 Write the choice rule for the fourth learner before its islands are seen",
    "2026-12-30T09:39:18Z 6fabaec Record chance goals on the other islands and the switch letgo",
    "2026-12-30T09:08:51Z 0b3c6d0 Record the planted defects on the far judge",
-   "2026-12-30T09:05:13Z afd1f8d Record the newest agent on all marks of the first island; fix a duplicate step id",
-   "2026-12-30T08:35:12Z f5a88c9 Step 2.4 done: keeper's collapses mended; step 1.10 opened",
-   "2026-12-30T08:15:56Z c6304d5 Keeper passed the bar of causes that act days later; step 2.3 done, step 2.4 opened"
+   "2026-12-30T09:05:13Z afd1f8d Record the newest agent on all marks of the first island; fix a duplicate step id"
   ],
   "Aether_Lab": [
+   "2026-12-30T10:09:43Z 330d417 Switch doubt: a contradiction makes every earlier answer old",
    "2026-12-30T09:58:37Z f80b288 Breeder: refuse a word after --start that is not a mixture",
    "2026-12-30T09:58:11Z 1191e7d The breeder: a program proposes the next mixtures of switches from the lives of earlier ones",
    "2026-12-30T09:43:16Z 058619c Judge: the three bars reworded by the Owner (ranking with every task solved, initiative by errors, growth without floating point)",
    "2026-12-30T09:38:40Z db19348 Switch letgo: what was put down to make room is not taken up again for a while (two things held the agent on one spot)",
    "2026-12-30T09:12:20Z c93858b Far and late islands: lives of chance goals and of copying, for marks 4 and 5 there",
    "2026-12-30T09:11:06Z 458f706 Fix the link to the Results in the island description (the document check failed CI)",
-   "2026-12-30T08:18:54Z 5906d64 Switch barren: stop tasting a surface that twice gave nothing (keeper's collapses were poison from tasting what it made)",
-   "2026-12-30T08:15:37Z ecbb3b9 Lives of the judged series on the island of late causes"
+   "2026-12-30T08:18:54Z 5906d64 Switch barren: stop tasting a surface that twice gave nothing (keeper's collapses were poison from tasting what it made)"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -94,6 +94,18 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island breeder-g1",
+   "started": "2026-12-30T10:09:59Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52727969583"
+  },
+  {
+   "title": "island doubt-screen",
+   "started": "2026-12-30T10:09:46Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52727935887"
+  },
   {
    "title": "island breeder-g0",
    "started": "2026-12-30T09:58:41Z",
@@ -141,18 +153,6 @@
    "started": "2026-12-30T08:35:11Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52713002239"
-  },
-  {
-   "title": "island barren-confirm",
-   "started": "2026-12-30T08:27:49Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52711852876"
-  },
-  {
-   "title": "island barren-near",
-   "started": "2026-12-30T08:27:43Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52711840278"
   }
  ]
 }
