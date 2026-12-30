@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T19:45:50Z",
+ "changed_at": "2026-12-30T19:54:03Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -69,14 +69,14 @@
    "2026-12-30T16:29:22Z 090d78e Rating: the leaders on the same 24 islands, and the conveyor's third run"
   ],
   "Aether_Lab": [
+   "2026-12-30T19:53:29Z 2c73dcd island README: link the rating, the path check failed",
    "2026-12-30T19:19:21Z 0653ea0 report: islands held per bar, agent by agent; Mizar named",
    "2026-12-30T16:53:40Z af17408 Rating: the other goals, for agents whose every life was lived",
    "2026-12-30T15:51:52Z dacd743 island: the rating keeps how near each bar was reached and what was missing",
    "2026-12-30T15:46:50Z 353ce34 island: the rating of every agent over all lives kept, with names for its leaders",
    "2026-12-30T15:46:50Z 23b9b00 Switch tuner: it tries ways of drawing its laws on its own memory and keeps the best",
    "2026-12-30T13:29:34Z 14e8ba4 island: the conveyor shares out its given mixtures, and machines revisit on islands of their own",
-   "2026-12-30T13:11:47Z 6ca7561 Switch chorus: how sure it says it is of a chain, by how many part memories agree",
-   "2026-12-30T12:21:23Z 16b0784 Switches kin, twice, young, even and calm: relearning after a changed law, and steadier laws"
+   "2026-12-30T13:11:47Z 6ca7561 Switch chorus: how sure it says it is of a chain, by how many part memories agree"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
