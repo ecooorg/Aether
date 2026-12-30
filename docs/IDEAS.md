@@ -467,3 +467,9 @@ of the closed line of sequences have no task here; their weights were removed on
    worlds and on islands 4333 to 4348. Lives with the law changed on day 4 are reported beside, outside the rule.
 2. *In the agent,* as a switch `intuit`: kept only if the agent is worse without it on 32 islands used for nothing else
    ([plan](DEVELOPMENT_PLAN.md), section 3).
+
+**What the doctor saw before any network was tried (30.12, `island.doctor` of the Lab).** Mizar on islands 24001 to 24006 failed 21 of 360
+exam tasks (0.058): in 14 every law of the true chain had been met but a step was foretold wrong (shatter, cook, glue, dry, burn; the law
+met 3 times in the median), in 7 the whole chain was foretold rightly and a wrong shortcut was believed; none for a law never met, none
+missed by the search. What is left to gain on the exam lies in forecasting from few examples, which is what the network is for. Six
+islands: a pointer, not a measurement.

@@ -89,6 +89,7 @@ confirmations, then screenings.
 | 10 000 000 and up | Made-up worlds the intuition network is trained on |
 | 20001 to 20048; 21001 to 21048; 22001 to 22032 | Night of 30.12: Mizar with each switch off; eight leaders on fresh islands; Sirius with each switch off |
 | far 23001 to 23032 | Night of 30.12: leaders on the far island |
+| 24001 to 24006 | The doctor's first look at Mizar (IDEAS.md, section 9) |
 | 30000 to 53999 | Night of 30.12: eight conveyors on GitHub (`conveyor-g` to `conveyor-n`, start 30000 and every 3000) |
 | 60000, 70000, 80000, 90000, 100000 and up | Night of 30.12: five long conveyors on Kaggle processors (`aether-night-1` to `5`) |
 | late 601 to 632 | Island of late causes: floor, ceiling, controls |
