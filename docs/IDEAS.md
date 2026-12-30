@@ -175,6 +175,14 @@ shared out among the machines, and each machine visits leaders again on islands 
 
 `kin` with `twice` on 577 to 592: exam of day 7 +0.01, one falling day fewer, no gain on the changed law. Small gains, none proved.
 
+**The conveyor's first leaders on new islands, and a gain that did not hold (30.12.2026).** Three leaders of the first run were lived beside the
+best hand-made mixture on islands 1201 to 1216. One (`inquest`, `glance`, no `revise`) led: exam of day 7 0.94 against 0.88, better on 12
+islands of 16 and worse on 2. It had been picked as the best of three on those islands, so it was asked again on 32 others (1217 to 1248):
+exam 0.93 against 0.93 (difference -0.005, 95% -0.03 to 0.02), held five days in on the changed law 0.82 against 0.80 (+0.02, -0.01 to 0.06),
+no falling day on 24 islands against 27. **No gain is proved; the hand-made mixture stays.** A leader picked on islands must be asked again on
+others before it is called better. So far recombining the switches has not beaten the hand-made mixture: what is missing is more likely a new
+mechanism than a new mixture.
+
 ## 2. Nearest relatives of the ideas made here
 
 | Idea | Nearest known | What is different here |

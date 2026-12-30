@@ -32,7 +32,7 @@ Updated 2026-12-30T08:35:12Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **1.10** Long lives: does an agent get worse after its week? | **Finished** | 28 days: no decline; nothing new after day 19, the first island is used up | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.5** The guard against planted harm and changed laws | **Dropped** | Immune: no gain with harm or a changed law (goals 5 and 7 as without it on 13 and 14 of 16 islands); laid aside | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.6** The judge judged | **Finished** | Five planted defects of six caught on all 16 islands, forgetting on 11; one island is noisy | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md#7-the-judge-judged-29122026) |
-| **1.7** The breeder: a program proposes mixtures and settings | **In progress (current focus)** | Runs without waiting for generations. Its first leader lost to the hand-made one on 16 new islands: exam 0.87 against 0.94 |  |
+| **1.7** The breeder: a program proposes mixtures and settings | **In progress (current focus)** | Runs without waiting for generations. No mixture of it has yet beaten the hand-made one on islands it was not chosen on |  |
 | **2.1** Second island: specification, floor, ceiling, bars | **Finished** | Bars fixed 30.12 with the Owner's yes; a random agent fails all, one told the laws passes all | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md) |
 | &nbsp;&nbsp;- subtask | Finished | World, laws and a 60-task exam built in Lab island/far_*.py, with tests | |
 | &nbsp;&nbsp;- subtask | Finished | Floor (random) and ceiling (told) measured on development islands | |
