@@ -37,10 +37,10 @@ Goals held: first learner 1, 3, 6; second learner 1, 3, 5, 6; third learner 3, 6
 
 Last series on the islands:
 
+- 2026-12-30T13:11:50Z [island chorus-kin-twice](https://github.com/ecooorg/Aether_Lab/actions/runs/52757079991): in_progress
 - 2026-12-30T12:21:27Z [island anew-and-steady](https://github.com/ecooorg/Aether_Lab/actions/runs/52748888353): success
-- 2026-12-30T11:58:34Z [island conveyor-a](https://github.com/ecooorg/Aether_Lab/actions/runs/52745210369): in_progress
+- 2026-12-30T11:58:34Z [island conveyor-a](https://github.com/ecooorg/Aether_Lab/actions/runs/52745210369): success
 - 2026-12-30T11:41:32Z [island g3-best-check](https://github.com/ecooorg/Aether_Lab/actions/runs/52742573328): success
-- 2026-12-30T11:16:12Z [island breeder-g4](https://github.com/ecooorg/Aether_Lab/actions/runs/52738596988): success
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone

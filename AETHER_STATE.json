@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T12:48:44Z",
+ "changed_at": "2026-12-30T13:24:35Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -69,14 +69,14 @@
    "2026-12-30T09:39:18Z 6fabaec Record chance goals on the other islands and the switch letgo"
   ],
   "Aether_Lab": [
+   "2026-12-30T13:11:47Z 6ca7561 Switch chorus: how sure it says it is of a chain, by how many part memories agree",
    "2026-12-30T12:21:23Z 16b0784 Switches kin, twice, young, even and calm: relearning after a changed law, and steadier laws",
    "2026-12-30T11:58:30Z cf66b8b island: a conveyor that breeds, lives and selects without waiting for a generation",
    "2026-12-30T10:38:46Z 6d44b26 Breeder: rank by learning anew and initiative too, from two more lives on each island",
    "2026-12-30T10:28:55Z a69926d Switches silence and aged: nothing happening is an outcome, and a day-old answer is worth asking again",
    "2026-12-30T10:09:43Z 330d417 Switch doubt: a contradiction makes every earlier answer old",
    "2026-12-30T09:58:37Z f80b288 Breeder: refuse a word after --start that is not a mixture",
-   "2026-12-30T09:58:11Z 1191e7d The breeder: a program proposes the next mixtures of switches from the lives of earlier ones",
-   "2026-12-30T09:43:16Z 058619c Judge: the three bars reworded by the Owner (ranking with every task solved, initiative by errors, growth without floating point)"
+   "2026-12-30T09:58:11Z 1191e7d The breeder: a program proposes the next mixtures of switches from the lives of earlier ones"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -95,6 +95,12 @@
  },
  "island_runs": [
   {
+   "title": "island chorus-kin-twice",
+   "started": "2026-12-30T13:11:50Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52757079991"
+  },
+  {
    "title": "island anew-and-steady",
    "started": "2026-12-30T12:21:27Z",
    "status": "success",
@@ -103,7 +109,7 @@
   {
    "title": "island conveyor-a",
    "started": "2026-12-30T11:58:34Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52745210369"
   },
   {
@@ -147,12 +153,6 @@
    "started": "2026-12-30T10:19:13Z",
    "status": "failure",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52729473705"
-  },
-  {
-   "title": "island breeder-g1",
-   "started": "2026-12-30T10:09:59Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52727969583"
   }
  ]
 }
