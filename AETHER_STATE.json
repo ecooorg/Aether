@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T12:02:33Z",
+ "changed_at": "2026-12-30T12:08:38Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -27,7 +27,7 @@
    "id": "1.7",
    "title": "The breeder: a program proposes mixtures and settings",
    "state": "now",
-   "text": "Program written; first generation on islands 501-504",
+   "text": "Runs without waiting for generations. Its first leader lost to the hand-made one on 16 new islands: exam 0.87 against 0.94",
    "evidence": null,
    "how": "After 1.4. A program proposes mixtures and settings, drops the weak after 4 islands, keeps a record; it must beat the best mixture chosen by hand on fresh islands."
   }
@@ -59,14 +59,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-30T12:08:23Z 4ba3287 The breeder's leader on new islands, and the conveyor that does not wait for generations",
    "2026-12-30T10:36:24Z f142f63 Record the tries at learning anew after a changed law",
    "2026-12-30T10:10:18Z a5fbfc3 Correct the range of what is held after a changed law",
    "2026-12-30T10:10:12Z 6cb9257 Fourth learner: none frozen on islands 481 to 496; letgo gains nothing the bars see",
    "2026-12-30T09:58:54Z 0075c3e Step 1.7 started: the breeder; record the islands used",
    "2026-12-30T09:51:04Z d3605d6 Step 1.4 under way: choosing the fourth learner under the reworded bars",
    "2026-12-30T09:43:36Z e3f5eb8 Write the choice rule for the fourth learner before its islands are seen",
-   "2026-12-30T09:39:18Z 6fabaec Record chance goals on the other islands and the switch letgo",
-   "2026-12-30T09:08:51Z 0b3c6d0 Record the planted defects on the far judge"
+   "2026-12-30T09:39:18Z 6fabaec Record chance goals on the other islands and the switch letgo"
   ],
   "Aether_Lab": [
    "2026-12-30T11:58:30Z cf66b8b island: a conveyor that breeds, lives and selects without waiting for a generation",
