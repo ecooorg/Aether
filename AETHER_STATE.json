@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T21:57:45Z",
+ "changed_at": "2026-12-30T23:36:02Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -67,14 +67,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-30T22:55:31Z dd73e11 Record the initiative split (4101-4132) and the fifth conveyor's leaders (4201-4232)",
    "2026-12-30T21:55:10Z 4f99ba7 Ideas, rating: Mizar asked again on 32 islands; the conveyor's sixth run",
    "2026-12-30T21:15:22Z 3da6178 Ideas: what the doctor saw in Mizar's failed tasks",
    "2026-12-30T20:35:50Z bc9b5da Night of 30.12: islands used by the overnight series; intuition network in training",
    "2026-12-30T20:19:15Z 0b3f55f 1.12: intuition network, stop rule written before training",
    "2026-12-30T19:55:20Z 346e09a 1.7: series initiative-split and conveyor-e-leaders started",
    "2026-12-30T19:55:04Z b4b924f Memory bar looked into; seeds of initiative-split",
-   "2026-12-30T19:45:27Z d956e55 Update HANDOVER.md",
-   "2026-12-30T19:19:39Z b5a1700 conveyor-f queued for the time of the move"
+   "2026-12-30T19:45:27Z d956e55 Update HANDOVER.md"
   ],
   "Aether_Lab": [
    "2026-12-30T21:15:12Z 2bb5b8e island: a doctor that tells why a task of the last exam was failed",
