@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T14:57:35Z",
+ "changed_at": "2026-12-30T15:26:56Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -65,8 +65,7 @@
    "2026-12-30T10:10:18Z a5fbfc3 Correct the range of what is held after a changed law",
    "2026-12-30T10:10:12Z 6cb9257 Fourth learner: none frozen on islands 481 to 496; letgo gains nothing the bars see",
    "2026-12-30T09:58:54Z 0075c3e Step 1.7 started: the breeder; record the islands used",
-   "2026-12-30T09:51:04Z d3605d6 Step 1.4 under way: choosing the fourth learner under the reworded bars",
-   "2026-12-30T09:43:36Z e3f5eb8 Write the choice rule for the fourth learner before its islands are seen"
+   "2026-12-30T09:51:04Z d3605d6 Step 1.4 under way: choosing the fourth learner under the reworded bars"
   ],
   "Aether_Lab": [
    "2026-12-30T13:29:34Z 14e8ba4 island: the conveyor shares out its given mixtures, and machines revisit on islands of their own",
@@ -95,9 +94,15 @@
  },
  "island_runs": [
   {
+   "title": "island conveyor-c",
+   "started": "2026-12-30T14:57:37Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52775280838"
+  },
+  {
    "title": "island winner-confirm",
    "started": "2026-12-30T14:31:55Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52770735301"
   },
   {
@@ -147,12 +152,6 @@
    "started": "2026-12-30T10:38:54Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52732619810"
-  },
-  {
-   "title": "island aged-all-screen",
-   "started": "2026-12-30T10:29:00Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52731031470"
   }
  ]
 }
