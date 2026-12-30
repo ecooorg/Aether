@@ -39,7 +39,7 @@ Last series on the islands:
 
 - 2026-12-30T09:38:50Z [island letgo-base](https://github.com/ecooorg/Aether_Lab/actions/runs/52722983606): in_progress
 - 2026-12-30T09:38:49Z [island letgo-confirm](https://github.com/ecooorg/Aether_Lab/actions/runs/52722980580): in_progress
-- 2026-12-30T09:38:48Z [island stage1-letgo](https://github.com/ecooorg/Aether_Lab/actions/runs/52722977494): in_progress
+- 2026-12-30T09:38:48Z [island stage1-letgo](https://github.com/ecooorg/Aether_Lab/actions/runs/52722977494): success
 - 2026-12-30T09:12:25Z [island goals-late](https://github.com/ecooorg/Aether_Lab/actions/runs/52718739239): success
 <!-- END STATE -->
 
