@@ -269,3 +269,18 @@ Do the better agents get worse after their week? Two agents, with and without th
 - **Self-forecast after four weeks** (the same lives run again with their memory kept; ranking of what the agent will manage, asked again
   from the memory of day 28): the agent's own forecast 0.70 and 0.75, the forecast by hindsight 0.80 and 0.88 (better on 10 and 9 lives,
   worse on 3 and 2; ranking by the number of steps 0.61 and 0.64). The same memory, a better judgement of itself.
+
+**Four weeks on the second island** (the finder with `rested` and `unstuck`, with and without `recheck`, `revise`, `stirred`; islands 349
+to 364, 64 lives, all on the same laws as the week):
+
+| Agent | Day 1 | Day 7 | Day 14 | Day 28 | Outdated law, day 7 to 28 |
+| --- | --- | --- | --- | --- | --- |
+| Finder | 0.25 | 0.83 | 0.87 | 0.86 | 0.64 to 0.69 |
+| Finder with `stirred` | 0.25 | 0.84 | 0.87 | 0.87 | 0.76 to 0.81 |
+| Forgetting every night | 0.25 | 0.16 | 0.15 | 0.14 | |
+
+- No decline with memory: one life of 32 ended more than 0.05 under its day 7. A small gain in the second week, none after it.
+- `stirred` keeps its gain on the outdated law to the end of the fourth week.
+- **A new weak point:** 3 lives of 32 spent 11 to 22% of all their time by the noise stone (none of the forgetting ones; in week-long
+  lives this was rare). When in the four weeks this happens is being measured.
+
