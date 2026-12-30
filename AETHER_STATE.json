@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T09:56:36Z",
+ "changed_at": "2026-12-30T09:58:36Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -69,14 +69,14 @@
    "2026-12-30T08:13:37Z ad3aa95 Handover: status every 15 minutes, hourly review, no pause in the agents' development (Owner, 30.12)"
   ],
   "Aether_Lab": [
+   "2026-12-30T09:58:11Z 1191e7d The breeder: a program proposes the next mixtures of switches from the lives of earlier ones",
    "2026-12-30T09:43:16Z 058619c Judge: the three bars reworded by the Owner (ranking with every task solved, initiative by errors, growth without floating point)",
    "2026-12-30T09:38:40Z db19348 Switch letgo: what was put down to make room is not taken up again for a while (two things held the agent on one spot)",
    "2026-12-30T09:12:20Z c93858b Far and late islands: lives of chance goals and of copying, for marks 4 and 5 there",
    "2026-12-30T09:11:06Z 458f706 Fix the link to the Results in the island description (the document check failed CI)",
    "2026-12-30T08:18:54Z 5906d64 Switch barren: stop tasting a surface that twice gave nothing (keeper's collapses were poison from tasting what it made)",
    "2026-12-30T08:15:37Z ecbb3b9 Lives of the judged series on the island of late causes",
-   "2026-12-30T08:09:07Z 2ed56e5 Freeze keeper (voyager with the diary) for one judged series on the late island",
-   "2026-12-30T07:50:13Z 40b95b2 Finder diary: up to 24 things away"
+   "2026-12-30T08:09:07Z 2ed56e5 Freeze keeper (voyager with the diary) for one judged series on the late island"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -103,7 +103,7 @@
   {
    "title": "island letgo-confirm",
    "started": "2026-12-30T09:38:49Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52722980580"
   },
   {
