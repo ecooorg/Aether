@@ -80,8 +80,8 @@
   {
    "id": "1.7",
    "title": "The breeder: a program proposes mixtures and settings",
-   "state": "later",
-   "text": "Starts when the switches that help are known",
+   "state": "now",
+   "text": "Program written; first generation on islands 501-504",
    "evidence": null,
    "how": "After 1.4. A program proposes mixtures and settings, drops the weak after 4 islands, keeps a record; it must beat the best mixture chosen by hand on fresh islands."
   },

@@ -63,6 +63,8 @@ confirmations, then screenings.
 | 397 to 412; far 413 to 428; first 413 to 444 | `out`, two more traps mended: found on 397 to 412, confirmed on both 413 sets; draft far bars held against the learner on far 413 to 428 |
 | far 5001 to 5016 | The judged islands of the far island: bars fixed and `voyager` frozen before any life there (30.12.2026) |
 | 1001 to 1005, 2001 to 2005, 3001 to 3005 | Judged runs of learners one, two and three |
+| 461 to 480; 481 to 496 | The newest agent on all marks; the switch `letgo` and the choice of the fourth learner |
+| 501 and up | The breeder, four new islands a generation |
 | 4001 to 4005 | Kept for the fourth learner |
 | late 601 to 632 | Island of late causes: floor, ceiling, controls |
 | late 633 to 648; 649 to 664 | The switch `diary` chosen; confirmed |
