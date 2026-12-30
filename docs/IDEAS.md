@@ -449,6 +449,14 @@ a changed body, curiosity and discovery. Its exam is 0.921 against Rigel's 0.896
 is much the best on initiative (22 of 24 islands against 16) and still not whole. Open for every agent: memory (at most 19 of 24),
 initiative, falls, relearning. One series; Mizar is asked again on 32 islands (2101 to 2132).
 
+**Mizar asked again (2101 to 2132, 30.12.2026), with three crosses.** The first series did not repeat whole: ranking held on 28 of 29
+islands (before 20 of 20) and noise on 31 of 32, so only a changed body and discovery pass; memory 21, falls 26, relearning 27,
+initiative 26. With `+eclipse+glance`: exam +0.014 (95% -0.030 to +0.058), initiative 28, memory 23, relearning 25; `+eclipse+lone`
+and `+eclipse+lone+tuner` alike within the spread (+0.012, +0.003). No cross is shown to be better than Mizar.
+
+**The conveyor's sixth run (2301 to 2360).** 79 mixtures, 1200 lives; its leaders were lived on 4 to 8 islands, so their exams of 0.95
+to 0.99 are a choice made on few islands and are asked again before anything is said of them.
+
 ## 9. A small network for intuition about laws (Owner, 30.12.2026, step 1.12)
 
 **Idea.** Today the agent holds each verb apart and takes from its childhood only how much each feature counts. A small network grown
