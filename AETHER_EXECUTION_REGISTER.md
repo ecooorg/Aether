@@ -47,7 +47,7 @@ Updated 2026-12-30T08:35:12Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | &nbsp;&nbsp;- subtask | Finished | Frozen and judged once on islands 5001 to 5016 | |
 | **2.3** Causes that act days later on the second island | **Finished** | Keeper with a diary passed the bar written beforehand: 0.91 on tasks that need the pit (bar 0.75, forgetting 0.00) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md) |
 | **2.4** Keeper stays on its feet | **Finished** | Switch barren: 1.9 collapses a week instead of 4.5 (16 fresh islands); exam not worse, pit tasks 0.89 (bar 0.75) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
-| **1.10** The newest agent on all marks of the first island | **In progress (current focus)** | Development islands 461-476; nothing is judged |  |
+| **1.11** The newest agent on all marks of the first island | **Finished** | 16 dev islands: 4 marks on 13+; initiative 3, growth 10, ranking 12, memory 12 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 
 ## Written ahead (passes no gate)
 

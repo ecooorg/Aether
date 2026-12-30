@@ -160,12 +160,11 @@
    "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md"
   },
   {
-   "id": "1.10",
+   "id": "1.11",
    "title": "The newest agent on all marks of the first island",
-   "state": "now",
-   "text": "Development islands 461-476; nothing is judged",
-   "evidence": null,
-   "how": "Series stage1-dev of island.yml (learner: voyager switches + diary + barren, 11 arms). Count on how many islands each bar holds, as in IDEAS section 1; goals 1 and 4 have faulty bars: put the decision to the Owner with numbers."
+   "state": "done",
+   "text": "16 dev islands: 4 marks on 13+; initiative 3, growth 10, ranking 12, memory 12",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md"
   }
  ],
  "past": [

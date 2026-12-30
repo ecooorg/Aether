@@ -103,6 +103,15 @@ tasted again. Fresh islands 681 to 696, sixteen lives each, `barren` against `di
 whole exam 0.87 against 0.83 (+0.04, -0.01 to 0.09), pit tasks 0.89 against 0.95 (-0.06, -0.12 to 0.00; bar 0.75). Far island 429 to 444: collapses 1.4
 against 2.6, exam 0.88 against 0.89. First island 445 to 460: exam 0.91 against 0.90. Both made by the assistant.
 
+**The newest agent on all marks of the first island (30.12.2026).** `diary+barren` on top of the voyager switches, development islands 461 to 476,
+11 lives each; nothing is judged. Islands on which each bar holds: changed body 16, discovery 16, understanding 14, curiosity 13, ranking 12, memory 12,
+growth 10, initiative 3. Of 13 asked for freezing, three marks fall short: initiative, growth, ranking. Initiative fails because the bar asks 1.5 times
+the agent of chance goals and both are good (0.93 against 0.72). Ranking is undefined on two islands where every task was solved. Growth: on two islands
+the fall is exactly 0.05, which the bar allows ("by more than 0.05") and `judge.py` refuses through floating point; with that read as written it is 12.
+The other four falls are 0.066: between early days new observations change the guesses about heating and striking. Tried: a vote with the models of
+earlier days for acts never tried (four of those islands, same lives) smooths one and not the others; not kept. Curiosity fails on three islands by
+0.0002 to 0.011 of the steps beside the noise. The judge is not changed; the three bar questions go to the Owner.
+
 ## 2. Nearest relatives of the ideas made here
 
 | Idea | Nearest known | What is different here |
