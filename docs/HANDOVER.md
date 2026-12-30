@@ -39,7 +39,7 @@ Last series on the islands:
 
 - 2026-12-30T16:53:56Z [island assembled](https://github.com/ecooorg/Aether_Lab/actions/runs/52796388185): in_progress
 - 2026-12-30T16:39:02Z [island tuner-leaders](https://github.com/ecooorg/Aether_Lab/actions/runs/52793724172): in_progress
-- 2026-12-30T16:19:36Z [island conveyor-d](https://github.com/ecooorg/Aether_Lab/actions/runs/52790214076): queued
+- 2026-12-30T16:19:36Z [island conveyor-d](https://github.com/ecooorg/Aether_Lab/actions/runs/52790214076): success
 - 2026-12-30T15:46:55Z [island tuner-screen](https://github.com/ecooorg/Aether_Lab/actions/runs/52784254150): success
 <!-- END STATE -->
 
