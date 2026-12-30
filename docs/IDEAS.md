@@ -140,6 +140,14 @@ five days in, the agent holds 0.65 to 0.80 of what it holds in the unchanged lif
 (95% -0.05 to 0.02) on these islands and -0.02 (-0.06 to 0.01) on 461 to 476, steps beside the noise no fewer; it ends the loop it was made for
 and gains nothing that the bars see.
 
+**Learning anew after a changed law (30.12.2026, islands 481 to 496, the choice agent without `letgo` beside itself).** A look at one life: in
+the four days after the change it heated six times, so a law that no longer holds was hardly ever tried. Tried: `doubt` (a contradiction makes
+earlier answers old), `aged` (an answer is old after a day), `silence` (that nothing happened contradicts an older change). Held on day 5 of what
+the unchanged life holds: 0.85 without, 0.85 with any of them on the mean; islands under the bar of 0.8: 5 without, 3 with `doubt`, 3 with
+`aged`, 6 with all three, which also loses 0.02 of the unchanged exam and doubles the islands with a falling day. On the one island looked at,
+all three raised the exam of day 7 under the changed law from 0.63 to 0.92; the sixteen do not bear that out. `doubt` and `aged` are left to the
+breeder, `silence` is kept only as a switch. All three are the assistant's.
+
 ## 2. Nearest relatives of the ideas made here
 
 | Idea | Nearest known | What is different here |
