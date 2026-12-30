@@ -5,8 +5,7 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 
 ## 1. Start (about five minutes)
 
-1. Add the repositories `ecooorg/Aether`, `ecooorg/Aether_Lab`, `ecooorg/Aether-data` to the session with push access and clone them side by side, Aether with its full history (a test reads it). Genesis, Reverse and
-   Aether_Train are frozen: add them only when a check there is red.
+1. Add the repositories `ecooorg/Aether`, `ecooorg/Aether_Lab`, `ecooorg/Aether-data`, `ecooorg/Aether_Reverse`, `ecooorg/Aether_Genesis`, `ecooorg/Aether_Train` to the session with push access and clone them side by side, Aether with its full history (a test reads it). 
 2. `pip install -q --break-system-packages pytest ruff`; then in Aether `python -m unittest discover -s scripts -p "test_*.py"`, in the Lab `ruff check .` and
    `python -m pytest -q --ignore=tests/test_tournament.py` (a minute).
 3. Read, in this order: section 2 here; private `Aether-data/handover/NOTE.md` (the Owner, how to work with him, lessons); [Goals](GOALS.md);
