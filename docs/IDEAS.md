@@ -448,3 +448,22 @@ that went with each bar were read off and put on Rigel's base; six agents lived 
 a changed body, curiosity and discovery. Its exam is 0.921 against Rigel's 0.896. The one with `+letter+eclipse+lone+barren+stirred+tuner`
 is much the best on initiative (22 of 24 islands against 16) and still not whole. Open for every agent: memory (at most 19 of 24),
 initiative, falls, relearning. One series; Mizar is asked again on 32 islands (2101 to 2132).
+
+## 9. A small network for intuition about laws (Owner, 30.12.2026, step 1.12)
+
+**Idea.** Today the agent holds each verb apart and takes from its childhood only how much each feature counts. A small network grown
+on many generated worlds, some with a law that changes mid-week, reads everything seen on this island, of all verbs together, and
+says which of the effects seen so far a new act will have, and how surely. What one verb showed of a thing (it swelled, so it is
+porous) may then speak for another (something can be hafted onto it). Goals 1, 4 and 5; bars it could move: ranking, falls of a
+day's exam, learning anew. It learns laws of the form the assistant wrote: outside work (rule 12 of [Goals](GOALS.md)). The networks
+of the closed line of sequences have no task here; their weights were removed on 30.12.2026.
+
+**Stop rule, written before any training.**
+
+1. *Forecasting alone, no agent changed.* One life of Mizar on each of islands 4301 to 4332, used for nothing else. From the first
+   quarter, half and three quarters of its distinct acts, the rest is forecast by the network and by the regression the agent uses now
+   (childhood `hard`). The network goes on only if its mean surprise is at most 0.8 of the regression's **and** its share of right
+   forecasts is not lower, over all cuts together. Those 32 islands are looked at once; choosing between networks is done on generated
+   worlds and on islands 4333 to 4348. Lives with the law changed on day 4 are reported beside, outside the rule.
+2. *In the agent,* as a switch `intuit`: kept only if the agent is worse without it on 32 islands used for nothing else
+   ([plan](DEVELOPMENT_PLAN.md), section 3).

@@ -33,6 +33,7 @@ Updated 2026-12-30T08:35:12Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **1.5** The guard against planted harm and changed laws | **Dropped** | Immune: no gain with harm or a changed law (goals 5 and 7 as without it on 13 and 14 of 16 islands); laid aside | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.6** The judge judged | **Finished** | Five planted defects of six caught on all 16 islands, forgetting on 11; one island is noisy | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md#7-the-judge-judged-29122026) |
 | **1.7** The breeder: a program proposes mixtures and settings | **In progress (current focus)** | Best so far: Mizar, assembled from what helped each bar; 4 of 8 marks. No agent holds all seven goals |  |
+| **1.12** A small network for intuition about laws | **In progress (current focus)** | Approved by the Owner. Stop rule written; training on generated worlds comes next |  |
 | **2.1** Second island: specification, floor, ceiling, bars | **Finished** | Bars fixed 30.12 with the Owner's yes; a random agent fails all, one told the laws passes all | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md) |
 | &nbsp;&nbsp;- subtask | Finished | World, laws and a 60-task exam built in Lab island/far_*.py, with tests | |
 | &nbsp;&nbsp;- subtask | Finished | Floor (random) and ceiling (told) measured on development islands | |

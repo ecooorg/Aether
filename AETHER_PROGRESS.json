@@ -86,6 +86,14 @@
    "how": "Read docs/AGENT_LEADERS.md. Read series mizar-check (2101-2132), initiative-split (4101-4132), conveyor-e-leaders (4201-4232) and conveyor-f (2301+) with python -m island.report and island.rating; record in docs/IDEAS.md, AGENT_LEADERS.md, AGENT_RATING.md. Then mend, by replaying failed lives, initiative, falls, relearning (memory is not asked by stage 1). Ask every winner again on 32 fresh islands. Keep a series running always."
   },
   {
+    "id": "1.12",
+    "title": "A small network for intuition about laws",
+    "state": "now",
+    "text": "Approved by the Owner. Stop rule written; training on generated worlds comes next",
+    "evidence": null,
+    "how": "Rule: docs/IDEAS.md section 9, applied exactly. Code island/intuition*.py of Aether_Lab; train on a Kaggle GPU; test islands 4301-4332 once."
+  },
+  {
    "id": "2.1",
    "title": "Second island: specification, floor, ceiling, bars",
    "state": "done",
