@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T07:57:31Z",
+ "changed_at": "2026-12-30T08:03:35Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T06:04:19Z",
@@ -100,6 +100,12 @@
  },
  "island_runs": [
   {
+   "title": "island late-confirm",
+   "started": "2026-12-30T07:57:57Z",
+   "status": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52707394661"
+  },
+  {
    "title": "island late-cap24",
    "started": "2026-12-30T07:50:17Z",
    "status": "success",
@@ -152,12 +158,6 @@
    "started": "2026-12-30T03:38:24Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52672567627"
-  },
-  {
-   "title": "island far-out4",
-   "started": "2026-12-30T03:38:23Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52672565461"
   }
  ]
 }
