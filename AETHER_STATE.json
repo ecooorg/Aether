@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T10:20:38Z",
+ "changed_at": "2026-12-30T10:35:33Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -69,14 +69,14 @@
    "2026-12-30T09:05:13Z afd1f8d Record the newest agent on all marks of the first island; fix a duplicate step id"
   ],
   "Aether_Lab": [
+   "2026-12-30T10:28:55Z a69926d Switches silence and aged: nothing happening is an outcome, and a day-old answer is worth asking again",
    "2026-12-30T10:09:43Z 330d417 Switch doubt: a contradiction makes every earlier answer old",
    "2026-12-30T09:58:37Z f80b288 Breeder: refuse a word after --start that is not a mixture",
    "2026-12-30T09:58:11Z 1191e7d The breeder: a program proposes the next mixtures of switches from the lives of earlier ones",
    "2026-12-30T09:43:16Z 058619c Judge: the three bars reworded by the Owner (ranking with every task solved, initiative by errors, growth without floating point)",
    "2026-12-30T09:38:40Z db19348 Switch letgo: what was put down to make room is not taken up again for a while (two things held the agent on one spot)",
    "2026-12-30T09:12:20Z c93858b Far and late islands: lives of chance goals and of copying, for marks 4 and 5 there",
-   "2026-12-30T09:11:06Z 458f706 Fix the link to the Results in the island description (the document check failed CI)",
-   "2026-12-30T08:18:54Z 5906d64 Switch barren: stop tasting a surface that twice gave nothing (keeper's collapses were poison from tasting what it made)"
+   "2026-12-30T09:11:06Z 458f706 Fix the link to the Results in the island description (the document check failed CI)"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -94,6 +94,24 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island aged-all-screen",
+   "started": "2026-12-30T10:29:00Z",
+   "status": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52731031470"
+  },
+  {
+   "title": "island aged-screen",
+   "started": "2026-12-30T10:28:59Z",
+   "status": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52731028914"
+  },
+  {
+   "title": "island breeder-g2",
+   "started": "2026-12-30T10:26:54Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52730703083"
+  },
   {
    "title": "island breeder-g2",
    "started": "2026-12-30T10:19:13Z",
@@ -135,24 +153,6 @@
    "started": "2026-12-30T09:38:48Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52722977494"
-  },
-  {
-   "title": "island goals-late",
-   "started": "2026-12-30T09:12:25Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52718739239"
-  },
-  {
-   "title": "island goals-far",
-   "started": "2026-12-30T09:12:24Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52718736224"
-  },
-  {
-   "title": "island far-planted",
-   "started": "2026-12-30T08:35:21Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52713029671"
   }
  ]
 }
