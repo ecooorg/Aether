@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T20:52:26Z",
+ "changed_at": "2026-12-30T21:57:45Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -67,24 +67,24 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-30T21:55:10Z 4f99ba7 Ideas, rating: Mizar asked again on 32 islands; the conveyor's sixth run",
+   "2026-12-30T21:15:22Z 3da6178 Ideas: what the doctor saw in Mizar's failed tasks",
    "2026-12-30T20:35:50Z bc9b5da Night of 30.12: islands used by the overnight series; intuition network in training",
    "2026-12-30T20:19:15Z 0b3f55f 1.12: intuition network, stop rule written before training",
    "2026-12-30T19:55:20Z 346e09a 1.7: series initiative-split and conveyor-e-leaders started",
    "2026-12-30T19:55:04Z b4b924f Memory bar looked into; seeds of initiative-split",
    "2026-12-30T19:45:27Z d956e55 Update HANDOVER.md",
-   "2026-12-30T19:19:39Z b5a1700 conveyor-f queued for the time of the move",
-   "2026-12-30T19:11:40Z 3923749 Leading agents documented; handover for the next conversation",
-   "2026-12-30T19:00:50Z ec850af Assembled agents: Mizar holds four marks; rating"
+   "2026-12-30T19:19:39Z b5a1700 conveyor-f queued for the time of the move"
   ],
   "Aether_Lab": [
+   "2026-12-30T21:15:12Z 2bb5b8e island: a doctor that tells why a task of the last exam was failed",
    "2026-12-30T20:35:14Z 273f151 island: train the intuition network in full precision",
    "2026-12-30T20:34:55Z ac26d9b island: a small network for intuition about laws, its made-up lives and its comparison with the regression (step 1.12)",
    "2026-12-30T20:12:27Z edf301e island: tell what there is to ask once per inputs; lives are the same and about a quarter shorter",
    "2026-12-30T19:53:29Z 2c73dcd island README: link the rating, the path check failed",
    "2026-12-30T19:19:21Z 0653ea0 report: islands held per bar, agent by agent; Mizar named",
    "2026-12-30T16:53:40Z af17408 Rating: the other goals, for agents whose every life was lived",
-   "2026-12-30T15:51:52Z dacd743 island: the rating keeps how near each bar was reached and what was missing",
-   "2026-12-30T15:46:50Z 353ce34 island: the rating of every agent over all lives kept, with names for its leaders"
+   "2026-12-30T15:51:52Z dacd743 island: the rating keeps how near each bar was reached and what was missing"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -103,6 +103,54 @@
  },
  "island_runs": [
   {
+   "title": "island conveyor-n",
+   "started": "2026-12-30T21:56:59Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52848133759"
+  },
+  {
+   "title": "island conveyor-m",
+   "started": "2026-12-30T21:56:58Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52848130821"
+  },
+  {
+   "title": "island conveyor-l",
+   "started": "2026-12-30T21:56:57Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52848127973"
+  },
+  {
+   "title": "island conveyor-k",
+   "started": "2026-12-30T21:56:56Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52848125372"
+  },
+  {
+   "title": "island conveyor-j",
+   "started": "2026-12-30T21:56:55Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52848122394"
+  },
+  {
+   "title": "island conveyor-i",
+   "started": "2026-12-30T21:56:53Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52848118266"
+  },
+  {
+   "title": "island conveyor-h",
+   "started": "2026-12-30T21:56:52Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52848115231"
+  },
+  {
+   "title": "island conveyor-g",
+   "started": "2026-12-30T21:56:49Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52848109685"
+  },
+  {
    "title": "island leaders-fresh-b",
    "started": "2026-12-30T20:22:43Z",
    "status": "queued",
@@ -113,54 +161,6 @@
    "started": "2026-12-30T20:22:42Z",
    "status": "queued",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52832785953"
-  },
-  {
-   "title": "island conveyor-n",
-   "started": "2026-12-30T20:22:14Z",
-   "status": "queued",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52832705301"
-  },
-  {
-   "title": "island conveyor-m",
-   "started": "2026-12-30T20:22:13Z",
-   "status": "queued",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52832702730"
-  },
-  {
-   "title": "island conveyor-l",
-   "started": "2026-12-30T20:22:12Z",
-   "status": "queued",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52832699950"
-  },
-  {
-   "title": "island conveyor-k",
-   "started": "2026-12-30T20:22:11Z",
-   "status": "queued",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52832696660"
-  },
-  {
-   "title": "island conveyor-j",
-   "started": "2026-12-30T20:22:10Z",
-   "status": "queued",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52832693389"
-  },
-  {
-   "title": "island conveyor-i",
-   "started": "2026-12-30T20:22:08Z",
-   "status": "queued",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52832689841"
-  },
-  {
-   "title": "island conveyor-h",
-   "started": "2026-12-30T20:22:07Z",
-   "status": "queued",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52832686342"
-  },
-  {
-   "title": "island conveyor-g",
-   "started": "2026-12-30T20:22:06Z",
-   "status": "queued",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52832682859"
   }
  ]
 }
