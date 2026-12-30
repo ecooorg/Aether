@@ -83,6 +83,7 @@ confirmations, then screenings.
 | 2301 and up | The conveyor's sixth run, from Mizar and the assembled ones |
 | 4001 to 4005 | Kept for the fourth learner |
 | 4101 to 4132 | The four switches of "initiative best" asked apart (series initiative-split) |
+| 4201 to 4232 | The two first leaders of the conveyor's fifth run asked again on all arms |
 | late 601 to 632 | Island of late causes: floor, ceiling, controls |
 | late 633 to 648; 649 to 664 | The switch `diary` chosen; confirmed |
 | late 6001 to 6016 | The judged islands of late causes: bar fixed and `keeper` frozen before any life there |
