@@ -26,7 +26,7 @@ Plan of 2026-12-30T08:35:12Z (UTC). Stage 1. Seven goals: one agent that holds t
 | Open step | State | What |
 | --- | --- | --- |
 | 1.4 Fourth learner: the best group, frozen, judged once | **under way** | Bars 1, 4 and 7 reworded by the Owner; choosing on islands 481-496, judged once if the rule allows |
-| 1.7 The breeder: a program proposes mixtures and settings | later | Starts when the switches that help are known |
+| 1.7 The breeder: a program proposes mixtures and settings | **under way** | Program written; first generation on islands 501-504 |
 
 How to go on with each:
 
@@ -37,10 +37,10 @@ Goals held: first learner 1, 3, 6; second learner 1, 3, 5, 6; third learner 3, 6
 
 Last series on the islands:
 
+- 2026-12-30T09:58:41Z [island breeder-g0](https://github.com/ecooorg/Aether_Lab/actions/runs/52726125395): in_progress
 - 2026-12-30T09:38:50Z [island letgo-base](https://github.com/ecooorg/Aether_Lab/actions/runs/52722983606): in_progress
 - 2026-12-30T09:38:49Z [island letgo-confirm](https://github.com/ecooorg/Aether_Lab/actions/runs/52722980580): success
 - 2026-12-30T09:38:48Z [island stage1-letgo](https://github.com/ecooorg/Aether_Lab/actions/runs/52722977494): success
-- 2026-12-30T09:12:25Z [island goals-late](https://github.com/ecooorg/Aether_Lab/actions/runs/52718739239): success
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone
