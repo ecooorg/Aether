@@ -21,28 +21,28 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 ## 2. Where the work stands
 
 <!-- BEGIN STATE: written by scripts/state.py -->
-Plan of 2026-12-30T08:15:41Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
+Plan of 2026-12-30T08:35:12Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
 
 | Open step | State | What |
 | --- | --- | --- |
 | 1.4 Fourth learner: the best group, frozen, judged once | later | The rule froze none: the weakest bar had to hold on 13 of 16 islands, the best agent reached 9; goal 4 cannot reach 13 on this island |
 | 1.7 The breeder: a program proposes mixtures and settings | later | Starts when the switches that help are known |
-| 2.4 Keeper stays on its feet | **under way** | It collapses 4.6 times a week against about 1.8 without the diary |
+| 1.10 The newest agent on all marks of the first island | **under way** | Development islands 461-476; nothing is judged |
 
 How to go on with each:
 
 - **1.4** Rule: docs/IDEAS.md section 1, "How the fourth learner is chosen", applied exactly, to agents with the switch hindsight on (step 1.8); the choice needs a set of 16 islands not yet used (65 to 80 screened hindsight). Freeze = island/fourth.py plus name in run.py LEARNERS, one commit. Then island.yml with --learners fourth --seeds 4001-4005 --lives random.none,told.none,learner.none,forgetful.none,unguarded.none,aimless.none,rote.none,learner.body,learner.rule,learner.harm,unkept.harm; marks by python -m island.judge. Record in docs/RESULTS.md and control-center/goals.json.
 - **1.7** After 1.4. A program proposes mixtures and settings, drops the weak after 4 islands, keeps a record; it must beat the best mixture chosen by hand on fresh islands.
-- **2.4** Island late, development islands 665-680 (not used). Find in the life of a collapse what the diary's errands (finder.fetch, put_down, here_and_now) do while the agent is spent; the late part must stay over 0.75; keeper stays frozen, the mended one gets a new name.
+- **1.10** Series stage1-dev of island.yml (learner: voyager switches + diary + barren, 11 arms). Count on how many islands each bar holds, as in IDEAS section 1; goals 1 and 4 have faulty bars: put the decision to the Owner with numbers.
 
 Goals held: first learner 1, 3, 6; second learner 1, 3, 5, 6; third learner 3, 6, 7; voyager, second island 2, 6; keeper, causes days later 2.
 
 Last series on the islands:
 
-- 2026-12-30T08:27:49Z [island barren-confirm](https://github.com/ecooorg/Aether_Lab/actions/runs/52711852876): in_progress
+- 2026-12-30T08:35:21Z [island far-planted](https://github.com/ecooorg/Aether_Lab/actions/runs/52713029671): queued
+- 2026-12-30T08:35:11Z [island stage1-dev](https://github.com/ecooorg/Aether_Lab/actions/runs/52713002239): in_progress
+- 2026-12-30T08:27:49Z [island barren-confirm](https://github.com/ecooorg/Aether_Lab/actions/runs/52711852876): success
 - 2026-12-30T08:27:43Z [island barren-near](https://github.com/ecooorg/Aether_Lab/actions/runs/52711840278): success
-- 2026-12-30T08:18:59Z [island barren-far](https://github.com/ecooorg/Aether_Lab/actions/runs/52710518156): success
-- 2026-12-30T08:18:58Z [island barren-late](https://github.com/ecooorg/Aether_Lab/actions/runs/52710515292): success
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone
