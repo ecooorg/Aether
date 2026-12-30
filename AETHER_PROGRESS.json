@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-30T01:58:52Z",
+ "updated": "2026-12-30T02:29:04Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -115,7 +115,7 @@
    "id": "2.2",
    "title": "A learner for the second island: the finder",
    "state": "now",
-   "text": "Far exam 0.90 on fresh islands with out (walled-in lives end); awaits the bars",
+   "text": "Far exam 0.86, first island 0.90 on fresh islands with out; awaits the bars",
    "evidence": null,
    "how": "Lab island/finder.py and the switches rested, unstuck, revise, recheck, glance, inquest of ideas.py. Screened on 301 to 316, confirmed on 317 to 332; what a switch costs on the first island is measured on 49 to 64. Freeze only after the bars are fixed, then judge once on new seeds.",
    "sub": [
@@ -133,7 +133,7 @@
     },
     {
      "state": "done",
-     "text": "out: it got walled in by loose things; now leaves. Far 0.86 to 0.90, worst life 0.55 to 0.78"
+     "text": "out: no longer walled in by loose things. Far 0.82 to 0.86, first island 0.87 to 0.90"
     },
     {
      "state": "next",

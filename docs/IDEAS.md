@@ -300,3 +300,16 @@ to 364, 64 lives, all on the same laws as the week):
 - One thing got worse on the fresh first islands: "ranks what it will manage" held on 10 of 16 (14 without); on 113 to 128 on 13 (14 without).
   To be looked at before any freeze.
 
+**`out` mended** (same night): after taking the thing that barred the way it often filled the gap again at once and opened it anew,
+hundreds of times in one life. It now walks a few steps home first (3 to 6 takes a life in the two lives replayed). Measured again:
+
+| Where | Lives | Without | With the mended `out` |
+| --- | --- | --- | --- |
+| Far, one week, fresh 381 to 396: whole exam, worst life | 32 | 0.82, 0.58 | 0.86, 0.68 |
+| First, one week, fresh 145 to 176: exam | 32 | 0.87 | 0.90 (difference 0.028, 95% interval 0.004 to 0.056) |
+| Far, four weeks, 349 to 364: day 7, day 28 | 16 | 0.84, 0.87 | 0.87, 0.89 |
+| The same: share of time by the noise stone, mean and worst life | 16 | 2.8%, 22% | 0.5%, 0.9% |
+
+- The first-island gain is now clear of zero; "ranks what it will manage" held on 27 of 32 islands (29 without): the drop seen before was
+  smaller here.
+
