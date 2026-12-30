@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T15:29:20Z",
+ "changed_at": "2026-12-30T15:43:50Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -59,13 +59,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-30T15:40:27Z 5f014f7 Names for the leaders in the agent rating",
+   "2026-12-30T15:33:08Z b239005 Rating of every agent over all lives kept",
    "2026-12-30T15:29:04Z e3527b9 A leader's gain on 16 islands did not hold on 32 others",
    "2026-12-30T13:54:55Z bf74b22 The conveyor's first run, and six new switches",
    "2026-12-30T12:08:23Z 4ba3287 The breeder's leader on new islands, and the conveyor that does not wait for generations",
    "2026-12-30T10:36:24Z f142f63 Record the tries at learning anew after a changed law",
    "2026-12-30T10:10:18Z a5fbfc3 Correct the range of what is held after a changed law",
-   "2026-12-30T10:10:12Z 6cb9257 Fourth learner: none frozen on islands 481 to 496; letgo gains nothing the bars see",
-   "2026-12-30T09:58:54Z 0075c3e Step 1.7 started: the breeder; record the islands used"
+   "2026-12-30T10:10:12Z 6cb9257 Fourth learner: none frozen on islands 481 to 496; letgo gains nothing the bars see"
   ],
   "Aether_Lab": [
    "2026-12-30T13:29:34Z 14e8ba4 island: the conveyor shares out its given mixtures, and machines revisit on islands of their own",
@@ -93,6 +94,18 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island seven-goals-leaders",
+   "started": "2026-12-30T15:35:04Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52782132062"
+  },
+  {
+   "title": "island rating-check",
+   "started": "2026-12-30T15:33:23Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52781827242"
+  },
   {
    "title": "island conveyor-c",
    "started": "2026-12-30T14:57:37Z",
@@ -140,18 +153,6 @@
    "started": "2026-12-30T11:41:32Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52742573328"
-  },
-  {
-   "title": "island breeder-g4",
-   "started": "2026-12-30T11:16:12Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52738596988"
-  },
-  {
-   "title": "island breeder-g3",
-   "started": "2026-12-30T10:38:54Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52732619810"
   }
  ]
 }
