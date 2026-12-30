@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T06:50:37Z",
+ "changed_at": "2026-12-30T07:12:32Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T06:04:19Z",
@@ -74,14 +74,14 @@
    "2026-12-30T01:49:57Z be9a57b plan: islands used for the switch out"
   ],
   "Aether_Lab": [
+   "2026-12-30T07:09:34Z 88b2300 Late causes: no slip forgiven and the source among four look-alikes, so guessing fails; the told agent fetches what comes up; bar unchanged",
    "2026-12-30T06:48:01Z 14f360f Add an island with causes that act two days later, its exam part, controls and bar, written before any learner lives there",
    "2026-12-30T06:04:01Z 2f17df4 Lives of the judged series on the far island",
    "2026-12-30T05:55:23Z 2486c94 Freeze the far island's first learner (voyager), fix its bars and write their judge",
    "2026-12-30T05:47:19Z 162c4c7 Docstring: what the switch out does now",
    "2026-12-30T03:38:18Z 582536f Out: with no place to lay anything down, eat one to free a hand",
    "2026-12-30T02:40:13Z b066d6b Out: never lay down the thing that would wall it in; see the walls at home too",
-   "2026-12-30T02:04:08Z 36ce10e out: walk away after opening a way, so that the gap is not filled and opened over and over",
-   "2026-12-30T01:31:28Z 96a5d86 the switch out: walled in by loose things, it takes one down and leaves"
+   "2026-12-30T02:04:08Z 36ce10e out: walk away after opening a way, so that the gap is not filled and opened over and over"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -99,6 +99,12 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island late-dev2",
+   "started": "2026-12-30T07:09:38Z",
+   "status": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52700554886"
+  },
   {
    "title": "island late-dev",
    "started": "2026-12-30T06:48:08Z",
@@ -152,12 +158,6 @@
    "started": "2026-12-30T03:30:50Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52671534554"
-  },
-  {
-   "title": "island far-out3-long",
-   "started": "2026-12-30T02:40:43Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52664759460"
   }
  ]
 }
