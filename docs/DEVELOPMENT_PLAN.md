@@ -21,7 +21,8 @@ One stage follows from another; inside a stage several tracks run side by side (
 
 **Why goal 2 moves to stage 2.** Its bar asks for twice the share of an agent that forgets every night. An agent that learns the small
 island in one day loses little by forgetting, so the faster it learns, the harder that bar becomes. The bar of the first island is
-not changed; the second island asks the question properly. Until then goal 2 counts as not passed.
+not changed; the second island asks the question properly. Asked there on 30.12.2026 and passed once ([Results](RESULTS.md), section 8);
+stage 2 stays open until causes that act days later are on the island.
 
 ## 2. Tracks that do not disturb each other
 

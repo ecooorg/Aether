@@ -11,6 +11,7 @@ and the bars are is in the [specification of the island](https://github.com/ecoo
 | First | 1001 to 1005 | 0.46 | 1, 3, 6 | 2, 4, 5, 7 |
 | Second | 2001 to 2005 | 0.82 | 1, 3, 5, 6 | 2, 4, 7 |
 | Third | 3001 to 3005 | 0.71 | 3, 6, 7 | 1, 2, 4, 5 |
+| Voyager, second island (only goals 2 and 6 asked, section 8) | far 5001 to 5016 | 0.89 | 2, 6 | - |
 
 Each lived in other worlds, so the exam numbers of two learners cannot be compared directly. Goal 6 is a weak bar: any purposeful agent reaches more than
 a random one; it counts fully only after a harder control. Floor: a random agent solves 0.03 to 0.07. Ceiling: an agent told the laws solves 1.00.
@@ -151,4 +152,29 @@ Code: Lab `island/planted.py`, `island/judgecheck.py`.
 - **No planted defect exists yet for the changed body and for goal 6.** Against the agent with goals drawn by chance, a harder control than the random one,
   goal 6 is still passed on 16 of 16 islands: whether that control is hard enough stays open.
 - What follows for the second island: a mark is measured on the difference between identical copies before its bar is written.
+
+## 8. Voyager on the second island (30.12.2026)
+
+The first island's agent with nine switches (`hard`, `hunger`, `hindsight`, `rested`, `unstuck`, `recheck`, `revise`, `stirred`, `out`), told
+no law and no place; it finds the kiln and the bog itself. Bars accepted by the Owner and written into the judge (Lab `island/far_judge.py`)
+and the agent frozen (`island/voyager.py`, commit 2486c94) before any life on the judged islands; floor and ceiling run first. Judged once,
+one week on each of 16 islands. [Lives](https://github.com/ecooorg/Aether_Lab/blob/main/island/results/2026-12-30-far.json).
+
+| Bar (mean of 16 islands, exam of day 7) | Needed | Voyager | Weakest island | Forgets every night | Random | Told the laws | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Memory: the three seasons together | 0.70 and twice forgetting | 0.89 | 0.72 | 0.11 | 0.04 | 1.00 | pass (goal 2) |
+| Causes in time: a law of half a day | 0.50 | 0.86 | 0.50 | - | 0.04 | 1.00 | pass (goal 2) |
+| A law that went out of date | 0.75 and 1.5 times forgetting | 0.88 | 0.63 | 0.22 | 0.00 | 1.00 | pass (goal 2) |
+| Discovery: kiln lit and bog used | 14 of 16 islands | 16 | - | - | 0 | 16 | pass (goal 6) |
+| The same: tasks that need the kiln | 0.50 | 0.94 | 0.71 | - | 0.02 | 1.00 | pass (goal 6) |
+
+What this does **not** show:
+
+- The bars were written after agents had lived on development islands; only the judged islands were new. Stage 2 asked for bars fixed
+  before any agent lived on the island.
+- Causes that act **days** later, which the stage asks for, are not on the island yet: the longest wait is about a day.
+- The switches were made by the assistant while it watched lives on islands of this kind; it also wrote the world and the judge.
+- No planted defect has checked this judge (the first island's was checked in section 7). The controls that fail are the floor and the
+  forgetting agent.
+- Goals 1, 3, 4, 5 and 7 were not asked here.
 

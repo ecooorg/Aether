@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-30T02:29:04Z",
+ "updated": "2026-12-30T06:04:19Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -88,10 +88,10 @@
   {
    "id": "2.1",
    "title": "Second island: specification, floor, ceiling, bars",
-   "state": "now",
-   "text": "Floor 3%, ceiling 100%, one day teaches 19%; draft bars wait for the Owner",
-   "evidence": null,
-   "how": "Design: docs/NEW_WORLD.md section 3. New files beside the old ones, the first island is not changed. Floor (random), ceiling (told) and the share one day teaches are measured before any bar is written; the Owner is told the bars. Bar for own goals (from step 1.9): measure how fast the exam share rises (day 1 and the mean of the week), not only day 7, and keep the bar reachable where the control does well (a share of the gap to 1.0, not 1.5 times). Built 29.12: Lab island/far_laws.py, far_world.py, far_exam.py, far_run.py; series far-first (seeds 301-316, random, told, learner, forgetful; lives in Aether-data lab/island/far-first-*). Read it, take from it the floor, ceiling, the share of one day and how copies differ; then draft bars for the Owner, fix none before he has seen them. Measured on 29.12: see docs/IDEAS.md section 7; identical agents differ widely on one island, so bars hold on the mean of many islands; the draft is in Lab island/README.md, The far island.",
+   "state": "done",
+   "text": "Bars fixed 30.12 with the Owner's yes; a random agent fails all, one told the laws passes all",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md",
+   "how": "Bars: Lab island/README.md, The far island; judge: island/far_judge.py. Used judged seeds: far 5001 to 5016. The bars are not changed afterwards.",
    "sub": [
     {
      "state": "done",
@@ -106,18 +106,18 @@
      "text": "Share of the exam that one day teaches a good first-island agent"
     },
     {
-     "state": "now",
-     "text": "Draft bars wait for the Owner; none is fixed before he has seen them"
+     "state": "done",
+     "text": "Bars accepted by the Owner and written into the judge before the judged islands"
     }
    ]
   },
   {
    "id": "2.2",
-   "title": "A learner for the second island: the finder",
-   "state": "now",
-   "text": "Far exam 0.87, first island 0.84 on the newest fresh islands (0.84 and 0.83 without out); awaits the bars",
-   "evidence": null,
-   "how": "Lab island/finder.py and the switches rested, unstuck, revise, recheck, glance, inquest of ideas.py. Screened on 301 to 316, confirmed on 317 to 332; what a switch costs on the first island is measured on 49 to 64. Freeze only after the bars are fixed, then judge once on new seeds.",
+   "title": "A learner for the second island: voyager",
+   "state": "done",
+   "text": "Judged once on 16 new islands: all four bars, goals 2 and 6; exam 0.89, forgetting 0.14",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md",
+   "how": "Lab island/voyager.py, frozen in 2486c94; docs/RESULTS.md section 8. A later far learner needs new islands (not 5001 to 5016).",
    "sub": [
     {
      "state": "done",
@@ -140,10 +140,18 @@
      "text": "out mended: never shuts itself in, eats to free a hand. Worst far lives 0.55 to 0.72"
     },
     {
-     "state": "next",
-     "text": "Freeze and judge once on new seeds, after the Owner has seen the bars"
+     "state": "done",
+     "text": "Frozen and judged once on islands 5001 to 5016"
     }
    ]
+  },
+  {
+   "id": "2.3",
+   "title": "Causes that act days later on the second island",
+   "state": "next",
+   "text": "Stage 2 asks for it; the longest wait there is now about a day",
+   "evidence": null,
+   "how": "docs/NEW_WORLD.md section 3. A new law beside the far island's, seen only through a diary kept over days; the told agent uses it, a forgetting one cannot. Measure floor and ceiling and write the new bar BEFORE any agent lives with it (the far bars of 30.12 were written after). Then check the judge with planted defects."
   }
  ],
  "past": [
@@ -192,7 +200,7 @@
    "phase": 2,
    "title": "A richer island for memory and discovery",
    "state": "progress",
-   "text": "World built and measured; a finder learner tried; bars await the Owner"
+   "text": "Voyager passed the bars for goals 2 and 6 once; causes acting days later still to build"
   },
   {
    "phase": 3,

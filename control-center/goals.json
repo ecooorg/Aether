@@ -1,5 +1,5 @@
 {
- "about": "The seven goals, checked on the island. An agent is judged once, on five islands it has never seen; the bars were fixed before.",
+ "about": "The seven goals, checked on the island. An agent is judged once, on islands it has never seen; the bars were fixed before. The second island so far asks goals 2 and 6 only.",
  "goals": [
   {"number": 1, "title": "Self", "about": "foretells what it will manage and notices a changed body"},
   {"number": 2, "title": "Memory", "about": "uses on day 7 what it learned on day 1"},
@@ -12,6 +12,7 @@
  "agents": [
   {"name": "First learner", "at": "2026-12-29T12:44:00Z", "exam": 0.46, "passed": [1, 3, 6], "url": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"},
   {"name": "Second learner", "at": "2026-12-29T14:08:00Z", "exam": 0.82, "passed": [1, 3, 5, 6], "url": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"},
-  {"name": "Third learner", "at": "2026-12-29T16:45:00Z", "exam": 0.71, "passed": [3, 6, 7], "url": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"}
+  {"name": "Third learner", "at": "2026-12-29T16:45:00Z", "exam": 0.71, "passed": [3, 6, 7], "url": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"},
+  {"name": "Voyager, second island", "at": "2026-12-30T06:03:00Z", "exam": 0.89, "passed": [2, 6], "url": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"}
  ]
 }

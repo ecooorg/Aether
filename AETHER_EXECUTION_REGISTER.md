@@ -3,7 +3,7 @@
 > Made from `AETHER_PROGRESS.json` by `scripts/render_execution_register.py`; never edited by hand. The
 > [Control Center](https://cc.ecooorg.workers.dev) shows the same file. What the stages mean: [development plan](docs/DEVELOPMENT_PLAN.md).
 
-Updated 2026-12-30T02:29:04Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
+Updated 2026-12-30T06:04:19Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
 
 ## Stages
 
@@ -11,7 +11,7 @@ Updated 2026-12-30T02:29:04Z (UTC). Now: **stage 1. Seven goals: one agent that 
 |---|---|---|
 | 0. The exam and the first island | **Finished** | Built, checked, bars fixed |
 | 1. An agent that holds the goals on the first island | **In progress** | Best agent holds 4 of 7; ideas are tried in groups |
-| 2. A richer island for memory and discovery | **In progress** | World built and measured; a finder learner tried; bars await the Owner |
+| 2. A richer island for memory and discovery | **In progress** | Voyager passed the bars for goals 2 and 6 once; causes acting days later still to build |
 | 3. Laws of another form | **Not started** | Does what it learned in childhood carry over? |
 | 4. Long life with a price of thinking | **Parts written ahead** | Links and tests of a self exist from the earlier line |
 | 5. The agent changes its own ways, ten cycles | **Parts written ahead** | A first form, changing habits at night, is on trial |
@@ -33,18 +33,19 @@ Updated 2026-12-30T02:29:04Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **1.5** The guard against planted harm and changed laws | **Dropped** | Immune: no gain with harm or a changed law (goals 5 and 7 as without it on 13 and 14 of 16 islands); laid aside | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.6** The judge judged | **Finished** | Five planted defects of six caught on all 16 islands, forgetting on 11; one island is noisy | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md#7-the-judge-judged-29122026) |
 | **1.7** The breeder: a program proposes mixtures and settings | **Not yet** | Starts when the switches that help are known |  |
-| **2.1** Second island: specification, floor, ceiling, bars | **In progress (current focus)** | Floor 3%, ceiling 100%, one day teaches 19%; draft bars wait for the Owner |  |
+| **2.1** Second island: specification, floor, ceiling, bars | **Finished** | Bars fixed 30.12 with the Owner's yes; a random agent fails all, one told the laws passes all | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md) |
 | &nbsp;&nbsp;- subtask | Finished | World, laws and a 60-task exam built in Lab island/far_*.py, with tests | |
 | &nbsp;&nbsp;- subtask | Finished | Floor (random) and ceiling (told) measured on development islands | |
 | &nbsp;&nbsp;- subtask | Finished | Share of the exam that one day teaches a good first-island agent | |
-| &nbsp;&nbsp;- subtask | In progress (current focus) | Draft bars wait for the Owner; none is fixed before he has seen them | |
-| **2.2** A learner for the second island: the finder | **In progress (current focus)** | Far exam 0.87, first island 0.84 on the newest fresh islands (0.84 and 0.83 without out); awaits the bars |  |
+| &nbsp;&nbsp;- subtask | Finished | Bars accepted by the Owner and written into the judge before the judged islands | |
+| **2.2** A learner for the second island: voyager | **Finished** | Judged once on 16 new islands: all four bars, goals 2 and 6; exam 0.89, forgetting 0.14 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md) |
 | &nbsp;&nbsp;- subtask | Finished | Finder: tries unknown places, takes up offered acts, returns for what it left | |
 | &nbsp;&nbsp;- subtask | Finished | Two endless loops found and ended (tired; pacing between two cells) | |
 | &nbsp;&nbsp;- subtask | Finished | stirred confirmed twice: outdated law 0.66 to 0.78; whole exam unchanged; first island unchanged | |
 | &nbsp;&nbsp;- subtask | Finished | out: no longer walled in by loose things. Far 0.82 to 0.86, first island 0.87 to 0.90 | |
 | &nbsp;&nbsp;- subtask | Finished | out mended: never shuts itself in, eats to free a hand. Worst far lives 0.55 to 0.72 | |
-| &nbsp;&nbsp;- subtask | Next | Freeze and judge once on new seeds, after the Owner has seen the bars | |
+| &nbsp;&nbsp;- subtask | Finished | Frozen and judged once on islands 5001 to 5016 | |
+| **2.3** Causes that act days later on the second island | **Next** | Stage 2 asks for it; the longest wait there is now about a day |  |
 
 ## Written ahead (passes no gate)
 
