@@ -12,6 +12,7 @@ private `Aether-data` under `archive/`.
 | **State** of every stage and step | [AETHER_PROGRESS.json](../AETHER_PROGRESS.json) | [Execution register](../AETHER_EXECUTION_REGISTER.md), [AETHER_STATE.json](../AETHER_STATE.json), [Control Center](https://cc.ecooorg.workers.dev) |
 | Marks of the judged agents | [Results](RESULTS.md) for people, [goals.json](../control-center/goals.json) for the page | Control Center |
 | Ideas, their numbers, methods of others | [Ideas](IDEAS.md) | - |
+| Rating of every agent that lived on the island, and the leaders' names | [Agent rating](AGENT_RATING.md), made by the Lab's `island/rating.py` | - |
 | How the agent is built, who may see what, what each repository is for | [Agent architecture](AGENT_ARCHITECTURE.md) | - |
 | Why islands, and the design of the next one | [The islands](NEW_WORLD.md) | - |
 | Laws, exam and bars of the island that exists | [Specification in the Lab](https://github.com/ecooorg/Aether_Lab/blob/main/island/README.md) and its code | - |
