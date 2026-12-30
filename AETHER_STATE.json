@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T15:43:50Z",
+ "changed_at": "2026-12-30T16:19:40Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -59,24 +59,24 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-30T15:59:16Z bdad9ba Index the agent rating",
+   "2026-12-30T15:51:46Z 2cc11af Rating: how near each bar was reached and what was missing",
    "2026-12-30T15:40:27Z 5f014f7 Names for the leaders in the agent rating",
    "2026-12-30T15:33:08Z b239005 Rating of every agent over all lives kept",
    "2026-12-30T15:29:04Z e3527b9 A leader's gain on 16 islands did not hold on 32 others",
    "2026-12-30T13:54:55Z bf74b22 The conveyor's first run, and six new switches",
    "2026-12-30T12:08:23Z 4ba3287 The breeder's leader on new islands, and the conveyor that does not wait for generations",
-   "2026-12-30T10:36:24Z f142f63 Record the tries at learning anew after a changed law",
-   "2026-12-30T10:10:18Z a5fbfc3 Correct the range of what is held after a changed law",
-   "2026-12-30T10:10:12Z 6cb9257 Fourth learner: none frozen on islands 481 to 496; letgo gains nothing the bars see"
+   "2026-12-30T10:36:24Z f142f63 Record the tries at learning anew after a changed law"
   ],
   "Aether_Lab": [
+   "2026-12-30T15:51:52Z dacd743 island: the rating keeps how near each bar was reached and what was missing",
+   "2026-12-30T15:46:50Z 353ce34 island: the rating of every agent over all lives kept, with names for its leaders",
+   "2026-12-30T15:46:50Z 23b9b00 Switch tuner: it tries ways of drawing its laws on its own memory and keeps the best",
    "2026-12-30T13:29:34Z 14e8ba4 island: the conveyor shares out its given mixtures, and machines revisit on islands of their own",
    "2026-12-30T13:11:47Z 6ca7561 Switch chorus: how sure it says it is of a chain, by how many part memories agree",
    "2026-12-30T12:21:23Z 16b0784 Switches kin, twice, young, even and calm: relearning after a changed law, and steadier laws",
    "2026-12-30T11:58:30Z cf66b8b island: a conveyor that breeds, lives and selects without waiting for a generation",
-   "2026-12-30T10:38:46Z 6d44b26 Breeder: rank by learning anew and initiative too, from two more lives on each island",
-   "2026-12-30T10:28:55Z a69926d Switches silence and aged: nothing happening is an outcome, and a day-old answer is worth asking again",
-   "2026-12-30T10:09:43Z 330d417 Switch doubt: a contradiction makes every earlier answer old",
-   "2026-12-30T09:58:37Z f80b288 Breeder: refuse a word after --start that is not a mixture"
+   "2026-12-30T10:38:46Z 6d44b26 Breeder: rank by learning anew and initiative too, from two more lives on each island"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -95,21 +95,33 @@
  },
  "island_runs": [
   {
+   "title": "island conveyor-d",
+   "started": "2026-12-30T16:19:36Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52790214076"
+  },
+  {
+   "title": "island tuner-screen",
+   "started": "2026-12-30T15:46:55Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52784254150"
+  },
+  {
    "title": "island seven-goals-leaders",
    "started": "2026-12-30T15:35:04Z",
-   "status": "queued",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52782132062"
   },
   {
    "title": "island rating-check",
    "started": "2026-12-30T15:33:23Z",
-   "status": "queued",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52781827242"
   },
   {
    "title": "island conveyor-c",
    "started": "2026-12-30T14:57:37Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52775280838"
   },
   {
@@ -141,18 +153,6 @@
    "started": "2026-12-30T12:21:27Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52748888353"
-  },
-  {
-   "title": "island conveyor-a",
-   "started": "2026-12-30T11:58:34Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52745210369"
-  },
-  {
-   "title": "island g3-best-check",
-   "started": "2026-12-30T11:41:32Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52742573328"
   }
  ]
 }
