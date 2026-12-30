@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T13:28:43Z",
+ "changed_at": "2026-12-30T13:48:42Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -69,14 +69,14 @@
    "2026-12-30T09:39:18Z 6fabaec Record chance goals on the other islands and the switch letgo"
   ],
   "Aether_Lab": [
+   "2026-12-30T13:29:34Z 14e8ba4 island: the conveyor shares out its given mixtures, and machines revisit on islands of their own",
    "2026-12-30T13:11:47Z 6ca7561 Switch chorus: how sure it says it is of a chain, by how many part memories agree",
    "2026-12-30T12:21:23Z 16b0784 Switches kin, twice, young, even and calm: relearning after a changed law, and steadier laws",
    "2026-12-30T11:58:30Z cf66b8b island: a conveyor that breeds, lives and selects without waiting for a generation",
    "2026-12-30T10:38:46Z 6d44b26 Breeder: rank by learning anew and initiative too, from two more lives on each island",
    "2026-12-30T10:28:55Z a69926d Switches silence and aged: nothing happening is an outcome, and a day-old answer is worth asking again",
    "2026-12-30T10:09:43Z 330d417 Switch doubt: a contradiction makes every earlier answer old",
-   "2026-12-30T09:58:37Z f80b288 Breeder: refuse a word after --start that is not a mixture",
-   "2026-12-30T09:58:11Z 1191e7d The breeder: a program proposes the next mixtures of switches from the lives of earlier ones"
+   "2026-12-30T09:58:37Z f80b288 Breeder: refuse a word after --start that is not a mixture"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -94,6 +94,18 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island leaders-a-check",
+   "started": "2026-12-30T13:29:54Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52760097285"
+  },
+  {
+   "title": "island conveyor-b",
+   "started": "2026-12-30T13:29:53Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52760094310"
+  },
   {
    "title": "island chorus-kin-twice",
    "started": "2026-12-30T13:11:50Z",
@@ -141,18 +153,6 @@
    "started": "2026-12-30T10:28:59Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52731028914"
-  },
-  {
-   "title": "island breeder-g2",
-   "started": "2026-12-30T10:26:54Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52730703083"
-  },
-  {
-   "title": "island breeder-g2",
-   "started": "2026-12-30T10:19:13Z",
-   "status": "failure",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52729473705"
   }
  ]
 }
