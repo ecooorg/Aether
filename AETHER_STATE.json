@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T09:05:37Z",
+ "changed_at": "2026-12-30T09:09:34Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -59,14 +59,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-30T09:08:51Z 0b3c6d0 Record the planted defects on the far judge",
    "2026-12-30T09:05:13Z afd1f8d Record the newest agent on all marks of the first island; fix a duplicate step id",
    "2026-12-30T08:35:12Z f5a88c9 Step 2.4 done: keeper's collapses mended; step 1.10 opened",
    "2026-12-30T08:15:56Z c6304d5 Keeper passed the bar of causes that act days later; step 2.3 done, step 2.4 opened",
    "2026-12-30T08:13:37Z ad3aa95 Handover: status every 15 minutes, hourly review, no pause in the agents' development (Owner, 30.12)",
    "2026-12-30T06:04:26Z e52c9b0 Voyager judged once on the far island: goals 2 and 6 pass",
    "2026-12-30T05:55:26Z e3d8f59 Plan: seeds 5001 to 5016 are the far island's judged islands",
-   "2026-12-30T05:47:22Z 81baf26 Plan: the development seeds used overnight",
-   "2026-12-30T03:51:39Z fbed764 The learner no longer shuts itself in: two more traps found and mended"
+   "2026-12-30T05:47:22Z 81baf26 Plan: the development seeds used overnight"
   ],
   "Aether_Lab": [
    "2026-12-30T08:18:54Z 5906d64 Switch barren: stop tasting a surface that twice gave nothing (keeper's collapses were poison from tasting what it made)",
@@ -97,7 +97,7 @@
   {
    "title": "island far-planted",
    "started": "2026-12-30T08:35:21Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52713029671"
   },
   {
