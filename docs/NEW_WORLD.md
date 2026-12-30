@@ -33,7 +33,7 @@ random floor passed 5.
 
 ## 3. The second island
 
-What is built of it (bars fixed and judged once on 30.12.2026, Results section 8; causes acting days later are still to build): the [specification](https://github.com/ecooorg/Aether_Lab/blob/main/island/README.md), "The far island".
+What is built of it (bars fixed and judged once on 30.12.2026, Results sections 8 and 9, causes acting days later included): the [specification](https://github.com/ecooorg/Aether_Lab/blob/main/island/README.md), "The far island".
 
 Made because the first is learned in a day: memory over a week and discovery cannot be asked there. Asked of it:
 

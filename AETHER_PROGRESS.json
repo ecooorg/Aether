@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-30T06:04:19Z",
+ "updated": "2026-12-30T08:15:41Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -148,10 +148,17 @@
   {
    "id": "2.3",
    "title": "Causes that act days later on the second island",
-   "state": "next",
-   "text": "Stage 2 asks for it; the longest wait there is now about a day",
+   "state": "done",
+   "text": "Keeper with a diary passed the bar written beforehand: 0.91 on tasks that need the pit (bar 0.75, forgetting 0.00)",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
+  },
+  {
+   "id": "2.4",
+   "title": "Keeper stays on its feet",
+   "state": "now",
+   "text": "It collapses 4.6 times a week against about 1.8 without the diary",
    "evidence": null,
-   "how": "docs/NEW_WORLD.md section 3. A new law beside the far island's, seen only through a diary kept over days; the told agent uses it, a forgetting one cannot. Measure floor and ceiling and write the new bar BEFORE any agent lives with it (the far bars of 30.12 were written after). Then check the judge with planted defects."
+   "how": "Island late, development islands 665-680 (not used). Find in the life of a collapse what the diary's errands (finder.fetch, put_down, here_and_now) do while the agent is spent; the late part must stay over 0.75; keeper stays frozen, the mended one gets a new name."
   }
  ],
  "past": [

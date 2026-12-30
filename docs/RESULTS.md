@@ -178,3 +178,27 @@ What this does **not** show:
   forgetting agent.
 - Goals 1, 3, 4, 5 and 7 were not asked here.
 
+## 9. Keeper: causes that act days later (30.12.2026)
+
+The second island with a pit and a shelf (Lab [specification](https://github.com/ecooorg/Aether_Lab/blob/main/island/README.md), "Causes that act days
+later"): what is buried comes up elsewhere two days later, changed by its surface. `keeper` is `voyager` with one more switch, `diary`: it writes down
+what a place took away and when, pairs what comes back with it, and goes there again. Bar written into the judge before any learner lived there;
+agent frozen (`island/keeper.py`) before any life on the judged islands. Judged once, one week on each of 16 islands (6001 to 6016).
+[Lives](https://github.com/ecooorg/Aether_Lab/blob/main/island/results/2026-12-30-late.json).
+
+| Bar (mean of 16 islands, exam of day 7) | Needed | Keeper | Forgets every night | Guesses the surface | Random | Told the laws |
+| --- | --- | --- | --- | --- | --- | --- |
+| Tasks that need the pit | 0.75 and twice forgetting | **0.91** (pass) | 0.00 | 0.16 | 0.01 | 1.00 |
+| Ripened thing fetched | 14 of 16 islands | 16 | 16 | 16 | 1 | 16 |
+
+On the same lives the far island's parts would pass its bars too (seasons together 0.84 against 0.09, half-day cause 0.81, out-of-date law 0.86,
+kiln tasks 0.80); this is reported, not judged. On a far island without a pit, keeper's life is the same as voyager's (checked on one life).
+
+What this does **not** show:
+
+- The diary was written by the assistant, which also wrote the pit; the agent did not find out by itself that one should keep a diary.
+- The exam was tightened after the first development series, before any learner that knows the pit lived there (with one slip forgiven, guessing solved
+  too much). The bar was not changed.
+- Planted defects on the learner's side are only two: no diary (voyager, 0.01 on development islands) and forgetting (0.00).
+- Keeper collapses more often than voyager: 4.6 times a week here, forgetting 3.6; voyager about 1.8 on development islands.
+

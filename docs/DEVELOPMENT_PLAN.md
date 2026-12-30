@@ -22,7 +22,7 @@ One stage follows from another; inside a stage several tracks run side by side (
 **Why goal 2 moves to stage 2.** Its bar asks for twice the share of an agent that forgets every night. An agent that learns the small
 island in one day loses little by forgetting, so the faster it learns, the harder that bar becomes. The bar of the first island is
 not changed; the second island asks the question properly. Asked there on 30.12.2026 and passed once ([Results](RESULTS.md), section 8);
-stage 2 stays open until causes that act days later are on the island.
+causes that act days later were added and passed the same day ([Results](RESULTS.md), section 9).
 
 ## 2. Tracks that do not disturb each other
 
@@ -64,6 +64,9 @@ confirmations, then screenings.
 | far 5001 to 5016 | The judged islands of the far island: bars fixed and `voyager` frozen before any life there (30.12.2026) |
 | 1001 to 1005, 2001 to 2005, 3001 to 3005 | Judged runs of learners one, two and three |
 | 4001 to 4005 | Kept for the fourth learner |
+| late 601 to 632 | Island of late causes: floor, ceiling, controls |
+| late 633 to 648; 649 to 664 | The switch `diary` chosen; confirmed |
+| late 6001 to 6016 | The judged islands of late causes: bar fixed and `keeper` frozen before any life there |
 
 **The lesson of the third learner:** 0.91 on the six development islands on which it was chosen, 0.71 before the judge. Since then
 no choice is made on fewer than twelve fresh islands, and differences are reported with their spread.
