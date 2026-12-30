@@ -58,6 +58,7 @@ confirmations, then screenings.
 | 317 to 332 | Far island: confirmation of the finder and its switches, chosen on 301 to 316 |
 | 81 to 112; 333 to 364 | Two confirmations of the switch `stirred` on the first and the far island |
 | 113 to 128; 129 to 144; 365 to 380 | The switch `out`: measured (113 to 128, and four weeks on 349 to 364), confirmed (129 to 144, 365 to 380) |
+| 145 to 176; 381 to 396 | `out` mended (walks away from the gap): confirmed again |
 | 1001 to 1005, 2001 to 2005, 3001 to 3005 | Judged runs of learners one, two and three |
 | 4001 to 4005 | Kept for the fourth learner |
 
