@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T15:26:56Z",
+ "changed_at": "2026-12-30T15:29:20Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -27,7 +27,7 @@
    "id": "1.7",
    "title": "The breeder: a program proposes mixtures and settings",
    "state": "now",
-   "text": "Runs without waiting for generations. Its first leader lost to the hand-made one on 16 new islands: exam 0.87 against 0.94",
+   "text": "Runs without waiting for generations. No mixture of it has yet beaten the hand-made one on islands it was not chosen on",
    "evidence": null,
    "how": "After 1.4. A program proposes mixtures and settings, drops the weak after 4 islands, keeps a record; it must beat the best mixture chosen by hand on fresh islands."
   }
@@ -59,13 +59,13 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-30T15:29:04Z e3527b9 A leader's gain on 16 islands did not hold on 32 others",
    "2026-12-30T13:54:55Z bf74b22 The conveyor's first run, and six new switches",
    "2026-12-30T12:08:23Z 4ba3287 The breeder's leader on new islands, and the conveyor that does not wait for generations",
    "2026-12-30T10:36:24Z f142f63 Record the tries at learning anew after a changed law",
    "2026-12-30T10:10:18Z a5fbfc3 Correct the range of what is held after a changed law",
    "2026-12-30T10:10:12Z 6cb9257 Fourth learner: none frozen on islands 481 to 496; letgo gains nothing the bars see",
-   "2026-12-30T09:58:54Z 0075c3e Step 1.7 started: the breeder; record the islands used",
-   "2026-12-30T09:51:04Z d3605d6 Step 1.4 under way: choosing the fourth learner under the reworded bars"
+   "2026-12-30T09:58:54Z 0075c3e Step 1.7 started: the breeder; record the islands used"
   ],
   "Aether_Lab": [
    "2026-12-30T13:29:34Z 14e8ba4 island: the conveyor shares out its given mixtures, and machines revisit on islands of their own",

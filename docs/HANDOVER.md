@@ -26,7 +26,7 @@ Plan of 2026-12-30T08:35:12Z (UTC). Stage 1. Seven goals: one agent that holds t
 | Open step | State | What |
 | --- | --- | --- |
 | 1.4 Fourth learner: the best group, frozen, judged once | later | 481-496: weakest bar failed on 4 and 5 of 16 (3 allowed); none frozen. Working on relearning |
-| 1.7 The breeder: a program proposes mixtures and settings | **under way** | Runs without waiting for generations. Its first leader lost to the hand-made one on 16 new islands: exam 0.87 against 0.94 |
+| 1.7 The breeder: a program proposes mixtures and settings | **under way** | Runs without waiting for generations. No mixture of it has yet beaten the hand-made one on islands it was not chosen on |
 
 How to go on with each:
 
