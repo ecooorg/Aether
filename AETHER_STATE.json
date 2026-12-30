@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T08:16:10Z",
+ "changed_at": "2026-12-30T08:25:35Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:15:41Z",
@@ -77,14 +77,14 @@
    "2026-12-30T02:04:14Z f54f59c plan: islands for the mended switch out"
   ],
   "Aether_Lab": [
+   "2026-12-30T08:18:54Z 5906d64 Switch barren: stop tasting a surface that twice gave nothing (keeper's collapses were poison from tasting what it made)",
    "2026-12-30T08:15:37Z ecbb3b9 Lives of the judged series on the island of late causes",
    "2026-12-30T08:09:07Z 2ed56e5 Freeze keeper (voyager with the diary) for one judged series on the late island",
    "2026-12-30T07:50:13Z 40b95b2 Finder diary: up to 24 things away",
    "2026-12-30T07:49:50Z 812d5b9 Finder diary: up to 12 things away, the most unlike first",
    "2026-12-30T07:24:02Z fcc3d7e Finder: switch diary pairs what a place took away with what comes back days later",
    "2026-12-30T07:09:34Z 88b2300 Late causes: no slip forgiven and the source among four look-alikes, so guessing fails; the told agent fetches what comes up; bar unchanged",
-   "2026-12-30T06:48:01Z 14f360f Add an island with causes that act two days later, its exam part, controls and bar, written before any learner lives there",
-   "2026-12-30T06:04:01Z 2f17df4 Lives of the judged series on the far island"
+   "2026-12-30T06:48:01Z 14f360f Add an island with causes that act two days later, its exam part, controls and bar, written before any learner lives there"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -102,6 +102,18 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island barren-far",
+   "started": "2026-12-30T08:18:59Z",
+   "status": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52710518156"
+  },
+  {
+   "title": "island barren-late",
+   "started": "2026-12-30T08:18:58Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52710515292"
+  },
   {
    "title": "island late-judged",
    "started": "2026-12-30T08:09:11Z",
@@ -149,18 +161,6 @@
    "started": "2026-12-30T05:59:54Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52691011333"
-  },
-  {
-   "title": "island far-judged-floor",
-   "started": "2026-12-30T05:57:34Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52690727875"
-  },
-  {
-   "title": "island far-forget",
-   "started": "2026-12-30T04:30:43Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52679465470"
   }
  ]
 }
