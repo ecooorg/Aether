@@ -30,20 +30,22 @@ Plan of 2026-12-30T08:35:12Z (UTC). Stage 1. Seven goals: one agent that holds t
 | --- | --- | --- |
 | 1.4 Fourth learner: the best group, frozen, judged once | later | 481-496: weakest bar failed on 4 and 5 of 16 (3 allowed); none frozen. Working on relearning |
 | 1.7 The breeder: a program proposes mixtures and settings | **under way** | Best so far: Mizar, assembled from what helped each bar; 4 of 8 marks. No agent holds all seven goals |
+| 1.12 A small network for intuition about laws | **under way** | Approved by the Owner. Stop rule written; training on generated worlds comes next |
 
 How to go on with each:
 
 - **1.4** Rule: docs/IDEAS.md section 1, "How the fourth learner is chosen", applied exactly, to agents with the switch hindsight on (step 1.8); the choice needs a set of 16 islands not yet used (65 to 80 screened hindsight). Freeze = island/fourth.py plus name in run.py LEARNERS, one commit. Then island.yml with --learners fourth --seeds 4001-4005 --lives random.none,told.none,learner.none,forgetful.none,unguarded.none,aimless.none,rote.none,learner.body,learner.rule,learner.harm,unkept.harm; marks by python -m island.judge. Record in docs/RESULTS.md and control-center/goals.json.
 - **1.7** Read docs/AGENT_LEADERS.md. Read series mizar-check (2101-2132), initiative-split (4101-4132), conveyor-e-leaders (4201-4232) and conveyor-f (2301+) with python -m island.report and island.rating; record in docs/IDEAS.md, AGENT_LEADERS.md, AGENT_RATING.md. Then mend, by replaying failed lives, initiative, falls, relearning (memory is not asked by stage 1). Ask every winner again on 32 fresh islands. Keep a series running always.
+- **1.12** Rule: docs/IDEAS.md section 9, applied exactly. Code island/intuition*.py of Aether_Lab; train on a Kaggle GPU; test islands 4301-4332 once.
 
 Goals held: first learner 1, 3, 6; second learner 1, 3, 5, 6; third learner 3, 6, 7; voyager, second island 2, 6; keeper, causes days later 2.
 
 Last series on the islands:
 
-- 2026-12-30T19:55:15Z [island conveyor-e-leaders](https://github.com/ecooorg/Aether_Lab/actions/runs/52828148026): queued
-- 2026-12-30T19:54:56Z [island initiative-split](https://github.com/ecooorg/Aether_Lab/actions/runs/52828091489): queued
-- 2026-12-30T19:19:37Z [island conveyor-f](https://github.com/ecooorg/Aether_Lab/actions/runs/52822070154): queued
-- 2026-12-30T19:00:47Z [island mizar-check](https://github.com/ecooorg/Aether_Lab/actions/runs/52818792504): in_progress
+- 2026-12-30T20:22:43Z [island leaders-fresh-b](https://github.com/ecooorg/Aether_Lab/actions/runs/52832789554): queued
+- 2026-12-30T20:22:42Z [island leaders-fresh-a](https://github.com/ecooorg/Aether_Lab/actions/runs/52832785953): queued
+- 2026-12-30T20:22:14Z [island conveyor-n](https://github.com/ecooorg/Aether_Lab/actions/runs/52832705301): queued
+- 2026-12-30T20:22:13Z [island conveyor-m](https://github.com/ecooorg/Aether_Lab/actions/runs/52832702730): queued
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone
