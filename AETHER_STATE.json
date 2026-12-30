@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T03:05:39Z",
+ "changed_at": "2026-12-30T03:35:37Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T02:29:04Z",
@@ -144,6 +144,18 @@
  },
  "island_runs": [
   {
+   "title": "island near-mend",
+   "started": "2026-12-30T03:30:51Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52671537286"
+  },
+  {
+   "title": "island far-mend",
+   "started": "2026-12-30T03:30:50Z",
+   "status": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52671534554"
+  },
+  {
    "title": "island far-out3-long",
    "started": "2026-12-30T02:40:43Z",
    "status": "success",
@@ -190,18 +202,6 @@
    "started": "2026-12-30T01:49:59Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52657768820"
-  },
-  {
-   "title": "island near-out",
-   "started": "2026-12-30T01:31:34Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52655223308"
-  },
-  {
-   "title": "island far-out-long",
-   "started": "2026-12-30T01:31:32Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52655220554"
   }
  ]
 }
