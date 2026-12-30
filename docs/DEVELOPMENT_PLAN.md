@@ -66,7 +66,10 @@ confirmations, then screenings.
 | 461 to 480; 481 to 496 | The newest agent on all marks; the switch `letgo` and the choice of the fourth learner |
 | 501 to 540 | The breeder, four new islands a generation |
 | 541 to 556 | The breeder's leader beside the best hand-made mixture |
-| 601 and up | The conveyor: every mixture from 601 on, leaders visited again further on |
+| 561 to 592 | Series of new switches: relearning, steadier laws, ranking |
+| 601 to 800 | The conveyor's first run |
+| 801 to 1200 | The conveyor's second run |
+| 1201 to 1216 | The first conveyor's leaders beside the best hand-made mixture |
 | 4001 to 4005 | Kept for the fourth learner |
 | late 601 to 632 | Island of late causes: floor, ceiling, controls |
 | late 633 to 648; 649 to 664 | The switch `diary` chosen; confirmed |

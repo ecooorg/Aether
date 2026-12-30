@@ -158,6 +158,22 @@ after more observations the agent solved fewer of them.
 **The conveyor (Owner, 30.12.2026: do not wait for earlier agents).** `island/conveyor.py` in the Lab: every machine takes up the next mixture as
 soon as it has room, picked from what has been lived so far, and visits a leader again on further islands every fourth time. A mixture is ranked as
 if one more island had been held and one more missed, so that four lucky islands do not outrank twelve good ones. Islands 601 and up.
+Its first run (1,548 lives, 28 mixtures, none failed) gave three mixtures that held all five bars on their four islands. It also had a fault:
+every machine began with the same given mixtures on the same islands and lived much of the same twice. Since mended: the given mixtures are
+shared out among the machines, and each machine visits leaders again on islands of its own.
+
+**Six new switches (30.12.2026, sixteen islands each series, beside the same mixture without them; all the assistant's).**
+
+| Switch | What it was for | Result (561 to 576; `chorus` on 577 to 592) | Kept |
+| --- | --- | --- | --- |
+| `kin` | relearning a changed law | held five days in on the changed law +0.02 (3 islands better, none worse) | in the breeder |
+| `twice` | no record lost to one odd case | +0.01 (3 better, none worse) | in the breeder |
+| `young` | new cases outvote old ones | no gain | in the breeder |
+| `calm` | fewer falls on unseen things | two more islands with a falling day | in the breeder |
+| `even` | the same | exam of day 7 -0.035, two more falling days | in the breeder, not wanted |
+| `chorus` | ranking its own chances | ranking held on 11 of 14 against 13 | in the breeder, not wanted |
+
+`kin` with `twice` on 577 to 592: exam of day 7 +0.01, one falling day fewer, no gain on the changed law. Small gains, none proved.
 
 ## 2. Nearest relatives of the ideas made here
 
