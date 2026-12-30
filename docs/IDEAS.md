@@ -441,3 +441,10 @@ three leaders (1801 to 1832).
 **`tuner` on three leaders (1801 to 1832, 30.12.2026).** With and without it on the same 32 islands: exam Sirius +0.010
 (95% -0.002 to +0.022), Rigel -0.003, Vega -0.006; day 5 after the rule change +0.002 to +0.003. No bar moved by more than a
 few islands either way. The small gain of the first screen did not hold; `tuner` as written is not wanted.
+
+**Agents assembled from what helped each goal (1901 to 1924, 30.12.2026, on the Owner's question).** From all lives kept, the switches
+that went with each bar were read off and put on Rigel's base; six agents lived nine arms on 24 new islands. The best, named Mizar
+(Rigel `+kin+letter+barren+stirred`), holds four of the eight marks: ranking (20 of 20 islands, the first agent to hold it on all),
+a changed body, curiosity and discovery. Its exam is 0.921 against Rigel's 0.896. The one with `+letter+eclipse+lone+barren+stirred+tuner`
+is much the best on initiative (22 of 24 islands against 16) and still not whole. Open for every agent: memory (at most 19 of 24),
+initiative, falls, relearning. One series; Mizar is asked again on 32 islands (2101 to 2132).
