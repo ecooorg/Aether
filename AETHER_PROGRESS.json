@@ -81,7 +81,7 @@
    "id": "1.7",
    "title": "The breeder: a program proposes mixtures and settings",
    "state": "now",
-   "text": "Program written; first generation on islands 501-504",
+   "text": "Runs without waiting for generations. Its first leader lost to the hand-made one on 16 new islands: exam 0.87 against 0.94",
    "evidence": null,
    "how": "After 1.4. A program proposes mixtures and settings, drops the weak after 4 islands, keeps a record; it must beat the best mixture chosen by hand on fresh islands."
   },

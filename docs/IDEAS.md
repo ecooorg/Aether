@@ -148,6 +148,17 @@ the unchanged life holds: 0.85 without, 0.85 with any of them on the mean; islan
 all three raised the exam of day 7 under the changed law from 0.63 to 0.92; the sixteen do not bear that out. `doubt` and `aged` are left to the
 breeder, `silence` is kept only as a switch. All three are the assistant's.
 
+**The breeder's first five generations (30.12.2026, islands 501 to 520, four new islands a generation).** From the fourth generation on it ranks a
+mixture by the weakest of five bars (ranking, noise, no falling day, learning anew, initiative). Its first mixture to hold all five on four islands
+was then lived beside the best hand-made one on sixteen new islands (541 to 556). Held, breeder's against hand-made: ranking 14 of 14 against 14 of
+16, noise 16 of 16 against 13, no falling day 8 against 15, learning anew 14 against 12, initiative 11 against 13; exam of day 7 0.87 against 0.94.
+**The hand-made one stays the best; four islands are far too few to choose by.** In most falls the tasks with unseen things are among those lost:
+after more observations the agent solved fewer of them.
+
+**The conveyor (Owner, 30.12.2026: do not wait for earlier agents).** `island/conveyor.py` in the Lab: every machine takes up the next mixture as
+soon as it has room, picked from what has been lived so far, and visits a leader again on further islands every fourth time. A mixture is ranked as
+if one more island had been held and one more missed, so that four lucky islands do not outrank twelve good ones. Islands 601 and up.
+
 ## 2. Nearest relatives of the ideas made here
 
 | Idea | Nearest known | What is different here |

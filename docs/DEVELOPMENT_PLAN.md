@@ -64,7 +64,9 @@ confirmations, then screenings.
 | far 5001 to 5016 | The judged islands of the far island: bars fixed and `voyager` frozen before any life there (30.12.2026) |
 | 1001 to 1005, 2001 to 2005, 3001 to 3005 | Judged runs of learners one, two and three |
 | 461 to 480; 481 to 496 | The newest agent on all marks; the switch `letgo` and the choice of the fourth learner |
-| 501 and up | The breeder, four new islands a generation |
+| 501 to 540 | The breeder, four new islands a generation |
+| 541 to 556 | The breeder's leader beside the best hand-made mixture |
+| 601 and up | The conveyor: every mixture from 601 on, leaders visited again further on |
 | 4001 to 4005 | Kept for the fourth learner |
 | late 601 to 632 | Island of late causes: floor, ceiling, controls |
 | late 633 to 648; 649 to 664 | The switch `diary` chosen; confirmed |
