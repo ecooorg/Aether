@@ -36,8 +36,8 @@
   {
    "id": "1.4",
    "title": "Fourth learner: the best group, frozen, judged once",
-   "state": "now",
-   "text": "Bars 1, 4 and 7 reworded by the Owner; choosing on islands 481-496, judged once if the rule allows",
+   "state": "later",
+   "text": "481-496: weakest bar failed on 4 and 5 of 16 (3 allowed); none frozen. Working on relearning",
    "evidence": null,
    "how": "Rule: docs/IDEAS.md section 1, \"How the fourth learner is chosen\", applied exactly, to agents with the switch hindsight on (step 1.8); the choice needs a set of 16 islands not yet used (65 to 80 screened hindsight). Freeze = island/fourth.py plus name in run.py LEARNERS, one commit. Then island.yml with --learners fourth --seeds 4001-4005 --lives random.none,told.none,learner.none,forgetful.none,unguarded.none,aimless.none,rote.none,learner.body,learner.rule,learner.harm,unkept.harm; marks by python -m island.judge. Record in docs/RESULTS.md and control-center/goals.json."
   },
