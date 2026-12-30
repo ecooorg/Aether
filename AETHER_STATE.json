@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T19:54:03Z",
+ "changed_at": "2026-12-30T20:00:31Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -29,7 +29,7 @@
    "state": "now",
    "text": "Best so far: Mizar, assembled from what helped each bar; 4 of 8 marks. No agent holds all seven goals",
    "evidence": null,
-   "how": "Read docs/AGENT_LEADERS.md. Read series mizar-check (2101-2132) conveyor-e (2001+) and conveyor-f (2301+) with python -m island.report and island.rating; record in docs/IDEAS.md, AGENT_LEADERS.md, AGENT_RATING.md. Then mend, by replaying failed lives, memory, initiative, falls, relearning; separate the four switches of the initiative best. Ask every winner again on 32 fresh islands. Keep a series running always."
+   "how": "Read docs/AGENT_LEADERS.md. Read series mizar-check (2101-2132), initiative-split (4101-4132), conveyor-e-leaders (4201-4232) and conveyor-f (2301+) with python -m island.report and island.rating; record in docs/IDEAS.md, AGENT_LEADERS.md, AGENT_RATING.md. Then mend, by replaying failed lives, initiative, falls, relearning (memory is not asked by stage 1). Ask every winner again on 32 fresh islands. Keep a series running always."
   }
  ],
  "goals_held": {
@@ -59,14 +59,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-30T19:55:20Z 346e09a 1.7: series initiative-split and conveyor-e-leaders started",
+   "2026-12-30T19:55:04Z b4b924f Memory bar looked into; seeds of initiative-split",
    "2026-12-30T19:45:27Z d956e55 Update HANDOVER.md",
    "2026-12-30T19:19:39Z b5a1700 conveyor-f queued for the time of the move",
    "2026-12-30T19:11:40Z 3923749 Leading agents documented; handover for the next conversation",
    "2026-12-30T19:00:50Z ec850af Assembled agents: Mizar holds four marks; rating",
    "2026-12-30T18:13:07Z bf91fb1 tuner did not hold; rating after the fourth conveyor and tuner-leaders",
-   "2026-12-30T16:54:02Z 22d5b8c Seeds 1901 to 1924: the assembled agents",
-   "2026-12-30T16:39:21Z 640e588 The leaders on all goals, the switch tuner, the other goals in the rating",
-   "2026-12-30T16:29:22Z 090d78e Rating: the leaders on the same 24 islands, and the conveyor's third run"
+   "2026-12-30T16:54:02Z 22d5b8c Seeds 1901 to 1924: the assembled agents"
   ],
   "Aether_Lab": [
    "2026-12-30T19:53:29Z 2c73dcd island README: link the rating, the path check failed",
@@ -94,6 +94,18 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island conveyor-e-leaders",
+   "started": "2026-12-30T19:55:15Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52828148026"
+  },
+  {
+   "title": "island initiative-split",
+   "started": "2026-12-30T19:54:56Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52828091489"
+  },
   {
    "title": "island conveyor-f",
    "started": "2026-12-30T19:19:37Z",
@@ -141,18 +153,6 @@
    "started": "2026-12-30T15:35:04Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52782132062"
-  },
-  {
-   "title": "island rating-check",
-   "started": "2026-12-30T15:33:23Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52781827242"
-  },
-  {
-   "title": "island conveyor-c",
-   "started": "2026-12-30T14:57:37Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52775280838"
   }
  ]
 }
