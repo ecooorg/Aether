@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T07:31:46Z",
+ "changed_at": "2026-12-30T07:57:31Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T06:04:19Z",
@@ -74,14 +74,14 @@
    "2026-12-30T01:49:57Z be9a57b plan: islands used for the switch out"
   ],
   "Aether_Lab": [
+   "2026-12-30T07:50:13Z 40b95b2 Finder diary: up to 24 things away",
+   "2026-12-30T07:49:50Z 812d5b9 Finder diary: up to 12 things away, the most unlike first",
    "2026-12-30T07:24:02Z fcc3d7e Finder: switch diary pairs what a place took away with what comes back days later",
    "2026-12-30T07:09:34Z 88b2300 Late causes: no slip forgiven and the source among four look-alikes, so guessing fails; the told agent fetches what comes up; bar unchanged",
    "2026-12-30T06:48:01Z 14f360f Add an island with causes that act two days later, its exam part, controls and bar, written before any learner lives there",
    "2026-12-30T06:04:01Z 2f17df4 Lives of the judged series on the far island",
    "2026-12-30T05:55:23Z 2486c94 Freeze the far island's first learner (voyager), fix its bars and write their judge",
-   "2026-12-30T05:47:19Z 162c4c7 Docstring: what the switch out does now",
-   "2026-12-30T03:38:18Z 582536f Out: with no place to lay anything down, eat one to free a hand",
-   "2026-12-30T02:40:13Z b066d6b Out: never lay down the thing that would wall it in; see the walls at home too"
+   "2026-12-30T05:47:19Z 162c4c7 Docstring: what the switch out does now"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -99,6 +99,18 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island late-cap24",
+   "started": "2026-12-30T07:50:17Z",
+   "status": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52706318290"
+  },
+  {
+   "title": "island late-cap12",
+   "started": "2026-12-30T07:49:53Z",
+   "status": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52706258762"
+  },
   {
    "title": "island late-diary",
    "started": "2026-12-30T07:24:06Z",
@@ -146,18 +158,6 @@
    "started": "2026-12-30T03:38:23Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52672565461"
-  },
-  {
-   "title": "island far-mendb",
-   "started": "2026-12-30T03:38:21Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52672562999"
-  },
-  {
-   "title": "island near-mend",
-   "started": "2026-12-30T03:30:51Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52671537286"
   }
  ]
 }
