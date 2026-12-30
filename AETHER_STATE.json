@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T10:37:33Z",
+ "changed_at": "2026-12-30T11:33:35Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -69,14 +69,14 @@
    "2026-12-30T09:08:51Z 0b3c6d0 Record the planted defects on the far judge"
   ],
   "Aether_Lab": [
+   "2026-12-30T10:38:46Z 6d44b26 Breeder: rank by learning anew and initiative too, from two more lives on each island",
    "2026-12-30T10:28:55Z a69926d Switches silence and aged: nothing happening is an outcome, and a day-old answer is worth asking again",
    "2026-12-30T10:09:43Z 330d417 Switch doubt: a contradiction makes every earlier answer old",
    "2026-12-30T09:58:37Z f80b288 Breeder: refuse a word after --start that is not a mixture",
    "2026-12-30T09:58:11Z 1191e7d The breeder: a program proposes the next mixtures of switches from the lives of earlier ones",
    "2026-12-30T09:43:16Z 058619c Judge: the three bars reworded by the Owner (ranking with every task solved, initiative by errors, growth without floating point)",
    "2026-12-30T09:38:40Z db19348 Switch letgo: what was put down to make room is not taken up again for a while (two things held the agent on one spot)",
-   "2026-12-30T09:12:20Z c93858b Far and late islands: lives of chance goals and of copying, for marks 4 and 5 there",
-   "2026-12-30T09:11:06Z 458f706 Fix the link to the Results in the island description (the document check failed CI)"
+   "2026-12-30T09:12:20Z c93858b Far and late islands: lives of chance goals and of copying, for marks 4 and 5 there"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -94,6 +94,18 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island breeder-g4",
+   "started": "2026-12-30T11:16:12Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52738596988"
+  },
+  {
+   "title": "island breeder-g3",
+   "started": "2026-12-30T10:38:54Z",
+   "status": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52732619810"
+  },
   {
    "title": "island aged-all-screen",
    "started": "2026-12-30T10:29:00Z",
@@ -141,18 +153,6 @@
    "started": "2026-12-30T09:38:50Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52722983606"
-  },
-  {
-   "title": "island letgo-confirm",
-   "started": "2026-12-30T09:38:49Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52722980580"
-  },
-  {
-   "title": "island stage1-letgo",
-   "started": "2026-12-30T09:38:48Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52722977494"
   }
  ]
 }
