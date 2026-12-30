@@ -39,7 +39,7 @@ Last series on the islands:
 
 - 2026-12-30T10:29:00Z [island aged-all-screen](https://github.com/ecooorg/Aether_Lab/actions/runs/52731031470): success
 - 2026-12-30T10:28:59Z [island aged-screen](https://github.com/ecooorg/Aether_Lab/actions/runs/52731028914): success
-- 2026-12-30T10:26:54Z [island breeder-g2](https://github.com/ecooorg/Aether_Lab/actions/runs/52730703083): in_progress
+- 2026-12-30T10:26:54Z [island breeder-g2](https://github.com/ecooorg/Aether_Lab/actions/runs/52730703083): success
 - 2026-12-30T10:19:13Z [island breeder-g2](https://github.com/ecooorg/Aether_Lab/actions/runs/52729473705): failure
 <!-- END STATE -->
 

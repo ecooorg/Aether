@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T10:35:33Z",
+ "changed_at": "2026-12-30T10:37:33Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -59,14 +59,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-30T10:36:24Z f142f63 Record the tries at learning anew after a changed law",
    "2026-12-30T10:10:18Z a5fbfc3 Correct the range of what is held after a changed law",
    "2026-12-30T10:10:12Z 6cb9257 Fourth learner: none frozen on islands 481 to 496; letgo gains nothing the bars see",
    "2026-12-30T09:58:54Z 0075c3e Step 1.7 started: the breeder; record the islands used",
    "2026-12-30T09:51:04Z d3605d6 Step 1.4 under way: choosing the fourth learner under the reworded bars",
    "2026-12-30T09:43:36Z e3f5eb8 Write the choice rule for the fourth learner before its islands are seen",
    "2026-12-30T09:39:18Z 6fabaec Record chance goals on the other islands and the switch letgo",
-   "2026-12-30T09:08:51Z 0b3c6d0 Record the planted defects on the far judge",
-   "2026-12-30T09:05:13Z afd1f8d Record the newest agent on all marks of the first island; fix a duplicate step id"
+   "2026-12-30T09:08:51Z 0b3c6d0 Record the planted defects on the far judge"
   ],
   "Aether_Lab": [
    "2026-12-30T10:28:55Z a69926d Switches silence and aged: nothing happening is an outcome, and a day-old answer is worth asking again",
@@ -109,7 +109,7 @@
   {
    "title": "island breeder-g2",
    "started": "2026-12-30T10:26:54Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52730703083"
   },
   {
