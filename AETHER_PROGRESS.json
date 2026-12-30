@@ -83,7 +83,7 @@
    "state": "now",
    "text": "Best so far: Mizar, assembled from what helped each bar; 4 of 8 marks. No agent holds all seven goals",
    "evidence": null,
-   "how": "Read docs/AGENT_LEADERS.md. Read series mizar-check (2101-2132) and conveyor-e (2001+) with python -m island.report and island.rating; record in docs/IDEAS.md, AGENT_LEADERS.md, AGENT_RATING.md. Then mend, by replaying failed lives, memory, initiative, falls, relearning; separate the four switches of the initiative best. Ask every winner again on 32 fresh islands. Keep a series running always."
+   "how": "Read docs/AGENT_LEADERS.md. Read series mizar-check (2101-2132) conveyor-e (2001+) and conveyor-f (2301+) with python -m island.report and island.rating; record in docs/IDEAS.md, AGENT_LEADERS.md, AGENT_RATING.md. Then mend, by replaying failed lives, memory, initiative, falls, relearning; separate the four switches of the initiative best. Ask every winner again on 32 fresh islands. Keep a series running always."
   },
   {
    "id": "2.1",

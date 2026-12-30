@@ -80,6 +80,7 @@ confirmations, then screenings.
 | 1901 to 1924 | Agents assembled from the switches that helped each goal |
 | 2001 and up | The conveyor's fifth run |
 | 2101 to 2132 | Mizar, the best assembled agent, and its crosses, on all arms |
+| 2301 and up | The conveyor's sixth run, from Mizar and the assembled ones |
 | 4001 to 4005 | Kept for the fourth learner |
 | late 601 to 632 | Island of late causes: floor, ceiling, controls |
 | late 633 to 648; 649 to 664 | The switch `diary` chosen; confirmed |
