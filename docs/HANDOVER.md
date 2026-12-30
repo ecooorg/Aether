@@ -35,16 +35,16 @@ Plan of 2026-12-30T08:35:12Z (UTC). Stage 1. Seven goals: one agent that holds t
 How to go on with each:
 
 - **1.4** Rule: docs/IDEAS.md section 1, "How the fourth learner is chosen", applied exactly, to agents with the switch hindsight on (step 1.8); the choice needs a set of 16 islands not yet used (65 to 80 screened hindsight). Freeze = island/fourth.py plus name in run.py LEARNERS, one commit. Then island.yml with --learners fourth --seeds 4001-4005 --lives random.none,told.none,learner.none,forgetful.none,unguarded.none,aimless.none,rote.none,learner.body,learner.rule,learner.harm,unkept.harm; marks by python -m island.judge. Record in docs/RESULTS.md and control-center/goals.json.
-- **1.7** Read docs/AGENT_LEADERS.md. Read series mizar-check (2101-2132) and conveyor-e (2001+) with python -m island.report and island.rating; record in docs/IDEAS.md, AGENT_LEADERS.md, AGENT_RATING.md. Then mend, by replaying failed lives, memory, initiative, falls, relearning; separate the four switches of the initiative best. Ask every winner again on 32 fresh islands. Keep a series running always.
+- **1.7** Read docs/AGENT_LEADERS.md. Read series mizar-check (2101-2132) conveyor-e (2001+) and conveyor-f (2301+) with python -m island.report and island.rating; record in docs/IDEAS.md, AGENT_LEADERS.md, AGENT_RATING.md. Then mend, by replaying failed lives, memory, initiative, falls, relearning; separate the four switches of the initiative best. Ask every winner again on 32 fresh islands. Keep a series running always.
 
 Goals held: first learner 1, 3, 6; second learner 1, 3, 5, 6; third learner 3, 6, 7; voyager, second island 2, 6; keeper, causes days later 2.
 
 Last series on the islands:
 
-- 2026-12-30T19:00:47Z [island mizar-check](https://github.com/ecooorg/Aether_Lab/actions/runs/52818792504): queued
-- 2026-12-30T18:12:57Z [island conveyor-e](https://github.com/ecooorg/Aether_Lab/actions/runs/52810459614): in_progress
+- 2026-12-30T19:19:37Z [island conveyor-f](https://github.com/ecooorg/Aether_Lab/actions/runs/52822070154): queued
+- 2026-12-30T19:00:47Z [island mizar-check](https://github.com/ecooorg/Aether_Lab/actions/runs/52818792504): in_progress
+- 2026-12-30T18:12:57Z [island conveyor-e](https://github.com/ecooorg/Aether_Lab/actions/runs/52810459614): success
 - 2026-12-30T16:53:56Z [island assembled](https://github.com/ecooorg/Aether_Lab/actions/runs/52796388185): success
-- 2026-12-30T16:39:02Z [island tuner-leaders](https://github.com/ecooorg/Aether_Lab/actions/runs/52793724172): success
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone

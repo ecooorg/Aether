@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T19:17:42Z",
+ "changed_at": "2026-12-30T19:34:48Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -29,7 +29,7 @@
    "state": "now",
    "text": "Best so far: Mizar, assembled from what helped each bar; 4 of 8 marks. No agent holds all seven goals",
    "evidence": null,
-   "how": "Read docs/AGENT_LEADERS.md. Read series mizar-check (2101-2132) and conveyor-e (2001+) with python -m island.report and island.rating; record in docs/IDEAS.md, AGENT_LEADERS.md, AGENT_RATING.md. Then mend, by replaying failed lives, memory, initiative, falls, relearning; separate the four switches of the initiative best. Ask every winner again on 32 fresh islands. Keep a series running always."
+   "how": "Read docs/AGENT_LEADERS.md. Read series mizar-check (2101-2132) conveyor-e (2001+) and conveyor-f (2301+) with python -m island.report and island.rating; record in docs/IDEAS.md, AGENT_LEADERS.md, AGENT_RATING.md. Then mend, by replaying failed lives, memory, initiative, falls, relearning; separate the four switches of the initiative best. Ask every winner again on 32 fresh islands. Keep a series running always."
   }
  ],
  "goals_held": {
@@ -59,24 +59,24 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-30T19:19:39Z b5a1700 conveyor-f queued for the time of the move",
    "2026-12-30T19:11:40Z 3923749 Leading agents documented; handover for the next conversation",
    "2026-12-30T19:00:50Z ec850af Assembled agents: Mizar holds four marks; rating",
    "2026-12-30T18:13:07Z bf91fb1 tuner did not hold; rating after the fourth conveyor and tuner-leaders",
    "2026-12-30T16:54:02Z 22d5b8c Seeds 1901 to 1924: the assembled agents",
    "2026-12-30T16:39:21Z 640e588 The leaders on all goals, the switch tuner, the other goals in the rating",
    "2026-12-30T16:29:22Z 090d78e Rating: the leaders on the same 24 islands, and the conveyor's third run",
-   "2026-12-30T15:59:16Z bdad9ba Index the agent rating",
-   "2026-12-30T15:51:46Z 2cc11af Rating: how near each bar was reached and what was missing"
+   "2026-12-30T15:59:16Z bdad9ba Index the agent rating"
   ],
   "Aether_Lab": [
+   "2026-12-30T19:19:21Z 0653ea0 report: islands held per bar, agent by agent; Mizar named",
    "2026-12-30T16:53:40Z af17408 Rating: the other goals, for agents whose every life was lived",
    "2026-12-30T15:51:52Z dacd743 island: the rating keeps how near each bar was reached and what was missing",
    "2026-12-30T15:46:50Z 353ce34 island: the rating of every agent over all lives kept, with names for its leaders",
    "2026-12-30T15:46:50Z 23b9b00 Switch tuner: it tries ways of drawing its laws on its own memory and keeps the best",
    "2026-12-30T13:29:34Z 14e8ba4 island: the conveyor shares out its given mixtures, and machines revisit on islands of their own",
    "2026-12-30T13:11:47Z 6ca7561 Switch chorus: how sure it says it is of a chain, by how many part memories agree",
-   "2026-12-30T12:21:23Z 16b0784 Switches kin, twice, young, even and calm: relearning after a changed law, and steadier laws",
-   "2026-12-30T11:58:30Z cf66b8b island: a conveyor that breeds, lives and selects without waiting for a generation"
+   "2026-12-30T12:21:23Z 16b0784 Switches kin, twice, young, even and calm: relearning after a changed law, and steadier laws"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -95,15 +95,21 @@
  },
  "island_runs": [
   {
+   "title": "island conveyor-f",
+   "started": "2026-12-30T19:19:37Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52822070154"
+  },
+  {
    "title": "island mizar-check",
    "started": "2026-12-30T19:00:47Z",
-   "status": "queued",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52818792504"
   },
   {
    "title": "island conveyor-e",
    "started": "2026-12-30T18:12:57Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52810459614"
   },
   {
@@ -147,12 +153,6 @@
    "started": "2026-12-30T14:57:37Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52775280838"
-  },
-  {
-   "title": "island winner-confirm",
-   "started": "2026-12-30T14:31:55Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52770735301"
   }
  ]
 }
