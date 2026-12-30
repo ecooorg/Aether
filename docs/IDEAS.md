@@ -437,3 +437,7 @@ memory, initiative, falls of a day's exam and relearning.
 **`tuner`, the agent choosing its own manner of foretelling** (1401 to 1424, beside the best hand-made mixture): ranking held on 18 of 21
 islands against 14 of 19, day 5 after the rule change +0.014, exam -0.004, falls held on 19 against 21. Not established; asked again on
 three leaders (1801 to 1832).
+
+**`tuner` on three leaders (1801 to 1832, 30.12.2026).** With and without it on the same 32 islands: exam Sirius +0.010
+(95% -0.002 to +0.022), Rigel -0.003, Vega -0.006; day 5 after the rule change +0.002 to +0.003. No bar moved by more than a
+few islands either way. The small gain of the first screen did not hold; `tuner` as written is not wanted.
