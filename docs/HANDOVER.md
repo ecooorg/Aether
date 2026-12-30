@@ -18,14 +18,14 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 ## 2. Where the work stands
 
 <!-- BEGIN STATE: written by scripts/state.py -->
-Plan of 2026-12-29T23:34:04Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
+Plan of 2026-12-30T01:58:52Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
 
 | Open step | State | What |
 | --- | --- | --- |
 | 1.4 Fourth learner: the best group, frozen, judged once | later | The rule froze none: the weakest bar had to hold on 13 of 16 islands, the best agent reached 9; goal 4 cannot reach 13 on this island |
 | 1.7 The breeder: a program proposes mixtures and settings | later | Starts when the switches that help are known |
 | 2.1 Second island: specification, floor, ceiling, bars | **under way** | Floor 3%, ceiling 100%, one day teaches 19%; draft bars wait for the Owner |
-| 2.2 A learner for the second island: the finder | **under way** | Exam 0.84 on fresh islands; outdated law 0.66 to 0.78 with stirred, no first-island cost |
+| 2.2 A learner for the second island: the finder | **under way** | Far exam 0.90 on fresh islands with out (walled-in lives end); awaits the bars |
 
 How to go on with each:
 
