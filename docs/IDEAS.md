@@ -427,7 +427,7 @@ Sirius 0.902, Vega 0.896, Capella 0.885, Deneb 0.884, Altair 0.847 by the rating
 | 2 memory | 10 | 14 | 14 |
 | 3 curiosity | 16 | 14 | 15 |
 | 4 initiative | 13 | 12 | 7 |
-| 5 unseen cases; day 5 after the rule changed | 16; 12 | 16; 13 | 16; 13 |
+| 5 unseen cases; day 5 after the rule changed | 16; 11 | 16; 13 | 16; 12 |
 | 6 discovery | 16 | 16 | 16 |
 | 7 no share falls; planted harm undone | 13; 16 | 11; 16 | 12; 16 |
 

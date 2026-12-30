@@ -81,9 +81,9 @@
    "id": "1.7",
    "title": "The breeder: a program proposes mixtures and settings",
    "state": "now",
-   "text": "Runs without waiting for generations. No mixture of it has yet beaten the hand-made one on islands it was not chosen on",
+   "text": "Best so far: Mizar, assembled from what helped each bar; 4 of 8 marks. No agent holds all seven goals",
    "evidence": null,
-   "how": "After 1.4. A program proposes mixtures and settings, drops the weak after 4 islands, keeps a record; it must beat the best mixture chosen by hand on fresh islands."
+   "how": "Read docs/AGENT_LEADERS.md. Read series mizar-check (2101-2132) and conveyor-e (2001+) with python -m island.report and island.rating; record in docs/IDEAS.md, AGENT_LEADERS.md, AGENT_RATING.md. Then mend, by replaying failed lives, memory, initiative, falls, relearning; separate the four switches of the initiative best. Ask every winner again on 32 fresh islands. Keep a series running always."
   },
   {
    "id": "2.1",

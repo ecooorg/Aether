@@ -13,6 +13,7 @@ private `Aether-data` under `archive/`.
 | Marks of the judged agents | [Results](RESULTS.md) for people, [goals.json](../control-center/goals.json) for the page | Control Center |
 | Ideas, their numbers, methods of others | [Ideas](IDEAS.md) | - |
 | Rating of every agent that lived on the island, and the leaders' names | [Agent rating](AGENT_RATING.md), made by the Lab's `island/rating.py` | - |
+| The leading agents: what each is made of, strong and weak, what to try next | [Leading agents](AGENT_LEADERS.md) | - |
 | How the agent is built, who may see what, what each repository is for | [Agent architecture](AGENT_ARCHITECTURE.md) | - |
 | Why islands, and the design of the next one | [The islands](NEW_WORLD.md) | - |
 | Laws, exam and bars of the island that exists | [Specification in the Lab](https://github.com/ecooorg/Aether_Lab/blob/main/island/README.md) and its code | - |
