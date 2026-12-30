@@ -21,21 +21,21 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 ## 2. Where the work stands
 
 <!-- BEGIN STATE: written by scripts/state.py -->
-Plan of 2026-12-30T06:04:19Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
+Plan of 2026-12-30T08:15:41Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
 
 | Open step | State | What |
 | --- | --- | --- |
 | 1.4 Fourth learner: the best group, frozen, judged once | later | The rule froze none: the weakest bar had to hold on 13 of 16 islands, the best agent reached 9; goal 4 cannot reach 13 on this island |
 | 1.7 The breeder: a program proposes mixtures and settings | later | Starts when the switches that help are known |
-| 2.3 Causes that act days later on the second island | next | Stage 2 asks for it; the longest wait there is now about a day |
+| 2.4 Keeper stays on its feet | **under way** | It collapses 4.6 times a week against about 1.8 without the diary |
 
 How to go on with each:
 
 - **1.4** Rule: docs/IDEAS.md section 1, "How the fourth learner is chosen", applied exactly, to agents with the switch hindsight on (step 1.8); the choice needs a set of 16 islands not yet used (65 to 80 screened hindsight). Freeze = island/fourth.py plus name in run.py LEARNERS, one commit. Then island.yml with --learners fourth --seeds 4001-4005 --lives random.none,told.none,learner.none,forgetful.none,unguarded.none,aimless.none,rote.none,learner.body,learner.rule,learner.harm,unkept.harm; marks by python -m island.judge. Record in docs/RESULTS.md and control-center/goals.json.
 - **1.7** After 1.4. A program proposes mixtures and settings, drops the weak after 4 islands, keeps a record; it must beat the best mixture chosen by hand on fresh islands.
-- **2.3** docs/NEW_WORLD.md section 3. A new law beside the far island's, seen only through a diary kept over days; the told agent uses it, a forgetting one cannot. Measure floor and ceiling and write the new bar BEFORE any agent lives with it (the far bars of 30.12 were written after). Then check the judge with planted defects.
+- **2.4** Island late, development islands 665-680 (not used). Find in the life of a collapse what the diary's errands (finder.fetch, put_down, here_and_now) do while the agent is spent; the late part must stay over 0.75; keeper stays frozen, the mended one gets a new name.
 
-Goals held: first learner 1, 3, 6; second learner 1, 3, 5, 6; third learner 3, 6, 7; voyager, second island 2, 6.
+Goals held: first learner 1, 3, 6; second learner 1, 3, 5, 6; third learner 3, 6, 7; voyager, second island 2, 6; keeper, causes days later 2.
 
 Last series on the islands:
 

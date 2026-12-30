@@ -1,8 +1,8 @@
 {
- "changed_at": "2026-12-30T08:13:54Z",
+ "changed_at": "2026-12-30T08:16:10Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
- "plan_updated": "2026-12-30T06:04:19Z",
+ "plan_updated": "2026-12-30T08:15:41Z",
  "stage": "1. Seven goals: one agent that holds them on the first island",
  "stages": {
   "0": "finished",
@@ -32,12 +32,12 @@
    "how": "After 1.4. A program proposes mixtures and settings, drops the weak after 4 islands, keeps a record; it must beat the best mixture chosen by hand on fresh islands."
   },
   {
-   "id": "2.3",
-   "title": "Causes that act days later on the second island",
-   "state": "next",
-   "text": "Stage 2 asks for it; the longest wait there is now about a day",
+   "id": "2.4",
+   "title": "Keeper stays on its feet",
+   "state": "now",
+   "text": "It collapses 4.6 times a week against about 1.8 without the diary",
    "evidence": null,
-   "how": "docs/NEW_WORLD.md section 3. A new law beside the far island's, seen only through a diary kept over days; the told agent uses it, a forgetting one cannot. Measure floor and ceiling and write the new bar BEFORE any agent lives with it (the far bars of 30.12 were written after). Then check the judge with planted defects."
+   "how": "Island late, development islands 665-680 (not used). Find in the life of a collapse what the diary's errands (finder.fetch, put_down, here_and_now) do while the agent is spent; the late part must stay over 0.75; keeper stays frozen, the mended one gets a new name."
   }
  ],
  "goals_held": {
@@ -60,28 +60,31 @@
   "Voyager, second island": [
    2,
    6
+  ],
+  "Keeper, causes days later": [
+   2
   ]
  },
  "repositories": {
   "Aether": [
+   "2026-12-30T08:15:56Z c6304d5 Keeper passed the bar of causes that act days later; step 2.3 done, step 2.4 opened",
    "2026-12-30T08:13:37Z ad3aa95 Handover: status every 15 minutes, hourly review, no pause in the agents' development (Owner, 30.12)",
    "2026-12-30T06:04:26Z e52c9b0 Voyager judged once on the far island: goals 2 and 6 pass",
    "2026-12-30T05:55:26Z e3d8f59 Plan: seeds 5001 to 5016 are the far island's judged islands",
    "2026-12-30T05:47:22Z 81baf26 Plan: the development seeds used overnight",
    "2026-12-30T03:51:39Z fbed764 The learner no longer shuts itself in: two more traps found and mended",
    "2026-12-30T02:29:05Z 221b2a9 the mended switch out, measured again: clear gain on both islands",
-   "2026-12-30T02:04:14Z f54f59c plan: islands for the mended switch out",
-   "2026-12-30T01:58:53Z bea97a5 switch out confirmed on fresh islands: walled-in lives end"
+   "2026-12-30T02:04:14Z f54f59c plan: islands for the mended switch out"
   ],
   "Aether_Lab": [
+   "2026-12-30T08:15:37Z ecbb3b9 Lives of the judged series on the island of late causes",
    "2026-12-30T08:09:07Z 2ed56e5 Freeze keeper (voyager with the diary) for one judged series on the late island",
    "2026-12-30T07:50:13Z 40b95b2 Finder diary: up to 24 things away",
    "2026-12-30T07:49:50Z 812d5b9 Finder diary: up to 12 things away, the most unlike first",
    "2026-12-30T07:24:02Z fcc3d7e Finder: switch diary pairs what a place took away with what comes back days later",
    "2026-12-30T07:09:34Z 88b2300 Late causes: no slip forgiven and the source among four look-alikes, so guessing fails; the told agent fetches what comes up; bar unchanged",
    "2026-12-30T06:48:01Z 14f360f Add an island with causes that act two days later, its exam part, controls and bar, written before any learner lives there",
-   "2026-12-30T06:04:01Z 2f17df4 Lives of the judged series on the far island",
-   "2026-12-30T05:55:23Z 2486c94 Freeze the far island's first learner (voyager), fix its bars and write their judge"
+   "2026-12-30T06:04:01Z 2f17df4 Lives of the judged series on the far island"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
