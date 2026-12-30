@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T19:34:48Z",
+ "changed_at": "2026-12-30T19:45:50Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -59,14 +59,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-30T19:45:27Z d956e55 Update HANDOVER.md",
    "2026-12-30T19:19:39Z b5a1700 conveyor-f queued for the time of the move",
    "2026-12-30T19:11:40Z 3923749 Leading agents documented; handover for the next conversation",
    "2026-12-30T19:00:50Z ec850af Assembled agents: Mizar holds four marks; rating",
    "2026-12-30T18:13:07Z bf91fb1 tuner did not hold; rating after the fourth conveyor and tuner-leaders",
    "2026-12-30T16:54:02Z 22d5b8c Seeds 1901 to 1924: the assembled agents",
    "2026-12-30T16:39:21Z 640e588 The leaders on all goals, the switch tuner, the other goals in the rating",
-   "2026-12-30T16:29:22Z 090d78e Rating: the leaders on the same 24 islands, and the conveyor's third run",
-   "2026-12-30T15:59:16Z bdad9ba Index the agent rating"
+   "2026-12-30T16:29:22Z 090d78e Rating: the leaders on the same 24 islands, and the conveyor's third run"
   ],
   "Aether_Lab": [
    "2026-12-30T19:19:21Z 0653ea0 report: islands held per bar, agent by agent; Mizar named",
