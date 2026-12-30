@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T09:09:34Z",
+ "changed_at": "2026-12-30T09:29:34Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -69,14 +69,14 @@
    "2026-12-30T05:47:22Z 81baf26 Plan: the development seeds used overnight"
   ],
   "Aether_Lab": [
+   "2026-12-30T09:12:20Z c93858b Far and late islands: lives of chance goals and of copying, for marks 4 and 5 there",
+   "2026-12-30T09:11:06Z 458f706 Fix the link to the Results in the island description (the document check failed CI)",
    "2026-12-30T08:18:54Z 5906d64 Switch barren: stop tasting a surface that twice gave nothing (keeper's collapses were poison from tasting what it made)",
    "2026-12-30T08:15:37Z ecbb3b9 Lives of the judged series on the island of late causes",
    "2026-12-30T08:09:07Z 2ed56e5 Freeze keeper (voyager with the diary) for one judged series on the late island",
    "2026-12-30T07:50:13Z 40b95b2 Finder diary: up to 24 things away",
    "2026-12-30T07:49:50Z 812d5b9 Finder diary: up to 12 things away, the most unlike first",
-   "2026-12-30T07:24:02Z fcc3d7e Finder: switch diary pairs what a place took away with what comes back days later",
-   "2026-12-30T07:09:34Z 88b2300 Late causes: no slip forgiven and the source among four look-alikes, so guessing fails; the told agent fetches what comes up; bar unchanged",
-   "2026-12-30T06:48:01Z 14f360f Add an island with causes that act two days later, its exam part, controls and bar, written before any learner lives there"
+   "2026-12-30T07:24:02Z fcc3d7e Finder: switch diary pairs what a place took away with what comes back days later"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -94,6 +94,18 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island goals-late",
+   "started": "2026-12-30T09:12:25Z",
+   "status": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52718739239"
+  },
+  {
+   "title": "island goals-far",
+   "started": "2026-12-30T09:12:24Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52718736224"
+  },
   {
    "title": "island far-planted",
    "started": "2026-12-30T08:35:21Z",
@@ -141,18 +153,6 @@
    "started": "2026-12-30T07:57:57Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52707394661"
-  },
-  {
-   "title": "island late-cap24",
-   "started": "2026-12-30T07:50:17Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52706318290"
-  },
-  {
-   "title": "island late-cap12",
-   "started": "2026-12-30T07:49:53Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52706258762"
   }
  ]
 }
