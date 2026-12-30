@@ -457,6 +457,17 @@ and `+eclipse+lone+tuner` alike within the spread (+0.012, +0.003). No cross is 
 **The conveyor's sixth run (2301 to 2360).** 79 mixtures, 1200 lives; its leaders were lived on 4 to 8 islands, so their exams of 0.95
 to 0.99 are a choice made on few islands and are asked again before anything is said of them.
 
+**Which switch gives the initiative (4101 to 4132, 30.12.2026).** Mizar's base without `kin` and `letter`
+(`barren+hard+hindsight+hunger+out+rested+stirred`), alone and with single additions, on 32 new islands. Initiative held on 21
+islands for the base, for `+letter` and for `+tuner`, on 23 with `+eclipse`, on 25 with `+lone` (and on 25 with all four). Exam of
+day 7: base 0.919, `+lone` 0.923, all four 0.925, no difference beyond the spread; `+eclipse` 0.890, below the base (-0.029,
+95% -0.057 to -0.001, one of several comparisons). `lone` is the likely source of the initiative; four islands of 32 do not prove it.
+
+**The conveyor's fifth run, leaders asked again (4201 to 4232, 30.12.2026).** Its two leading mixtures lived 32 new islands: exam
+0.932 (`finder.barren+diary+eclipse+hard+hindsight+hunger+inquest+letgo+lone+out+recheck+rested+revise+stirred+unstuck`,
+initiative 27, memory 15) and 0.908 (the one with `aged+births+even+habit+kin+letter+twice`, initiative 27, memory 21). No
+agent of the rating lived these islands, so neither is compared with Mizar here.
+
 ## 9. A small network for intuition about laws (Owner, 30.12.2026, step 1.12)
 
 **Idea.** Today the agent holds each verb apart and takes from its childhood only how much each feature counts. A small network grown
