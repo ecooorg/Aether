@@ -3,7 +3,7 @@
 > Made from `AETHER_PROGRESS.json` by `scripts/render_execution_register.py`; never edited by hand. The
 > [Control Center](https://cc.ecooorg.workers.dev) shows the same file. What the stages mean: [development plan](docs/DEVELOPMENT_PLAN.md).
 
-Updated 2026-12-29T23:34:04Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
+Updated 2026-12-30T01:58:52Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
 
 ## Stages
 
@@ -38,10 +38,11 @@ Updated 2026-12-29T23:34:04Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | &nbsp;&nbsp;- subtask | Finished | Floor (random) and ceiling (told) measured on development islands | |
 | &nbsp;&nbsp;- subtask | Finished | Share of the exam that one day teaches a good first-island agent | |
 | &nbsp;&nbsp;- subtask | In progress (current focus) | Draft bars wait for the Owner; none is fixed before he has seen them | |
-| **2.2** A learner for the second island: the finder | **In progress (current focus)** | Exam 0.84 on fresh islands; outdated law 0.66 to 0.78 with stirred, no first-island cost |  |
+| **2.2** A learner for the second island: the finder | **In progress (current focus)** | Far exam 0.90 on fresh islands with out (walled-in lives end); awaits the bars |  |
 | &nbsp;&nbsp;- subtask | Finished | Finder: tries unknown places, takes up offered acts, returns for what it left | |
 | &nbsp;&nbsp;- subtask | Finished | Two endless loops found and ended (tired; pacing between two cells) | |
 | &nbsp;&nbsp;- subtask | Finished | stirred confirmed twice: outdated law 0.66 to 0.78; whole exam unchanged; first island unchanged | |
+| &nbsp;&nbsp;- subtask | Finished | out: it got walled in by loose things; now leaves. Far 0.86 to 0.90, worst life 0.55 to 0.78 | |
 | &nbsp;&nbsp;- subtask | Next | Freeze and judge once on new seeds, after the Owner has seen the bars | |
 
 ## Written ahead (passes no gate)

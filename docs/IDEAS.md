@@ -284,5 +284,19 @@ to 364, 64 lives, all on the same laws as the week):
 - **A new weak point, and it was not the noise:** 3 lives of 32 spent 11 to 22% of all their time by the noise stone, one of them the last
   six days without a break. One such life replayed (island 350): the agent stood in a **pocket of loose things** beside the stone, with no
   way home and a full bag, and walked about inside for days. The counter of time by the noise stone only showed where the pocket was.
-  Switch `out` (lay one thing down, take the one that bars the way) ends it in a test; its measurement on the islands follows.
+  Switch `out` (lay one thing down, take the one that bars the way) ends it in a test.
+
+**The switch `out` on the islands** (far: finder with `rested`, `unstuck`, `recheck`, `revise`, `stirred`; first: `ideas.hard+hunger+hindsight+rested`):
+
+| Where | Lives | Without | With `out` |
+| --- | --- | --- | --- |
+| Far, four weeks, 349 to 364 (where it was found): day 28 | 16 | 0.87 | 0.89 |
+| The same: share of time by the noise stone, mean and worst life | 16 | 2.8%, 22% | 0.5%, 0.7% |
+| Far, one week, fresh 365 to 380: whole exam, worst life | 32 | 0.86, 0.55 | 0.90, 0.78 |
+| First, one week, 113 to 128: exam | 16 | 0.85 | 0.89 (difference 0.04, 95% interval -0.01 to 0.09) |
+| First, one week, fresh 129 to 144: exam | 16 | 0.88 | 0.89 (difference 0.02, 95% interval -0.05 to 0.07) |
+
+- On the far island it helps the weakest lives most. On the first island the gain is not certain.
+- One thing got worse on the fresh first islands: "ranks what it will manage" held on 10 of 16 (14 without); on 113 to 128 on 13 (14 without).
+  To be looked at before any freeze.
 
