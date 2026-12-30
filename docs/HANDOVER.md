@@ -38,9 +38,9 @@ Goals held: first learner 1, 3, 6; second learner 1, 3, 5, 6; third learner 3, 6
 
 Last series on the islands:
 
-- 2026-12-30T03:38:24Z [island near-mendb](https://github.com/ecooorg/Aether_Lab/actions/runs/52672567627): queued
-- 2026-12-30T03:38:23Z [island far-out4](https://github.com/ecooorg/Aether_Lab/actions/runs/52672565461): queued
-- 2026-12-30T03:38:21Z [island far-mendb](https://github.com/ecooorg/Aether_Lab/actions/runs/52672562999): in_progress
+- 2026-12-30T03:38:24Z [island near-mendb](https://github.com/ecooorg/Aether_Lab/actions/runs/52672567627): in_progress
+- 2026-12-30T03:38:23Z [island far-out4](https://github.com/ecooorg/Aether_Lab/actions/runs/52672565461): in_progress
+- 2026-12-30T03:38:21Z [island far-mendb](https://github.com/ecooorg/Aether_Lab/actions/runs/52672562999): success
 - 2026-12-30T03:30:51Z [island near-mend](https://github.com/ecooorg/Aether_Lab/actions/runs/52671537286): success
 <!-- END STATE -->
 
