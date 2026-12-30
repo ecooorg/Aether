@@ -112,6 +112,21 @@ The other four falls are 0.066: between early days new observations change the g
 earlier days for acts never tried (four of those islands, same lives) smooths one and not the others; not kept. Curiosity fails on three islands by
 0.0002 to 0.011 of the steps beside the noise. The judge is not changed; the three bar questions go to the Owner.
 
+**Chance goals on the other islands (30.12.2026).** Is the bar of goal 4 out of reach only on the first island? Voyager on far islands 465 to
+480 and Keeper on late islands 697 to 712, the agent of chance goals beside it, day 7, whole exam (development islands, nothing judged):
+
+| Island | Own goals | Chance goals | Errors of own / errors of chance | Own goals better on | "1.5 times the score" holds on |
+| --- | --- | --- | --- | --- | --- |
+| First (461 to 476) | 0.93 | 0.72 | 0.26 | 15 of 16, none worse | 3 |
+| Far | 0.87 | 0.64 | 0.38 | 15 of 16 | 6 |
+| Late | 0.82 | 0.67 | 0.54 | 16 of 16 | 1 |
+
+Own goals teach more everywhere; a bar on the ratio of scores cannot say so where the chance agent already solves two thirds.
+
+**`letgo` (30.12.2026).** A life showed the agent putting down and taking up the same two things for a hundred steps: each was worth more than
+the other once the other was carried. Beside the noise stone it counted against curiosity. With `letgo` the share of steps beside the noise fell
+from 0.031 to 0.012 and from 0.021 to 0.011 on the two lives looked at. Made by the assistant; series on all marks under way.
+
 ## 2. Nearest relatives of the ideas made here
 
 | Idea | Nearest known | What is different here |
