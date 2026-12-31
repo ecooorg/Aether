@@ -201,7 +201,11 @@ room to prove itself.
 8. **Outside competitors** (Owner, 31.12): agents made by others, unchanged in what they are, live the same islands as a standing comparison.
    First candidates: the training-free graph explorer of ARC-AGI-3 and PPO with memory. Their code runs without secrets; licences are checked
    before anything is copied. Only marks that do not need our exam's interface compare them. They never move a bar.
-9. **The agent changes none of this:** the ladder, the generator of rungs and the judge stay outside it.
+9. **Learning from competitors** (Owner, 31.12), also where their build is too different to compete directly. Two ways: a strong
+   mechanism of theirs (how it explores, remembers, plans) is made into a part of our agent; or a competitor lives the same islands, its acts
+   are recorded and our agent learns from the records where it did better. Either way the result is a candidate under section 6 and counts as
+   outside work, not the program's.
+10. **The agent changes none of this:** the ladder, the generator of rungs and the judge stay outside it.
 
 To build, in order: the marks of rung 2 counted island by island; the replacement rule reading both rungs; the program that decides step 2;
 the generator of rung 3; the adapter for outside competitors.
