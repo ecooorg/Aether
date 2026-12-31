@@ -671,3 +671,20 @@ move inside before the cut-off ([plan](DEVELOPMENT_PLAN.md), section 6, step 11)
 [Darwin Gödel Machine](https://arxiv.org/abs/2505.22954), [Hyperagents](https://arxiv.org/abs/2603.19461),
 [AIDE²](https://arxiv.org/abs/2609.26457); all lean on large outside models.
 
+
+## 14. Ideas started or proposed and then left (review of all assistant conversations, 31.12.2026)
+
+Asked by the Owner. Checked against the code of the Lab and these documents; nothing here is built yet, and no gain is promised.
+
+1. **Nothing passes from one life to the next.** The agent's [`memory/`](https://github.com/ecooorg/Aether_Lab/tree/main/agent) is
+   empty: a life starts from the settings of childhood, and a successor differs by switches or rules, not by what was lived. The plan
+   names only one such candidate (the network taught again on what the base has lived, section 6), not built. Pointers that it matters:
+   most of the step from the second to the third learner came from childhood and two mended faults (0.69 to 0.86, section 2); in the
+   closed line of sequences a table of decisions learned from the prototype's own lives passed its rule (105 against 95) and was never
+   carried to the island. Laws differ on every island, so what can pass on is how to go about one, not the laws. Kept as the agent's own
+   memory, it is lost by the copy that forgets, so it would not shrink the memory mark as a network in the code does (section 9).
+2. **Several whole agents with a coordinator** (Owner, 31.12; [Goals](GOALS.md), section 0). On sequences a team with a shared memory
+   beat its best member by about a fifth. On the island only a market of four ways of forecasting inside one agent was tried (`market`,
+   no gain); a team of the leaders, each with its own mind, was not.
+3. **A teacher of decisions** (Owner, 29.12). Tried only on sequences with a hand-written rule of a few lines, which did not pass; never
+   on the island.
