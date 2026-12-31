@@ -91,7 +91,7 @@
     "state": "now",
     "text": "Approved by the Owner. Stop rule written; training on generated worlds comes next",
     "evidence": null,
-    "how": "Rule: IDEAS.md section 9. Code island/intuition*.py; two sizes training on Kaggle (aether-intuition); choose on 4333-4348, judge 4301 once."
+    "how": "Forecasting passed on 4301-4332: surprise 0.38 of regression, right 0.955 vs 0.866. Next: switch intuit in the agent (IDEAS.md 9)."
   },
   {
    "id": "2.1",

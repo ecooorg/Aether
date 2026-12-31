@@ -492,3 +492,11 @@ exam tasks (0.058): in 14 every law of the true chain had been met but a step wa
 met 3 times in the median), in 7 the whole chain was foretold rightly and a wrong shortcut was believed; none for a law never met, none
 missed by the search. What is left to gain on the exam lies in forecasting from few examples, which is what the network is for. Six
 islands: a pointer, not a measurement.
+
+**Step 1 passed (31.12.2026).** Two sizes (110 and 401 thousand weights) were trained for 160 minutes on Kaggle on made-up
+worlds; on islands 4333 to 4348 they forecast alike (surprise 0.208 and 0.204 against the regression's 0.493, right 0.944 against
+0.854), and the larger was chosen. On islands 4301 to 4332, looked at once (13 149 forecasts): mean surprise 0.175 against 0.454,
+0.38 of the regression's (the bar is 0.8), and right forecasts 0.955 against 0.866: the network is wrong about a third as often.
+With the law changed on day 4, beside the rule: 0.211 against 0.471, right 0.947 against 0.862. This is forecasting alone, on
+worlds of the same make as the training ones; whether an agent does better with it is step 2, not yet tried. Weights are private
+(`Aether-data/lab/island/intuition-kaggle`).
