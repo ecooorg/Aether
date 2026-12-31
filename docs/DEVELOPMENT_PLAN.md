@@ -152,8 +152,9 @@ and `Aether-data` stay private.
 1. **Generation 0** is Mizar. Parts that other agents are better with join by the rule below, not by being mixed in on trust.
 2. **Candidates** of a generation: proposals of the program (the base with one part more or less, drawn by chance) and of the assistant (marked as
    outside work: other parts together, a new mechanism, the intuition network, the network taught again on what the base has lived).
-3. **Screen:** base and candidates live the nine lives on 40 islands never used.
-4. **Confirm:** the candidate that passes the rule of step 5 (the most marks better) lives again beside the base on 40 other unused islands.
+3. **Screen:** base and candidates live the nine lives on 80 islands never used (Owner, 31.12.2026, from generation 7; 40 before:
+   on 40 a real but moderate gain could not be told from chance).
+4. **Confirm:** the candidate that passes the rule of step 5 (the most marks better) lives again beside the base on 80 other unused islands.
 5. **The rule:** the candidate takes the base's place if, on the same islands, **no mark is worse beyond chance** (one-sided sign test on the
    islands that differ, below 0.05) **and at least one is better beyond chance** (below 0.01: eight marks are looked at). A mark the base has
    and the candidate has not measured forbids it. It must hold in the screen and again in the confirmation.
