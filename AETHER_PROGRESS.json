@@ -176,17 +176,17 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generation 0 is Mizar; generations 1 and 2 had no successor; generation 3: the first half of the screen passed nobody; the second half runs on the same 55001-55040",
+   "text": "Generation 0 is Mizar; generations 1, 2 and 3 had no successor",
    "evidence": null,
-   "how": "Read gen3-screen-b (candidates listed in Lab island/generations.json; base lives are in gen3-screen-a); then `python -m island.generation compare`, enter in generations.json, confirm any that passes."
+   "how": "Choose the candidates of generation 4 (leaders of the rounds of the own proposer, changes from the open model, parts of IDEAS.md), screen them on unused islands, then `python -m island.generation compare` and enter in Lab island/generations.json. Three generations without a successor: section 7 step 2 asks for the next rung."
   },
   {
    "id": "5.3",
    "title": "The agent's own narrow proposer: a rule language and a small network",
    "state": "now",
-   "text": "Rounds 1 to 3 done (+0.32, +0.17 on 8 islands, unconfirmed; round 3 little); round 4 running on 58025-58032",
+   "text": "Rounds 1 to 4 done (best gain on 8 practice islands in round 4: +0.60, unconfirmed); round 5 running on 58033-58040",
    "evidence": null,
-   "how": "Read run rules-r4 (Aether-data lab/island/rules-r4-*/), then `python -m island.rulesmith next --kept r1 r2 r3 r4 ...`; confirm the leaders of the rounds on unused islands (gen3-screen-b). Next of IDEAS.md 13: memory cells, more decisions (rest, gather), words built from good pieces, then a workflow that runs rounds without the assistant."
+   "how": "Read run rules-r5 (Aether-data lab/island/rules-r5-*/), then `python -m island.rulesmith next --kept r1 r2 r3 r4 r5 ...`; confirm the leaders of the rounds on unused islands. Next of IDEAS.md 13: memory cells, more decisions (rest, gather), words built from good pieces, then a workflow that runs rounds without the assistant."
   },
   {
    "id": "5.5",
@@ -207,9 +207,9 @@
   {
    "id": "5.7",
    "title": "A faster agent with the same lives to the last bit",
-   "state": "now",
-   "text": "Owner decision 31.12; about a third of a life goes into counting what is not yet tried",
-   "evidence": null,
+   "state": "done",
+   "text": "31.12: a life is about 30% shorter (Reverse, 5 and 5 runs in turns on island 2001, median 39 s to 28 s); the same actions and results on 8 lives",
+   "evidence": "https://github.com/ecooorg/Aether_Lab/commit/cdb7bf2",
    "how": "Make the slow parts of Aether_Lab island faster (third.py and ideas.py uncovered, ideas.py open_cells); accept only if lives are identical; measure the speed with Reverse benchmarks, interleaved."
   },
   {

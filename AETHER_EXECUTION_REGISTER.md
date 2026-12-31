@@ -49,11 +49,11 @@ Updated 2026-12-31T12:23:51Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **2.3** Causes that act days later on the second island | **Finished** | Keeper with a diary passed the bar written beforehand: 0.91 on tasks that need the pit (bar 0.75, forgetting 0.00) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md) |
 | **2.4** Keeper stays on its feet | **Finished** | Switch barren: 1.9 collapses a week instead of 4.5 (16 fresh islands); exam not worse, pit tasks 0.89 (bar 0.75) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.11** The newest agent on all marks of the first island | **Finished** | 16 dev islands: 4 marks on 13+; initiative 3, growth 10, ranking 12, memory 12 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
-| **5.2** Evolution by generations: a better successor takes the base's place | **In progress (current focus)** | Generation 0 is Mizar; generations 1 and 2 had no successor; generation 3: the first half of the screen passed nobody; the second half runs on the same 55001-55040 |  |
-| **5.3** The agent's own narrow proposer: a rule language and a small network | **In progress (current focus)** | Rounds 1 to 3 done (+0.32, +0.17 on 8 islands, unconfirmed; round 3 little); round 4 running on 58025-58032 |  |
+| **5.2** Evolution by generations: a better successor takes the base's place | **In progress (current focus)** | Generation 0 is Mizar; generations 1, 2 and 3 had no successor |  |
+| **5.3** The agent's own narrow proposer: a rule language and a small network | **In progress (current focus)** | Rounds 1 to 4 done (best gain on 8 practice islands in round 4: +0.60, unconfirmed); round 5 running on 58033-58040 |  |
 | **5.5** The ladder: harder islands, exams and competitors made ahead, so development never stops | **In progress (current focus)** | Written into the plan 31.12; rung 2 (far island) exists; its island-by-island marks come first |  |
 | **5.6** Program worlds: islands that are small programs with hidden rules | **Not yet** | Written into the plan 31.12 by Owner decision; not built |  |
-| **5.7** A faster agent with the same lives to the last bit | **In progress (current focus)** | Owner decision 31.12; about a third of a life goes into counting what is not yet tried |  |
+| **5.7** A faster agent with the same lives to the last bit | **Finished** | 31.12: a life is about 30% shorter (Reverse, 5 and 5 runs in turns on island 2001, median 39 s to 28 s); the same actions and results on 8 lives | [proof](https://github.com/ecooorg/Aether_Lab/commit/cdb7bf2) |
 | **5.4** Cut off from outside: the agent goes on developing with nothing from outside | **Not yet** | Waits for an accepted successor of the own proposer and for the loop to run without the assistant |  |
 
 ## Written ahead (passes no gate)
