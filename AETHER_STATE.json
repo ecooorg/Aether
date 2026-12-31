@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T09:07:12Z",
+ "changed_at": "2026-12-31T09:12:32Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T09:06:22Z",
@@ -69,16 +69,17 @@
    "2026-12-31T05:46:36Z c9a13cb Ideas: who outside has met our obstacles, and what to try (31.12)"
   ],
   "Aether_Lab": [
+   "2026-12-31T09:09:14Z ea2d928 Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
    "2026-12-31T09:02:29Z 334997d agent: a home for the agent that evolution by generations replaces (passport, history, memory); islands know it as 'aether' (Owner, 31.12)",
    "2026-12-31T08:07:32Z 6bb7f8d island: generations - the rule by which a successor takes the base's place, and generation 1",
    "2026-12-31T05:44:22Z 49ff0fe island: switch `intuit` - the agent asks the intuition network about acts it never tried",
    "2026-12-31T00:56:43Z 9945b9f island: the memory mark is not measured, not a crash, where the exam has no first-day share",
    "2026-12-30T21:15:12Z 2bb5b8e island: a doctor that tells why a task of the last exam was failed",
    "2026-12-30T20:35:14Z 273f151 island: train the intuition network in full precision",
-   "2026-12-30T20:34:55Z ac26d9b island: a small network for intuition about laws, its made-up lives and its comparison with the regression (step 1.12)",
-   "2026-12-30T20:12:27Z edf301e island: tell what there is to ask once per inputs; lives are the same and about a quarter shorter"
+   "2026-12-30T20:34:55Z ac26d9b island: a small network for intuition about laws, its made-up lives and its comparison with the regression (step 1.12)"
   ],
   "Aether_Genesis": [
+   "2026-12-31T09:09:17Z 93ff2e9 Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
    "2026-12-29T18:05:17Z 0cf4090 The state of work has one source in ecooorg/Aether: register copy and local queue retired, documents follow",
    "2026-12-29T17:52:27Z 949e0db Sync project execution register view from Aether",
@@ -86,6 +87,7 @@
    "2026-12-29T09:29:20Z 368f312 Reopen the champion to challengers (Owner decision 2026-12-29)"
   ],
   "Aether_Reverse": [
+   "2026-12-31T09:09:19Z 1016cfc Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
    "2026-12-29T18:09:30Z fe99e24 Rules say what is frozen; documents follow the one source",
    "2026-12-29T18:05:17Z 473830b The state of work has one source in ecooorg/Aether: register copy and local queue retired, documents follow",
    "2026-12-29T17:52:30Z 169fe44 Sync project execution register view from Aether",
@@ -103,7 +105,7 @@
   {
    "title": "island gen1-screen-a",
    "started": "2026-12-31T08:07:38Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52928671595"
   },
   {
