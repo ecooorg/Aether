@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T13:27:49Z",
+ "changed_at": "2026-12-31T13:51:37Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T12:23:51Z",
@@ -83,24 +83,24 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T13:33:44Z d8ce6a9 Ladder: what is and is not measured on the far island",
    "2026-12-31T13:23:47Z 7fd5f86 Generation 3: first half read, second half launched; rating",
    "2026-12-31T13:13:25Z 70ba297 Map: islands of the network judgement are taken too",
    "2026-12-31T13:09:31Z 3b9fcca Map of islands, agents, rules and used island numbers (Owner, 31.12)",
    "2026-12-31T13:07:42Z 3289058 The ladder: the agent learns from outside competitors' strong sides (Owner, 31.12)",
    "2026-12-31T13:05:57Z c00571f The ladder: harder islands, exams and outside competitors planned ahead, so development never stops (Owner, 31.12)",
    "2026-12-31T12:55:13Z fa8cfd8 Memory across lives: first measurements; rating; round 4 under way",
-   "2026-12-31T12:40:20Z 07f1c8c Ideas: what was started or proposed in the conversations and then left",
-   "2026-12-31T12:23:51Z be0835c Progress: generation 3 and round 3 of the own proposer under way"
+   "2026-12-31T12:40:20Z 07f1c8c Ideas: what was started or proposed in the conversations and then left"
   ],
   "Aether_Lab": [
+   "2026-12-31T13:47:40Z d00d626 Proposer on Kaggle: thinking off, stop when a reply is cut off without code (first run gave no code at all)",
    "2026-12-31T13:23:19Z 073e1a9 Generation 3: candidates of the second half of the screen",
    "2026-12-31T13:09:04Z b614142 List the island numbers already lived on",
    "2026-12-31T12:54:20Z c44eef1 Own proposer: round 4 on islands 58025-58032",
    "2026-12-31T12:16:36Z 56f4019 Sets of rules written by hand to try relearning a changed law (development only)",
    "2026-12-31T12:06:46Z ba97b61 Own proposer: round 3 in the richer language, on islands 58017-58024",
    "2026-12-31T11:51:04Z 6334106 Rule language: the agent may forget what is contradicted; rules see strength, day, late errors and a new contradiction",
-   "2026-12-31T11:34:56Z 7844b7b Generation 2: no candidate passed the screen; round 2 of the own proposer",
-   "2026-12-31T10:41:42Z 88d5368 Owner's size limits: Lab 500 MiB, private data 1024 MiB, 50 MiB a file; island lives are kept gzipped"
+   "2026-12-31T11:34:56Z 7844b7b Generation 2: no candidate passed the screen; round 2 of the own proposer"
   ],
   "Aether_Genesis": [
    "2026-12-31T09:09:17Z 93ff2e9 Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
@@ -121,13 +121,13 @@
   {
    "title": "island gen3-screen-b",
    "started": "2026-12-31T13:23:23Z",
-   "status": "queued",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52972421452"
   },
   {
    "title": "island rules-r4",
    "started": "2026-12-31T12:54:27Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52968293509"
   },
   {
