@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T17:47:35Z",
+ "changed_at": "2026-12-31T17:52:05Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T17:35:42Z",
@@ -170,14 +170,14 @@
    "2026-12-31T15:51:41Z 1fbd45d Control Center: the page is told how many variants were tried, not their names"
   ],
   "Aether_Lab": [
+   "2026-12-31T17:50:30Z a9a51c7 island: the day 2026-12-31",
    "2026-12-31T17:35:22Z 20e5fc2 island: generation 5, second series - without the carried feature sizes and without resting",
    "2026-12-31T17:19:21Z 94e0f66 island: generation 5 - candidates against settling down, screened on 64001-64040",
    "2026-12-31T17:19:12Z 284edbf island: three parts against settling down - curio, bored, sentry: act on what has not been put to the test",
    "2026-12-31T16:55:47Z d093439 island: the day 2026-12-31",
    "2026-12-31T16:33:01Z 83a5dc3 island: what to work on now, made from the measurements; each generation is judged as a whole when its series end",
    "2026-12-31T16:23:32Z 3022503 island: round 6 of the agent's own proposer",
-   "2026-12-31T16:20:31Z 7dfa67a island: no speed for days measured afterwards",
-   "2026-12-31T16:20:17Z 0cdbfa1 island: the agents of 29 and 30.12 on the control islands"
+   "2026-12-31T16:20:31Z 7dfa67a island: no speed for days measured afterwards"
   ],
   "Aether_Genesis": [
    "2026-12-31T09:09:17Z 93ff2e9 Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
@@ -210,7 +210,7 @@
   {
    "title": "island probe-initiative-parts",
    "started": "2026-12-31T16:34:13Z",
-   "status": "queued",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53000529621"
   },
   {
