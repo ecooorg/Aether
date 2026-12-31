@@ -270,7 +270,7 @@ more; code and memory of the champion change only by a promised, won and
 confirmed comparison, recorded in `journal/`.
 
 **Source-payload ceilings.** Run `python -m aether.core.size_limits` before a commit that adds data. Working-tree files without Git internals must
-stay at or below 20 MiB, the Aether-data default-branch tree at or below 500 MiB. Missing, truncated or stale evidence fails closed.
+stay at or below 50 MiB, the Aether-data default-branch tree at or below 1 GiB (Owner, 31.12.2026). Missing, truncated or stale evidence fails closed.
 Never raise a cap automatically, and never use GitHub's repository `size`, commit count or history size as a proxy.
 
 ## Mandatory Gemini provider policy
