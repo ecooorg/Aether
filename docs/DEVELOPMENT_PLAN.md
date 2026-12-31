@@ -174,3 +174,34 @@ and `Aether-data` stay private.
     after the own proposer has had one successor accepted, the agent is frozen and lives ten generations with no change from outside; it
     passes if at least one successor of its own is accepted in them. Judge, worlds and computers stay: they are its world, not a teacher.
 
+
+## 7. The ladder: development must not stop
+
+**Owner decision, 31.12.2026.** Everything the successors need in order to go on developing (harder islands, new exams, new comparisons) is
+planned ahead and made automatically; reaching a point and then standing still is the worst failure of this project. The numbers below are the
+assistant's choice under that decision. Nothing of it is built yet except the second island.
+
+**Why it stood.** To be better beyond chance (section 6, step 5) a candidate has to gain at least 7 islands on a mark without losing one
+(0.5 to the power 7 is 0.008; six islands give 0.016). On the screen of generation 2 the base missed, of 40: understanding 8, initiative 6,
+memory 3 (of 28 measuring), growth 3, ranking 2 (of 36), curiosity 2, changed body 0, discovery 0. Only one mark of eight left a successor
+room to prove itself.
+
+1. **A rung** is a kind of island with its exam and marks. Rung 1 is the first island; rung 2 is the far island (its laws of a season cannot be
+   learned from another season, so one day does not teach them and good generalising does not measure memory away).
+2. **Up a rung** when fewer than two marks of the top rung have room for a candidate (the base misses 7 islands or more), or three
+   generations in a row pass without a successor. A program decides this from `island/generations.json`, not the assistant.
+3. **One rung is always ready ahead.** The next one is made and checked while the current one is in use.
+4. **What a rung is made of:** one thing raised at a time (seasons, laws in a season, length of chains, delay between cause and effect, false
+   and stale laws, sources of noise, changes of the body, places with acts of their own). Exams come from the rung's laws with unused seeds.
+5. **Checked before any agent lives there:** acting at random passes no mark, the agent told the laws passes all, and the base misses 7
+   islands or more on at least two marks. A rung that fails is not used.
+6. **Old rungs stay.** A successor must not be worse beyond chance on any mark of an older rung; marks and their numbers are not loosened.
+7. **New kinds of tasks,** which raising numbers cannot make, are designed ahead by the assistant (or an outside model, as outside work) and
+   enter by the same checks of step 5. The Owner is told of every new rung.
+8. **Outside competitors** (Owner, 31.12): agents made by others, unchanged in what they are, live the same islands as a standing comparison.
+   First candidates: the training-free graph explorer of ARC-AGI-3 and PPO with memory. Their code runs without secrets; licences are checked
+   before anything is copied. Only marks that do not need our exam's interface compare them. They never move a bar.
+9. **The agent changes none of this:** the ladder, the generator of rungs and the judge stay outside it.
+
+To build, in order: the marks of rung 2 counted island by island; the replacement rule reading both rungs; the program that decides step 2;
+the generator of rung 3; the adapter for outside competitors.

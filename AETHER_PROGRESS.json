@@ -189,6 +189,14 @@
    "how": "Read run rules-r4 (Aether-data lab/island/rules-r4-*/), then `python -m island.rulesmith next --kept r1 r2 r3 r4 ...`; confirm the leaders of the rounds on unused islands (gen3-screen-b). Next of IDEAS.md 13: memory cells, more decisions (rest, gather), words built from good pieces, then a workflow that runs rounds without the assistant."
   },
   {
+   "id": "5.5",
+   "title": "The ladder: harder islands, exams and competitors made ahead, so development never stops",
+   "state": "now",
+   "text": "Written into the plan 31.12; rung 2 (far island) exists; its island-by-island marks come first",
+   "evidence": null,
+   "how": "docs/DEVELOPMENT_PLAN.md section 7: marks of the far island counted per island, the replacement rule reading both rungs, the program that decides when to go up, the generator of rung 3, the adapter for outside competitors."
+  },
+  {
    "id": "5.4",
    "title": "Cut off from outside: the agent goes on developing with nothing from outside",
    "state": "later",
