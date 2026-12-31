@@ -35,10 +35,10 @@ Plan of 2026-12-31T17:35:42Z (UTC). Stage 1. Seven goals: one agent that holds t
 
 **Focus now** (measured 2026-12-31; work goes to the first line, and every new candidate names the line it is for):
 
-1. Initiative: 10 islands short (26 of 40); best changed copy so far: 2.
-2. Understanding: 4 islands short (32 of 40); best changed copy so far: 2.
+1. Initiative: 10 islands short (26 of 40); best changed copy so far: 8.
+2. Understanding: 4 islands short (32 of 40); best changed copy so far: 6.
 3. Self: 3 islands short (30 of 36); best changed copy so far: 0.
-4. Memory: 3 islands short (19 of 24); best changed copy so far: 0.
+4. Memory: 3 islands short (19 of 24); best changed copy so far: 1.
 5. Reliable growth: 3 islands short (33 of 40); best changed copy so far: 4.
 
 | Open step | State | What |
@@ -63,8 +63,8 @@ Judged once, under the older every-island rule: first learner 1, 3, 6; second le
 
 Last series on the islands:
 
-- 2026-12-31T17:35:21Z [island gen5-screen-b](https://github.com/ecooorg/Aether_Lab/actions/runs/53009511421): queued
-- 2026-12-31T17:19:21Z [island gen5-screen](https://github.com/ecooorg/Aether_Lab/actions/runs/53007161774): in_progress
+- 2026-12-31T17:35:21Z [island gen5-screen-b](https://github.com/ecooorg/Aether_Lab/actions/runs/53009511421): in_progress
+- 2026-12-31T17:19:21Z [island gen5-screen](https://github.com/ecooorg/Aether_Lab/actions/runs/53007161774): success
 - 2026-12-31T16:34:13Z [island probe-initiative-parts](https://github.com/ecooorg/Aether_Lab/actions/runs/53000529621): success
 - 2026-12-31T16:23:36Z [island rules-r6](https://github.com/ecooorg/Aether_Lab/actions/runs/52998937923): success
 <!-- END STATE -->

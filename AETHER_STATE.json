@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T17:52:05Z",
+ "changed_at": "2026-12-31T18:27:32Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T17:35:42Z",
@@ -102,7 +102,7 @@
      "day": "2026-12-29",
      "share": 0.775
     },
-    "best_copy": 2,
+    "best_copy": 8,
     "title": "Initiative"
    },
    {
@@ -111,7 +111,7 @@
     "of": 40,
     "short": 4,
     "proven_worse": false,
-    "best_copy": 2,
+    "best_copy": 6,
     "title": "Understanding"
    },
    {
@@ -133,7 +133,7 @@
      "day": "2026-12-29",
      "share": 0.793
     },
-    "best_copy": 0,
+    "best_copy": 1,
     "title": "Memory"
    },
    {
@@ -154,30 +154,30 @@
    3,
    6
   ],
-  "copies": 23,
-  "rounds": 4,
+  "copies": 28,
+  "rounds": 5,
   "replaced": 0
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T18:23:02Z 8153c49 Docs: match plan, map, operations and project rules to what was run and removed up to 31.12",
    "2026-12-31T17:35:46Z da1ef66 Plan: generation 4 had no successor, rules rounds 5 and 6 done, generation 5 screens cures for initiative; rating of agents remade",
    "2026-12-31T16:36:07Z b632358 rules: every conversation starts from Focus now and works on its first line (Owner decision, 31.12.2026)",
    "2026-12-31T16:35:05Z 71ff98e docs: the islands of the initiative probe",
    "2026-12-31T16:33:35Z 2117855 Control Center: Focus now - the goals not reached, the largest gap first, made from the measurements; the handover opens with it",
    "2026-12-31T16:26:14Z a6fb028 Control Center: every block says in plain words what it shows; duplicate charts removed; average score told version by version",
    "2026-12-31T16:20:55Z d3839e6 Control Center: every goal day by day; the goals are shown on the same control islands (62001-62040)",
-   "2026-12-31T15:56:08Z 823355e Plan: the control islands are closed to selection and training in code",
-   "2026-12-31T15:51:41Z 1fbd45d Control Center: the page is told how many variants were tried, not their names"
+   "2026-12-31T15:56:08Z 823355e Plan: the control islands are closed to selection and training in code"
   ],
   "Aether_Lab": [
+   "2026-12-31T18:27:22Z 88ff9d3 island: the day 2026-12-31",
+   "2026-12-31T18:22:54Z 3078105 Docs: 20 machines, how a goal is counted, the generation and day-by-day tools, the removed data pack",
    "2026-12-31T17:50:30Z a9a51c7 island: the day 2026-12-31",
    "2026-12-31T17:35:22Z 20e5fc2 island: generation 5, second series - without the carried feature sizes and without resting",
    "2026-12-31T17:19:21Z 94e0f66 island: generation 5 - candidates against settling down, screened on 64001-64040",
    "2026-12-31T17:19:12Z 284edbf island: three parts against settling down - curio, bored, sentry: act on what has not been put to the test",
    "2026-12-31T16:55:47Z d093439 island: the day 2026-12-31",
-   "2026-12-31T16:33:01Z 83a5dc3 island: what to work on now, made from the measurements; each generation is judged as a whole when its series end",
-   "2026-12-31T16:23:32Z 3022503 island: round 6 of the agent's own proposer",
-   "2026-12-31T16:20:31Z 7dfa67a island: no speed for days measured afterwards"
+   "2026-12-31T16:33:01Z 83a5dc3 island: what to work on now, made from the measurements; each generation is judged as a whole when its series end"
   ],
   "Aether_Genesis": [
    "2026-12-31T09:09:17Z 93ff2e9 Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
@@ -187,6 +187,7 @@
    "2026-12-29T17:52:12Z 45a130a Queue says that the repository is frozen; routine version bumps off"
   ],
   "Aether_Reverse": [
+   "2026-12-31T18:22:57Z 79e0363 Docs: the state of work is in AETHER_PROGRESS.json, not in NEXT.md",
    "2026-12-31T09:09:19Z 1016cfc Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
    "2026-12-29T18:09:30Z fe99e24 Rules say what is frozen; documents follow the one source",
    "2026-12-29T18:05:17Z 473830b The state of work has one source in ecooorg/Aether: register copy and local queue retired, documents follow",
@@ -198,13 +199,13 @@
   {
    "title": "island gen5-screen-b",
    "started": "2026-12-31T17:35:21Z",
-   "status": "queued",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53009511421"
   },
   {
    "title": "island gen5-screen",
    "started": "2026-12-31T17:19:21Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53007161774"
   },
   {
