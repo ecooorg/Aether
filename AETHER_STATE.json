@@ -1,8 +1,8 @@
 {
- "changed_at": "2026-12-31T16:56:33Z",
+ "changed_at": "2026-12-31T17:35:45Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
- "plan_updated": "2026-12-31T12:23:51Z",
+ "plan_updated": "2026-12-31T17:35:42Z",
  "stage": "1. Seven goals: one agent that holds them on the first island",
  "stages": {
   "0": "finished",
@@ -27,17 +27,17 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generations 1, 2 and 3 had no successor; generation 4 (changes of the open model, leaders of the rules) is being screened on 57001-57040",
+   "text": "Generations 1 to 4 had no successor. Generation 5 screens cures for initiative, the first line of Focus now, on 64001-64040",
    "evidence": null,
-   "how": "Read gen4-screen (candidates in Lab island/generations.json), `python -m island.generation compare`, enter the result, confirm any that passes. Three generations without a successor: docs/DEVELOPMENT_PLAN.md section 7 step 2 asks for the next rung (step 5.5)."
+   "how": "Read gen5-screen and gen5-screen-b together (Lab island/generations.json), `python -m island.generation compare`, confirm any copy that passes on unused islands. Three and more generations had no successor: docs/DEVELOPMENT_PLAN.md section 7 asks for the next rung (step 5.5)."
   },
   {
    "id": "5.3",
    "title": "The agent's own narrow proposer: a rule language and a small network",
    "state": "next",
-   "text": "Rounds 1 to 4 done (best gain on 8 practice islands in round 4: +0.60, unconfirmed); round 5 running on 58033-58040",
+   "text": "Rounds 1 to 6 done; best on practice islands stays round 4 (2.80 of 3, unconfirmed), rounds 5 and 6 did not beat it",
    "evidence": null,
-   "how": "Read run rules-r5 (Aether-data lab/island/rules-r5-*/), then `python -m island.rulesmith next --kept r1 r2 r3 r4 r5 ...`; confirm the leaders of the rounds on unused islands. Next of IDEAS.md 13: memory cells, more decisions (rest, gather), words built from good pieces, then a workflow that runs rounds without the assistant."
+   "how": "Next round after generation 5 is decided, on its winner as base: `python -m island.rulesmith next --kept r1 r2 r3 r4 r5 r6 ...`. The score counts relearning a changed law and never falling, the gaps of goals 5 and 7."
   },
   {
    "id": "5.5",
@@ -170,35 +170,39 @@
    "2026-12-31T15:51:08Z 88a58e1 Control Center: the day table fits a phone; a comparison is named by what it compares with"
   ],
   "Aether_Lab": [
+   "2026-12-31T17:35:22Z 20e5fc2 island: generation 5, second series - without the carried feature sizes and without resting",
+   "2026-12-31T17:19:21Z 94e0f66 island: generation 5 - candidates against settling down, screened on 64001-64040",
+   "2026-12-31T17:19:12Z 284edbf island: three parts against settling down - curio, bored, sentry: act on what has not been put to the test",
    "2026-12-31T16:55:47Z d093439 island: the day 2026-12-31",
    "2026-12-31T16:33:01Z 83a5dc3 island: what to work on now, made from the measurements; each generation is judged as a whole when its series end",
    "2026-12-31T16:23:32Z 3022503 island: round 6 of the agent's own proposer",
    "2026-12-31T16:20:31Z 7dfa67a island: no speed for days measured afterwards",
-   "2026-12-31T16:20:17Z 0cdbfa1 island: the agents of 29 and 30.12 on the control islands",
-   "2026-12-31T16:19:36Z 2cd0cce island: the day 2026-12-31",
-   "2026-12-31T16:17:47Z 8dedd17 island: the day 2026-12-31",
-   "2026-12-31T16:14:41Z c43d3f4 island: generation 4 had no successor"
+   "2026-12-31T16:20:17Z 0cdbfa1 island: the agents of 29 and 30.12 on the control islands"
   ],
   "Aether_Genesis": [
-   "2026-12-31T09:09:17Z 93ff2e9 Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
-   "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
-   "2026-12-29T18:05:17Z 0cf4090 The state of work has one source in ecooorg/Aether: register copy and local queue retired, documents follow",
-   "2026-12-29T17:52:27Z 949e0db Sync project execution register view from Aether",
-   "2026-12-29T17:52:12Z 45a130a Queue says that the repository is frozen; routine version bumps off"
+   "unread: HTTP Error 403: Forbidden"
   ],
   "Aether_Reverse": [
-   "2026-12-31T09:09:19Z 1016cfc Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
-   "2026-12-29T18:09:30Z fe99e24 Rules say what is frozen; documents follow the one source",
-   "2026-12-29T18:05:17Z 473830b The state of work has one source in ecooorg/Aether: register copy and local queue retired, documents follow",
-   "2026-12-29T17:52:30Z 169fe44 Sync project execution register view from Aether",
-   "2026-12-29T17:52:15Z bb66adb Queue says that the repository is frozen; routine version bumps off"
+   "unread: HTTP Error 403: Forbidden"
   ]
  },
  "island_runs": [
   {
+   "title": "island gen5-screen-b",
+   "started": "2026-12-31T17:35:21Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53009511421"
+  },
+  {
+   "title": "island gen5-screen",
+   "started": "2026-12-31T17:19:21Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53007161774"
+  },
+  {
    "title": "island probe-initiative-parts",
    "started": "2026-12-31T16:34:13Z",
-   "status": "in_progress",
+   "status": "queued",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53000529621"
   },
   {
@@ -242,18 +246,6 @@
    "started": "2026-12-31T12:54:27Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52968293509"
-  },
-  {
-   "title": "island relearn-dev2-56001",
-   "started": "2026-12-31T12:16:40Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52963006979"
-  },
-  {
-   "title": "island rules-r3",
-   "started": "2026-12-31T12:06:50Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52961633792"
   }
  ]
 }

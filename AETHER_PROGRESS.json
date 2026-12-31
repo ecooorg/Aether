@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-31T12:23:51Z",
+ "updated": "2026-12-31T17:35:42Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -176,17 +176,17 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generations 1, 2 and 3 had no successor; generation 4 (changes of the open model, leaders of the rules) is being screened on 57001-57040",
+   "text": "Generations 1 to 4 had no successor. Generation 5 screens cures for initiative, the first line of Focus now, on 64001-64040",
    "evidence": null,
-   "how": "Read gen4-screen (candidates in Lab island/generations.json), `python -m island.generation compare`, enter the result, confirm any that passes. Three generations without a successor: docs/DEVELOPMENT_PLAN.md section 7 step 2 asks for the next rung (step 5.5)."
+   "how": "Read gen5-screen and gen5-screen-b together (Lab island/generations.json), `python -m island.generation compare`, confirm any copy that passes on unused islands. Three and more generations had no successor: docs/DEVELOPMENT_PLAN.md section 7 asks for the next rung (step 5.5)."
   },
   {
    "id": "5.3",
    "title": "The agent's own narrow proposer: a rule language and a small network",
    "state": "next",
-   "text": "Rounds 1 to 4 done (best gain on 8 practice islands in round 4: +0.60, unconfirmed); round 5 running on 58033-58040",
+   "text": "Rounds 1 to 6 done; best on practice islands stays round 4 (2.80 of 3, unconfirmed), rounds 5 and 6 did not beat it",
    "evidence": null,
-   "how": "Read run rules-r5 (Aether-data lab/island/rules-r5-*/), then `python -m island.rulesmith next --kept r1 r2 r3 r4 r5 ...`; confirm the leaders of the rounds on unused islands. Next of IDEAS.md 13: memory cells, more decisions (rest, gather), words built from good pieces, then a workflow that runs rounds without the assistant."
+   "how": "Next round after generation 5 is decided, on its winner as base: `python -m island.rulesmith next --kept r1 r2 r3 r4 r5 r6 ...`. The score counts relearning a changed law and never falling, the gaps of goals 5 and 7."
   },
   {
    "id": "5.5",
