@@ -176,9 +176,9 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generation 0 is Mizar; generations 1 and 2 had no successor; generation 3 screen running on 55001-55040",
+   "text": "Generation 0 is Mizar; generations 1 and 2 had no successor; generation 3: the first half of the screen passed nobody; the second half runs on the same 55001-55040",
    "evidence": null,
-   "how": "Series gen3-screen-a (base and two program candidates, 55001-55040); gen3-screen-b adds the best relearning candidate (development: relearn-dev-56001, relearn-dev2-56001) and the best rule sets on the same islands; then `python -m island.generation compare`, enter in generations.json, confirm any that passes."
+   "how": "Read gen3-screen-b (candidates listed in Lab island/generations.json; base lives are in gen3-screen-a); then `python -m island.generation compare`, enter in generations.json, confirm any that passes."
   },
   {
    "id": "5.3",

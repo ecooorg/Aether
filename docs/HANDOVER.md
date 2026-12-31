@@ -34,7 +34,7 @@ Plan of 2026-12-31T12:23:51Z (UTC). Stage 1. Seven goals: one agent that holds t
 | Open step | State | What |
 | --- | --- | --- |
 | 1.12 A small network for intuition about laws | next | Probed on all marks: it lifts the forgetful copy too, so memory cannot be measured; not put up as a candidate as it is |
-| 5.2 Evolution by generations: a better successor takes the base's place | **under way** | Generation 0 is Mizar; generations 1 and 2 had no successor; generation 3 screen running on 55001-55040 |
+| 5.2 Evolution by generations: a better successor takes the base's place | **under way** | Generation 0 is Mizar; generations 1 and 2 had no successor; generation 3: the first half of the screen passed nobody; the second half runs on the same 55001-55040 |
 | 5.3 The agent's own narrow proposer: a rule language and a small network | **under way** | Rounds 1 to 3 done (+0.32, +0.17 on 8 islands, unconfirmed; round 3 little); round 4 running on 58025-58032 |
 | 5.5 The ladder: harder islands, exams and competitors made ahead, so development never stops | **under way** | Written into the plan 31.12; rung 2 (far island) exists; its island-by-island marks come first |
 | 5.4 Cut off from outside: the agent goes on developing with nothing from outside | later | Waits for an accepted successor of the own proposer and for the loop to run without the assistant |
@@ -42,7 +42,7 @@ Plan of 2026-12-31T12:23:51Z (UTC). Stage 1. Seven goals: one agent that holds t
 How to go on with each:
 
 - **1.12** IDEAS.md 9. Make the help rest on what the agent itself remembers, probe again on development islands (Kaggle, Aether-data lab/island/intuition-kaggle), then a generation candidate.
-- **5.2** Series gen3-screen-a (base and two program candidates, 55001-55040); gen3-screen-b adds the best relearning candidate (development: relearn-dev-56001, relearn-dev2-56001) and the best rule sets on the same islands; then `python -m island.generation compare`, enter in generations.json, confirm any that passes.
+- **5.2** Read gen3-screen-b (candidates listed in Lab island/generations.json; base lives are in gen3-screen-a); then `python -m island.generation compare`, enter in generations.json, confirm any that passes.
 - **5.3** Read run rules-r4 (Aether-data lab/island/rules-r4-*/), then `python -m island.rulesmith next --kept r1 r2 r3 r4 ...`; confirm the leaders of the rounds on unused islands (gen3-screen-b). Next of IDEAS.md 13: memory cells, more decisions (rest, gather), words built from good pieces, then a workflow that runs rounds without the assistant.
 - **5.5** docs/DEVELOPMENT_PLAN.md section 7: marks of the far island counted per island, the replacement rule reading both rungs, the program that decides when to go up, the generator of rung 3, the adapter for outside competitors.
 - **5.4** docs/GOALS.md section 0; docs/DEVELOPMENT_PLAN.md section 6 step 11.
@@ -51,10 +51,10 @@ Judged once, under the older every-island rule: first learner 1, 3, 6; second le
 
 Last series on the islands:
 
+- 2026-12-31T13:23:23Z [island gen3-screen-b](https://github.com/ecooorg/Aether_Lab/actions/runs/52972421452): queued
 - 2026-12-31T12:54:27Z [island rules-r4](https://github.com/ecooorg/Aether_Lab/actions/runs/52968293509): in_progress
 - 2026-12-31T12:16:40Z [island relearn-dev2-56001](https://github.com/ecooorg/Aether_Lab/actions/runs/52963006979): success
 - 2026-12-31T12:06:50Z [island rules-r3](https://github.com/ecooorg/Aether_Lab/actions/runs/52961633792): success
-- 2026-12-31T11:48:20Z [island gen3-screen-a](https://github.com/ecooorg/Aether_Lab/actions/runs/52959124158): success
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone
