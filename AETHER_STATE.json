@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T08:07:43Z",
+ "changed_at": "2026-12-31T08:41:20Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T05:06:52Z",
@@ -67,14 +67,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T08:31:47Z 4013776 Record the night mixtures asked again on 25001-25032: level with Mizar, none takes its place; rating rebuilt",
    "2026-12-31T08:07:30Z 46c4c8b Evolution by generations: the base is replaced by a successor that is better (Owner decision 31.12)",
    "2026-12-31T07:46:44Z c03311d Intuition network step 2: the 110k weights chosen on development islands",
    "2026-12-31T07:39:05Z de71b2d Seeds of old-and-new: earlier learners beside Mizar",
    "2026-12-31T07:27:13Z c0454ba Handover: keep the dialogue by day, re-read summarized turns",
    "2026-12-31T05:46:36Z c9a13cb Ideas: who outside has met our obstacles, and what to try (31.12)",
    "2026-12-31T05:44:25Z b5ba9e8 Intuition network, step 2: criterion and islands fixed before the run",
-   "2026-12-31T05:06:52Z 131b7c2 Morning after the night runs: rating, progress and the conveyors' record",
-   "2026-12-31T05:02:07Z 90eadbe Plan: islands 25001-25032 for asking the night's new mixtures again"
+   "2026-12-31T05:06:52Z 131b7c2 Morning after the night runs: rating, progress and the conveyors' record"
   ],
   "Aether_Lab": [
    "2026-12-31T08:07:32Z 6bb7f8d island: generations - the rule by which a successor takes the base's place, and generation 1",
@@ -123,7 +123,7 @@
   {
    "title": "island old-and-new",
    "started": "2026-12-31T07:39:03Z",
-   "status": "in_progress",
+   "status": "queued",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52925013687"
   },
   {
