@@ -534,3 +534,19 @@ solved is higher with it on average and the 95% interval of the paired differenc
 the rule: the eight marks of the judge's bars, the minutes a life takes. A kept switch is not yet frugal: one life takes
 minutes instead of seconds.
 
+
+## 10. Searched outside: who has met our obstacles (31.12.2026)
+
+Asked by the Owner. Abstracts and passages of papers were read, not their code; nothing here is tried yet. Nobody found
+holds all seven goals in one agent. In the order proposed for trial:
+
+| Obstacle | What others did | What could be tried here | Goals |
+| --- | --- | --- | --- |
+| Forecasting a new act from few examples | A network trained on a made-up prior does the inference in context ([OSWM](https://arxiv.org/abs/2409.14084), [Do-PFN](https://arxiv.org/abs/2506.06039)). On [Alchemy](https://arxiv.org/abs/2102.02926), a world of hidden chemistry much like the island, ordinary deep agents learned no structure; a [transformer world model with tree search](https://arxiv.org/abs/2208.11535) scored 251 against their 155 (the ideal observer 284) | The switch `intuit` (section 9), now in its step 2 | 5, 1 |
+| How much can still be won | Alchemy measures agents against a Bayesian ideal observer; people's few-shot rule learning is modelled by [Bayesian inference over short logical rules](https://pubmed.ncbi.nlm.nih.gov/21635333/) | An exact posterior over short rules of acts and looks: a measure of the room left from the same data, and perhaps a part with no weights | 5 |
+| A rule of the world changes | [A CUSUM test on the agent's own forecast errors, then forgetting stale records](https://arxiv.org/abs/2609.18950) (one author, 3 seeds; helps only when the change is large); changes are often [sparse](https://arxiv.org/abs/2206.02013) | The test per verb, and only that verb's older records count for less | 5, 2 |
+| A day's exam falls | Known as negative flips; [choosing per question the surer of the old and new model](https://arxiv.org/abs/2305.04135) reduces them without loss of accuracy | Choose between yesterday's and today's memory per forecast (averaging was tried, choosing was not) | 7 |
+| A kept change does not hold on fresh islands | The winner of many candidates looks better than it is: [pick on one half, judge on the other](https://arxiv.org/abs/2612.35155); [accept only on a paired per-task test](https://arxiv.org/abs/2609.36043) | The conveyor's leaders and `tuner` chosen that way | 7 |
+| Forecasting what it will manage | [Confidence taken also from the record of past successes](https://arxiv.org/abs/2609.17708), not only from the answer at hand | Sureness corrected by its own record by depth and verb | 1 |
+| Own goals no better than chance goals | [Goals chosen by learning progress](https://arxiv.org/abs/2502.07709) win where the goals are too many to sample evenly | Goals as things to make, chosen by progress. Judgement of the assistant: on so small an island chance goals already cover nearly all, so this bar may need a larger world (Owner's decision) | 4 |
+| A property not seen (porous) | [Predicates invented while learning a causal model](https://arxiv.org/abs/2602.17217) | Named hidden properties shared across verbs | 6, 5 |
