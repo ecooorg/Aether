@@ -488,6 +488,11 @@ Against Mizar the first four are within the spread (Sirius with `tuner` +0.013, 
 held of 48 at best: ranking Mizar 43 of 46 counted, initiative Sirius with `tuner` 41, memory Polaris 37, falls of a day's exam
 Rigel 46, learning anew Polaris 45. No mixture is near all goals: mixing switches has stopped giving.
 
+**The night's long conveyors (30 to 31.12.2026).** Three GitHub runs (conveyor g, h, i) and five long Kaggle processes
+(`aether-night-1` to `5`, 2448 lives) tried about 500 mixtures. Their leaders lived 4 to 12 islands each, so their places are a
+choice on few islands. Six of them are asked again beside Mizar and Sirius with `tuner` on 25001 to 25032 (nine arms). Conveyors
+k to n were cancelled unstarted in the morning to free the machines.
+
 ## 9. A small network for intuition about laws (Owner, 30.12.2026, step 1.12)
 
 **Idea.** Today the agent holds each verb apart and takes from its childhood only how much each feature counts. A small network grown
