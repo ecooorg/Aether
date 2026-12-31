@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T11:42:27Z",
+ "changed_at": "2026-12-31T11:56:20Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T11:05:46Z",
@@ -85,14 +85,14 @@
    "2026-12-31T10:01:12Z 2065625 Plan: islands 54001-54040 are used by the generation 2 screen"
   ],
   "Aether_Lab": [
+   "2026-12-31T11:51:04Z 6334106 Rule language: the agent may forget what is contradicted; rules see strength, day, late errors and a new contradiction",
    "2026-12-31T11:34:56Z 7844b7b Generation 2: no candidate passed the screen; round 2 of the own proposer",
    "2026-12-31T10:41:42Z 88d5368 Owner's size limits: Lab 500 MiB, private data 1024 MiB, 50 MiB a file; island lives are kept gzipped",
    "2026-12-31T10:17:31Z 61dac2c Changes by an outside model count as outside work (Owner, 31.12)",
    "2026-12-31T10:16:44Z 3c8b305 The agent's own proposer: a small language of its behaviour and a proposer that learns from its own lives (Owner, 31.12)",
    "2026-12-31T10:13:16Z a45f992 Proposer on Kaggle: name the CUDA driver for the build",
    "2026-12-31T10:01:13Z 234314a Generation 2: two program proposals and three assistant candidates, screen on islands 54001-54040",
-   "2026-12-31T09:55:50Z a54d3c1 Proposer: the script that runs the open model on a free Kaggle GPU (writes text only)",
-   "2026-12-31T09:55:02Z 058c404 Proposer: a language model may write one change of the agent (check, prompt, loading)"
+   "2026-12-31T09:55:50Z a54d3c1 Proposer: the script that runs the open model on a free Kaggle GPU (writes text only)"
   ],
   "Aether_Genesis": [
    "2026-12-31T09:09:17Z 93ff2e9 Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
@@ -110,6 +110,24 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island gen3-screen-a",
+   "started": "2026-12-31T11:48:20Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52959124158"
+  },
+  {
+   "title": "island gen3-screen-a",
+   "started": "2026-12-31T11:48:06Z",
+   "status": "cancelled",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52959091435"
+  },
+  {
+   "title": "island relearn-dev-56001",
+   "started": "2026-12-31T11:48:05Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52959089034"
+  },
   {
    "title": "island rules-r2",
    "started": "2026-12-31T11:35:00Z",
@@ -151,24 +169,6 @@
    "started": "2026-12-31T07:46:37Z",
    "status": "failure",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52925016069"
-  },
-  {
-   "title": "island old-and-new",
-   "started": "2026-12-31T07:39:03Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52925013687"
-  },
-  {
-   "title": "island confirm-new-b",
-   "started": "2026-12-31T05:02:11Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52905537080"
-  },
-  {
-   "title": "island confirm-new-a",
-   "started": "2026-12-31T05:02:10Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52905535073"
   }
  ]
 }

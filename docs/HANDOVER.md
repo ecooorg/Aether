@@ -49,10 +49,10 @@ Judged once, under the older every-island rule: first learner 1, 3, 6; second le
 
 Last series on the islands:
 
+- 2026-12-31T11:48:20Z [island gen3-screen-a](https://github.com/ecooorg/Aether_Lab/actions/runs/52959124158): queued
+- 2026-12-31T11:48:06Z [island gen3-screen-a](https://github.com/ecooorg/Aether_Lab/actions/runs/52959091435): cancelled
+- 2026-12-31T11:48:05Z [island relearn-dev-56001](https://github.com/ecooorg/Aether_Lab/actions/runs/52959089034): in_progress
 - 2026-12-31T11:35:00Z [island rules-r2](https://github.com/ecooorg/Aether_Lab/actions/runs/52957327629): in_progress
-- 2026-12-31T10:16:48Z [island rules-r1](https://github.com/ecooorg/Aether_Lab/actions/runs/52946511083): success
-- 2026-12-31T10:01:26Z [island gen2-screen-b](https://github.com/ecooorg/Aether_Lab/actions/runs/52944329612): success
-- 2026-12-31T10:01:25Z [island gen2-screen-a](https://github.com/ecooorg/Aether_Lab/actions/runs/52944326883): success
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone
