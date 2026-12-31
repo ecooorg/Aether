@@ -50,7 +50,7 @@ Judged once, under the older every-island rule: first learner 1, 3, 6; second le
 Last series on the islands:
 
 - 2026-12-31T12:16:40Z [island relearn-dev2-56001](https://github.com/ecooorg/Aether_Lab/actions/runs/52963006979): queued
-- 2026-12-31T12:06:50Z [island rules-r3](https://github.com/ecooorg/Aether_Lab/actions/runs/52961633792): queued
+- 2026-12-31T12:06:50Z [island rules-r3](https://github.com/ecooorg/Aether_Lab/actions/runs/52961633792): in_progress
 - 2026-12-31T11:48:20Z [island gen3-screen-a](https://github.com/ecooorg/Aether_Lab/actions/runs/52959124158): in_progress
 - 2026-12-31T11:48:06Z [island gen3-screen-a](https://github.com/ecooorg/Aether_Lab/actions/runs/52959091435): cancelled
 <!-- END STATE -->
