@@ -493,6 +493,14 @@ Rigel 46, learning anew Polaris 45. No mixture is near all goals: mixing switche
 choice on few islands. Six of them are asked again beside Mizar and Sirius with `tuner` on 25001 to 25032 (nine arms). Conveyors
 k to n were cancelled unstarted in the morning to free the machines.
 
+**The six asked again (25001 to 25032, 31.12.2026).** 2304 lives, none failed. Exam of day 7: the best three mixtures 0.918 to 0.920,
+Mizar 0.916; paired with Mizar they are +0.002 to +0.004, each within 0.04 either way, so level; one (births and young) is behind by 0.085.
+All six hold discovery, three a changed body too, and none holds another of the eight marks by the older every-island rule. By the rule of generations
+([plan](DEVELOPMENT_PLAN.md), section 6) none would take Mizar's place: no mark better beyond chance. Mizar itself on these islands holds
+on nine in ten: ranking 25 of 27, changed body 32 of 32, curiosity 31, discovery 32; short of it: growth 28 (29 needed), initiative 27,
+understanding 22, memory 20 (lived before the 90% rule was decided, so no verdict). Conveyor j (2268 lives): its only mixture on 16 or more
+islands is Sirius itself (0.955 on 20 of them).
+
 ## 9. A small network for intuition about laws (Owner, 30.12.2026, step 1.12)
 
 **Idea.** Today the agent holds each verb apart and takes from its childhood only how much each feature counts. A small network grown

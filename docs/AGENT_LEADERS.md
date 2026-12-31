@@ -37,9 +37,16 @@ initiative best, the `eclipse` finder mixture, Polaris, Mizar) are not told apar
 0.849 are behind. Each holds two marks of eight at most: a changed body and discovery. Sirius's `diary`, `glance`, `silence` and
 Mizar's `kin`, `stirred` changed no life in their ablations (20001 and on, 22001 and on): leave them out of new mixtures.
 
+## Since 31.12.2026: a base and its successors
+
+The Owner chose evolution by generations ([plan](DEVELOPMENT_PLAN.md), section 6): **Mizar is the base (generation 0)**, a successor takes its
+place when no mark is worse and one is better beyond chance, and a goal counts as held on 90% of 32 islands, not on every island. The
+series below were read under the older rule. Six new mixtures of the night asked again on 25001 to 25032 are level with Mizar on the exam
+(within 0.004) and none would take its place.
+
 ## Islands held, bar by bar
 
-A mark is passed only if the bar is held on every island (a changed body may be missed once). Read a column within one series only: A and B
+Under the older rule a mark was passed only if the bar was held on every island (a changed body might be missed once). Read a column within one series only: A and B
 are different islands.
 
 **Series A (1901 to 1924, 24 islands):**
