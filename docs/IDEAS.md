@@ -544,6 +544,20 @@ minutes instead of seconds.
 
 **Weights chosen (31.12.2026, development islands 26001 to 26008, nothing counts).** Mean share of the day-7 exam: 110 thousand weights 0.998, 401 thousand 0.938 (two worlds at 0.73 and 0.77), Mizar without the switch 0.931. **The 110-thousand network is taken.** With it the first day already stands at 0.985 (0.823 without). Read with care: the network learned on worlds drawn by the same law generator as the islands (other seeds), so it carries what laws this family can have; the gain says nothing yet about a world built otherwise. A life takes 26 to 38 minutes instead of about 3.
 
+**Step 2, judged (31.12.2026, islands 27001 to 27032, 64 lives, none failed).** The switch is **kept** by its rule.
+Share of the last day's exam solved: 0.877 without, 0.993 with; paired difference +0.116, 95% interval 0.088 to 0.144,
+31 islands better, none worse, one equal. Tasks never practised: 0.863 and 0.993. First day: 0.827 and 0.971. A life
+takes 33 minutes (27 to 46) against 2.7. Beside: collapses 1 and 2. The eight marks were not lived. Not yet part of the
+agent: it enters only by the replacement rule (plan, section 6), and one risk is open. The memory mark compares the agent
+with a copy that forgets, and the understanding mark with a copy that learns by rote; a network that carries what the
+laws of this family can be may lift those copies as much as the agent, and the two marks would then fall.
+
+**Older agents beside Mizar (31.12.2026, islands 28001 to 28032, 1152 lives, none failed).** Islands held of those that
+measure it, for Mizar and then the first, second and third agents: ranks itself 25/28, 30/32, 25/32, 29/32; notices a
+changed body 32, 28, 28, 25 of 32; memory 22/32, 16/31, 21/31, 16/31; curiosity 32, 28, 30, 29 of 32; initiative 26, 8,
+10, 18 of 32; understanding 26, 28, 26, 25 of 32; discovery 32 of 32 for all; growth 29, 21, 24, 28 of 32. Exam: 0.907,
+0.548, 0.670, 0.742. By the replacement rule none of the three would replace Mizar, and Mizar would replace each of them.
+
 ## 10. Searched outside: who has met our obstacles (31.12.2026)
 
 Asked by the Owner. Abstracts and passages of papers were read, not their code; nothing here is tried yet. Nobody found
