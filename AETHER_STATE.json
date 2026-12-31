@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T09:31:04Z",
+ "changed_at": "2026-12-31T09:35:35Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T09:06:22Z",
@@ -59,24 +59,24 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T09:33:15Z 6f5cd7a Scheduler: a list of runs refused for a while asks nothing of the Owner",
    "2026-12-31T09:30:36Z c4d8ecc Control Center: the first screen shows the goals and the progress in pictures; the rest is folded away",
    "2026-12-31T09:28:43Z e23b7d8 Shared Core v10 (Owner, 31.12): Lab is the home of the agent and of its judge; results are read without being asked",
    "2026-12-31T09:20:18Z e977a14 Control Center: each goal shows the islands the agent of now holds it on",
    "2026-12-31T09:17:41Z e5a5ccf Ideas: the network is kept by its rule; older agents compared with Mizar by islands",
    "2026-12-31T09:06:57Z d06f308 Docs: the goal is stated in one place (Goals, section 0); outdated rules, steps and links corrected (Owner, 31.12)",
    "2026-12-31T09:02:33Z 9d51c42 Plan section 6: the base agent has a home in Lab agent/; weights learned on generated worlds may be published (Owner, 31.12)",
-   "2026-12-31T08:31:47Z 4013776 Record the night mixtures asked again on 25001-25032: level with Mizar, none takes its place; rating rebuilt",
-   "2026-12-31T08:07:30Z 46c4c8b Evolution by generations: the base is replaced by a successor that is better (Owner decision 31.12)"
+   "2026-12-31T08:31:47Z 4013776 Record the night mixtures asked again on 25001-25032: level with Mizar, none takes its place; rating rebuilt"
   ],
   "Aether_Lab": [
+   "2026-12-31T09:32:28Z accecf0 Docs: the Lab is the home of the agent and of its judge (Shared Core v10)",
    "2026-12-31T09:29:22Z 3432b46 island: count an agent's goals for the Owner's page",
    "2026-12-31T09:16:54Z 738cef9 island: an island that measures no day-one share no longer stops the report",
    "2026-12-31T09:09:14Z ea2d928 Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
    "2026-12-31T09:02:29Z 334997d agent: a home for the agent that evolution by generations replaces (passport, history, memory); islands know it as 'aether' (Owner, 31.12)",
    "2026-12-31T08:07:32Z 6bb7f8d island: generations - the rule by which a successor takes the base's place, and generation 1",
    "2026-12-31T05:44:22Z 49ff0fe island: switch `intuit` - the agent asks the intuition network about acts it never tried",
-   "2026-12-31T00:56:43Z 9945b9f island: the memory mark is not measured, not a crash, where the exam has no first-day share",
-   "2026-12-30T21:15:12Z 2bb5b8e island: a doctor that tells why a task of the last exam was failed"
+   "2026-12-31T00:56:43Z 9945b9f island: the memory mark is not measured, not a crash, where the exam has no first-day share"
   ],
   "Aether_Genesis": [
    "2026-12-31T09:09:17Z 93ff2e9 Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
