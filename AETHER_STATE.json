@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T16:14:35Z",
+ "changed_at": "2026-12-31T16:18:30Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T12:23:51Z",
@@ -101,14 +101,14 @@
    "2026-12-31T13:33:44Z d8ce6a9 Ladder: what is and is not measured on the far island"
   ],
   "Aether_Lab": [
+   "2026-12-31T16:17:47Z 8dedd17 island: the day 2026-12-31",
+   "2026-12-31T16:14:41Z c43d3f4 island: generation 4 had no successor",
    "2026-12-31T16:14:26Z d777da5 island: the day 2026-12-31",
    "2026-12-31T15:56:05Z 746f798 island: the control islands are only shown; nothing is chosen or learned from them, and a proposed change cannot ask for the island's number",
    "2026-12-31T15:51:43Z 625e2fb island: the work of 29-31.12, from the series kept",
    "2026-12-31T15:49:31Z 2ea4675 island: the project day by day, measured every night on the same islands (Owner, 31.12)",
    "2026-12-31T15:01:04Z 612a5b6 Generation 4 screen: four changes written by the open model (outside work) and two rule sets of round 4",
-   "2026-12-31T14:50:51Z 0613100 Generation 3 had no successor; round 5 of the own proposer on islands 58033-58040",
-   "2026-12-31T14:50:51Z cdb7bf2 Faster lives with the same behaviour: exam search, shares and fitting written out (identical on 8 lives)",
-   "2026-12-31T13:47:40Z d00d626 Proposer on Kaggle: thinking off, stop when a reply is cut off without code (first run gave no code at all)"
+   "2026-12-31T14:50:51Z 0613100 Generation 3 had no successor; round 5 of the own proposer on islands 58033-58040"
   ],
   "Aether_Genesis": [
    "2026-12-31T09:09:17Z 93ff2e9 Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
@@ -135,7 +135,7 @@
   {
    "title": "island day-backfill",
    "started": "2026-12-31T15:47:41Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52993583211"
   },
   {
