@@ -1,8 +1,8 @@
 {
- "changed_at": "2026-12-31T11:04:43Z",
+ "changed_at": "2026-12-31T11:06:31Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
- "plan_updated": "2026-12-31T11:00:11Z",
+ "plan_updated": "2026-12-31T11:05:46Z",
  "stage": "1. Seven goals: one agent that holds them on the first island",
  "stages": {
   "0": "finished",
@@ -19,9 +19,9 @@
    "id": "1.12",
    "title": "A small network for intuition about laws",
    "state": "next",
-   "text": "The network forecasts new acts far better than the agent's regression; next it is built into the agent",
+   "text": "Passed its second test (day-7 exam 0.99 against 0.88); not yet in the agent: being checked on all marks",
    "evidence": null,
-   "how": "Switch intuit is built. Step 2 of its rule: Mizar with and without it on 27001-27032 (Kaggle econgo/aether-intuit-s2a..d); IDEAS.md 9."
+   "how": "Probe on all marks (Kaggle econgo/aether-intuit-p1a..p1d, development islands); if no mark falls, a generation candidate. IDEAS.md 9."
   },
   {
    "id": "5.2",
@@ -75,14 +75,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T11:05:46Z 229a035 State of the intuition network brought up to date",
    "2026-12-31T11:00:22Z 0c02d4f Record the own proposer and the cut-off in the state, architecture and ideas, so a new dialogue sees them",
    "2026-12-31T10:56:50Z 2a0aa73 Aether-data: what the Owner had deleted on 31.12 (old sequence packs, ACE state, daily copies and bundles)",
    "2026-12-31T10:42:36Z a2f0dc1 Shared Core v11 (Owner, 31.12): size limits of the six repositories; once a day the assistant proposes what to delete",
    "2026-12-31T10:17:29Z efd1b1a Goals and plan: outside help is scaffolding, the agent is cut off in the end; its own narrow proposer (Owner, 31.12)",
    "2026-12-31T10:02:29Z adf08a1 Ideas: what generation 1 showed and what generation 2 tries",
    "2026-12-31T10:01:12Z 2065625 Plan: islands 54001-54040 are used by the generation 2 screen",
-   "2026-12-31T09:56:11Z 9aba5fe Plan: the proposer is built, its first trial runs",
-   "2026-12-31T09:52:43Z 19aa2a7 Owner decisions: memory mark and 40 islands; trial of a language model as the program's proposer"
+   "2026-12-31T09:56:11Z 9aba5fe Plan: the proposer is built, its first trial runs"
   ],
   "Aether_Lab": [
    "2026-12-31T10:41:42Z 88d5368 Owner's size limits: Lab 500 MiB, private data 1024 MiB, 50 MiB a file; island lives are kept gzipped",

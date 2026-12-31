@@ -29,18 +29,18 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 ## 2. Where the work stands
 
 <!-- BEGIN STATE: written by scripts/state.py -->
-Plan of 2026-12-31T11:00:11Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
+Plan of 2026-12-31T11:05:46Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
 
 | Open step | State | What |
 | --- | --- | --- |
-| 1.12 A small network for intuition about laws | next | The network forecasts new acts far better than the agent's regression; next it is built into the agent |
+| 1.12 A small network for intuition about laws | next | Passed its second test (day-7 exam 0.99 against 0.88); not yet in the agent: being checked on all marks |
 | 5.2 Evolution by generations: a better successor takes the base's place | **under way** | Generation 0 is Mizar; generation 1 had no successor; generation 2 is screened on islands 54001-54040 |
 | 5.3 The agent's own narrow proposer: a rule language and a small network | **under way** | First version built, round 1 on islands 58001-58008; next a much richer language. Rounds are still started by the assistant |
 | 5.4 Cut off from outside: the agent goes on developing with nothing from outside | later | Waits for an accepted successor of the own proposer and for the loop to run without the assistant |
 
 How to go on with each:
 
-- **1.12** Switch intuit is built. Step 2 of its rule: Mizar with and without it on 27001-27032 (Kaggle econgo/aether-intuit-s2a..d); IDEAS.md 9.
+- **1.12** Probe on all marks (Kaggle econgo/aether-intuit-p1a..p1d, development islands); if no mark falls, a generation candidate. IDEAS.md 9.
 - **5.2** docs/DEVELOPMENT_PLAN.md section 6; Lab island/generation.py and generations.json. Screen, confirm the best, replace by the rule.
 - **5.3** docs/DEVELOPMENT_PLAN.md section 6 step 10; IDEAS.md 13; Lab island/rules.py, rulesmith.py, rulesets/.
 - **5.4** docs/GOALS.md section 0; docs/DEVELOPMENT_PLAN.md section 6 step 11.
