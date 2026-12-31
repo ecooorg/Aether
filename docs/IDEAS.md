@@ -525,3 +525,12 @@ worlds; on islands 4333 to 4348 they forecast alike (surprise 0.208 and 0.204 ag
 With the law changed on day 4, beside the rule: 0.211 against 0.471, right 0.947 against 0.862. This is forecasting alone, on
 worlds of the same make as the training ones; whether an agent does better with it is step 2, not yet tried. Weights are private
 (`Aether-data/lab/island/intuition-kaggle`).
+
+**Step 2, fixed before any island of the judge (31.12.2026).** The switch is `intuit` of the Lab: the network tells what
+an act never tried will do, at the exam and in the life alike; everything else of the agent stays. Which weights (110 or
+401 thousand) is chosen on development islands 26001 to 26008, used for nothing that counts. Then Mizar with and without
+the switch lives once on each of islands 27001 to 27032. The switch is **kept** only if the share of the last day's exam
+solved is higher with it on average and the 95% interval of the paired difference lies above zero. Told beside, outside
+the rule: the eight marks of the judge's bars, the minutes a life takes. A kept switch is not yet frugal: one life takes
+minutes instead of seconds.
+

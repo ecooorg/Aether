@@ -93,6 +93,8 @@ confirmations, then screenings.
 | 30000 to 53999 | Night of 30.12: eight conveyors on GitHub (`conveyor-g` to `conveyor-n`, start 30000 and every 3000) |
 | 60000, 70000, 80000, 90000, 100000 and up | Night of 30.12: five long conveyors on Kaggle processors (`aether-night-1` to `5`) |
 | 25001 to 25032 | Six new mixtures of the night asked again beside Mizar and Sirius with `tuner` (31.12) |
+| 26001 to 26008 | Development of the switch `intuit`: which weights (31.12) |
+| 27001 to 27032 | Step 2 of the intuition network: Mizar with and without `intuit` (31.12) |
 | late 601 to 632 | Island of late causes: floor, ceiling, controls |
 | late 633 to 648; 649 to 664 | The switch `diary` chosen; confirmed |
 | late 6001 to 6016 | The judged islands of late causes: bar fixed and `keeper` frozen before any life there |
