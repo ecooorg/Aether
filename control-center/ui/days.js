@@ -7,7 +7,8 @@ const shares = (result) => Object.values(result.islands).map((halves) => Math.mi
 export function told(result, needed, counted) {
   const held = Object.values(result.islands).filter((halves) => halves.every(([h, of]) => of >= counted && h >= needed * of)).length;
   const all = shares(result);
-  return { held, mean: all.reduce((a, b) => a + b, 0) / all.length, exam: result.exam };
+  const by = Object.fromEntries(Object.keys(result.islands).map((n, k) => [n, all[k]]));
+  return { held, mean: all.reduce((a, b) => a + b, 0) / all.length, exam: result.exam, by };
 }
 
 export function direction(now, then) {
@@ -32,8 +33,14 @@ export function week(book, needed, counted) {
     .map(([name, then]) => ({ name, date: then.date, way: direction(now, then), held: now.held - then.held, mean: now.mean - then.mean }));
   let since = now.date;
   for (let k = measured.length - 1; k >= 0 && measured[k].agent === now.agent; k -= 1) since = measured[k].date;
+  const days = measured.filter((d) => d.date > before(now.date, 7));
+  const last = at(1);
   return {
-    days: measured.filter((d) => d.date > before(now.date, 7)),
+    days,
+    // each goal on its own: what it was on each shown day, and how many points it moved since the day before
+    goals: Object.fromEntries(Object.keys(now.by).map((n) => [n, {
+      shares: days.map((d) => d.by[n]), moved: last ? Math.round(100 * (now.by[n] - last.by[n])) : null,
+    }])),
     compared,
     unchanged: Math.round((Date.parse(now.date) - Date.parse(since)) / 86400e3),
     work: all.filter(([date]) => date > before(all.at(-1)[0], 7)).map(([date, d]) => ({

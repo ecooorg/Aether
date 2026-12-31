@@ -170,6 +170,21 @@ function renderDays() {
     return line;
   });
   put('verdicts', ...(lines.length ? lines : [el('p', 'First measured day. A direction appears tomorrow.', { class: 'muted' })]));
+  put('bygoal', ...goals.map((g) => {
+    const { shares, moved } = made.goals[g.number];
+    const share = shares.at(-1);
+    const item = el('li', null, { title: g.about });
+    const bars = el('div', null, { class: 'spark', role: 'img', 'aria-label': shares.map(percent).join(', ') });
+    bars.append(...shares.map((s) => {
+      const bar = el('i', null, { class: s >= NEEDED ? 'held' : '' });
+      bar.style.height = `${Math.max(2, 30 * s)}px`;
+      return bar;
+    }));
+    const way = moved > 0 ? 'progress' : moved < 0 ? 'regress' : 'same';
+    const change = moved === null ? '' : moved ? `${moved > 0 ? '▲' : '▼'} ${Math.abs(moved)}` : '=';
+    item.append(el('span', g.title), bars, el('b', percent(share)), el('em', change, { class: way }));
+    return item;
+  }));
   const history = made.days.map((d) => ({ ...d, name: day(d.date) }));
   put('daycharts',
     columns(`Goals reached, of ${goals.length}`, history, (d) => d.held, goals.length, String),
@@ -185,7 +200,7 @@ function renderDays() {
     return row;
   }));
   put('work', table);
-  put('unchanged', `The agent has not changed for ${made.unchanged} ${made.unchanged === 1 ? 'day' : 'days'}.`);
+  put('unchanged', `Last measured ${day(made.days.at(-1).date)}, every night on the same islands. The agent has not changed for ${made.unchanged} ${made.unchanged === 1 ? 'day' : 'days'}.`);
 }
 
 function renderAttention() {

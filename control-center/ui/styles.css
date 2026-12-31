@@ -80,3 +80,8 @@ h3{margin-top:14px}.mark{stroke:#8da1ba;stroke-dasharray:5 5}.other{fill:#b3a4e8
 .well b{font-size:13px;line-height:1.4}.well i{display:block;width:100%;max-width:34px;background:#338ced;border-radius:4px 4px 0 0;flex:none}
 .col span{display:block;font-size:12px;color:#8da1ba;margin-top:4px;overflow:hidden;text-overflow:ellipsis}.col.last span{color:#edf4fc;font-weight:700}
 .way{font-size:15px}.way b{font-size:18px}.way.progress b{color:#6fd3a8}.way.regress b{color:#e06b6b}.way.same b,.way.mixed b{color:#e8b64c}
+.bygoal{list-style:none;margin:8px 0 0;padding:0}
+.bygoal li{display:grid;grid-template-columns:minmax(92px,8.5em) 1fr 3.2em 3em;align-items:end;gap:8px;padding:6px 0;border-bottom:1px solid #22344b;font-size:14px}
+.bygoal li>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bygoal b{text-align:right}
+.bygoal em{font-style:normal;font-size:12px;text-align:right;color:#8da1ba}.bygoal em.progress{color:#6fd3a8}.bygoal em.regress{color:#e06b6b}
+.spark{display:flex;align-items:flex-end;gap:3px;height:30px}.spark i{flex:1;max-width:14px;background:#338ced;border-radius:2px 2px 0 0}.spark i.held{background:#0aac23}

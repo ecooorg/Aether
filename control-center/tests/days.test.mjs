@@ -19,6 +19,12 @@ test('a lost goal is a regress and a won one is progress', () => {
   assert.equal(made.unchanged, 0);
 });
 
+test('each goal is told on its own, with what it moved since the day before', () => {
+  const made = week(book({ '2026-12-30': result('a', 32), '2026-12-31': result('b', 36) }), 0.9, 24);
+  assert.deepEqual(made.goals[1], { shares: [0.8, 0.9], moved: 10 });
+  assert.deepEqual(made.goals[2], { shares: [0.75, 0.75], moved: 0 });
+});
+
 test('only the last seven days are shown, and a book without a measurement shows nothing', () => {
   const days = Object.fromEntries(Array.from({ length: 10 }, (_, k) => [`2027-01-${String(k + 1).padStart(2, '0')}`, result('a', 36)]));
   assert.equal(week(book(days), 0.9, 24).days.length, 7);
