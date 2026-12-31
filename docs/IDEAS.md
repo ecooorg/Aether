@@ -534,6 +534,7 @@ solved is higher with it on average and the 95% interval of the paired differenc
 the rule: the eight marks of the judge's bars, the minutes a life takes. A kept switch is not yet frugal: one life takes
 minutes instead of seconds.
 
+**Weights chosen (31.12.2026, development islands 26001 to 26008, nothing counts).** Mean share of the day-7 exam: 110 thousand weights 0.998, 401 thousand 0.938 (two worlds at 0.73 and 0.77), Mizar without the switch 0.931. **The 110-thousand network is taken.** With it the first day already stands at 0.985 (0.823 without). Read with care: the network learned on worlds drawn by the same law generator as the islands (other seeds), so it carries what laws this family can have; the gain says nothing yet about a world built otherwise. A life takes 26 to 38 minutes instead of about 3.
 
 ## 10. Searched outside: who has met our obstacles (31.12.2026)
 
