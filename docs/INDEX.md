@@ -9,6 +9,7 @@ private `Aether-data` under `archive/`.
 | --- | --- | --- |
 | **What the project is after** and when a goal is held | [Goals](GOALS.md), section 0: nowhere else | - |
 | Where the project goes, how a goal is checked | [Goals](GOALS.md) | - |
+| What exists: islands, groups of agents, where each rule is, island numbers used | [Map](MAP.md) | - |
 | The agent itself: generation, core, code, history | [`agent/` of Aether_Lab](https://github.com/ecooorg/Aether_Lab/tree/main/agent) | - |
 | Stages, their order, tracks, how an idea gets in | [Development plan](DEVELOPMENT_PLAN.md) | - |
 | **State** of every stage and step | [AETHER_PROGRESS.json](../AETHER_PROGRESS.json) | [Execution register](../AETHER_EXECUTION_REGISTER.md), [AETHER_STATE.json](../AETHER_STATE.json), [Control Center](https://cc.ecooorg.workers.dev) |
