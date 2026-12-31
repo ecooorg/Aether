@@ -27,7 +27,7 @@ export function week(book, needed, counted) {
   if (!measured.length) return null;
   const now = measured.at(-1);
   const at = (days) => measured.filter((d) => d.date <= before(now.date, days)).at(-1);
-  const compared = [['yesterday', at(1)], ['a week ago', at(7) || measured[0]]]
+  const compared = [['yesterday', at(1)], at(7) ? ['a week ago', at(7)] : ['the first day', measured[0]]]
     .filter(([, then]) => then && then !== now)
     .map(([name, then]) => ({ name, date: then.date, way: direction(now, then), held: now.held - then.held, mean: now.mean - then.mean }));
   let since = now.date;
