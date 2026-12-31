@@ -79,3 +79,4 @@ h3{margin-top:14px}.mark{stroke:#8da1ba;stroke-dasharray:5 5}.other{fill:#b3a4e8
 .well{height:130px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid #38516f}
 .well b{font-size:13px;line-height:1.4}.well i{display:block;width:100%;max-width:34px;background:#338ced;border-radius:4px 4px 0 0;flex:none}
 .col span{display:block;font-size:12px;color:#8da1ba;margin-top:4px;overflow:hidden;text-overflow:ellipsis}.col.last span{color:#edf4fc;font-weight:700}
+.way{font-size:15px}.way b{font-size:18px}.way.progress b{color:#6fd3a8}.way.regress b{color:#e06b6b}.way.same b,.way.mixed b{color:#e8b64c}

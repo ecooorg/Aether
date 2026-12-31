@@ -197,6 +197,7 @@ async function look(gh, state) {
     state.next = plan && { label: plan.label, title: plan.title, why: plan.why, lives: plan.lives.length, hours: plan.hours };
     const register = JSON.parse((await gh.text(LAB, 'tournament/register.json')) || '{}');
     state.ideas = Object.fromEntries(Object.entries(register).filter(([, v]) => v.for).map(([name, v]) => [name, v.for]));
+    state.days = JSON.parse((await gh.text(LAB, 'island/days.json')) || 'null');
     state.heads.lab = lab;
   }
   for (const [half, repo] of Object.entries(HALVES)) {

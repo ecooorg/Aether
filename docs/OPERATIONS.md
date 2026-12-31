@@ -73,13 +73,17 @@ The Owner's page, https://cc.ecooorg.workers.dev. Code: `control-center/` (page 
 
 The first screen answers one question in pictures, with as few words as possible (Owner, 31.12): how far the seven goals are reached and how that
 grows. Top: the number of goals reached; one bar per goal with the share of unseen islands on which it is met, the 90% line and the mark of the first
-agent; two column charts, agent by agent (goals reached, exam solved). Below it: what needs the Owner's decision (only when something does), what runs
+agent; two column charts, agent by agent (goals reached, exam solved). **Day by day** (Owner, 31.12): the direction against
+yesterday and a week ago (progress, no change, regress: goals reached, or the mean share by 2 points and more), the last seven days in
+columns, the work of each day, and how long the agent has not changed. Work is not progress and is shown apart. Islands 62001-62040 are
+only shown: no successor is chosen and nothing is trained on them. Below it: what needs the Owner's decision (only when something does), what runs
 now with the Stop button, and the steps under way and next. Nothing is folded away or dropped down, and nothing about finished lines of work is shown
 (Owner: an English page with only what is useful). A banner above all appears only when the scheduler is silent.
 
 | What | Single source | Reaches the page |
 | --- | --- | --- |
 | Goals and progress | `control-center/goals.json`, list `history`: one entry per agent, counted by `python -m island.progress` (Lab) on the same unseen islands | within two minutes |
+| Day by day | Lab `island/days.json`, written by `day.yml`: every night the agent lives on islands 62001-62040 (the same every night), and every finished island series is counted as work | within two minutes |
 | Stages and steps | `AETHER_PROGRESS.json` | within two minutes |
 | Running work | GitHub Actions, read by the scheduler | within about a minute |
 

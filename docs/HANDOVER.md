@@ -35,8 +35,8 @@ Plan of 2026-12-31T12:23:51Z (UTC). Stage 1. Seven goals: one agent that holds t
 | --- | --- | --- |
 | 1.12 A small network for intuition about laws | next | Probed on all marks: it lifts the forgetful copy too, so memory cannot be measured; not put up as a candidate as it is |
 | 5.2 Evolution by generations: a better successor takes the base's place | **under way** | Generations 1, 2 and 3 had no successor; generation 4 (changes of the open model, leaders of the rules) is being screened on 57001-57040 |
-| 5.3 The agent's own narrow proposer: a rule language and a small network | **under way** | Rounds 1 to 4 done (best gain on 8 practice islands in round 4: +0.60, unconfirmed); round 5 running on 58033-58040 |
-| 5.5 The ladder: harder islands, exams and competitors made ahead, so development never stops | **under way** | Written into the plan 31.12; three generations without a successor, so the step up is due; rung 2 (far island) exists, its island-by-island marks come first |
+| 5.3 The agent's own narrow proposer: a rule language and a small network | next | Rounds 1 to 4 done (best gain on 8 practice islands in round 4: +0.60, unconfirmed); round 5 running on 58033-58040 |
+| 5.5 The ladder: harder islands, exams and competitors made ahead, so development never stops | next | In the plan; three generations without a successor, so a step up is due. First: count the far island's marks island by island |
 | 5.6 Program worlds: islands that are small programs with hidden rules | later | Written into the plan 31.12 by Owner decision; not built |
 | 5.4 Cut off from outside: the agent goes on developing with nothing from outside | later | Waits for an accepted successor of the own proposer and for the loop to run without the assistant |
 
@@ -53,10 +53,10 @@ Judged once, under the older every-island rule: first learner 1, 3, 6; second le
 
 Last series on the islands:
 
+- 2026-12-31T15:47:41Z [island day-backfill](https://github.com/ecooorg/Aether_Lab/actions/runs/52993583211): queued
 - 2026-12-31T15:01:08Z [island gen4-screen](https://github.com/ecooorg/Aether_Lab/actions/runs/52986601224): in_progress
 - 2026-12-31T14:50:55Z [island rules-r5](https://github.com/ecooorg/Aether_Lab/actions/runs/52985121286): success
 - 2026-12-31T13:23:23Z [island gen3-screen-b](https://github.com/ecooorg/Aether_Lab/actions/runs/52972421452): success
-- 2026-12-31T12:54:27Z [island rules-r4](https://github.com/ecooorg/Aether_Lab/actions/runs/52968293509): success
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone

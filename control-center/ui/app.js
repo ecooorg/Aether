@@ -1,6 +1,7 @@
 // The owner's view of Aether: the goals and the progress to them, what needs a decision, what runs now, the next steps.
 // Every number is measured and arrives by itself; nothing on this page waits for somebody to write it down.
 import { SILENT, verdict } from './verdict.js';
+import { week } from './days.js';
 
 const $ = (id) => document.getElementById(id);
 const STEPS = { prepare: 'getting ready', run: 'working', verify: 'its answers are being checked', archive: 'saving', waiting: 'waiting for a free machine' };
@@ -97,10 +98,11 @@ function renderResearch() {
 // The main work, told by pictures: the share of unseen islands on which each goal is met, and how it grew agent by
 // agent. Marks come from the judge of the island, not from this page.
 const NEEDED = 0.9; // a goal is reached on this share of the islands that measure it (at least 24 of them)
+const COUNTED = 24;
 const percent = (share) => `${Math.round(100 * share)}%`;
 // a goal with two halves (the first) is as good as its weaker half
 const shareOf = (agent, n) => Math.min(...agent.islands[n].map(([held, of]) => (of ? held / of : 0)));
-const reached = (agent, n) => agent.islands[n].every(([held, of]) => of >= 24 && held >= NEEDED * of);
+const reached = (agent, n) => agent.islands[n].every(([held, of]) => of >= COUNTED && held >= NEEDED * of);
 
 const TALL = 108;
 
@@ -120,10 +122,14 @@ function columns(heading, history, value, most, told) {
   return box;
 }
 
+const islandsOf = (seeds) => { const [a, b] = seeds.split('-').map(Number); return b - a + 1; };
+
 function renderGoals() {
   const { goals, history, candidate, measured } = data.state?.goals || {};
   if (!history?.length) return put('hero', el('span', 'No agent has been judged yet.'));
-  const [first, now] = [history[0], history.at(-1)];
+  // the agent of now is the latest day's measurement, when there is one: it arrives by itself
+  const latest = Object.values(Object.fromEntries(Object.entries(data.state?.days?.days || {}).sort())).map((d) => d.result).filter(Boolean).at(-1);
+  const [first, now] = [history[0], latest || history.at(-1)];
   const count = (agent) => goals.filter((g) => reached(agent, g.number)).length;
   const gain = count(now) - count(first);
   put('hero', el('b', String(count(now))), el('span', `of ${goals.length} goals reached`),
@@ -146,7 +152,40 @@ function renderGoals() {
     columns(`Goals reached, of ${goals.length}`, history, count, goals.length, String),
     columns('Exam solved', history, (agent) => agent.exam, 1, percent));
   put('candidate', candidate ? `Not yet accepted: ${candidate.name}, exam ${percent(candidate.from)} → ${percent(candidate.to)}` : '');
-  put('measured', measured ? `Measured on 32 islands never practised, ${new Date(measured.on).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}` : '');
+  put('measured', measured ? `Measured on ${islandsOf(measured.seeds)} islands never practised, ${new Date(measured.on).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}` : '');
+}
+
+const WAYS = { progress: '▲ Progress', regress: '▼ Regress', same: '● No change', mixed: '◆ Better in one, worse in another' };
+const signed = (n, unit = '') => `${n > 0 ? '+' : n < 0 ? '−' : '±'}${Math.abs(n)}${unit}`;
+const day = (date) => new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+function renderDays() {
+  const { goals } = data.state?.goals || {};
+  const made = goals && week(data.state?.days, NEEDED, COUNTED);
+  $('days').hidden = !made;
+  if (!made) return;
+  const lines = made.compared.map(({ name, way, held, mean }) => {
+    const line = el('p', null, { class: `way ${way}` });
+    line.append(el('b', WAYS[way]), el('span', ` since ${name}: goals ${signed(held)}, average share ${signed(Math.round(100 * mean), ' points')}`));
+    return line;
+  });
+  put('verdicts', ...(lines.length ? lines : [el('p', 'First measured day. A direction appears tomorrow.', { class: 'muted' })]));
+  const history = made.days.map((d) => ({ ...d, name: day(d.date) }));
+  put('daycharts',
+    columns(`Goals reached, of ${goals.length}`, history, (d) => d.held, goals.length, String),
+    columns('Average share of islands', history, (d) => d.mean, 1, percent),
+    columns('Exam solved', history, (d) => d.exam, 1, percent));
+  const table = el('table');
+  const head = el('tr');
+  head.append(...['Day', 'Lives lived', 'Candidates judged', 'New agent', 'Seconds a life'].map((t) => el('th', t)));
+  table.append(head, ...made.work.slice().reverse().map((w) => {
+    const row = el('tr');
+    row.append(...[day(w.date), w.lives.toLocaleString('en-GB'), String(w.candidates), w.changed ? 'yes' : '—', w.seconds ? String(Math.round(w.seconds)) : '—']
+      .map((t) => el('td', t)));
+    return row;
+  }));
+  put('work', table);
+  put('unchanged', `The agent has not changed for ${made.unchanged} ${made.unchanged === 1 ? 'day' : 'days'}.`);
 }
 
 function renderAttention() {
@@ -228,6 +267,7 @@ function row(state, title) {
 function render() {
   renderTop();
   renderGoals();
+  renderDays();
   renderResearch();
   renderAttention();
   renderState();

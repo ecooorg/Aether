@@ -50,10 +50,10 @@ Updated 2026-12-31T12:23:51Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **2.4** Keeper stays on its feet | **Finished** | Switch barren: 1.9 collapses a week instead of 4.5 (16 fresh islands); exam not worse, pit tasks 0.89 (bar 0.75) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.11** The newest agent on all marks of the first island | **Finished** | 16 dev islands: 4 marks on 13+; initiative 3, growth 10, ranking 12, memory 12 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **5.2** Evolution by generations: a better successor takes the base's place | **In progress (current focus)** | Generations 1, 2 and 3 had no successor; generation 4 (changes of the open model, leaders of the rules) is being screened on 57001-57040 |  |
-| **5.3** The agent's own narrow proposer: a rule language and a small network | **In progress (current focus)** | Rounds 1 to 4 done (best gain on 8 practice islands in round 4: +0.60, unconfirmed); round 5 running on 58033-58040 |  |
-| **5.5** The ladder: harder islands, exams and competitors made ahead, so development never stops | **In progress (current focus)** | Written into the plan 31.12; three generations without a successor, so the step up is due; rung 2 (far island) exists, its island-by-island marks come first |  |
+| **5.3** The agent's own narrow proposer: a rule language and a small network | **Next** | Rounds 1 to 4 done (best gain on 8 practice islands in round 4: +0.60, unconfirmed); round 5 running on 58033-58040 |  |
+| **5.5** The ladder: harder islands, exams and competitors made ahead, so development never stops | **Next** | In the plan; three generations without a successor, so a step up is due. First: count the far island's marks island by island |  |
 | **5.6** Program worlds: islands that are small programs with hidden rules | **Not yet** | Written into the plan 31.12 by Owner decision; not built |  |
-| **5.7** A faster agent with the same lives to the last bit | **Finished** | 31.12: a life is about 30% shorter (Reverse, 5 and 5 runs in turns on island 2001, median 39 s to 28 s); the same actions and results on 8 lives | [proof](https://github.com/ecooorg/Aether_Lab/commit/cdb7bf2) |
+| **5.7** A faster agent with the same lives to the last bit | **Finished** | 31.12: a life about 30% shorter (Reverse, 5+5 runs on island 2001, median 39 s to 28 s); same actions and results on 8 lives | [proof](https://github.com/ecooorg/Aether_Lab/commit/cdb7bf2) |
 | **5.4** Cut off from outside: the agent goes on developing with nothing from outside | **Not yet** | Waits for an accepted successor of the own proposer and for the loop to run without the assistant |  |
 
 ## Written ahead (passes no gate)

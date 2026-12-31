@@ -18,7 +18,7 @@ test('every agent of the progress chart tells its exam and its islands for every
     assert.ok(agent.name && agent.exam > 0 && agent.exam <= 1, agent.name);
     assert.deepEqual(Object.keys(agent.islands), goals.map((g) => String(g.number)), agent.name);
     for (const parts of Object.values(agent.islands)) {
-      for (const [held, of] of parts) assert.ok(held >= 0 && held <= of && of <= 32, agent.name);
+      for (const [held, of] of parts) assert.ok(held >= 0 && held <= of && of <= 40, agent.name);
     }
   }
   if (candidate) assert.ok(candidate.from >= 0 && candidate.to <= 1 && candidate.name);
