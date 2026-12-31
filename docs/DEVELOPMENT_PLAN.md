@@ -187,7 +187,9 @@ memory 3 (of 28 measuring), growth 3, ranking 2 (of 36), curiosity 2, changed bo
 room to prove itself.
 
 1. **A rung** is a kind of island with its exam and marks. Rung 1 is the first island; rung 2 is the far island (its laws of a season cannot be
-   learned from another season, so one day does not teach them and good generalising does not measure memory away).
+   learned from another season, so one day does not teach them). On 8 development islands of the far island (61001 to 61008) the base solved
+   0.86 to 0.95 of the three seasons' tasks and its forgetful copy 0.14 to 0.33, so memory is measured there. With the intuition network only
+   one forgetful life was finished (0.17, as without it): that good generalising does not measure memory away there is expected, not yet shown.
 2. **Up a rung** when fewer than two marks of the top rung have room for a candidate (the base misses 7 islands or more), or three
    generations in a row pass without a successor. A program decides this from `island/generations.json`, not the assistant.
 3. **One rung is always ready ahead.** The next one is made and checked while the current one is in use.
