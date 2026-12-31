@@ -134,7 +134,10 @@ The documents of the closed programs are in private `Aether-data` under `archive
 
 **Owner decision, 31.12.2026.** Waiting for one agent that holds every goal put self-improvement behind all the other stages. Now the best
 agent is the **base** (generation 0), and it is replaced whenever a successor is better, goal by goal. Written before the first generation lived;
-the code is `island/generation.py` of the Lab, the base and its history are `island/generations.json` there.
+the code is `island/generation.py` of the Lab, the screens are in `island/generations.json` there, and the base has a home of its own,
+[`agent/`](https://github.com/ecooorg/Aether_Lab/tree/main/agent): its generation, core, settings and history (Owner, 31.12). The judge and
+the worlds stay outside it. The Owner also holds that this is open research: weights learned on generated worlds may be published; dialogues
+and `Aether-data` stay private.
 
 1. **Generation 0** is Mizar. Parts that other agents are better with join by the rule below, not by being mixed in on trust.
 2. **Candidates** of a generation: proposals of the program (the base with one part more or less, drawn by chance) and of the assistant (marked as
