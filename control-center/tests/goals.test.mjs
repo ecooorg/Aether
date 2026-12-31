@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-const { goals, agents, now } = JSON.parse(readFileSync(new URL('../goals.json', import.meta.url), 'utf8'));
+const { goals, agents, history, candidate, measured } = JSON.parse(readFileSync(new URL('../goals.json', import.meta.url), 'utf8'));
 
 test('the page knows all seven goals and names only goals that exist', () => {
   assert.deepEqual(goals.map((g) => g.number), [1, 2, 3, 4, 5, 6, 7]);
@@ -12,9 +12,14 @@ test('the page knows all seven goals and names only goals that exist', () => {
   }
 });
 
-test('the islands of the agent now are told for every goal', () => {
-  assert.deepEqual(Object.keys(now.islands), goals.map((g) => String(g.number)));
-  for (const parts of Object.values(now.islands)) {
-    for (const [held, of] of parts) assert.ok(held >= 0 && held <= of && of <= 32);
+test('every agent of the progress chart tells its exam and its islands for every goal', () => {
+  assert.ok(history.length && Date.parse(measured.on));
+  for (const agent of history) {
+    assert.ok(agent.name && agent.exam > 0 && agent.exam <= 1, agent.name);
+    assert.deepEqual(Object.keys(agent.islands), goals.map((g) => String(g.number)), agent.name);
+    for (const parts of Object.values(agent.islands)) {
+      for (const [held, of] of parts) assert.ok(held >= 0 && held <= of && of <= 32, agent.name);
+    }
   }
+  if (candidate) assert.ok(candidate.from >= 0 && candidate.to <= 1 && candidate.name);
 });

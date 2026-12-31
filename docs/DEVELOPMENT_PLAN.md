@@ -147,6 +147,8 @@ and `Aether-data` stay private.
 5. **The rule:** the candidate takes the base's place if, on the same islands, **no mark is worse beyond chance** (one-sided sign test on the
    islands that differ, below 0.05) **and at least one is better beyond chance** (below 0.01: eight marks are looked at). A mark the base has
    and the candidate has not measured forbids it. It must hold in the screen and again in the confirmation.
+   An accepted successor is added to the Owner's page in the same change (`control-center/goals.json`, list `history`, counted by
+   `python -m island.progress` of the Lab).
 6. **A goal is held** as [Goals](GOALS.md), section 0, says (90% of 32 islands). It replaces "on every island" for checks made from
    now on; verdicts already given stay.
 7. **Counted apart:** how many accepted successors the program proposed, and how many the assistant. The first number is the measure of

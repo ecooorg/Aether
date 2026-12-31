@@ -22,41 +22,52 @@
 </section>
 
 <div id="panel" hidden>
-  <section>
-    <h2>The seven goals</h2>
-    <p id="best" class="muted"></p>
-    <ul id="goals" class="plan"></ul>
+  <section class="dash">
+    <h2>Goals</h2>
+    <div id="hero" class="hero"></div>
+    <ul id="goals" class="meters"></ul>
+    <p class="key"><i class="k-fill"></i> share of islands <i class="k-need"></i> needed, 90% <i class="k-was"></i> first agent</p>
   </section>
 
-  <section>
-    <h2>What runs now</h2>
-    <ul id="research" class="research"></ul>
+  <section class="dash">
+    <h2>Progress, agent by agent</h2>
+    <div id="charts" class="charts"></div>
+    <p id="candidate" class="muted"></p>
+    <p id="measured" class="muted"></p>
   </section>
-
-  <section id="phase"></section>
 
   <section id="attention" class="attention" hidden>
     <h2>Needs your decision</h2>
     <div id="problem"></div>
   </section>
 
-  <section>
+  <details>
+    <summary id="summary">What runs now</summary>
+    <ul id="research" class="research"></ul>
     <h2 id="status"></h2>
     <div id="now"></div>
     <div id="buttons" class="controls"></div>
     <p id="report" class="muted"></p>
-  </section>
+  </details>
 
-  <section>
-    <h2>Closed line: number sequences</h2>
+  <details>
+    <summary>Plan</summary>
+    <div id="phase"></div>
+  </details>
+
+  <details>
+    <summary>Closed line: number sequences</summary>
     <p class="muted">Right answers on 2,000 sequences never seen before, always the same exam. This was the main work until 29 December.</p>
     <div id="tiles" class="tiles"></div>
     <p id="trend" class="muted"></p>
     <div id="curve"></div>
     <ul id="history" class="research"></ul>
-  </section>
+  </details>
 
-  <section><h2>Log</h2><ul id="events" class="list muted"></ul></section>
+  <details>
+    <summary>Log</summary>
+    <ul id="events" class="list muted"></ul>
+  </details>
 </div>
 </main>
 <script type="module" src="./app.js"></script>

@@ -71,13 +71,15 @@ Reports are in Russian in the chat; records in the repositories are in English. 
 The Owner's page, https://cc.ecooorg.workers.dev. Code: `control-center/` (page `ui/`, sign-in and buttons `worker.js`, scheduler `scheduler/`), deployed by
 `aether_control_center_deploy.yml` as the Workers `cc` and `ecooorg-scheduler`.
 
-The first glance must tell which goals are held and what is being done about the others. Top to bottom: the seven goals with the marks of every judged agent;
-what runs now; a banner only when something is wrong; what needs the Owner's decision; the Stop button and the age of the data; the plan
-in short; at the end, for the record, the closed line of number sequences with its results.
+The first screen answers one question in pictures, with as few words as possible (Owner, 31.12): how far the seven goals are reached and how that
+grows. Top: the number of goals reached; one bar per goal with the share of unseen islands on which it is met, the 90% line and the mark of the first
+agent; two column charts, agent by agent (goals reached, exam solved). Below it: what needs the Owner's decision (only when something does), and
+folded away: what runs now with the Stop button, the plan in short, the closed line of number sequences, the log. A banner above all appears only
+when the scheduler is silent.
 
 | What | Single source | Reaches the page |
 | --- | --- | --- |
-| Marks of the seven goals | `control-center/goals.json`, written after the judge has examined a frozen agent | within two minutes |
+| Goals and progress | `control-center/goals.json`, list `history`: one entry per agent, counted by `python -m island.progress` (Lab) on the same unseen islands | within two minutes |
 | Stages and steps | `AETHER_PROGRESS.json` | within two minutes |
 | Running work | GitHub Actions, read by the scheduler | within about a minute |
 | Closed line | `AETHER_SCOREBOARD.json`, `control-center/measurements.json` | does not change any more |

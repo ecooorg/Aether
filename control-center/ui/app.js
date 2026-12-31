@@ -82,7 +82,7 @@ function renderTop() {
   const { state } = data;
   const now = judged();
   // a banner stands at the top only when something is wrong; the rest is said where its numbers are
-  $('top').hidden = !['silent', 'regress'].includes(now.state);
+  $('top').hidden = now.state !== 'silent';
   $('top').dataset.state = now.state;
   put('word', WORDS[now.state]);
   const said = {
@@ -149,25 +149,59 @@ function renderResearch() {
   if (five) $('history').style.maxHeight = `${five}px`;
 }
 
-// The main work: which of the seven goals the best agent holds. Marks come from the judge of the island, not from this page.
+// The main work, told by pictures: the share of unseen islands on which each goal is met, and how it grew agent by
+// agent. Marks come from the judge of the island, not from this page.
+const NEEDED = 0.9; // a goal is reached on this share of the islands that measure it (at least 24 of them)
+const percent = (share) => `${Math.round(100 * share)}%`;
+// a goal with two halves (the first) is as good as its weaker half
+const shareOf = (agent, n) => Math.min(...agent.islands[n].map(([held, of]) => (of ? held / of : 0)));
+const reached = (agent, n) => agent.islands[n].every(([held, of]) => of >= 24 && held >= NEEDED * of);
+
+const TALL = 108;
+
+function columns(heading, history, value, most, told) {
+  const box = el('figure');
+  const row = el('div', null, { class: 'columns' });
+  history.forEach((agent, k) => {
+    const col = el('div', null, { class: k === history.length - 1 ? 'col last' : 'col' });
+    const well = el('div', null, { class: 'well' });
+    const fill = el('i');
+    fill.style.height = `${(TALL * value(agent)) / most}px`; // in pixels, so the label above never squeezes it
+    well.append(el('b', told(value(agent))), fill);
+    col.append(well, el('span', agent.name));
+    row.append(col);
+  });
+  box.append(el('figcaption', heading), row);
+  return box;
+}
+
 function renderGoals() {
-  const { goals, agents, about, now } = data.state?.goals || {};
-  if (!agents?.length || !now) return put('best', 'No agent has been judged yet.');
-  // a goal with two halves (the first) is held only when both are
-  const holds = (n) => now.islands[n].every(([held, of]) => of >= 24 && held >= 0.9 * of);
-  const count = goals.filter((g) => holds(g.number)).length;
-  put('best', `The agent now (${now.name}) holds ${count} of ${goals.length}. ${about}`);
-  return put('goals', ...goals.map((g) => {
-    const by = agents.filter((a) => a.passed.includes(g.number));
-    const held = holds(g.number);
-    const item = el('li', null, { class: held ? 'done' : 'later' });
-    const text = el('div');
-    const share = now.islands[g.number].map(([n, of]) => `${n} of ${of}`).join(' and ');
-    text.append(el('b', `${g.number}. ${g.title}`), el('em', `${held ? 'Held' : 'Not held yet'}: ${share} islands`),
-      el('span', `${g.about}${by.length ? ` · once passed on every island by: ${by.map((a) => a.name.toLowerCase()).join(', ')}` : ''}`));
-    item.append(el('i', held ? '✓' : '✕', { 'aria-hidden': 'true' }), text);
+  const { goals, history, candidate, measured } = data.state?.goals || {};
+  if (!history?.length) return put('hero', el('span', 'No agent has been judged yet.'));
+  const [first, now] = [history[0], history.at(-1)];
+  const count = (agent) => goals.filter((g) => reached(agent, g.number)).length;
+  const gain = count(now) - count(first);
+  put('hero', el('b', String(count(now))), el('span', `of ${goals.length} goals reached`),
+    el('em', `${gain >= 0 ? '+' : '−'}${Math.abs(gain)} since the first agent`));
+  put('goals', ...goals.map((g) => {
+    const [share, was, done] = [shareOf(now, g.number), shareOf(first, g.number), reached(now, g.number)];
+    const item = el('li', null, { class: done ? 'done' : '', title: g.about });
+    const track = el('div', null, { class: 'track', role: 'img', 'aria-label': `${percent(share)}, was ${percent(was)}, needs ${percent(NEEDED)}` });
+    const fill = el('i');
+    fill.style.width = percent(share);
+    const before = el('s');
+    before.style.left = percent(was);
+    const bar = el('u');
+    bar.style.left = percent(NEEDED);
+    track.append(fill, before, bar);
+    item.append(el('span', `${done ? '✓ ' : ''}${g.title}`), track, el('b', percent(share)));
     return item;
   }));
+  put('charts',
+    columns(`Goals reached, of ${goals.length}`, history, count, goals.length, String),
+    columns('Exam solved', history, (agent) => agent.exam, 1, percent));
+  put('candidate', candidate ? `Not yet accepted: ${candidate.name}, exam ${percent(candidate.from)} → ${percent(candidate.to)}` : '');
+  put('measured', measured ? `Measured on 32 islands never practised, ${new Date(measured.on).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}` : '');
 }
 
 function renderAttention() {
@@ -195,6 +229,7 @@ function renderState() {
   const { series, run, comparing, error, tournament } = state || {};
   const active = busy() || run || comparing || tournament || state?.running?.length || state?.asked;
   put('status', asked === 'stop' ? 'Stopping…' : asked || state?.asked ? 'Starting…' : active ? 'Running now' : 'Nothing is running');
+  put('summary', active ? `Running now: ${Math.max(1, state?.running?.length || 0)}` : 'Nothing is running');
   const nodes = [];
   if (tournament) {
     const { done, failed, total, left } = tournament;
@@ -207,7 +242,7 @@ function renderState() {
   if (run) nodes.push(el('p', `Practice session of the champion: ${STEPS[run.step] || run.step}.`));
   if (series && !series.over && !error) nodes.push(el('p', `${series.done} of ${series.count} sessions done`, { class: 'muted' }), meter(series.done / series.count));
   if (comparing) nodes.push(el('p', `Test of a new version, ${comparing.title.replace('world-compare ', '')}: ${comparing.done} of ${comparing.total} parts done`), meter(comparing.done / Math.max(1, comparing.total)));
-  if (!nodes.length) nodes.push(el('p', asked || state?.asked ? 'This takes up to two minutes.' : active ? 'The list at the top shows it.' : 'No round, relay, session or test is under way on GitHub.'));
+  if (!nodes.length) nodes.push(el('p', asked || state?.asked ? 'This takes up to two minutes.' : active ? 'The list above shows it.' : 'No round, relay, session or test is under way on GitHub.'));
   put('now', ...nodes);
   const stop = el('button', 'Stop everything', { type: 'button', class: 'danger' });
   stop.disabled = !(active || asked) || asked === 'stop';
