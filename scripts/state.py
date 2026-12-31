@@ -77,7 +77,7 @@ def in_words(made: dict) -> str:
         "| Open step | State | What |", "| --- | --- | --- |",
         *(f"| {s['id']} {s['title']} | {words[s['state']]} | {s['text']} |" for s in made["steps_open"]), "",
         "How to go on with each:", "", *(f"- **{s['id']}** {s['how']}" for s in made["steps_open"] if s.get("how")), "",
-        "Goals held: " + "; ".join(f"{name.lower()} {', '.join(map(str, held))}" for name, held in made["goals_held"].items()) + ".", "",
+        "Judged once, under the older every-island rule: " + "; ".join(f"{name.lower()} {', '.join(map(str, held))}" for name, held in made["goals_held"].items()) + ".", "",
         "Last series on the islands:", "", *(f"- {r['started']} [{r['title']}]({r['url']}): {r['status']}" for r in runs[:4]), "",
     ])
 

@@ -14,7 +14,9 @@ which part serves which goal, who may see what, and what each repository is for.
         judge (exam, controls, bars) ----> marks of the seven goals ----> Control Center
 ```
 
-One agent, not two halves and not many agents. Prototypes and switches are only the way parts are tried.
+One agent, not two halves and not many agents; its parts may be specialised, with a coordinator. Prototypes and switches are only the way
+parts are tried. The agent that evolution replaces has its home in [`agent/`](https://github.com/ecooorg/Aether_Lab/tree/main/agent): its passport names the generation, the core, the switches
+and the files of the code.
 
 ## 2. Organs of the agent
 
@@ -52,7 +54,7 @@ islands of the judge drawn after freezing, planted defects, and controls that ca
 | Repository | Now | Not any more |
 | --- | --- | --- |
 | `Aether` | Goals, plan, results, rules, Control Center | A strategy of its own beside the goals |
-| `Aether_Lab` | The islands, the judge and the workshop in which the agent grows; private stores through `ops/store.py` | World and tournament of number sequences (code kept, checked when it changes) |
+| `Aether_Lab` | The home of the agent (`agent/`), the islands, the judge and the workshop in which it grows; private stores through `ops/store.py` | World and tournament of number sequences (code kept, checked when it changes) |
 | `Aether_Genesis`, `Aether_Reverse` | Frozen: the originals of the earlier agents and the champion of number sequences | Two halves that are developed further |
 | `Aether-data` (private) | Outcomes of all lives, boards, archive, handover between conversations | - |
-| `Aether_Train` (private) | Closed: weights and results of three trials of networks | Training runs |
+| `Aether_Train` | Closed: programs and records of three trials of networks; their weights were removed on 30.12.2026 | Training runs |

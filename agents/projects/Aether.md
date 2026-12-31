@@ -1,8 +1,8 @@
 ## Project rules — Aether
 
-### Current program (Owner decisions, 2026-12-29)
+### Current program (Owner decisions, 2026-12-29 and 2026-12-31)
 
-**The main work is the seven goals** in [Goals](https://github.com/ecooorg/Aether/blob/main/docs/GOALS.md), checked on the [islands](https://github.com/ecooorg/Aether/blob/main/docs/NEW_WORLD.md) of Aether_Lab. The stages are in the [development plan](https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md), their state only in [`AETHER_PROGRESS.json`](https://github.com/ecooorg/Aether/blob/main/AETHER_PROGRESS.json); how the agent is built in [Agent architecture](https://github.com/ecooorg/Aether/blob/main/docs/AGENT_ARCHITECTURE.md); every idea with its number in [Ideas](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md). Read goals and plan before planning any work.
+**The main work is one agent that improves itself toward the seven goals** ([Goals](https://github.com/ecooorg/Aether/blob/main/docs/GOALS.md), section 0), checked on the [islands](https://github.com/ecooorg/Aether/blob/main/docs/NEW_WORLD.md) of Aether_Lab. The stages are in the [development plan](https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md), their state only in [`AETHER_PROGRESS.json`](https://github.com/ecooorg/Aether/blob/main/AETHER_PROGRESS.json); how the agent is built in [Agent architecture](https://github.com/ecooorg/Aether/blob/main/docs/AGENT_ARCHITECTURE.md); every idea with its number in [Ideas](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md). Read goals and plan before planning any work.
 
 This repository publishes the goals, the plan, the results and the rules, and holds the Control Center. The program of number sequences (champion in two halves, tournament, relays) was closed on 2026-12-29: its code is kept and checked, nothing in it is developed or restarted; its documents are in `ecooorg/Aether-data` under `archive/documentation-cleanup/2026-12-29/Aether/`. The stage with twin copies is closed and kept in `ecooorg/Aether-data` under `archive/twin-stage-2026-12-26/`. Do not restart any retired program or process.
 
@@ -59,4 +59,4 @@ Which document answers which question, and which file is the only source of what
 
 ## Goal and approach
 
-In [Goals](https://github.com/ecooorg/Aether/blob/main/docs/GOALS.md), sections 2 and 4.
+In [Goals](https://github.com/ecooorg/Aether/blob/main/docs/GOALS.md): section 0 is the goal, sections 3 and 4 how it is checked.

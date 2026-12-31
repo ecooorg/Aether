@@ -98,7 +98,7 @@ are different islands.
    one or two tasks decide. Separate the four switches of "initiative best".
 3. **Falls of a day's exam** (at most 0.05): best 31 of 32. Smoothing the vote with yesterday's models was tried and helped only in part.
 4. **Relearning** (day 5 after a changed rule at least 0.8 of the usual): best 22 of 24. `kin`, `twice`, `young` give small gains or none.
-5. A goal needs every island, so a mark at 22 of 24 is still failed: mend causes found by replaying the failed lives, not by one more mixture.
+5. A goal is held at 90% of the islands ([Goals](GOALS.md), section 0): the first to mend are the marks a few islands short, by replaying the failed lives, not by one more mixture.
 
 ## What recombining has and has not done
 

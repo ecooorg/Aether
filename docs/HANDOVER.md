@@ -5,11 +5,14 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 
 ## 1. Start (about five minutes)
 
-1. Add the repositories `ecooorg/Aether`, `ecooorg/Aether_Lab`, `ecooorg/Aether-data`, `ecooorg/Aether_Reverse`, `ecooorg/Aether_Genesis`, `ecooorg/Aether_Train` to the session with push access and clone them side by side, Aether with its full history (a test reads it). 
+1. Add and clone side by side only what the work needs: `ecooorg/Aether` (full history, a test reads it), `ecooorg/Aether_Lab` and
+   `ecooorg/Aether-data` (`--depth 1`). The frozen `Aether_Genesis`, `Aether_Reverse` and the closed `Aether_Train` only when a step needs them.
+   Cloning takes time and disk, not tokens: tokens go on what is read and on what commands print, so do not print whole large files.
 2. `pip install -q --break-system-packages pytest ruff`; then in Aether `python -m unittest discover -s scripts -p "test_*.py"`, in the Lab `ruff check .` and
    `python -m pytest -q --ignore=tests/test_tournament.py` (a minute).
-3. Read, in this order: section 2 here; private `Aether-data/handover/NOTE.md` (the Owner, how to work with him, lessons); [Goals](GOALS.md);
-   [plan](DEVELOPMENT_PLAN.md); [Agent architecture](AGENT_ARCHITECTURE.md); [Ideas](IDEAS.md), section 1; [Leading agents](AGENT_LEADERS.md); `island/README.md` of the Lab. Everything else only when a
+3. Read, in this order: **[Goals](GOALS.md), section 0, the only statement of the goal**; section 2 here; private `Aether-data/handover/NOTE.md`
+   (the Owner, how to work with him, lessons); the rest of [Goals](GOALS.md); [plan](DEVELOPMENT_PLAN.md), sections 1 and 6. Everything else
+   ([Agent architecture](AGENT_ARCHITECTURE.md), [Ideas](IDEAS.md), [Leading agents](AGENT_LEADERS.md), `island/README.md` of the Lab) only when a
    step needs it; the table in [INDEX](INDEX.md) says where it is. The past and why it was decided so: private `handover/HISTORY.md`.
 4. Say in the chat in two or three plain Russian sentences where the work stands and what is done now, and go on without waiting. **While working (Owner, 30.12.2026):**
    - every 15 minutes at most, a very short message on what is happening right now, or the Owner cannot tell work from a hang; so never wait in one call for more
@@ -24,21 +27,19 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 ## 2. Where the work stands
 
 <!-- BEGIN STATE: written by scripts/state.py -->
-Plan of 2026-12-31T05:06:52Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
+Plan of 2026-12-31T09:06:22Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
 
 | Open step | State | What |
 | --- | --- | --- |
-| 1.4 Fourth learner: the best group, frozen, judged once | later | 481-496: weakest bar failed on 4 and 5 of 16 (3 allowed); none frozen. Working on relearning |
-| 1.7 The breeder: a program proposes mixtures and settings | **under way** | Six leaders level on 48 fresh islands (exam 0.91-0.93), 2 of 8 marks each; mixing switches has stopped giving |
-| 1.12 A small network for intuition about laws | **under way** | The network forecasts new acts far better than the agent's regression; next it is built into the agent |
+| 1.12 A small network for intuition about laws | next | The network forecasts new acts far better than the agent's regression; next it is built into the agent |
+| 5.2 Evolution by generations: a better successor takes the base's place | **under way** | Generation 0 is Mizar; generation 1 is screened on islands 60001-60032 |
 
 How to go on with each:
 
-- **1.4** Rule: docs/IDEAS.md section 1, "How the fourth learner is chosen", applied exactly, to agents with the switch hindsight on (step 1.8); the choice needs a set of 16 islands not yet used (65 to 80 screened hindsight). Freeze = island/fourth.py plus name in run.py LEARNERS, one commit. Then island.yml with --learners fourth --seeds 4001-4005 --lives random.none,told.none,learner.none,forgetful.none,unguarded.none,aimless.none,rote.none,learner.body,learner.rule,learner.harm,unkept.harm; marks by python -m island.judge. Record in docs/RESULTS.md and control-center/goals.json.
-- **1.7** Read confirm-new-a/b (25001-25032), record in IDEAS.md, AGENT_LEADERS.md, AGENT_RATING.md. New gains need new mechanisms: step 1.12.
-- **1.12** Forecasting passed on 4301-4332: surprise 0.38 of regression, right 0.955 vs 0.866. Next: switch intuit in the agent (IDEAS.md 9).
+- **1.12** Switch intuit is built. Step 2 of its rule: Mizar with and without it on 27001-27032 (Kaggle econgo/aether-intuit-s2a..d); IDEAS.md 9.
+- **5.2** docs/DEVELOPMENT_PLAN.md section 6; Lab island/generation.py and generations.json. Screen, confirm the best, replace by the rule.
 
-Goals held: first learner 1, 3, 6; second learner 1, 3, 5, 6; third learner 3, 6, 7; voyager, second island 2, 6; keeper, causes days later 2.
+Judged once, under the older every-island rule: first learner 1, 3, 6; second learner 1, 3, 5, 6; third learner 3, 6, 7; voyager, second island 2, 6; keeper, causes days later 2.
 
 Last series on the islands:
 
@@ -70,4 +71,4 @@ A long conversation is summarized by the app, and details leave the working memo
 - The champion of the closed line is not changed. Its probe rows are only read; its tuning and final sets are not read.
 - The assistant writes worlds, judges and learners, so its work is marked as outside work and a final test is never opened by it.
 - Learners and prototypes run only in the Lab's jobs without secrets.
-- Dialogues, weights learned from them and `Aether-data` stay private. Outside runtimes get only narrow tokens.
+- Dialogues, weights learned from them and `Aether-data` stay private; weights learned on generated worlds may be published (Owner, 31.12). Outside runtimes get only narrow tokens.

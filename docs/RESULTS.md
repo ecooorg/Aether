@@ -6,6 +6,8 @@ and the bars are is in the [specification of the island](https://github.com/ecoo
 
 ## 1. The seven goals so far
 
+These verdicts were given under the rule of every judged island and stay. How a goal is counted from 31.12.2026: [Goals](GOALS.md), section 0.
+
 | Learner | Judged on seeds | Exam of day 7, mean | Passes | Fails |
 | --- | --- | --- | --- | --- |
 | First | 1001 to 1005 | 0.46 | 1, 3, 6 | 2, 4, 5, 7 |

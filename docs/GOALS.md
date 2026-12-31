@@ -6,6 +6,20 @@
 
 **Where this document and an older one differ about where the project is going, this one holds.**
 
+## 0. The goal in one place
+
+**This section is the only statement of what the project is after.** Every other document links here and does not restate it
+(Owner decisions of 29 and 31.12.2026).
+
+| Question | Answer |
+| --- | --- |
+| What is being built | Not a finished ideal agent but **an agent that improves itself**: a base, its successors, and the rule by which a successor takes the base's place ([plan](DEVELOPMENT_PLAN.md), section 6). It may be a symbiosis of specialised parts with a coordinator; it is judged as one agent |
+| What "better" means | The seven goals of section 3, each with its own mark. They are the only numbering of goals used in work and in reports |
+| When a goal is held | Each of its marks is held on at least 90% of the islands that measure it, out of 32 never tried before, at least 24 of them measuring it. Not on every island: a bar that grows stricter with each new island is never reached |
+| When the project has what it wants | All seven held, and successors the program proposed itself keep being accepted. As near to ideal as can be reached, not 100% |
+| Where the agent is | [`agent/` of Aether_Lab](https://github.com/ecooorg/Aether_Lab/tree/main/agent); the judge and the worlds stay outside it |
+| Where the state of work is | Only [AETHER_PROGRESS.json](../AETHER_PROGRESS.json) |
+
 ## 1. Direction (Owner decision, 29.12.2026)
 
 1. **The main work is the seven goals below.** Progress of the project is progress on them.
@@ -70,7 +84,8 @@ the project. Today the second is kept by hand ([handover](HANDOVER.md)); the aim
 
 The stages and their order are in the [development plan](DEVELOPMENT_PLAN.md), section 1. In short: hold the goals on the
 first island; ask memory and discovery properly on a richer one; laws of another form; long life; the agent changes its own ways; then
-**the big experiment:** the agent lives a week without a single command.
+**the big experiment:** the agent lives a week without a single command. Beside these stages the agent evolves by generations from
+31.12.2026: a better successor takes the base's place without waiting for a stage to be passed.
 
 **The big experiment** is judged from outside by four questions: did it set goals nobody put into it; did it foretell rightly
 what it would and could not manage; did it use on day seven what it met before; did its abilities grow or stand still. Pass
@@ -90,7 +105,6 @@ already known: [Ideas](IDEAS.md), section 4. **Own ideas are made where a known 
 
 ## 7. Not decided yet, and left for later
 
-- **Still open:** the second island and its bars; the bars of the first are fixed ([New world](NEW_WORLD.md)).
 - **Later stage:** human language (following a project, the Owner's preferences, an audit of other agents) needs a language
   model; it is not connected now.
 - **Not a goal:** felt experience (qualia) and "real wishing" cannot be told from imitation by any test known to us. What is
@@ -99,7 +113,8 @@ already known: [Ideas](IDEAS.md), section 4. **Own ideas are made where a known 
 
 ## 8. The Owner's own statement of the goals (29.12.2026)
 
-A close translation from Russian. Sections 3 and 5 are how they are carried out; this is what they are meant to reach.
+A close translation from Russian, kept as the source the seven goals were made from. **It is not a second list of goals:** work and
+reports use only the seven of section 3. The third column says where each wish went.
 
 | The Owner's goal | Where it is above |
 | --- | --- |

@@ -11,7 +11,7 @@ One stage follows from another; inside a stage several tracks run side by side (
 | Stage | What | Goals it moves | Done when | Needs |
 | --- | --- | --- | --- | --- |
 | 0 | The exam is checked, the first island and its judge are built | all | Planted defects are caught; floor, ceiling and bars are fixed | - |
-| 1 | **An agent that holds the goals on the first island** | 1, 3, 4, 5, 6, 7 | One frozen agent passes these six in one judged run on five islands it has never seen | 0 |
+| 1 | **An agent that holds the goals on the first island** | 1, 3, 4, 5, 6, 7 | One frozen agent holds these six in one judged run on 32 islands it has never seen, counted as in [Goals](GOALS.md), section 0 | 0 |
 | 2 | **A second, richer island:** more laws than a day can teach, causes that act days later, laws hidden behind other laws | 2, 6 | Floor, ceiling and new bars fixed before any agent lives there; then goals 2 and 6 judged with controls that can fail | 0 |
 | 3 | Laws of another **form** than those of the childhood | 5, 6 | The agent does better there than the same agent without a childhood, or it is written down that the childhood does not carry over | 1, 2 |
 | 4 | Long life: thinking has a price, a week lasts seven hours in links | 2, 4, 7 | Abilities on day 7 are above day 4, no dead end, no loop, no burnt strength | 1 |
@@ -116,7 +116,7 @@ no choice is made on fewer than twelve fresh islands, and differences are report
 | Links that hand over the memory (`relay.yml` of the Lab) | Taken over for stage 4 |
 | The agent's own challengers and formulas in slots | The idea is taken over for stage 5, not the code |
 | Number sequences: champion, challengers, tournament, relays | Closed on 29.12.2026. The code stays and its checks still run when it changes |
-| Own small network, outside adviser | Dropped by their stop rules |
+| Own small network and outside adviser of `Aether_Train` | Dropped by their stop rules; the intuition network about laws (step 1.12) is another one |
 | Second world of small programs | Put off; laws of another form (stage 3) ask the same question more cheaply |
 | Live agents, research rounds, twin copies | Closed on 25 and 26.12.2026. Self-evolution of the originals and Stage B stay switched off |
 
@@ -128,7 +128,7 @@ The documents of the closed programs are in private `Aether-data` under `archive
 | --- | --- |
 | Before stage 6 | The start of the week without commands |
 | Stage 7 | Whether and which language model may be connected |
-| When one agent holds all goals of stages 1 to 5 | Where it lives for good; until then its home is the workshop in Aether_Lab |
+| When one agent holds all goals of stages 1 to 5 | Where it lives for good; until then its home is [`agent/` of Aether_Lab](https://github.com/ecooorg/Aether_Lab/tree/main/agent) |
 
 ## 6. Evolution by generations
 
@@ -147,8 +147,8 @@ and `Aether-data` stay private.
 5. **The rule:** the candidate takes the base's place if, on the same islands, **no mark is worse beyond chance** (one-sided sign test on the
    islands that differ, below 0.05) **and at least one is better beyond chance** (below 0.01: eight marks are looked at). A mark the base has
    and the candidate has not measured forbids it. It must hold in the screen and again in the confirmation.
-6. **A goal is held** when each of its marks is held on **90% of the islands that measure it** (at least 24 of 32). It replaces "on every island"
-   for checks made from now on; verdicts already given stay.
+6. **A goal is held** as [Goals](GOALS.md), section 0, says (90% of 32 islands). It replaces "on every island" for checks made from
+   now on; verdicts already given stay.
 7. **Counted apart:** how many accepted successors the program proposed, and how many the assistant. The first number is the measure of
    self-improvement; a successor the assistant wrote is not it.
 8. **Stop rule:** ten generations without one accepted proposal of the program mean that it has nothing to change itself with. The work then

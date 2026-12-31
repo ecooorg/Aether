@@ -1,8 +1,8 @@
 {
- "changed_at": "2026-12-31T08:56:40Z",
+ "changed_at": "2026-12-31T09:06:56Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
- "plan_updated": "2026-12-31T05:06:52Z",
+ "plan_updated": "2026-12-31T09:06:22Z",
  "stage": "1. Seven goals: one agent that holds them on the first island",
  "stages": {
   "0": "finished",
@@ -16,28 +16,20 @@
  },
  "steps_open": [
   {
-   "id": "1.4",
-   "title": "Fourth learner: the best group, frozen, judged once",
-   "state": "later",
-   "text": "481-496: weakest bar failed on 4 and 5 of 16 (3 allowed); none frozen. Working on relearning",
-   "evidence": null,
-   "how": "Rule: docs/IDEAS.md section 1, \"How the fourth learner is chosen\", applied exactly, to agents with the switch hindsight on (step 1.8); the choice needs a set of 16 islands not yet used (65 to 80 screened hindsight). Freeze = island/fourth.py plus name in run.py LEARNERS, one commit. Then island.yml with --learners fourth --seeds 4001-4005 --lives random.none,told.none,learner.none,forgetful.none,unguarded.none,aimless.none,rote.none,learner.body,learner.rule,learner.harm,unkept.harm; marks by python -m island.judge. Record in docs/RESULTS.md and control-center/goals.json."
-  },
-  {
-   "id": "1.7",
-   "title": "The breeder: a program proposes mixtures and settings",
-   "state": "now",
-   "text": "Six leaders level on 48 fresh islands (exam 0.91-0.93), 2 of 8 marks each; mixing switches has stopped giving",
-   "evidence": null,
-   "how": "Read confirm-new-a/b (25001-25032), record in IDEAS.md, AGENT_LEADERS.md, AGENT_RATING.md. New gains need new mechanisms: step 1.12."
-  },
-  {
    "id": "1.12",
    "title": "A small network for intuition about laws",
-   "state": "now",
+   "state": "next",
    "text": "The network forecasts new acts far better than the agent's regression; next it is built into the agent",
    "evidence": null,
-   "how": "Forecasting passed on 4301-4332: surprise 0.38 of regression, right 0.955 vs 0.866. Next: switch intuit in the agent (IDEAS.md 9)."
+   "how": "Switch intuit is built. Step 2 of its rule: Mizar with and without it on 27001-27032 (Kaggle econgo/aether-intuit-s2a..d); IDEAS.md 9."
+  },
+  {
+   "id": "5.2",
+   "title": "Evolution by generations: a better successor takes the base's place",
+   "state": "now",
+   "text": "Generation 0 is Mizar; generation 1 is screened on islands 60001-60032",
+   "evidence": null,
+   "how": "docs/DEVELOPMENT_PLAN.md section 6; Lab island/generation.py and generations.json. Screen, confirm the best, replace by the rule."
   }
  ],
  "goals_held": {
@@ -67,24 +59,24 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T09:02:33Z 9d51c42 Plan section 6: the base agent has a home in Lab agent/; weights learned on generated worlds may be published (Owner, 31.12)",
    "2026-12-31T08:31:47Z 4013776 Record the night mixtures asked again on 25001-25032: level with Mizar, none takes its place; rating rebuilt",
    "2026-12-31T08:07:30Z 46c4c8b Evolution by generations: the base is replaced by a successor that is better (Owner decision 31.12)",
    "2026-12-31T07:46:44Z c03311d Intuition network step 2: the 110k weights chosen on development islands",
    "2026-12-31T07:39:05Z de71b2d Seeds of old-and-new: earlier learners beside Mizar",
    "2026-12-31T07:27:13Z c0454ba Handover: keep the dialogue by day, re-read summarized turns",
    "2026-12-31T05:46:36Z c9a13cb Ideas: who outside has met our obstacles, and what to try (31.12)",
-   "2026-12-31T05:44:25Z b5ba9e8 Intuition network, step 2: criterion and islands fixed before the run",
-   "2026-12-31T05:06:52Z 131b7c2 Morning after the night runs: rating, progress and the conveyors' record"
+   "2026-12-31T05:44:25Z b5ba9e8 Intuition network, step 2: criterion and islands fixed before the run"
   ],
   "Aether_Lab": [
+   "2026-12-31T09:02:29Z 334997d agent: a home for the agent that evolution by generations replaces (passport, history, memory); islands know it as 'aether' (Owner, 31.12)",
    "2026-12-31T08:07:32Z 6bb7f8d island: generations - the rule by which a successor takes the base's place, and generation 1",
    "2026-12-31T05:44:22Z 49ff0fe island: switch `intuit` - the agent asks the intuition network about acts it never tried",
    "2026-12-31T00:56:43Z 9945b9f island: the memory mark is not measured, not a crash, where the exam has no first-day share",
    "2026-12-30T21:15:12Z 2bb5b8e island: a doctor that tells why a task of the last exam was failed",
    "2026-12-30T20:35:14Z 273f151 island: train the intuition network in full precision",
    "2026-12-30T20:34:55Z ac26d9b island: a small network for intuition about laws, its made-up lives and its comparison with the regression (step 1.12)",
-   "2026-12-30T20:12:27Z edf301e island: tell what there is to ask once per inputs; lives are the same and about a quarter shorter",
-   "2026-12-30T19:53:29Z 2c73dcd island README: link the rating, the path check failed"
+   "2026-12-30T20:12:27Z edf301e island: tell what there is to ask once per inputs; lives are the same and about a quarter shorter"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",

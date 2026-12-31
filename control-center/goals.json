@@ -1,5 +1,5 @@
 {
- "about": "The seven goals, checked on the island. An agent is judged once, on islands it has never seen; the bars were fixed before. The second island so far asks goals 2 and 6 only.",
+ "about": "The seven goals, checked on the island. An agent is judged once, on islands it has never seen; the bars were fixed before. The second island so far asks goals 2 and 6 only. These marks needed every island; since 31.12 a goal is held on 90% of 32 islands and the agent evolves by generations.",
  "goals": [
   {"number": 1, "title": "Self", "about": "foretells what it will manage and notices a changed body"},
   {"number": 2, "title": "Memory", "about": "uses on day 7 what it learned on day 1"},

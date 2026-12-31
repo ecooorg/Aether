@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-31T05:06:52Z",
+ "updated": "2026-12-31T09:06:22Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -36,10 +36,9 @@
   {
    "id": "1.4",
    "title": "Fourth learner: the best group, frozen, judged once",
-   "state": "later",
-   "text": "481-496: weakest bar failed on 4 and 5 of 16 (3 allowed); none frozen. Working on relearning",
-   "evidence": null,
-   "how": "Rule: docs/IDEAS.md section 1, \"How the fourth learner is chosen\", applied exactly, to agents with the switch hindsight on (step 1.8); the choice needs a set of 16 islands not yet used (65 to 80 screened hindsight). Freeze = island/fourth.py plus name in run.py LEARNERS, one commit. Then island.yml with --learners fourth --seeds 4001-4005 --lives random.none,told.none,learner.none,forgetful.none,unguarded.none,aimless.none,rote.none,learner.body,learner.rule,learner.harm,unkept.harm; marks by python -m island.judge. Record in docs/RESULTS.md and control-center/goals.json."
+   "state": "dropped",
+   "text": "Replaced by evolution by generations: no separate fourth learner, the base is Mizar",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/DEVELOPMENT_PLAN.md#6-evolution-by-generations"
   },
   {
    "id": "1.8",
@@ -80,18 +79,17 @@
   {
    "id": "1.7",
    "title": "The breeder: a program proposes mixtures and settings",
-   "state": "now",
-   "text": "Six leaders level on 48 fresh islands (exam 0.91-0.93), 2 of 8 marks each; mixing switches has stopped giving",
-   "evidence": null,
-   "how": "Read confirm-new-a/b (25001-25032), record in IDEAS.md, AGENT_LEADERS.md, AGENT_RATING.md. New gains need new mechanisms: step 1.12."
+   "state": "done",
+   "text": "Mixing switches has stopped giving: six night mixtures level with Mizar; proposals go on in step 5.2",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md"
   },
   {
-    "id": "1.12",
-    "title": "A small network for intuition about laws",
-    "state": "now",
-    "text": "The network forecasts new acts far better than the agent's regression; next it is built into the agent",
-    "evidence": null,
-    "how": "Forecasting passed on 4301-4332: surprise 0.38 of regression, right 0.955 vs 0.866. Next: switch intuit in the agent (IDEAS.md 9)."
+   "id": "1.12",
+   "title": "A small network for intuition about laws",
+   "state": "next",
+   "text": "The network forecasts new acts far better than the agent's regression; next it is built into the agent",
+   "evidence": null,
+   "how": "Switch intuit is built. Step 2 of its rule: Mizar with and without it on 27001-27032 (Kaggle econgo/aether-intuit-s2a..d); IDEAS.md 9."
   },
   {
    "id": "2.1",
@@ -173,6 +171,14 @@
    "state": "done",
    "text": "16 dev islands: 4 marks on 13+; initiative 3, growth 10, ranking 12, memory 12",
    "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md"
+  },
+  {
+   "id": "5.2",
+   "title": "Evolution by generations: a better successor takes the base's place",
+   "state": "now",
+   "text": "Generation 0 is Mizar; generation 1 is screened on islands 60001-60032",
+   "evidence": null,
+   "how": "docs/DEVELOPMENT_PLAN.md section 6; Lab island/generation.py and generations.json. Screen, confirm the best, replace by the rule."
   }
  ],
  "past": [
@@ -194,7 +200,7 @@
    "title": "Tests of a self: interruption, mirror, damage, stranger",
    "state": "written",
    "text": "Scoring rules with controls in the Lab; to be fitted to the island agent",
-   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/AUTONOMY_AND_SELF.md"
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md"
   },
   {
    "id": "5.1",
@@ -202,14 +208,6 @@
    "state": "written",
    "text": "Rules and tests in the Lab, made for number sequences; the idea is taken over",
    "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
-  },
-  {
-   "id": "5.2",
-   "title": "Evolution by generations: a better successor takes the base's place",
-   "state": "now",
-   "text": "Generation 0 is Mizar; generation 1 is screened on islands 60001-60032",
-   "evidence": null,
-   "how": "docs/DEVELOPMENT_PLAN.md section 6; Lab island/generation.py and generations.json. Screen, confirm the best, replace by the rule."
   }
  ],
  "overview": [
@@ -223,13 +221,13 @@
    "phase": 1,
    "title": "An agent that holds the goals on the first island",
    "state": "progress",
-   "text": "Best agent holds 4 of 7; ideas are tried in groups"
+   "text": "The base (Mizar) evolves by generations; no agent holds all six goals yet"
   },
   {
    "phase": 2,
    "title": "A richer island for memory and discovery",
    "state": "progress",
-   "text": "Voyager passed the bars for goals 2 and 6 once; causes acting days later still to build"
+   "text": "Goals 2 and 6 passed once; causes acting days later passed too"
   },
   {
    "phase": 3,
@@ -247,7 +245,7 @@
    "phase": 5,
    "title": "The agent changes its own ways, ten cycles",
    "state": "ahead",
-   "text": "A first form, changing habits at night, is on trial"
+   "text": "Not begun as a stage; evolution by generations (5.2) runs beside the stages"
   },
   {
    "phase": 6,

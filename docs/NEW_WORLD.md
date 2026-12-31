@@ -21,7 +21,8 @@ It runs on ordinary processors. Known relatives are the survival games Crafter a
 
 ## 2. Rules for every island
 
-1. A mark holds only if it holds in **all five judged worlds**, unless its bar says otherwise.
+1. Marks judged before 31.12.2026 had to hold in **all five judged worlds**, unless their bar said otherwise, and stay so. From then on a goal
+   is counted as [Goals](GOALS.md), section 0, says; `island/judge.py` still reports the every-island rule, the 90% count is `holds` of `island/generation.py`.
 2. The random agent (floor) and the agent told the laws (ceiling) live first. A bar the floor passes or the ceiling cannot reach is corrected **before** any
    learner lives there; the Owner is told; after that it is not changed.
 3. Time is counted in steps, never in seconds: with seconds, identical agents differed by up to 5% ([Results](RESULTS.md), section 5).
