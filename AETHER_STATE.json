@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T17:35:45Z",
+ "changed_at": "2026-12-31T17:47:35Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T17:35:42Z",
@@ -160,14 +160,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T17:35:46Z da1ef66 Plan: generation 4 had no successor, rules rounds 5 and 6 done, generation 5 screens cures for initiative; rating of agents remade",
    "2026-12-31T16:36:07Z b632358 rules: every conversation starts from Focus now and works on its first line (Owner decision, 31.12.2026)",
    "2026-12-31T16:35:05Z 71ff98e docs: the islands of the initiative probe",
    "2026-12-31T16:33:35Z 2117855 Control Center: Focus now - the goals not reached, the largest gap first, made from the measurements; the handover opens with it",
    "2026-12-31T16:26:14Z a6fb028 Control Center: every block says in plain words what it shows; duplicate charts removed; average score told version by version",
    "2026-12-31T16:20:55Z d3839e6 Control Center: every goal day by day; the goals are shown on the same control islands (62001-62040)",
    "2026-12-31T15:56:08Z 823355e Plan: the control islands are closed to selection and training in code",
-   "2026-12-31T15:51:41Z 1fbd45d Control Center: the page is told how many variants were tried, not their names",
-   "2026-12-31T15:51:08Z 88a58e1 Control Center: the day table fits a phone; a comparison is named by what it compares with"
+   "2026-12-31T15:51:41Z 1fbd45d Control Center: the page is told how many variants were tried, not their names"
   ],
   "Aether_Lab": [
    "2026-12-31T17:35:22Z 20e5fc2 island: generation 5, second series - without the carried feature sizes and without resting",
@@ -180,10 +180,18 @@
    "2026-12-31T16:20:17Z 0cdbfa1 island: the agents of 29 and 30.12 on the control islands"
   ],
   "Aether_Genesis": [
-   "unread: HTTP Error 403: Forbidden"
+   "2026-12-31T09:09:17Z 93ff2e9 Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
+   "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
+   "2026-12-29T18:05:17Z 0cf4090 The state of work has one source in ecooorg/Aether: register copy and local queue retired, documents follow",
+   "2026-12-29T17:52:27Z 949e0db Sync project execution register view from Aether",
+   "2026-12-29T17:52:12Z 45a130a Queue says that the repository is frozen; routine version bumps off"
   ],
   "Aether_Reverse": [
-   "unread: HTTP Error 403: Forbidden"
+   "2026-12-31T09:09:19Z 1016cfc Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
+   "2026-12-29T18:09:30Z fe99e24 Rules say what is frozen; documents follow the one source",
+   "2026-12-29T18:05:17Z 473830b The state of work has one source in ecooorg/Aether: register copy and local queue retired, documents follow",
+   "2026-12-29T17:52:30Z 169fe44 Sync project execution register view from Aether",
+   "2026-12-29T17:52:15Z bb66adb Queue says that the repository is frozen; routine version bumps off"
   ]
  },
  "island_runs": [
