@@ -230,10 +230,14 @@ async function look(gh, state) {
   }
 }
 
+// A failure that passes by itself asks nothing of the Owner: GitHub away or busy, or a list of runs refused for a while
+// (403 is also how GitHub limits the rate).
+const passing = (text) => /: 5\d\d$|: 429$|fetch|network|\/runs\?\S*: 403$/i.test(text);
+
 export async function tick(gh, control, saved, now) {
   const state = structuredClone({ ...newState(), ...saved });
   const asked = `${control.series?.at}|${control.stop}|${control.round?.at}`;
-  const failed = state.error?.asked === asked ? state.error : null;
+  const failed = state.error?.asked === asked && !passing(state.error.text) ? state.error : null;
   if (!failed) state.error = null; // a button was pressed since
   try {
     // after an error nothing goes on by itself: the owner presses a button first
@@ -248,7 +252,7 @@ export async function tick(gh, control, saved, now) {
     await look(gh, state);
   } catch (error) {
     const text = String(error.message || error).slice(0, 200);
-    if (/: 5\d\d$|: 429$|fetch|network/i.test(text)) state.trouble = text; // GitHub is not reachable: try again next minute
+    if (passing(text)) state.trouble = text; // GitHub is not reachable: try again next minute
     else if (state.error?.text !== text) {
       state.error = { text, asked, at: new Date(now).toISOString() };
       note(state, now, `Problem: ${text}`);

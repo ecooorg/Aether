@@ -141,6 +141,14 @@ test('a session that never appears is reported', async () => {
   assert.match(state.error.text, /never appeared/);
 });
 
+test('a list of runs refused for a while asks nothing of the owner, not even one kept from before', async () => {
+  const gh = fake();
+  const text = 'Aether_Lab/actions/workflows/tournament.yml/runs?branch=main&per_page=5: 403';
+  const kept = { ...newState(), error: { text, asked: 'undefined|undefined|undefined', at: '2026-12-31T07:45:18.000Z' } };
+  const state = await pass(gh, defaultControl(), kept, 1);
+  assert.equal(state.error, null);
+});
+
 test('GitHub being away is no error', async () => {
   const gh = fake();
   const { runs } = gh;
