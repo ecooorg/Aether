@@ -58,8 +58,11 @@ After each finished piece of work, in the same turn:
 | Numbers of an idea; a judged agent | [Ideas](IDEAS.md); [Results](RESULTS.md) and `control-center/goals.json` |
 | A decision of the Owner or a turn of the work, with its reason | private `handover/HISTORY.md`, one line |
 | A lesson for working, a new wish of the Owner about how to work | private `handover/NOTE.md` |
+| The Owner's messages, verbatim, and short reports | private `chat/assistant/<date>.md` (Aether-data) |
 
 Kept so, the conversation can be left at any moment: nothing has to be written specially for the next one. An unfinished thought goes into `how` of its step.
+
+A long conversation is summarized by the app, and details leave the working memory. When one matters, re-read the earlier turns with `read_conversation` on `current` before relying on the summary (on 31.12 messages and commands came back, command outputs did not).
 
 ## 4. Constraints in force
 
