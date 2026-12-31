@@ -54,4 +54,5 @@ from every series kept, 31.12.2026; run it again rather than trusting an old tab
 | late | 601-712, 6001-6016 |
 
 Also taken, lived outside the kept series or still running: first 101-124 (childhood), 55001-55040 (generation 3), 58025-58032 (round 4);
-far 61001-61008 (development); made-up worlds from 10 000 000.
+far 61001-61008 (development); first 4301-4348 (intuition network, on Kaggle);
+made-up worlds from 10 000 000.
