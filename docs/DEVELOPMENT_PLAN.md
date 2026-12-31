@@ -156,7 +156,7 @@ and `Aether-data` stay private.
    self-improvement; a successor the assistant wrote is not it.
 8. **Stop rule:** ten generations without one accepted proposal of the program mean that it has nothing to change itself with. The work then
    goes into that (what the agent can vary), not into more generations.
-9. **A language model as the program's proposer** (Owner, 31.12.2026; a trial, not yet built). An open model on a free GPU reads the agent's code
+9. **A language model as the program's proposer** (Owner, 31.12.2026; a trial: built in Lab `island/proposer.py`, first run started 31.12). An open model on a free GPU reads the agent's code
    and its failures on practice islands and writes a change. Its text is untrusted: only files of the agent may change, it runs in the Lab's
    jobs without secrets, and it never sees dialogues or `Aether-data`. The same judge decides; an accepted change counts as the program's.
 
