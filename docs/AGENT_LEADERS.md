@@ -40,7 +40,7 @@ Mizar's `kin`, `stirred` changed no life in their ablations (20001 and on, 22001
 ## Since 31.12.2026: a base and its successors
 
 The Owner chose evolution by generations ([plan](DEVELOPMENT_PLAN.md), section 6): **Mizar is the base (generation 0)**, a successor takes its
-place when no mark is worse and one is better beyond chance, and a goal counts as held on 90% of 32 islands, not on every island. The
+place when no mark is worse and one is better beyond chance, and a goal counts as held on 90% of the islands that measure it ([Goals](GOALS.md), section 0), not on every island. The
 series below were read under the older rule. Six new mixtures of the night asked again on 25001 to 25032 are level with Mizar on the exam
 (within 0.004) and none would take its place.
 
@@ -90,15 +90,16 @@ are different islands.
 
 ## What stands between them and seven goals
 
-1. **Memory** (bar: on day-1 laws twice what an agent that forgets every night has): best 19 of 24. Looked into on 30.12.2026 over all
-   near lives kept that have both arms: 135 of 405 failed, and in 104 of them the forgetting agent already had over half, so the bar asked for
-   more than all the tasks. The learner itself was below 0.8 in 17. **Stage 1 does not ask goal 2** ([plan](DEVELOPMENT_PLAN.md), section 1):
-   no series is spent on this bar; goal 2 is asked on the far island, where it passed.
-2. **Initiative** (at most half the errors of chance goals): best 22 of 24. It is measured against errors, so on an island where both do well
-   one or two tasks decide. Separate the four switches of "initiative best".
-3. **Falls of a day's exam** (at most 0.05): best 31 of 32. Smoothing the vote with yesterday's models was tried and helped only in part.
-4. **Relearning** (day 5 after a changed rule at least 0.8 of the usual): best 22 of 24. `kin`, `twice`, `young` give small gains or none.
-5. A goal is held at 90% of the islands ([Goals](GOALS.md), section 0): the first to mend are the marks a few islands short, by replaying the failed lives, not by one more mixture.
+The order of the gaps is **Focus now** (top of the Control Center, section 2 of the [handover](HANDOVER.md)), made from the measurements; it is not repeated here.
+
+1. **Initiative** is measured against errors, so on an island where both agents do well one or two tasks decide. Asked apart on 63001 to 63040
+   (31.12), copies of Mizar without `hard`, `rested`, `out` or `letter` each held it on more islands than Mizar; `kin`, `hindsight` and `stirred`
+   changed nothing. Whether such a copy loses another goal is asked by generation 5.
+2. **Understanding** fails mostly after a law changes: the share drops and does not come back, because a tried act is not tried again.
+3. **Memory** is counted only on islands where the forgetful copy solves half or less (Owner, 31.12); the older failures against twice a
+   large share no longer count.
+4. **Falls of a day's exam** (at most 0.05): smoothing the vote with yesterday's models was tried and helped only in part.
+5. A goal is held at 90% of the islands that measure it: the first to mend are the marks a few islands short, by replaying the failed lives.
 
 ## What recombining has and has not done
 

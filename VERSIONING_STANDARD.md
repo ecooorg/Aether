@@ -18,6 +18,8 @@ Package manifests and lockfiles remain only where required by their package mana
 - Aether_Lab: 1.0.0
 - Aether-data: 1.0.0
 
+`Aether_Train` is closed and has no version.
+
 These owner-authorized baselines preserve continuity without rewriting historical commits or tags. Previous version records have been transferred to `ecooorg/Aether-data/archive/versioning-legacy/`.
 
 ## SemVer policy

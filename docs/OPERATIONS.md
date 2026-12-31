@@ -6,7 +6,8 @@
 
 | What | Workflow | Started by | How often |
 | --- | --- | --- | --- |
-| Lives on the islands: up to 14 machines, 90 minutes each | `island.yml` in Aether_Lab | the assistant | one or two series at a time |
+| Lives on the islands: up to 20 machines, 90 minutes each | `island.yml` in Aether_Lab | the assistant | one or two series at a time |
+| The agent on the control islands, and the count of each finished series ([section 7](#7-control-center)) | `day.yml` in Aether_Lab | the clock and each finished series | every night |
 | Judging a frozen learner | the same workflow with the judge's seeds | the assistant, once per learner | when a learner is frozen |
 | Publication of shared rules | `publish-mirrors.yml` in Aether | a change of a file that is copied | by itself |
 | Live state for a new conversation: `AETHER_STATE.json` and the state in [Handover](HANDOVER.md) | `state.yml` in Aether | a change of the plan file or a push of the scheduler | at once and hourly |
@@ -14,10 +15,10 @@
 | Archive check | `data-archive-integrity.yml` in Aether | the clock | daily |
 | State of the page | Worker `ecooorg-scheduler` | the clock | every minute |
 
-A series of lives: `gh workflow run island.yml -f label=<name> -f plan="<arguments of python -m island.trial>" -f parts=14`. The machines are shared with the checks of all repositories, so a series takes at most 14 of the 20. Outcomes go to
-`lab/island/<name>-<run>/lives.json` in `Aether-data`. A failed life is reported, never silently left out.
+A series of lives: start `island.yml` with `label`, `plan` (the arguments of `python -m island.trial`) and `parts`. A series takes all 20 machines by default; they are shared
+with the checks of all repositories, so give it `parts=14` when a check or a keeping job must not wait. Outcomes go to `lab/island/<name>-<run>/lives.json.gz` in `Aether-data`. A failed life is reported, never silently left out.
 
-Not started any more: rounds of the tournament, relays, practice sessions and comparisons of the champion. Their workflows stay and can be started by hand.
+Not started any more: rounds of the tournament, relays, practice sessions and comparisons of the champion. Their workflows stay, but the private data pack they read was removed on 31.12.2026 (Owner), so they run only after it is restored from the history of `Aether-data`.
 
 ## 2. Stop and undo
 

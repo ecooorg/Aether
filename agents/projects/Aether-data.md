@@ -16,7 +16,7 @@ This repository stores the outcomes of all lives, the full history and the archi
 ### First steps
 
 1. This is the private data repository of the Aether projects (`ecooorg/Aether_Reverse`, `ecooorg/Aether_Genesis`, `ecooorg/Aether_Lab`). It holds sensitive data that must never be published or copied to a public repository. Code and workflows live in those repositories, not here.
-2. This repository is both the private operational data store and the archive. Running workflows in Aether_Lab and the agent repositories read/write documented paths here; no application code or GitHub Actions workflow executes in this repository. The Lab/ACE ledgers and Reverse live memory are operational stores, while artifacts, branches, slices, workflow logs and chat exports are archived here. Public Aether_Lab retains only the Genesis Stage B shadow population and its manifest.
+2. This repository is both the private operational data store and the archive. Running workflows in Aether_Lab and the agent repositories read/write documented paths here; no application code or GitHub Actions workflow executes in this repository. The Lab ledger and Reverse live memory are operational stores, while artifacts, branches, slices, workflow logs and chat exports are archived here. Public Aether_Lab retains only the Genesis Stage B shadow population and its manifest.
 
 ### What is stored
 
