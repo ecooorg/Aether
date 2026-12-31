@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T00:35:45Z",
+ "changed_at": "2026-12-31T04:28:44Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -67,24 +67,24 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T01:55:05Z 7415614 Record the leaders asked again on 48 fresh islands (21001-21048)",
+   "2026-12-31T00:56:46Z cadc1a9 Record the ablations of Mizar and Sirius and the leaders on the far island",
    "2026-12-31T00:04:41Z f33997d The intuition network passes step 1: forecasting on islands 4301-4332",
    "2026-12-30T22:55:31Z dd73e11 Record the initiative split (4101-4132) and the fifth conveyor's leaders (4201-4232)",
    "2026-12-30T21:55:10Z 4f99ba7 Ideas, rating: Mizar asked again on 32 islands; the conveyor's sixth run",
    "2026-12-30T21:15:22Z 3da6178 Ideas: what the doctor saw in Mizar's failed tasks",
    "2026-12-30T20:35:50Z bc9b5da Night of 30.12: islands used by the overnight series; intuition network in training",
-   "2026-12-30T20:19:15Z 0b3f55f 1.12: intuition network, stop rule written before training",
-   "2026-12-30T19:55:20Z 346e09a 1.7: series initiative-split and conveyor-e-leaders started",
-   "2026-12-30T19:55:04Z b4b924f Memory bar looked into; seeds of initiative-split"
+   "2026-12-30T20:19:15Z 0b3f55f 1.12: intuition network, stop rule written before training"
   ],
   "Aether_Lab": [
+   "2026-12-31T00:56:43Z 9945b9f island: the memory mark is not measured, not a crash, where the exam has no first-day share",
    "2026-12-30T21:15:12Z 2bb5b8e island: a doctor that tells why a task of the last exam was failed",
    "2026-12-30T20:35:14Z 273f151 island: train the intuition network in full precision",
    "2026-12-30T20:34:55Z ac26d9b island: a small network for intuition about laws, its made-up lives and its comparison with the regression (step 1.12)",
    "2026-12-30T20:12:27Z edf301e island: tell what there is to ask once per inputs; lives are the same and about a quarter shorter",
    "2026-12-30T19:53:29Z 2c73dcd island README: link the rating, the path check failed",
    "2026-12-30T19:19:21Z 0653ea0 report: islands held per bar, agent by agent; Mizar named",
-   "2026-12-30T16:53:40Z af17408 Rating: the other goals, for agents whose every life was lived",
-   "2026-12-30T15:51:52Z dacd743 island: the rating keeps how near each bar was reached and what was missing"
+   "2026-12-30T16:53:40Z af17408 Rating: the other goals, for agents whose every life was lived"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -135,7 +135,7 @@
   {
    "title": "island conveyor-i",
    "started": "2026-12-30T21:56:53Z",
-   "status": "queued",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52848118266"
   },
   {
@@ -153,13 +153,13 @@
   {
    "title": "island leaders-fresh-b",
    "started": "2026-12-30T20:22:43Z",
-   "status": "in_progress",
+   "status": "queued",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52832789554"
   },
   {
    "title": "island leaders-fresh-a",
    "started": "2026-12-30T20:22:42Z",
-   "status": "queued",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52832785953"
   }
  ]
