@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T13:12:37Z",
+ "changed_at": "2026-12-31T13:13:34Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T12:23:51Z",
@@ -83,14 +83,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T13:13:25Z 70ba297 Map: islands of the network judgement are taken too",
    "2026-12-31T13:09:31Z 3b9fcca Map of islands, agents, rules and used island numbers (Owner, 31.12)",
    "2026-12-31T13:07:42Z 3289058 The ladder: the agent learns from outside competitors' strong sides (Owner, 31.12)",
    "2026-12-31T13:05:57Z c00571f The ladder: harder islands, exams and outside competitors planned ahead, so development never stops (Owner, 31.12)",
    "2026-12-31T12:55:13Z fa8cfd8 Memory across lives: first measurements; rating; round 4 under way",
    "2026-12-31T12:40:20Z 07f1c8c Ideas: what was started or proposed in the conversations and then left",
    "2026-12-31T12:23:51Z be0835c Progress: generation 3 and round 3 of the own proposer under way",
-   "2026-12-31T11:58:12Z 0b7c907 Plan: islands of generation 3 and of the relearning trial",
-   "2026-12-31T11:36:11Z 02f2c4e State before the next conversation: generation 2 had no successor, own proposer round 1, intuition probe"
+   "2026-12-31T11:58:12Z 0b7c907 Plan: islands of generation 3 and of the relearning trial"
   ],
   "Aether_Lab": [
    "2026-12-31T13:09:04Z b614142 List the island numbers already lived on",
@@ -139,7 +139,7 @@
   {
    "title": "island gen3-screen-a",
    "started": "2026-12-31T11:48:20Z",
-   "status": "queued",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52959124158"
   },
   {
