@@ -100,6 +100,7 @@ confirmations, then screenings.
 | 27001 to 27032 | Step 2 of the intuition network: Mizar with and without `intuit` (31.12) |
 | 28001 to 28032 | The first, second and third learners beside Mizar on the same islands: were old results lost (series old-and-new, 31.12) |
 | 60001 to 60032 | Generation 1: screen of the base and seven candidates (31.12) |
+| 54001 to 54040 | Generation 2: screen of the base and five candidates (31.12) |
 | late 601 to 632 | Island of late causes: floor, ceiling, controls |
 | late 633 to 648; 649 to 664 | The switch `diary` chosen; confirmed |
 | late 6001 to 6016 | The judged islands of late causes: bar fixed and `keeper` frozen before any life there |
