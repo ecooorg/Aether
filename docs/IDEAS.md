@@ -688,3 +688,18 @@ Asked by the Owner. Checked against the code of the Lab and these documents; not
    no gain); a team of the leaders, each with its own mind, was not.
 3. **A teacher of decisions** (Owner, 29.12). Tried only on sequences with a hand-written rule of a few lines, which did not pass; never
    on the island.
+
+### First look at memory across lives (31.12.2026, development islands 2001 to 2032, the base)
+
+Agreed with the Owner to start building it. Measured first where the base loses the exam:
+
+- The base met 9.8 of the 10 laws of an island by its own acts on average. Its exam was 0.882; the same memory with the laws it met
+  generalised without error would solve 0.989. The loss is in generalising what was seen, not in exploring.
+- A transparent version of "each kind of change depends on its own features", given the right features by hand (an upper bound) as
+  sizes per effect in the regression: 0.888 to 0.855 on 26 islands (6 better, 17 worse). Dropped.
+- Knowledge from other lives that does close this gap exists: the intuition network (0.877 to 0.993 in its judged exam, section 9).
+  It cannot replace the base: it lifts the copy that forgets too, the memory mark is then measured on 2 islands of 8, and a mark the
+  base has and a candidate does not measure forbids the replacement. Inferred, not measured: any carried knowledge that generalises
+  well will meet the same wall on this island, which a day is enough to learn. The judge is not changed. Open question to the Owner:
+  a harder island, where one day does not teach the laws.
+

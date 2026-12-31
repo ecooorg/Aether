@@ -184,9 +184,9 @@
    "id": "5.3",
    "title": "The agent's own narrow proposer: a rule language and a small network",
    "state": "now",
-   "text": "Rounds 1 and 2 done (+0.32, +0.17 on 8 islands, unconfirmed); language can now forget and sees itself; round 3 running",
+   "text": "Rounds 1 to 3 done (+0.32, +0.17 on 8 islands, unconfirmed; round 3 little); round 4 running on 58025-58032",
    "evidence": null,
-   "how": "Read run rules-r3 (Aether-data lab/island/rules-r3-*/), then `python -m island.rulesmith next --kept r1 r2 r3 ...`; confirm the leaders of the rounds on unused islands (gen3-screen-b). Next of IDEAS.md 13: memory cells, more decisions (rest, gather), words built from good pieces, then a workflow that runs rounds without the assistant."
+   "how": "Read run rules-r4 (Aether-data lab/island/rules-r4-*/), then `python -m island.rulesmith next --kept r1 r2 r3 r4 ...`; confirm the leaders of the rounds on unused islands (gen3-screen-b). Next of IDEAS.md 13: memory cells, more decisions (rest, gather), words built from good pieces, then a workflow that runs rounds without the assistant."
   },
   {
    "id": "5.4",

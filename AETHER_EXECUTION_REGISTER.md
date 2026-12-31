@@ -50,7 +50,7 @@ Updated 2026-12-31T12:23:51Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **2.4** Keeper stays on its feet | **Finished** | Switch barren: 1.9 collapses a week instead of 4.5 (16 fresh islands); exam not worse, pit tasks 0.89 (bar 0.75) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.11** The newest agent on all marks of the first island | **Finished** | 16 dev islands: 4 marks on 13+; initiative 3, growth 10, ranking 12, memory 12 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **5.2** Evolution by generations: a better successor takes the base's place | **In progress (current focus)** | Generation 0 is Mizar; generations 1 and 2 had no successor; generation 3 screen running on 55001-55040 |  |
-| **5.3** The agent's own narrow proposer: a rule language and a small network | **In progress (current focus)** | Rounds 1 and 2 done (+0.32, +0.17 on 8 islands, unconfirmed); language can now forget and sees itself; round 3 running |  |
+| **5.3** The agent's own narrow proposer: a rule language and a small network | **In progress (current focus)** | Rounds 1 to 3 done (+0.32, +0.17 on 8 islands, unconfirmed; round 3 little); round 4 running on 58025-58032 |  |
 | **5.4** Cut off from outside: the agent goes on developing with nothing from outside | **Not yet** | Waits for an accepted successor of the own proposer and for the loop to run without the assistant |  |
 
 ## Written ahead (passes no gate)
