@@ -87,9 +87,9 @@
    "id": "1.12",
    "title": "A small network for intuition about laws",
    "state": "next",
-   "text": "Passed its second test (day-7 exam 0.99 against 0.88); not yet in the agent: being checked on all marks",
+   "text": "Probed on all marks: it lifts the forgetful copy too, so memory cannot be measured; not put up as a candidate as it is",
    "evidence": null,
-   "how": "Probe on all marks (Kaggle econgo/aether-intuit-p1a..p1d, development islands); if no mark falls, a generation candidate. IDEAS.md 9."
+   "how": "IDEAS.md 9. Make the help rest on what the agent itself remembers, probe again on development islands (Kaggle, Aether-data lab/island/intuition-kaggle), then a generation candidate."
   },
   {
    "id": "2.1",
@@ -176,17 +176,17 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generation 0 is Mizar; generation 1 had no successor; generation 2 is screened on islands 54001-54040",
+   "text": "Generation 0 is Mizar; generations 1 and 2 had no successor (2 of the 10 that would end the program's proposals)",
    "evidence": null,
-   "how": "docs/DEVELOPMENT_PLAN.md section 6; Lab island/generation.py and generations.json. Screen, confirm the best, replace by the rule."
+   "how": "docs/DEVELOPMENT_PLAN.md section 6; Lab island/generation.py and generations.json. Start generation 3: `python -m island.generation propose` (two by the program, up to three by the assistant), screen on 40 unused islands, confirm the best."
   },
   {
    "id": "5.3",
    "title": "The agent's own narrow proposer: a rule language and a small network",
    "state": "now",
-   "text": "First version built, round 1 on islands 58001-58008; next a much richer language. Rounds are still started by the assistant",
+   "text": "Round 1 done (best +0.32 on 8 islands, not confirmed), round 2 on 58009-58016; next a much richer rule language",
    "evidence": null,
-   "how": "docs/DEVELOPMENT_PLAN.md section 6 step 10; IDEAS.md 13; Lab island/rules.py, rulesmith.py, rulesets/."
+   "how": "Read run rules-r2 (52957327629, Aether-data lab/island/rules-r2-*/), then `python -m island.rulesmith next --kept r1 r2 --lives <r1> <r2> --base <Mizar> --out island/rulesets/r3.json`; a set that stays ahead goes to a generation. Qwen for comparison: Kaggle econgo/aether-proposer-1, read replies, `python -m island.proposer check`, read by eye before any run. Then language v2 (IDEAS.md 13): with the default rules the agent stays the base exactly (tests/test_rules.py)."
   },
   {
    "id": "5.4",

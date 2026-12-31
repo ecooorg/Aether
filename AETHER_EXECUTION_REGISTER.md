@@ -33,7 +33,7 @@ Updated 2026-12-31T11:05:46Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **1.5** The guard against planted harm and changed laws | **Dropped** | Immune: no gain with harm or a changed law (goals 5 and 7 as without it on 13 and 14 of 16 islands); laid aside | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.6** The judge judged | **Finished** | Five planted defects of six caught on all 16 islands, forgetting on 11; one island is noisy | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md#7-the-judge-judged-29122026) |
 | **1.7** The breeder: a program proposes mixtures and settings | **Finished** | Mixing switches has stopped giving: six night mixtures level with Mizar; proposals go on in step 5.2 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
-| **1.12** A small network for intuition about laws | **Next** | Passed its second test (day-7 exam 0.99 against 0.88); not yet in the agent: being checked on all marks |  |
+| **1.12** A small network for intuition about laws | **Next** | Probed on all marks: it lifts the forgetful copy too, so memory cannot be measured; not put up as a candidate as it is |  |
 | **2.1** Second island: specification, floor, ceiling, bars | **Finished** | Bars fixed 30.12 with the Owner's yes; a random agent fails all, one told the laws passes all | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md) |
 | &nbsp;&nbsp;- subtask | Finished | World, laws and a 60-task exam built in Lab island/far_*.py, with tests | |
 | &nbsp;&nbsp;- subtask | Finished | Floor (random) and ceiling (told) measured on development islands | |
@@ -49,8 +49,8 @@ Updated 2026-12-31T11:05:46Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **2.3** Causes that act days later on the second island | **Finished** | Keeper with a diary passed the bar written beforehand: 0.91 on tasks that need the pit (bar 0.75, forgetting 0.00) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md) |
 | **2.4** Keeper stays on its feet | **Finished** | Switch barren: 1.9 collapses a week instead of 4.5 (16 fresh islands); exam not worse, pit tasks 0.89 (bar 0.75) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.11** The newest agent on all marks of the first island | **Finished** | 16 dev islands: 4 marks on 13+; initiative 3, growth 10, ranking 12, memory 12 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
-| **5.2** Evolution by generations: a better successor takes the base's place | **In progress (current focus)** | Generation 0 is Mizar; generation 1 had no successor; generation 2 is screened on islands 54001-54040 |  |
-| **5.3** The agent's own narrow proposer: a rule language and a small network | **In progress (current focus)** | First version built, round 1 on islands 58001-58008; next a much richer language. Rounds are still started by the assistant |  |
+| **5.2** Evolution by generations: a better successor takes the base's place | **In progress (current focus)** | Generation 0 is Mizar; generations 1 and 2 had no successor (2 of the 10 that would end the program's proposals) |  |
+| **5.3** The agent's own narrow proposer: a rule language and a small network | **In progress (current focus)** | Round 1 done (best +0.32 on 8 islands, not confirmed), round 2 on 58009-58016; next a much richer rule language |  |
 | **5.4** Cut off from outside: the agent goes on developing with nothing from outside | **Not yet** | Waits for an accepted successor of the own proposer and for the loop to run without the assistant |  |
 
 ## Written ahead (passes no gate)

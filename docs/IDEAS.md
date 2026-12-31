@@ -558,6 +558,14 @@ changed body 32, 28, 28, 25 of 32; memory 22/32, 16/31, 21/31, 16/31; curiosity 
 10, 18 of 32; understanding 26, 28, 26, 25 of 32; discovery 32 of 32 for all; growth 29, 21, 24, 28 of 32. Exam: 0.907,
 0.548, 0.670, 0.742. By the replacement rule none of the three would replace Mizar, and Mizar would replace each of them.
 
+**Probe on all marks (31.12.2026, development islands 26001 to 26008, 144 lives, none failed, nothing counts).** Without and with
+the network, islands held of those that measure the mark: initiative 5 of 8 and 8 of 8; changed body, curiosity, understanding,
+discovery and growth 8 of 8 both times; memory 6 of 6 and 2 of 2; ranking 3 of 7 and 1 of 1. Day-7 exam: the agent 0.931 and 0.998,
+the copy that forgets 0.390 and 0.675, the copy that learns by rote 0.202 both times. No mark fell, but the network lifts the
+forgetful copy so far that memory is measured on 2 islands of 8 instead of 6; at that rate a candidate would measure memory on fewer
+than 24 of 40 islands and could not replace the base. So it is not put up as it is. To try: help that rests on what the agent itself
+remembers, so the copy that forgets does not get it.
+
 ## 10. Searched outside: who has met our obstacles (31.12.2026)
 
 Asked by the Owner. Abstracts and passages of papers were read, not their code; nothing here is tried yet. Nobody found
@@ -628,8 +636,11 @@ The rule is in [the plan](DEVELOPMENT_PLAN.md), section 6; candidates and island
 - **Generation 1** (islands 60001 to 60032): no candidate replaces Mizar; none was better or worse beyond chance on any mark. Mizar there:
   ranking 22 of 27, body 31 of 32, memory 22 of 22, curiosity 30 of 32, initiative 24 of 32, understanding 27 of 32, discovery 32 of 32,
   growth 26 of 32. Adding `eclipse` and `lone` held five goals against Mizar's three, too little a difference to tell from chance on 32 islands.
-- **Generation 2** (islands 54001 to 54040, started 31.12): `eclipse` with `lone`, `aged`, `young` (assistant); `immune`, `book` (program).
-  The candidate with the intuition network follows when its probe on all marks is read.
+- **Generation 2** (islands 54001 to 54040, 31.12): `eclipse` with `lone`, `aged`, `young` (assistant); `immune`, `book` (program).
+  No candidate replaces Mizar: none better beyond chance on any mark, so no confirmation was run. Worse beyond chance: `eclipse` with
+  `lone` on ranking (24 against 31 of 31), `immune` on understanding (26 against 32 of 40). `aged` and `young` changed no verdict on any
+  island. `eclipse` with `lone` and `book` also left memory measured on fewer than 24 islands. Mizar there: ranking 34 of 36, body 40 of
+  40, memory 25 of 28, curiosity 38, initiative 34, understanding 32, discovery 40, growth 37 of 40.
 
 ## 13. The agent's own proposer (Owner, 31.12.2026, step 5.3)
 
@@ -647,6 +658,11 @@ It is not yet a clever part: the networks know nothing but what earlier sets did
 3. Memory cells of its own that rules can write.
 4. If-then and more operations.
 5. The language grows itself: good pieces of rules become new words.
+
+**Round 1** (islands 58001 to 58008, 640 lives, none failed). Of 39 drawn sets of rules 5 gained over the hand-written rules and 17
+lost (points of an island: day-7 exam, one for relearning a changed law, one for never falling). The best, +0.32: an act is worth the
+larger of its own worth and four times `changes`. Picked as the best of 40 on 8 islands, so it says little until asked again; round 2
+(58009 to 58016) started 31.12.
 
 **Not yet autonomous.** Rounds are started and read by the assistant, and the training of the networks runs outside the agent. Both have to
 move inside before the cut-off ([plan](DEVELOPMENT_PLAN.md), section 6, step 11).
