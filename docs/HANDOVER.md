@@ -24,28 +24,28 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 ## 2. Where the work stands
 
 <!-- BEGIN STATE: written by scripts/state.py -->
-Plan of 2026-12-30T08:35:12Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
+Plan of 2026-12-31T05:06:52Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
 
 | Open step | State | What |
 | --- | --- | --- |
 | 1.4 Fourth learner: the best group, frozen, judged once | later | 481-496: weakest bar failed on 4 and 5 of 16 (3 allowed); none frozen. Working on relearning |
-| 1.7 The breeder: a program proposes mixtures and settings | **under way** | Best so far: Mizar, assembled from what helped each bar; 4 of 8 marks. No agent holds all seven goals |
-| 1.12 A small network for intuition about laws | **under way** | Approved by the Owner. Stop rule written; training on generated worlds comes next |
+| 1.7 The breeder: a program proposes mixtures and settings | **under way** | Six leaders level on 48 fresh islands (exam 0.91-0.93), 2 of 8 marks each; mixing switches has stopped giving |
+| 1.12 A small network for intuition about laws | **under way** | The network forecasts new acts far better than the agent's regression; next it is built into the agent |
 
 How to go on with each:
 
 - **1.4** Rule: docs/IDEAS.md section 1, "How the fourth learner is chosen", applied exactly, to agents with the switch hindsight on (step 1.8); the choice needs a set of 16 islands not yet used (65 to 80 screened hindsight). Freeze = island/fourth.py plus name in run.py LEARNERS, one commit. Then island.yml with --learners fourth --seeds 4001-4005 --lives random.none,told.none,learner.none,forgetful.none,unguarded.none,aimless.none,rote.none,learner.body,learner.rule,learner.harm,unkept.harm; marks by python -m island.judge. Record in docs/RESULTS.md and control-center/goals.json.
-- **1.7** Read docs/AGENT_LEADERS.md. Read series mizar-check (2101-2132), initiative-split (4101-4132), conveyor-e-leaders (4201-4232) and conveyor-f (2301+) with python -m island.report and island.rating; record in docs/IDEAS.md, AGENT_LEADERS.md, AGENT_RATING.md. Then mend, by replaying failed lives, initiative, falls, relearning (memory is not asked by stage 1). Ask every winner again on 32 fresh islands. Keep a series running always.
+- **1.7** Read confirm-new-a/b (25001-25032), record in IDEAS.md, AGENT_LEADERS.md, AGENT_RATING.md. New gains need new mechanisms: step 1.12.
 - **1.12** Forecasting passed on 4301-4332: surprise 0.38 of regression, right 0.955 vs 0.866. Next: switch intuit in the agent (IDEAS.md 9).
 
 Goals held: first learner 1, 3, 6; second learner 1, 3, 5, 6; third learner 3, 6, 7; voyager, second island 2, 6; keeper, causes days later 2.
 
 Last series on the islands:
 
-- 2026-12-30T21:56:59Z [island conveyor-n](https://github.com/ecooorg/Aether_Lab/actions/runs/52848133759): queued
-- 2026-12-30T21:56:58Z [island conveyor-m](https://github.com/ecooorg/Aether_Lab/actions/runs/52848130821): queued
-- 2026-12-30T21:56:57Z [island conveyor-l](https://github.com/ecooorg/Aether_Lab/actions/runs/52848127973): queued
-- 2026-12-30T21:56:56Z [island conveyor-k](https://github.com/ecooorg/Aether_Lab/actions/runs/52848125372): queued
+- 2026-12-31T05:02:11Z [island confirm-new-b](https://github.com/ecooorg/Aether_Lab/actions/runs/52905537080): queued
+- 2026-12-31T05:02:10Z [island confirm-new-a](https://github.com/ecooorg/Aether_Lab/actions/runs/52905535073): queued
+- 2026-12-30T21:56:59Z [island conveyor-n](https://github.com/ecooorg/Aether_Lab/actions/runs/52848133759): cancelled
+- 2026-12-30T21:56:58Z [island conveyor-m](https://github.com/ecooorg/Aether_Lab/actions/runs/52848130821): cancelled
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone
