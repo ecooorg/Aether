@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T23:35:31Z",
+ "changed_at": "2026-12-31T23:38:32Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T17:35:42Z",
@@ -133,7 +133,7 @@
      "day": "2026-12-29",
      "share": 0.793
     },
-    "best_copy": 1,
+    "best_copy": 2,
     "title": "Memory"
    },
    {
@@ -154,7 +154,7 @@
    3,
    6
   ],
-  "copies": 44,
+  "copies": 47,
   "rounds": 7,
   "replaced": 0
  },
@@ -170,14 +170,14 @@
    "2026-12-31T16:26:14Z a6fb028 Control Center: every block says in plain words what it shows; duplicate charts removed; average score told version by version"
   ],
   "Aether_Lab": [
+   "2026-12-31T23:37:54Z 55117a0 island: the day 2027-01-01",
    "2026-12-31T22:42:55Z 50d3dfa island: the day 2026-12-31",
    "2026-12-31T21:21:10Z 15d32f0 island: generation 6 verdict (no candidate passed) and generation 7 written down before it lives (66001-66080)",
    "2026-12-31T20:58:45Z 0a36580 island: the day 2026-12-31",
    "2026-12-31T20:25:01Z 5ee8464 island: the day 2026-12-31",
    "2026-12-31T20:19:46Z 77342d8 island: two parts for experiments on changes hardly seen (rare, edge), candidates for generation 7",
    "2026-12-31T19:36:47Z 4934aa0 island: generation 5 verdict (no candidate passed) and generation 6 written down before it lives (65001-65040)",
-   "2026-12-31T19:02:25Z 860af3a island: the day 2026-12-31",
-   "2026-12-31T18:37:06Z 816993e Fix the plan section named in the generations docstring"
+   "2026-12-31T19:02:25Z 860af3a island: the day 2026-12-31"
   ],
   "Aether_Genesis": [
    "2026-12-31T19:00:14Z b0f8e1a Size limits: Genesis and Reverse 50 MiB, Aether-data 1 GiB (Owner, 2026-12-31)",
@@ -201,7 +201,7 @@
   {
    "title": "island gen7-screen-b",
    "started": "2026-12-31T21:21:14Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53040263976"
   },
   {
