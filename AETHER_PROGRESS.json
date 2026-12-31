@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-31T11:05:46Z",
+ "updated": "2026-12-31T12:23:51Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -176,17 +176,17 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generation 0 is Mizar; generations 1 and 2 had no successor (2 of the 10 that would end the program's proposals)",
+   "text": "Generation 0 is Mizar; generations 1 and 2 had no successor; generation 3 screen running on 55001-55040",
    "evidence": null,
-   "how": "docs/DEVELOPMENT_PLAN.md section 6; Lab island/generation.py and generations.json. Start generation 3: `python -m island.generation propose` (two by the program, up to three by the assistant), screen on 40 unused islands, confirm the best."
+   "how": "Series gen3-screen-a (base and two program candidates, 55001-55040); gen3-screen-b adds the best relearning candidate (development: relearn-dev-56001, relearn-dev2-56001) and the best rule sets on the same islands; then `python -m island.generation compare`, enter in generations.json, confirm any that passes."
   },
   {
    "id": "5.3",
    "title": "The agent's own narrow proposer: a rule language and a small network",
    "state": "now",
-   "text": "Round 1 done (best +0.32 on 8 islands, not confirmed), round 2 on 58009-58016; next a much richer rule language",
+   "text": "Rounds 1 and 2 done (+0.32, +0.17 on 8 islands, unconfirmed); language can now forget and sees itself; round 3 running",
    "evidence": null,
-   "how": "Read run rules-r2 (52957327629, Aether-data lab/island/rules-r2-*/), then `python -m island.rulesmith next --kept r1 r2 --lives <r1> <r2> --base <Mizar> --out island/rulesets/r3.json`; a set that stays ahead goes to a generation. Qwen for comparison: Kaggle econgo/aether-proposer-1, read replies, `python -m island.proposer check`, read by eye before any run. Then language v2 (IDEAS.md 13): with the default rules the agent stays the base exactly (tests/test_rules.py)."
+   "how": "Read run rules-r3 (Aether-data lab/island/rules-r3-*/), then `python -m island.rulesmith next --kept r1 r2 r3 ...`; confirm the leaders of the rounds on unused islands (gen3-screen-b). Next of IDEAS.md 13: memory cells, more decisions (rest, gather), words built from good pieces, then a workflow that runs rounds without the assistant."
   },
   {
    "id": "5.4",
