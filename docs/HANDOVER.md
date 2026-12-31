@@ -14,12 +14,14 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
    (the Owner, how to work with him, lessons); the rest of [Goals](GOALS.md); [plan](DEVELOPMENT_PLAN.md), sections 1 and 6. Everything else
    ([Agent architecture](AGENT_ARCHITECTURE.md), [Ideas](IDEAS.md), [Leading agents](AGENT_LEADERS.md), `island/README.md` of the Lab) only when a
    step needs it; the table in [INDEX](INDEX.md) says where it is. The past and why it was decided so: private `handover/HISTORY.md`.
-4. Say in the chat in two or three plain Russian sentences where the work stands and what is done now, and go on without waiting. **While working (Owner, 30.12.2026):**
+4. Look at **Focus now** (section 2 here; the same as the top of the Control Center) and take its first line (Owner, 31.12.2026; rule in `AGENTS.md`). Say
+   in the chat in two or three plain Russian sentences where the work stands, which line is taken and what is done for it, and go on without waiting.
+   **While working (Owner, 30.12.2026):**
    - every 15 minutes at most, a very short message on what is happening right now, or the Owner cannot tell work from a hang; so never wait in one call for more
      than 10 minutes;
    - every 60 minutes, read the results of the finished series and tasks and correct the course where needed (a `send_later` check keeps this up);
     set it at the start of every conversation (`send_later`, 60 minutes, and again after each), with this message: "Hourly check of Aether: read the
-    finished series, check red runs in Aether, Aether_Lab and Aether-data, correct the course, keep new agents being launched without waiting for
+    finished series, check red runs in Aether, Aether_Lab and Aether-data, correct the course, keep the work on the first line of Focus now, keep new agents being launched without waiting for
     earlier ones, update docs/AGENT_RATING.md, report in one short plain Russian message, set the next check". Check with `list_triggers` that none of an
     earlier conversation is left; the ImmoGR tasks belong to another project;
    - once a day (Owner, 31.12.2026), look into what the largest repositories hold, folder by folder, and propose to him with buttons what is long outdated or left

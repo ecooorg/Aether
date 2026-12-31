@@ -151,6 +151,14 @@ The Owner communicates requirements and decisions only through AI chat. AI agent
 
 This repository publishes the goals, the plan, the results and the rules, and holds the Control Center. The program of number sequences (champion in two halves, tournament, relays) was closed on 2026-12-29: its code is kept and checked, nothing in it is developed or restarted; its documents are in `ecooorg/Aether-data` under `archive/documentation-cleanup/2026-12-29/Aether/`. The stage with twin copies is closed and kept in `ecooorg/Aether-data` under `archive/twin-stage-2026-12-26/`. Do not restart any retired program or process.
 
+### What a conversation works on (Owner decision, 31.12.2026)
+
+After reading the documents, every conversation first looks at **Focus now** (the top of the Control Center; the same list opens section 2 of the handover),
+tells the Owner which line it takes and why, and works on the first line. Effort is not spread evenly over the seven goals: the goal furthest from its bar
+gets the new candidates and experiments, and each of them names the goal it is for. The other goals are only held; the replacement rule (plan, section 6)
+already refuses a copy that is worse on one of them beyond chance. A first line that does not move after several rounds changes how it is attacked, not which
+line is worked on. The list is made from measurements and never written by hand; if it is missing or older than a day, find out why before anything else.
+
 ### Handover between conversations (Owner decision, 29.12.2026)
 
 An assistant starts with [the handover](https://github.com/ecooorg/Aether/blob/main/docs/HANDOVER.md); its section 3 says what is written where after each finished
