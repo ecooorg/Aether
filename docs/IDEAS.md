@@ -630,3 +630,28 @@ The rule is in [the plan](DEVELOPMENT_PLAN.md), section 6; candidates and island
   growth 26 of 32. Adding `eclipse` and `lone` held five goals against Mizar's three, too little a difference to tell from chance on 32 islands.
 - **Generation 2** (islands 54001 to 54040, started 31.12): `eclipse` with `lone`, `aged`, `young` (assistant); `immune`, `book` (program).
   The candidate with the intuition network follows when its probe on all marks is read.
+
+## 13. The agent's own proposer (Owner, 31.12.2026, step 5.3)
+
+**Why.** A language model, outside or borrowed, is general; what the agent needs is narrow. And what an outside model writes is not the
+agent's own development ([Goals](GOALS.md), section 0).
+
+**First version** (Lab `island/rules.py`, `rulesmith.py`): rules for three places of behaviour (what an act is worth, whether to do a
+tried one again, what to weigh in memory), and five very small networks that only guess which drawn sets of rules are worth living.
+It is not yet a clever part: the networks know nothing but what earlier sets did.
+
+**Next, the language as rich as can be searched** (the Owner: size in megabytes does not matter; the limit is what can be searched):
+
+1. All decisions of the agent: what to forget, what to gather, where to go, when to rest and eat, how to answer the exam.
+2. More it can see: strength, food, age, surprises, noise.
+3. Memory cells of its own that rules can write.
+4. If-then and more operations.
+5. The language grows itself: good pieces of rules become new words.
+
+**Not yet autonomous.** Rounds are started and read by the assistant, and the training of the networks runs outside the agent. Both have to
+move inside before the cut-off ([plan](DEVELOPMENT_PLAN.md), section 6, step 11).
+
+**Searched outside (31.12):** no one was found with a self-improving agent holding goals like all seven. Nearest:
+[Darwin Gödel Machine](https://arxiv.org/abs/2505.22954), [Hyperagents](https://arxiv.org/abs/2603.19461),
+[AIDE²](https://arxiv.org/abs/2609.26457); all lean on large outside models.
+

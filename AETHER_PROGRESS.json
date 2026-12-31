@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-31T09:06:22Z",
+ "updated": "2026-12-31T11:00:11Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -176,9 +176,25 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generation 0 is Mizar; no candidate of generation 1 passed the screen on islands 60001-60032",
+   "text": "Generation 0 is Mizar; generation 1 had no successor; generation 2 is screened on islands 54001-54040",
    "evidence": null,
    "how": "docs/DEVELOPMENT_PLAN.md section 6; Lab island/generation.py and generations.json. Screen, confirm the best, replace by the rule."
+  },
+  {
+   "id": "5.3",
+   "title": "The agent's own narrow proposer: a rule language and a small network",
+   "state": "now",
+   "text": "First version built, round 1 on islands 58001-58008; next a much richer language. Rounds are still started by the assistant",
+   "evidence": null,
+   "how": "docs/DEVELOPMENT_PLAN.md section 6 step 10; IDEAS.md 13; Lab island/rules.py, rulesmith.py, rulesets/."
+  },
+  {
+   "id": "5.4",
+   "title": "Cut off from outside: the agent goes on developing with nothing from outside",
+   "state": "later",
+   "text": "Waits for an accepted successor of the own proposer and for the loop to run without the assistant",
+   "evidence": null,
+   "how": "docs/GOALS.md section 0; docs/DEVELOPMENT_PLAN.md section 6 step 11."
   }
  ],
  "past": [

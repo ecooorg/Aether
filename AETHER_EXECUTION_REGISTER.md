@@ -3,7 +3,7 @@
 > Made from `AETHER_PROGRESS.json` by `scripts/render_execution_register.py`; never edited by hand. The
 > [Control Center](https://cc.ecooorg.workers.dev) shows the same file. What the stages mean: [development plan](docs/DEVELOPMENT_PLAN.md).
 
-Updated 2026-12-31T09:06:22Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
+Updated 2026-12-31T11:00:11Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
 
 ## Stages
 
@@ -49,7 +49,9 @@ Updated 2026-12-31T09:06:22Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **2.3** Causes that act days later on the second island | **Finished** | Keeper with a diary passed the bar written beforehand: 0.91 on tasks that need the pit (bar 0.75, forgetting 0.00) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md) |
 | **2.4** Keeper stays on its feet | **Finished** | Switch barren: 1.9 collapses a week instead of 4.5 (16 fresh islands); exam not worse, pit tasks 0.89 (bar 0.75) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.11** The newest agent on all marks of the first island | **Finished** | 16 dev islands: 4 marks on 13+; initiative 3, growth 10, ranking 12, memory 12 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
-| **5.2** Evolution by generations: a better successor takes the base's place | **In progress (current focus)** | Generation 0 is Mizar; no candidate of generation 1 passed the screen on islands 60001-60032 |  |
+| **5.2** Evolution by generations: a better successor takes the base's place | **In progress (current focus)** | Generation 0 is Mizar; generation 1 had no successor; generation 2 is screened on islands 54001-54040 |  |
+| **5.3** The agent's own narrow proposer: a rule language and a small network | **In progress (current focus)** | First version built, round 1 on islands 58001-58008; next a much richer language. Rounds are still started by the assistant |  |
+| **5.4** Cut off from outside: the agent goes on developing with nothing from outside | **Not yet** | Waits for an accepted successor of the own proposer and for the loop to run without the assistant |  |
 
 ## Written ahead (passes no gate)
 

@@ -166,7 +166,8 @@ and `Aether-data` stay private.
 10. **The agent's own narrow proposer** (Owner, 31.12.2026): a language of its own behaviour (Lab `island/rules.py`) and a proposer that
     draws new sets of rules and learns from what they did in the agent's own lives (`island/rulesmith.py`). No outside model takes part, so
     what it proposes counts as the program's. The language is to be made as rich as it can be searched: more places of behaviour, what the
-    rules can see, memory of their own, and words the proposer builds from its own good pieces.
+    rules can see, memory of their own, and words the proposer builds from its own good pieces. Today its rounds are started and read
+    by the assistant; before step 11 the whole loop (propose, try, judge's verdict, keep or drop) has to run without it.
 11. **The cut-off** (Owner, 31.12.2026: the agent must go on developing with nothing from outside). Proposed test, which the Owner may change:
     after the own proposer has had one successor accepted, the agent is frozen and lives ten generations with no change from outside; it
     passes if at least one successor of its own is accepted in them. Judge, worlds and computers stay: they are its world, not a teacher.

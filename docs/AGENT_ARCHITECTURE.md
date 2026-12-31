@@ -32,6 +32,8 @@ and the files of the code.
 | Guard | Finds planted false memories, tells a rotten memory from a changed world; the kept copy | 7, 1 | Kept copy built, the rest on trial |
 | Own ways | Changes its habits beside the old ones and keeps only a winner | 7 | On trial |
 | Body sense | Notices that a direction tires or a place in the bag no longer holds | 1 | Built, knows only these two kinds of change |
+| Intuition network | A small network forecasts what an act never tried will do | 5, 2 | Built as a switch, not yet in the agent |
+| Own proposer | Writes new rules of the agent's behaviour in its own small language; a small network picks which to try | 7, 6 | First version; the assistant still starts its rounds |
 
 An organ is a switch until it is shown that the agent is worse without it. State and numbers of each: [Ideas](IDEAS.md).
 
