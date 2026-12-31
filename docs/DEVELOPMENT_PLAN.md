@@ -101,6 +101,8 @@ confirmations, then screenings.
 | 28001 to 28032 | The first, second and third learners beside Mizar on the same islands: were old results lost (series old-and-new, 31.12) |
 | 60001 to 60032 | Generation 1: screen of the base and seven candidates (31.12) |
 | 54001 to 54040 | Generation 2: screen of the base and five candidates (31.12) |
+| 55001 to 55040 | Generation 3: screen of the base and the candidates (31.12) |
+| 56001 to 56024 | Development: which switches help relearning a changed law (31.12) |
 | 58001 and up | Practice islands of the agent's own proposer, eight a round |
 | late 601 to 632 | Island of late causes: floor, ceiling, controls |
 | late 633 to 648; 649 to 664 | The switch `diary` chosen; confirmed |
