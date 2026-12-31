@@ -620,3 +620,13 @@ Nothing found holds all seven goals in one agent with measured marks.
 **Compute and services, as checked today:** GitHub Actions and Kaggle are in use; the Colab connector has a free tier with a T4 GPU and a
 TPU eligible, unused so far; [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) gives 10,000
 neurons a day free and its large coding models need the paid plan; GitHub Models is reported retired on 30.07.2026.
+
+## 12. Generations (from 31.12.2026)
+
+The rule is in [the plan](DEVELOPMENT_PLAN.md), section 6; candidates and islands are in the Lab's `island/generations.json`.
+
+- **Generation 1** (islands 60001 to 60032): no candidate replaces Mizar; none was better or worse beyond chance on any mark. Mizar there:
+  ranking 22 of 27, body 31 of 32, memory 22 of 22, curiosity 30 of 32, initiative 24 of 32, understanding 27 of 32, discovery 32 of 32,
+  growth 26 of 32. Adding `eclipse` and `lone` held five goals against Mizar's three, too little a difference to tell from chance on 32 islands.
+- **Generation 2** (islands 54001 to 54040, started 31.12): `eclipse` with `lone`, `aged`, `young` (assistant); `immune`, `book` (program).
+  The candidate with the intuition network follows when its probe on all marks is read.
