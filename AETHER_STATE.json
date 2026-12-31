@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T13:05:52Z",
+ "changed_at": "2026-12-31T13:10:08Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T12:23:51Z",
@@ -83,30 +83,38 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T13:09:31Z 3b9fcca Map of islands, agents, rules and used island numbers (Owner, 31.12)",
+   "2026-12-31T13:07:42Z 3289058 The ladder: the agent learns from outside competitors' strong sides (Owner, 31.12)",
+   "2026-12-31T13:05:57Z c00571f The ladder: harder islands, exams and outside competitors planned ahead, so development never stops (Owner, 31.12)",
    "2026-12-31T12:55:13Z fa8cfd8 Memory across lives: first measurements; rating; round 4 under way",
    "2026-12-31T12:40:20Z 07f1c8c Ideas: what was started or proposed in the conversations and then left",
    "2026-12-31T12:23:51Z be0835c Progress: generation 3 and round 3 of the own proposer under way",
    "2026-12-31T11:58:12Z 0b7c907 Plan: islands of generation 3 and of the relearning trial",
-   "2026-12-31T11:36:11Z 02f2c4e State before the next conversation: generation 2 had no successor, own proposer round 1, intuition probe",
-   "2026-12-31T11:05:46Z 229a035 State of the intuition network brought up to date",
-   "2026-12-31T11:00:22Z 0c02d4f Record the own proposer and the cut-off in the state, architecture and ideas, so a new dialogue sees them",
-   "2026-12-31T10:56:50Z 2a0aa73 Aether-data: what the Owner had deleted on 31.12 (old sequence packs, ACE state, daily copies and bundles)"
+   "2026-12-31T11:36:11Z 02f2c4e State before the next conversation: generation 2 had no successor, own proposer round 1, intuition probe"
   ],
   "Aether_Lab": [
+   "2026-12-31T13:09:04Z b614142 List the island numbers already lived on",
    "2026-12-31T12:54:20Z c44eef1 Own proposer: round 4 on islands 58025-58032",
    "2026-12-31T12:16:36Z 56f4019 Sets of rules written by hand to try relearning a changed law (development only)",
    "2026-12-31T12:06:46Z ba97b61 Own proposer: round 3 in the richer language, on islands 58017-58024",
    "2026-12-31T11:51:04Z 6334106 Rule language: the agent may forget what is contradicted; rules see strength, day, late errors and a new contradiction",
    "2026-12-31T11:34:56Z 7844b7b Generation 2: no candidate passed the screen; round 2 of the own proposer",
    "2026-12-31T10:41:42Z 88d5368 Owner's size limits: Lab 500 MiB, private data 1024 MiB, 50 MiB a file; island lives are kept gzipped",
-   "2026-12-31T10:17:31Z 61dac2c Changes by an outside model count as outside work (Owner, 31.12)",
-   "2026-12-31T10:16:44Z 3c8b305 The agent's own proposer: a small language of its behaviour and a proposer that learns from its own lives (Owner, 31.12)"
+   "2026-12-31T10:17:31Z 61dac2c Changes by an outside model count as outside work (Owner, 31.12)"
   ],
   "Aether_Genesis": [
-   "unread: HTTP Error 403: Forbidden"
+   "2026-12-31T09:09:17Z 93ff2e9 Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
+   "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
+   "2026-12-29T18:05:17Z 0cf4090 The state of work has one source in ecooorg/Aether: register copy and local queue retired, documents follow",
+   "2026-12-29T17:52:27Z 949e0db Sync project execution register view from Aether",
+   "2026-12-29T17:52:12Z 45a130a Queue says that the repository is frozen; routine version bumps off"
   ],
   "Aether_Reverse": [
-   "unread: HTTP Error 403: Forbidden"
+   "2026-12-31T09:09:19Z 1016cfc Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
+   "2026-12-29T18:09:30Z fe99e24 Rules say what is frozen; documents follow the one source",
+   "2026-12-29T18:05:17Z 473830b The state of work has one source in ecooorg/Aether: register copy and local queue retired, documents follow",
+   "2026-12-29T17:52:30Z 169fe44 Sync project execution register view from Aether",
+   "2026-12-29T17:52:15Z bb66adb Queue says that the repository is frozen; routine version bumps off"
   ]
  },
  "island_runs": [
