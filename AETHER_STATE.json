@@ -1,8 +1,8 @@
 {
- "changed_at": "2026-12-31T10:52:03Z",
+ "changed_at": "2026-12-31T11:04:43Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
- "plan_updated": "2026-12-31T09:06:22Z",
+ "plan_updated": "2026-12-31T11:00:11Z",
  "stage": "1. Seven goals: one agent that holds them on the first island",
  "stages": {
   "0": "finished",
@@ -27,9 +27,25 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generation 0 is Mizar; no candidate of generation 1 passed the screen on islands 60001-60032",
+   "text": "Generation 0 is Mizar; generation 1 had no successor; generation 2 is screened on islands 54001-54040",
    "evidence": null,
    "how": "docs/DEVELOPMENT_PLAN.md section 6; Lab island/generation.py and generations.json. Screen, confirm the best, replace by the rule."
+  },
+  {
+   "id": "5.3",
+   "title": "The agent's own narrow proposer: a rule language and a small network",
+   "state": "now",
+   "text": "First version built, round 1 on islands 58001-58008; next a much richer language. Rounds are still started by the assistant",
+   "evidence": null,
+   "how": "docs/DEVELOPMENT_PLAN.md section 6 step 10; IDEAS.md 13; Lab island/rules.py, rulesmith.py, rulesets/."
+  },
+  {
+   "id": "5.4",
+   "title": "Cut off from outside: the agent goes on developing with nothing from outside",
+   "state": "later",
+   "text": "Waits for an accepted successor of the own proposer and for the loop to run without the assistant",
+   "evidence": null,
+   "how": "docs/GOALS.md section 0; docs/DEVELOPMENT_PLAN.md section 6 step 11."
   }
  ],
  "goals_held": {
@@ -59,14 +75,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T11:00:22Z 0c02d4f Record the own proposer and the cut-off in the state, architecture and ideas, so a new dialogue sees them",
+   "2026-12-31T10:56:50Z 2a0aa73 Aether-data: what the Owner had deleted on 31.12 (old sequence packs, ACE state, daily copies and bundles)",
    "2026-12-31T10:42:36Z a2f0dc1 Shared Core v11 (Owner, 31.12): size limits of the six repositories; once a day the assistant proposes what to delete",
    "2026-12-31T10:17:29Z efd1b1a Goals and plan: outside help is scaffolding, the agent is cut off in the end; its own narrow proposer (Owner, 31.12)",
    "2026-12-31T10:02:29Z adf08a1 Ideas: what generation 1 showed and what generation 2 tries",
    "2026-12-31T10:01:12Z 2065625 Plan: islands 54001-54040 are used by the generation 2 screen",
    "2026-12-31T09:56:11Z 9aba5fe Plan: the proposer is built, its first trial runs",
-   "2026-12-31T09:52:43Z 19aa2a7 Owner decisions: memory mark and 40 islands; trial of a language model as the program's proposer",
-   "2026-12-31T09:47:32Z 4e83159 Control Center: nothing folded away, only what is useful",
-   "2026-12-31T09:46:29Z 5884391 Ideas section 11: what blocks the goals, outside findings, proposed order"
+   "2026-12-31T09:52:43Z 19aa2a7 Owner decisions: memory mark and 40 islands; trial of a language model as the program's proposer"
   ],
   "Aether_Lab": [
    "2026-12-31T10:41:42Z 88d5368 Owner's size limits: Lab 500 MiB, private data 1024 MiB, 50 MiB a file; island lives are kept gzipped",
@@ -83,16 +99,14 @@
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
    "2026-12-29T18:05:17Z 0cf4090 The state of work has one source in ecooorg/Aether: register copy and local queue retired, documents follow",
    "2026-12-29T17:52:27Z 949e0db Sync project execution register view from Aether",
-   "2026-12-29T17:52:12Z 45a130a Queue says that the repository is frozen; routine version bumps off",
-   "2026-12-29T09:29:20Z 368f312 Reopen the champion to challengers (Owner decision 2026-12-29)"
+   "2026-12-29T17:52:12Z 45a130a Queue says that the repository is frozen; routine version bumps off"
   ],
   "Aether_Reverse": [
    "2026-12-31T09:09:19Z 1016cfc Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
    "2026-12-29T18:09:30Z fe99e24 Rules say what is frozen; documents follow the one source",
    "2026-12-29T18:05:17Z 473830b The state of work has one source in ecooorg/Aether: register copy and local queue retired, documents follow",
    "2026-12-29T17:52:30Z 169fe44 Sync project execution register view from Aether",
-   "2026-12-29T17:52:15Z bb66adb Queue says that the repository is frozen; routine version bumps off",
-   "2026-12-29T09:29:24Z 0cb5176 Reopen the champion to challengers (Owner decision 2026-12-29)"
+   "2026-12-29T17:52:15Z bb66adb Queue says that the repository is frozen; routine version bumps off"
   ]
  },
  "island_runs": [
