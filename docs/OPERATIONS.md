@@ -73,7 +73,7 @@ The Owner's page, https://cc.ecooorg.workers.dev. Code: `control-center/` (page 
 
 The first screen answers one question in pictures, with as few words as possible (Owner, 31.12): how far the seven goals are reached and how that
 grows. Top: the number of goals reached; one bar per goal with the share of unseen islands on which it is met, the 90% line and the mark of the first
-agent; two column charts, agent by agent (goals reached, exam solved). **Day by day** (Owner, 31.12): the direction against
+agent; two column charts, version by version (average score over the goals, exam). Every block says in one plain sentence what it shows (Owner, 31.12). **Day by day** (Owner, 31.12): the direction against
 yesterday and a week ago (progress, no change, regress: goals reached, or the mean share by 2 points and more), each goal day by day
 with what it moved, the last seven days in columns, the work of each day, and how long the agent has not changed. Work is not progress and is shown apart. Islands 62001-62040 are
 only shown: no successor is chosen and nothing is trained on them. Below it: what needs the Owner's decision (only when something does), what runs

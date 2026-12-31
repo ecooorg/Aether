@@ -105,6 +105,8 @@ const shareOf = (agent, n) => Math.min(...agent.islands[n].map(([held, of]) => (
 const reached = (agent, n) => agent.islands[n].every(([held, of]) => of >= COUNTED && held >= NEEDED * of);
 
 const TALL = 108;
+// one number for an agent: the average over the goals of the share of islands on which each is met
+const score = (agent, goals) => goals.reduce((sum, g) => sum + shareOf(agent, g.number), 0) / goals.length;
 
 function columns(heading, history, value, most, told) {
   const box = el('figure');
@@ -131,9 +133,8 @@ function renderGoals() {
   const latest = Object.values(Object.fromEntries(Object.entries(data.state?.days?.days || {}).sort())).map((d) => d.result).filter(Boolean).at(-1);
   const [first, now] = [history[0], latest || history.at(-1)];
   const count = (agent) => goals.filter((g) => reached(agent, g.number)).length;
-  const gain = count(now) - count(first);
   put('hero', el('b', String(count(now))), el('span', `of ${goals.length} goals reached`),
-    el('em', `${gain >= 0 ? '+' : '−'}${Math.abs(gain)} since the first agent`));
+    el('em', `average score ${percent(score(now, goals))}; the first version had ${percent(score(first, goals))}`));
   put('goals', ...goals.map((g) => {
     const [share, was, done] = [shareOf(now, g.number), shareOf(first, g.number), reached(now, g.number)];
     const item = el('li', null, { class: done ? 'done' : '', title: g.about });
@@ -149,13 +150,13 @@ function renderGoals() {
     return item;
   }));
   put('charts',
-    columns(`Goals reached, of ${goals.length}`, history, count, goals.length, String),
-    columns('Exam solved', history, (agent) => agent.exam, 1, percent));
-  put('candidate', candidate ? `Not yet accepted: ${candidate.name}, exam ${percent(candidate.from)} → ${percent(candidate.to)}` : '');
-  put('measured', measured ? `Measured on ${islandsOf(measured.seeds)} islands never practised, ${new Date(measured.on).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}` : '');
+    columns('Average score over the 7 goals', history, (agent) => score(agent, goals), 1, percent),
+    columns('Exam: tasks solved', history, (agent) => agent.exam, 1, percent));
+  put('candidate', candidate ? `Being tested, not part of the agent yet: ${candidate.name}. In a separate test the exam went from ${percent(candidate.from)} to ${percent(candidate.to)}.` : '');
+  put('measured', measured ? `All versions took the same test: ${islandsOf(measured.seeds)} islands never used for practice.` : '');
 }
 
-const WAYS = { progress: '▲ Progress', regress: '▼ Regress', same: '● No change', mixed: '◆ Better in one, worse in another' };
+const WAYS = { progress: '▲ Better', regress: '▼ Worse', same: '● No change', mixed: '◆ Better in one, worse in another' };
 const signed = (n, unit = '') => `${n > 0 ? '+' : n < 0 ? '−' : '±'}${Math.abs(n)}${unit}`;
 const day = (date) => new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
@@ -166,7 +167,7 @@ function renderDays() {
   if (!made) return;
   const lines = made.compared.map(({ name, way, held, mean }) => {
     const line = el('p', null, { class: `way ${way}` });
-    line.append(el('b', WAYS[way]), el('span', ` since ${name}: goals ${signed(held)}, average share ${signed(Math.round(100 * mean), ' points')}`));
+    line.append(el('b', WAYS[way]), el('span', ` than ${name === 'yesterday' ? 'yesterday' : name === 'a week ago' ? 'a week ago' : 'on the first day'}: goals reached ${signed(held)}, average score ${signed(Math.round(100 * mean), ' points')}`));
     return line;
   });
   put('verdicts', ...(lines.length ? lines : [el('p', 'First measured day. A direction appears tomorrow.', { class: 'muted' })]));
@@ -186,21 +187,18 @@ function renderDays() {
     return item;
   }));
   const history = made.days.map((d) => ({ ...d, name: day(d.date) }));
-  put('daycharts',
-    columns(`Goals reached, of ${goals.length}`, history, (d) => d.held, goals.length, String),
-    columns('Average share of islands', history, (d) => d.mean, 1, percent),
-    columns('Exam solved', history, (d) => d.exam, 1, percent));
+  put('daycharts', columns('Average score over the 7 goals', history, (d) => d.mean, 1, percent));
   const table = el('table');
   const head = el('tr');
-  head.append(...['Day', 'Lives', 'Variants tried', 'New agent', 'Sec./life'].map((t) => el('th', t)));
+  head.append(...['Day', 'Test runs', 'Changed copies tried', 'Main agent'].map((t) => el('th', t)));
   table.append(head, ...made.work.slice().reverse().map((w) => {
     const row = el('tr');
-    row.append(...[day(w.date), w.lives.toLocaleString('en-GB'), w.variants.toLocaleString('en-GB'), w.changed ? 'yes' : '—', w.seconds ? String(Math.round(w.seconds)) : '—']
+    row.append(...[day(w.date), w.lives.toLocaleString('en-GB'), w.variants.toLocaleString('en-GB'), w.changed ? 'replaced' : 'same']
       .map((t) => el('td', t)));
     return row;
   }));
   put('work', table);
-  put('unchanged', `Last measured ${day(made.days.at(-1).date)}, every night on the same islands. The agent has not changed for ${made.unchanged} ${made.unchanged === 1 ? 'day' : 'days'}.`);
+  put('unchanged', `Last measured ${day(made.days.at(-1).date)}. The main agent has been the same for ${made.unchanged} ${made.unchanged === 1 ? 'day' : 'days'}.`);
 }
 
 function renderAttention() {

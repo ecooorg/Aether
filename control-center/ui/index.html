@@ -24,23 +24,29 @@
 <div id="panel" hidden>
   <section class="dash">
     <h2>Goals</h2>
+    <p class="explain">An island is a small world with hidden laws. The agent lives there for a week, then takes an exam. A goal is reached when the agent meets it on 90% of the test islands.</p>
     <div id="hero" class="hero"></div>
     <ul id="goals" class="meters"></ul>
-    <p class="key"><i class="k-fill"></i> share of islands <i class="k-need"></i> needed, 90% <i class="k-was"></i> first agent</p>
+    <p class="key"><i class="k-fill"></i> islands where met <i class="k-need"></i> needed, 90% <i class="k-was"></i> first agent</p>
   </section>
 
   <section class="dash" id="days" hidden>
     <h2>Day by day</h2>
+    <p class="explain">The same test every night. Is the agent getting better?</p>
     <div id="verdicts"></div>
-    <ul id="bygoal" class="bygoal"></ul>
-    <p class="muted">Each bar is one day; green is at 90% or above. On the right: today, and points moved since the day before.</p>
     <div id="daycharts" class="charts"></div>
-    <div id="work" class="scroll"></div>
+    <h3>Each goal</h3>
+    <ul id="bygoal" class="bygoal"></ul>
+    <p class="muted">One bar is one day, green means reached. On the right: today, and the change since yesterday.</p>
+    <h3>Work done (effort, not progress)</h3>
+    <div id="work" class="scroll worktable"></div>
+    <p class="muted">A test run is one week of an agent on one island. A changed copy is tried in the hope of finding a better agent.</p>
     <p id="unchanged" class="muted"></p>
   </section>
 
   <section class="dash">
-    <h2>Progress, agent by agent</h2>
+    <h2>Versions of the agent, oldest to newest</h2>
+    <p class="explain">Has the agent grown since it was first built? Higher is better.</p>
     <div id="charts" class="charts"></div>
     <p id="candidate" class="muted"></p>
     <p id="measured" class="muted"></p>
