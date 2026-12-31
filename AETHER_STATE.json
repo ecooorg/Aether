@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T12:36:13Z",
+ "changed_at": "2026-12-31T12:48:35Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T12:23:51Z",
@@ -75,14 +75,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T12:40:20Z 07f1c8c Ideas: what was started or proposed in the conversations and then left",
    "2026-12-31T12:23:51Z be0835c Progress: generation 3 and round 3 of the own proposer under way",
    "2026-12-31T11:58:12Z 0b7c907 Plan: islands of generation 3 and of the relearning trial",
    "2026-12-31T11:36:11Z 02f2c4e State before the next conversation: generation 2 had no successor, own proposer round 1, intuition probe",
    "2026-12-31T11:05:46Z 229a035 State of the intuition network brought up to date",
    "2026-12-31T11:00:22Z 0c02d4f Record the own proposer and the cut-off in the state, architecture and ideas, so a new dialogue sees them",
    "2026-12-31T10:56:50Z 2a0aa73 Aether-data: what the Owner had deleted on 31.12 (old sequence packs, ACE state, daily copies and bundles)",
-   "2026-12-31T10:42:36Z a2f0dc1 Shared Core v11 (Owner, 31.12): size limits of the six repositories; once a day the assistant proposes what to delete",
-   "2026-12-31T10:17:29Z efd1b1a Goals and plan: outside help is scaffolding, the agent is cut off in the end; its own narrow proposer (Owner, 31.12)"
+   "2026-12-31T10:42:36Z a2f0dc1 Shared Core v11 (Owner, 31.12): size limits of the six repositories; once a day the assistant proposes what to delete"
   ],
   "Aether_Lab": [
    "2026-12-31T12:16:36Z 56f4019 Sets of rules written by hand to try relearning a changed law (development only)",
@@ -113,13 +113,13 @@
   {
    "title": "island relearn-dev2-56001",
    "started": "2026-12-31T12:16:40Z",
-   "status": "queued",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52963006979"
   },
   {
    "title": "island rules-r3",
    "started": "2026-12-31T12:06:50Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52961633792"
   },
   {
