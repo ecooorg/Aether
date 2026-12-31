@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T09:48:37Z",
+ "changed_at": "2026-12-31T09:52:55Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T09:06:22Z",
@@ -27,7 +27,7 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generation 0 is Mizar; generation 1 is screened on islands 60001-60032",
+   "text": "Generation 0 is Mizar; no candidate of generation 1 passed the screen on islands 60001-60032",
    "evidence": null,
    "how": "docs/DEVELOPMENT_PLAN.md section 6; Lab island/generation.py and generations.json. Screen, confirm the best, replace by the rule."
   }
@@ -59,24 +59,24 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T09:52:43Z 19aa2a7 Owner decisions: memory mark and 40 islands; trial of a language model as the program's proposer",
    "2026-12-31T09:47:32Z 4e83159 Control Center: nothing folded away, only what is useful",
    "2026-12-31T09:46:29Z 5884391 Ideas section 11: what blocks the goals, outside findings, proposed order",
    "2026-12-31T09:33:15Z 6f5cd7a Scheduler: a list of runs refused for a while asks nothing of the Owner",
    "2026-12-31T09:30:36Z c4d8ecc Control Center: the first screen shows the goals and the progress in pictures; the rest is folded away",
    "2026-12-31T09:28:43Z e23b7d8 Shared Core v10 (Owner, 31.12): Lab is the home of the agent and of its judge; results are read without being asked",
    "2026-12-31T09:20:18Z e977a14 Control Center: each goal shows the islands the agent of now holds it on",
-   "2026-12-31T09:17:41Z e5a5ccf Ideas: the network is kept by its rule; older agents compared with Mizar by islands",
-   "2026-12-31T09:06:57Z d06f308 Docs: the goal is stated in one place (Goals, section 0); outdated rules, steps and links corrected (Owner, 31.12)"
+   "2026-12-31T09:17:41Z e5a5ccf Ideas: the network is kept by its rule; older agents compared with Mizar by islands"
   ],
   "Aether_Lab": [
+   "2026-12-31T09:52:40Z a36713e Judge: memory is not counted where the forgetful copy solves more than half (Owner, 31.12); generation 1 screen result",
    "2026-12-31T09:32:28Z accecf0 Docs: the Lab is the home of the agent and of its judge (Shared Core v10)",
    "2026-12-31T09:29:22Z 3432b46 island: count an agent's goals for the Owner's page",
    "2026-12-31T09:16:54Z 738cef9 island: an island that measures no day-one share no longer stops the report",
    "2026-12-31T09:09:14Z ea2d928 Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
    "2026-12-31T09:02:29Z 334997d agent: a home for the agent that evolution by generations replaces (passport, history, memory); islands know it as 'aether' (Owner, 31.12)",
    "2026-12-31T08:07:32Z 6bb7f8d island: generations - the rule by which a successor takes the base's place, and generation 1",
-   "2026-12-31T05:44:22Z 49ff0fe island: switch `intuit` - the agent asks the intuition network about acts it never tried",
-   "2026-12-31T00:56:43Z 9945b9f island: the memory mark is not measured, not a crash, where the exam has no first-day share"
+   "2026-12-31T05:44:22Z 49ff0fe island: switch `intuit` - the agent asks the intuition network about acts it never tried"
   ],
   "Aether_Genesis": [
    "2026-12-31T09:09:17Z 93ff2e9 Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",

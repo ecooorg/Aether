@@ -32,7 +32,7 @@ Plan of 2026-12-31T09:06:22Z (UTC). Stage 1. Seven goals: one agent that holds t
 | Open step | State | What |
 | --- | --- | --- |
 | 1.12 A small network for intuition about laws | next | The network forecasts new acts far better than the agent's regression; next it is built into the agent |
-| 5.2 Evolution by generations: a better successor takes the base's place | **under way** | Generation 0 is Mizar; generation 1 is screened on islands 60001-60032 |
+| 5.2 Evolution by generations: a better successor takes the base's place | **under way** | Generation 0 is Mizar; no candidate of generation 1 passed the screen on islands 60001-60032 |
 
 How to go on with each:
 
