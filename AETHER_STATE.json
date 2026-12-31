@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T16:19:31Z",
+ "changed_at": "2026-12-31T16:21:08Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T12:23:51Z",
@@ -91,24 +91,24 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T16:20:55Z d3839e6 Control Center: every goal day by day; the goals are shown on the same control islands (62001-62040)",
    "2026-12-31T15:56:08Z 823355e Plan: the control islands are closed to selection and training in code",
    "2026-12-31T15:51:41Z 1fbd45d Control Center: the page is told how many variants were tried, not their names",
    "2026-12-31T15:51:08Z 88a58e1 Control Center: the day table fits a phone; a comparison is named by what it compares with",
    "2026-12-31T15:50:42Z 6593235 Control Center: day by day — direction against yesterday and a week ago; one step under way, step texts within the limit",
    "2026-12-31T15:01:42Z e0d4837 State: generation 4 screen started; the step up the ladder is due; rating",
    "2026-12-31T14:57:45Z 5d46fd8 State: generation 3 had no successor, round 5 running, a life is faster",
-   "2026-12-31T14:09:37Z 3306fa9 Plan: program worlds as a rung of a new kind; a faster agent judged by Reverse (Owner decisions 31.12)",
-   "2026-12-31T13:33:44Z d8ce6a9 Ladder: what is and is not measured on the far island"
+   "2026-12-31T14:09:37Z 3306fa9 Plan: program worlds as a rung of a new kind; a faster agent judged by Reverse (Owner decisions 31.12)"
   ],
   "Aether_Lab": [
+   "2026-12-31T16:20:31Z 7dfa67a island: no speed for days measured afterwards",
+   "2026-12-31T16:20:17Z 0cdbfa1 island: the agents of 29 and 30.12 on the control islands",
+   "2026-12-31T16:19:36Z 2cd0cce island: the day 2026-12-31",
    "2026-12-31T16:17:47Z 8dedd17 island: the day 2026-12-31",
    "2026-12-31T16:14:41Z c43d3f4 island: generation 4 had no successor",
    "2026-12-31T16:14:26Z d777da5 island: the day 2026-12-31",
    "2026-12-31T15:56:05Z 746f798 island: the control islands are only shown; nothing is chosen or learned from them, and a proposed change cannot ask for the island's number",
-   "2026-12-31T15:51:43Z 625e2fb island: the work of 29-31.12, from the series kept",
-   "2026-12-31T15:49:31Z 2ea4675 island: the project day by day, measured every night on the same islands (Owner, 31.12)",
-   "2026-12-31T15:01:04Z 612a5b6 Generation 4 screen: four changes written by the open model (outside work) and two rule sets of round 4",
-   "2026-12-31T14:50:51Z 0613100 Generation 3 had no successor; round 5 of the own proposer on islands 58033-58040"
+   "2026-12-31T15:51:43Z 625e2fb island: the work of 29-31.12, from the series kept"
   ],
   "Aether_Genesis": [
    "2026-12-31T09:09:17Z 93ff2e9 Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
