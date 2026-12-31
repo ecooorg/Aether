@@ -1,8 +1,8 @@
 {
- "changed_at": "2026-12-31T12:04:30Z",
+ "changed_at": "2026-12-31T12:26:36Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
- "plan_updated": "2026-12-31T11:05:46Z",
+ "plan_updated": "2026-12-31T12:23:51Z",
  "stage": "1. Seven goals: one agent that holds them on the first island",
  "stages": {
   "0": "finished",
@@ -27,17 +27,17 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generation 0 is Mizar; generations 1 and 2 had no successor (2 of the 10 that would end the program's proposals)",
+   "text": "Generation 0 is Mizar; generations 1 and 2 had no successor; generation 3 screen running on 55001-55040",
    "evidence": null,
-   "how": "docs/DEVELOPMENT_PLAN.md section 6; Lab island/generation.py and generations.json. Start generation 3: `python -m island.generation propose` (two by the program, up to three by the assistant), screen on 40 unused islands, confirm the best."
+   "how": "Series gen3-screen-a (base and two program candidates, 55001-55040); gen3-screen-b adds the best relearning candidate (development: relearn-dev-56001, relearn-dev2-56001) and the best rule sets on the same islands; then `python -m island.generation compare`, enter in generations.json, confirm any that passes."
   },
   {
    "id": "5.3",
    "title": "The agent's own narrow proposer: a rule language and a small network",
    "state": "now",
-   "text": "Round 1 done (best +0.32 on 8 islands, not confirmed), round 2 on 58009-58016; next a much richer rule language",
+   "text": "Rounds 1 and 2 done (+0.32, +0.17 on 8 islands, unconfirmed); language can now forget and sees itself; round 3 running",
    "evidence": null,
-   "how": "Read run rules-r2 (52957327629, Aether-data lab/island/rules-r2-*/), then `python -m island.rulesmith next --kept r1 r2 --lives <r1> <r2> --base <Mizar> --out island/rulesets/r3.json`; a set that stays ahead goes to a generation. Qwen for comparison: Kaggle econgo/aether-proposer-1, read replies, `python -m island.proposer check`, read by eye before any run. Then language v2 (IDEAS.md 13): with the default rules the agent stays the base exactly (tests/test_rules.py)."
+   "how": "Read run rules-r3 (Aether-data lab/island/rules-r3-*/), then `python -m island.rulesmith next --kept r1 r2 r3 ...`; confirm the leaders of the rounds on unused islands (gen3-screen-b). Next of IDEAS.md 13: memory cells, more decisions (rest, gather), words built from good pieces, then a workflow that runs rounds without the assistant."
   },
   {
    "id": "5.4",
@@ -75,24 +75,24 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T12:23:51Z be0835c Progress: generation 3 and round 3 of the own proposer under way",
    "2026-12-31T11:58:12Z 0b7c907 Plan: islands of generation 3 and of the relearning trial",
    "2026-12-31T11:36:11Z 02f2c4e State before the next conversation: generation 2 had no successor, own proposer round 1, intuition probe",
    "2026-12-31T11:05:46Z 229a035 State of the intuition network brought up to date",
    "2026-12-31T11:00:22Z 0c02d4f Record the own proposer and the cut-off in the state, architecture and ideas, so a new dialogue sees them",
    "2026-12-31T10:56:50Z 2a0aa73 Aether-data: what the Owner had deleted on 31.12 (old sequence packs, ACE state, daily copies and bundles)",
    "2026-12-31T10:42:36Z a2f0dc1 Shared Core v11 (Owner, 31.12): size limits of the six repositories; once a day the assistant proposes what to delete",
-   "2026-12-31T10:17:29Z efd1b1a Goals and plan: outside help is scaffolding, the agent is cut off in the end; its own narrow proposer (Owner, 31.12)",
-   "2026-12-31T10:02:29Z adf08a1 Ideas: what generation 1 showed and what generation 2 tries"
+   "2026-12-31T10:17:29Z efd1b1a Goals and plan: outside help is scaffolding, the agent is cut off in the end; its own narrow proposer (Owner, 31.12)"
   ],
   "Aether_Lab": [
+   "2026-12-31T12:16:36Z 56f4019 Sets of rules written by hand to try relearning a changed law (development only)",
+   "2026-12-31T12:06:46Z ba97b61 Own proposer: round 3 in the richer language, on islands 58017-58024",
    "2026-12-31T11:51:04Z 6334106 Rule language: the agent may forget what is contradicted; rules see strength, day, late errors and a new contradiction",
    "2026-12-31T11:34:56Z 7844b7b Generation 2: no candidate passed the screen; round 2 of the own proposer",
    "2026-12-31T10:41:42Z 88d5368 Owner's size limits: Lab 500 MiB, private data 1024 MiB, 50 MiB a file; island lives are kept gzipped",
    "2026-12-31T10:17:31Z 61dac2c Changes by an outside model count as outside work (Owner, 31.12)",
    "2026-12-31T10:16:44Z 3c8b305 The agent's own proposer: a small language of its behaviour and a proposer that learns from its own lives (Owner, 31.12)",
-   "2026-12-31T10:13:16Z a45f992 Proposer on Kaggle: name the CUDA driver for the build",
-   "2026-12-31T10:01:13Z 234314a Generation 2: two program proposals and three assistant candidates, screen on islands 54001-54040",
-   "2026-12-31T09:55:50Z a54d3c1 Proposer: the script that runs the open model on a free Kaggle GPU (writes text only)"
+   "2026-12-31T10:13:16Z a45f992 Proposer on Kaggle: name the CUDA driver for the build"
   ],
   "Aether_Genesis": [
    "2026-12-31T09:09:17Z 93ff2e9 Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
@@ -111,6 +111,18 @@
  },
  "island_runs": [
   {
+   "title": "island relearn-dev2-56001",
+   "started": "2026-12-31T12:16:40Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52963006979"
+  },
+  {
+   "title": "island rules-r3",
+   "started": "2026-12-31T12:06:50Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52961633792"
+  },
+  {
    "title": "island gen3-screen-a",
    "started": "2026-12-31T11:48:20Z",
    "status": "in_progress",
@@ -125,7 +137,7 @@
   {
    "title": "island relearn-dev-56001",
    "started": "2026-12-31T11:48:05Z",
-   "status": "in_progress",
+   "status": "queued",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52959089034"
   },
   {
@@ -157,18 +169,6 @@
    "started": "2026-12-31T08:07:42Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52928679272"
-  },
-  {
-   "title": "island gen1-screen-a",
-   "started": "2026-12-31T08:07:38Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52928671595"
-  },
-  {
-   "title": "island voyager-again",
-   "started": "2026-12-31T07:46:37Z",
-   "status": "failure",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52925016069"
   }
  ]
 }

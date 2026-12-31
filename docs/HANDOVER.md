@@ -29,30 +29,30 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 ## 2. Where the work stands
 
 <!-- BEGIN STATE: written by scripts/state.py -->
-Plan of 2026-12-31T11:05:46Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
+Plan of 2026-12-31T12:23:51Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
 
 | Open step | State | What |
 | --- | --- | --- |
 | 1.12 A small network for intuition about laws | next | Probed on all marks: it lifts the forgetful copy too, so memory cannot be measured; not put up as a candidate as it is |
-| 5.2 Evolution by generations: a better successor takes the base's place | **under way** | Generation 0 is Mizar; generations 1 and 2 had no successor (2 of the 10 that would end the program's proposals) |
-| 5.3 The agent's own narrow proposer: a rule language and a small network | **under way** | Round 1 done (best +0.32 on 8 islands, not confirmed), round 2 on 58009-58016; next a much richer rule language |
+| 5.2 Evolution by generations: a better successor takes the base's place | **under way** | Generation 0 is Mizar; generations 1 and 2 had no successor; generation 3 screen running on 55001-55040 |
+| 5.3 The agent's own narrow proposer: a rule language and a small network | **under way** | Rounds 1 and 2 done (+0.32, +0.17 on 8 islands, unconfirmed); language can now forget and sees itself; round 3 running |
 | 5.4 Cut off from outside: the agent goes on developing with nothing from outside | later | Waits for an accepted successor of the own proposer and for the loop to run without the assistant |
 
 How to go on with each:
 
 - **1.12** IDEAS.md 9. Make the help rest on what the agent itself remembers, probe again on development islands (Kaggle, Aether-data lab/island/intuition-kaggle), then a generation candidate.
-- **5.2** docs/DEVELOPMENT_PLAN.md section 6; Lab island/generation.py and generations.json. Start generation 3: `python -m island.generation propose` (two by the program, up to three by the assistant), screen on 40 unused islands, confirm the best.
-- **5.3** Read run rules-r2 (52957327629, Aether-data lab/island/rules-r2-*/), then `python -m island.rulesmith next --kept r1 r2 --lives <r1> <r2> --base <Mizar> --out island/rulesets/r3.json`; a set that stays ahead goes to a generation. Qwen for comparison: Kaggle econgo/aether-proposer-1, read replies, `python -m island.proposer check`, read by eye before any run. Then language v2 (IDEAS.md 13): with the default rules the agent stays the base exactly (tests/test_rules.py).
+- **5.2** Series gen3-screen-a (base and two program candidates, 55001-55040); gen3-screen-b adds the best relearning candidate (development: relearn-dev-56001, relearn-dev2-56001) and the best rule sets on the same islands; then `python -m island.generation compare`, enter in generations.json, confirm any that passes.
+- **5.3** Read run rules-r3 (Aether-data lab/island/rules-r3-*/), then `python -m island.rulesmith next --kept r1 r2 r3 ...`; confirm the leaders of the rounds on unused islands (gen3-screen-b). Next of IDEAS.md 13: memory cells, more decisions (rest, gather), words built from good pieces, then a workflow that runs rounds without the assistant.
 - **5.4** docs/GOALS.md section 0; docs/DEVELOPMENT_PLAN.md section 6 step 11.
 
 Judged once, under the older every-island rule: first learner 1, 3, 6; second learner 1, 3, 5, 6; third learner 3, 6, 7; voyager, second island 2, 6; keeper, causes days later 2.
 
 Last series on the islands:
 
+- 2026-12-31T12:16:40Z [island relearn-dev2-56001](https://github.com/ecooorg/Aether_Lab/actions/runs/52963006979): queued
+- 2026-12-31T12:06:50Z [island rules-r3](https://github.com/ecooorg/Aether_Lab/actions/runs/52961633792): queued
 - 2026-12-31T11:48:20Z [island gen3-screen-a](https://github.com/ecooorg/Aether_Lab/actions/runs/52959124158): in_progress
 - 2026-12-31T11:48:06Z [island gen3-screen-a](https://github.com/ecooorg/Aether_Lab/actions/runs/52959091435): cancelled
-- 2026-12-31T11:48:05Z [island relearn-dev-56001](https://github.com/ecooorg/Aether_Lab/actions/runs/52959089034): in_progress
-- 2026-12-31T11:35:00Z [island rules-r2](https://github.com/ecooorg/Aether_Lab/actions/runs/52957327629): success
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone
