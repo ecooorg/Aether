@@ -177,10 +177,10 @@ function renderDays() {
     columns('Exam solved', history, (d) => d.exam, 1, percent));
   const table = el('table');
   const head = el('tr');
-  head.append(...['Day', 'Lives', 'Candidates', 'New agent', 'Sec./life'].map((t) => el('th', t)));
+  head.append(...['Day', 'Lives', 'Variants tried', 'New agent', 'Sec./life'].map((t) => el('th', t)));
   table.append(head, ...made.work.slice().reverse().map((w) => {
     const row = el('tr');
-    row.append(...[day(w.date), w.lives.toLocaleString('en-GB'), String(w.candidates), w.changed ? 'yes' : '—', w.seconds ? String(Math.round(w.seconds)) : '—']
+    row.append(...[day(w.date), w.lives.toLocaleString('en-GB'), w.variants.toLocaleString('en-GB'), w.changed ? 'yes' : '—', w.seconds ? String(Math.round(w.seconds)) : '—']
       .map((t) => el('td', t)));
     return row;
   }));

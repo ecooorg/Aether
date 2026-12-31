@@ -24,7 +24,7 @@ test('only the last seven days are shown, and a book without a measurement shows
   assert.equal(week(book(days), 0.9, 24).days.length, 7);
   assert.deepEqual(week(book(days), 0.9, 24).compared.map((c) => c.name), ['yesterday', 'a week ago']);
   assert.equal(week(null, 0.9, 24), null);
-  assert.equal(week({ days: { '2027-01-01': { work: { lives: 1, candidates: [] } } } }, 0.9, 24), null);
+  assert.equal(week({ days: { '2027-01-01': { work: { lives: 1, variants: 0 } } } }, 0.9, 24), null);
 });
 
 test('the scheduler reads the days from their one source and the page shows them', () => {

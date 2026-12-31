@@ -37,7 +37,7 @@ export function week(book, needed, counted) {
     compared,
     unchanged: Math.round((Date.parse(now.date) - Date.parse(since)) / 86400e3),
     work: all.filter(([date]) => date > before(all.at(-1)[0], 7)).map(([date, d]) => ({
-      date, lives: d.work?.lives || 0, candidates: d.work?.candidates.length || 0, seconds: d.result?.seconds,
+      date, lives: d.work?.lives || 0, variants: d.work?.variants || 0, seconds: d.result?.seconds,
       changed: measured.some((m, k) => k && m.date === date && m.agent !== measured[k - 1].agent),
     })),
   };
