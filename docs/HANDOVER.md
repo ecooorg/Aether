@@ -22,6 +22,8 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
     finished series, check red runs in Aether, Aether_Lab and Aether-data, correct the course, keep new agents being launched without waiting for
     earlier ones, update docs/AGENT_RATING.md, report in one short plain Russian message, set the next check". Check with `list_triggers` that none of an
     earlier conversation is left; the ImmoGR tasks belong to another project;
+   - once a day (Owner, 31.12.2026), look into what the largest repositories hold, folder by folder, and propose to him with buttons what is long outdated or left
+     over from old lines and can be deleted. Delete nothing without his yes (he backs up all his repositories at least once a day);
    - the development of the agents neither stops nor slows: when a series runs, the next piece of work goes on beside it, and when one ends, the next starts.
 
 ## 2. Where the work stands
