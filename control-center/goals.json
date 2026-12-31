@@ -1,6 +1,10 @@
 {
- "about": "The seven goals, checked on the island. An agent is judged once, on islands it has never seen; the bars were fixed before. The second island so far asks goals 2 and 6 only. These marks needed every island; since 31.12 a goal is held on 90% of 32 islands and the agent evolves by generations.",
- "goals": [
+ "about": "A goal is held on 90% of the islands that measure it (at least 24 of 32 never tried). The agent evolves by generations.",
+ "now": {"name": "Mizar, generation 0", "at": "2026-12-31T09:06:00Z", "seeds": "28001-28032",
+    "url": "https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md",
+    "islands": {"1": [[25, 28], [32, 32]], "2": [[22, 32]], "3": [[32, 32]], "4": [[26, 32]], "5": [[26, 32]],
+      "6": [[32, 32]], "7": [[29, 32]]}},
+  "goals": [
   {"number": 1, "title": "Self", "about": "foretells what it will manage and notices a changed body"},
   {"number": 2, "title": "Memory", "about": "uses on day 7 what it learned on day 1"},
   {"number": 3, "title": "Curiosity", "about": "is drawn to what can be learned, not to noise"},

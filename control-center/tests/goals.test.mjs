@@ -2,12 +2,19 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-const { goals, agents } = JSON.parse(readFileSync(new URL('../goals.json', import.meta.url), 'utf8'));
+const { goals, agents, now } = JSON.parse(readFileSync(new URL('../goals.json', import.meta.url), 'utf8'));
 
 test('the page knows all seven goals and names only goals that exist', () => {
   assert.deepEqual(goals.map((g) => g.number), [1, 2, 3, 4, 5, 6, 7]);
   for (const agent of agents) {
     assert.ok(agent.passed.every((n) => n >= 1 && n <= 7) && new Set(agent.passed).size === agent.passed.length, agent.name);
     assert.ok(agent.exam > 0 && agent.exam <= 1 && Date.parse(agent.at) && agent.url.startsWith('https://'), agent.name);
+  }
+});
+
+test('the islands of the agent now are told for every goal', () => {
+  assert.deepEqual(Object.keys(now.islands), goals.map((g) => String(g.number)));
+  for (const parts of Object.values(now.islands)) {
+    for (const [held, of] of parts) assert.ok(held >= 0 && held <= of && of <= 32);
   }
 });

@@ -151,18 +151,21 @@ function renderResearch() {
 
 // The main work: which of the seven goals the best agent holds. Marks come from the judge of the island, not from this page.
 function renderGoals() {
-  const { goals, agents, about } = data.state?.goals || {};
-  if (!agents?.length) return put('best', 'No agent has been judged yet.');
-  const best = agents.reduce((a, b) => (b.passed.length > a.passed.length ? b : a));
-  put('best', `Best agent: ${best.name.toLowerCase()}, ${best.passed.length} of ${goals.length}. ${about}`);
+  const { goals, agents, about, now } = data.state?.goals || {};
+  if (!agents?.length || !now) return put('best', 'No agent has been judged yet.');
+  // a goal with two halves (the first) is held only when both are
+  const holds = (n) => now.islands[n].every(([held, of]) => of >= 24 && held >= 0.9 * of);
+  const count = goals.filter((g) => holds(g.number)).length;
+  put('best', `The agent now (${now.name}) holds ${count} of ${goals.length}. ${about}`);
   return put('goals', ...goals.map((g) => {
     const by = agents.filter((a) => a.passed.includes(g.number));
-    const held = best.passed.includes(g.number);
-    const item = el('li', null, { class: held ? 'done' : by.length ? 'now' : 'later' });
+    const held = holds(g.number);
+    const item = el('li', null, { class: held ? 'done' : 'later' });
     const text = el('div');
-    text.append(el('b', `${g.number}. ${g.title}`), el('em', held ? 'Held by the best agent' : by.length ? 'Held by another agent' : 'Not held yet'),
-      el('span', `${g.about}${by.length ? ` · passed by: ${by.map((a) => a.name.toLowerCase()).join(', ')}` : ''}`));
-    item.append(el('i', held ? '✓' : by.length ? '●' : '✕', { 'aria-hidden': 'true' }), text);
+    const share = now.islands[g.number].map(([n, of]) => `${n} of ${of}`).join(' and ');
+    text.append(el('b', `${g.number}. ${g.title}`), el('em', `${held ? 'Held' : 'Not held yet'}: ${share} islands`),
+      el('span', `${g.about}${by.length ? ` · once passed on every island by: ${by.map((a) => a.name.toLowerCase()).join(', ')}` : ''}`));
+    item.append(el('i', held ? '✓' : '✕', { 'aria-hidden': 'true' }), text);
     return item;
   }));
 }
