@@ -99,7 +99,7 @@ confirmations, then screenings.
 | 26001 to 26008 | Development of the switch `intuit`: which weights (31.12) |
 | 27001 to 27032 | Step 2 of the intuition network: Mizar with and without `intuit` (31.12) |
 | 28001 to 28032 | The first, second and third learners beside Mizar on the same islands: were old results lost (series old-and-new, 31.12) |
-| 62001 to 62040 | The same every night, for the Owner's page (day by day). Never used to choose a successor or to train |
+| 62001 to 62040 | The same every night, for the Owner's page (day by day). Never used to choose a successor or to train (refused in code, Lab `island/control.py`) |
 | 60001 to 60032 | Generation 1: screen of the base and seven candidates (31.12) |
 | 54001 to 54040 | Generation 2: screen of the base and five candidates (31.12) |
 | 55001 to 55040 | Generation 3: screen of the base and the candidates (31.12) |
