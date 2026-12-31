@@ -1,18 +1,18 @@
 {
   "schema_version": "2.0.0",
   "status": "verified",
-  "canonical_revision": "b23f6ae7e452c8efdc2c17d185bfeeae6d8daa3c",
+  "canonical_revision": "d06f30816891dbd4d7b4eae0a93e775bebf6ae59",
   "shared_core": {
     "version": "v9",
     "sha256": "bd65d285a89231f033cff11a01c7393c7118fcc5e3a687c5a98802a6a54f42b8"
   },
   "mirrors": {
     "ecooorg/Aether_Genesis": {
-      "revision": "18ad8c9eb41e8f4c517dcd3093ec318b000792e0",
+      "revision": "a9fb8dd64e24e460bf6f8be6105f76df0268b3c4",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         ".github/scripts/doc_paths_check.py": "85c3eaca180784b3be16f9ca350a94636861b34fe4de5e8a8576592d57f902c1",
-        "AGENTS.md": "1efa58c381825ef5a75f55a3267f313ed25d0eaa4ebe26979d986980fa7e09de",
+        "AGENTS.md": "cece1e9ca783e023dc415c580c0e3d07745559cb2fb07e33945cc2dce8e12e3b",
         "aether_shared_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
         "docs/SELF_IMPROVEMENT_SYNC.json": "3e94cbabe90dd10117cd84e9dfc4b2897cb9d68734bde928386fd0264a122967",
         "docs/SELF_IMPROVEMENT_SYNC.md": "4168906884f9d23401b9706323d58db301417d29703bf9e711312be1ff14460b",
@@ -22,11 +22,11 @@
       }
     },
     "ecooorg/Aether_Reverse": {
-      "revision": "583df00f8eb0cbe8da66ff4116bffa52730adf18",
+      "revision": "0c2933a85fb8e0ea8a18c474c32b30047586873c",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         ".github/scripts/doc_paths_check.py": "85c3eaca180784b3be16f9ca350a94636861b34fe4de5e8a8576592d57f902c1",
-        "AGENTS.md": "34d68dc989fa5f95737c6ae0ed0a840d53655c33a7b0cc4b29e2d24deca5f77b",
+        "AGENTS.md": "12a57ca3514cf7939b68469bb716a73861ec0689a4248f57c69ace71e331fe70",
         "aether/core/self_improvement_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
         "aether_shared_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
         "docs/SELF_IMPROVEMENT_SYNC.json": "3e94cbabe90dd10117cd84e9dfc4b2897cb9d68734bde928386fd0264a122967",
@@ -36,11 +36,11 @@
       }
     },
     "ecooorg/Aether_Lab": {
-      "revision": "618f695deba20d950d979041ea3cdd4df67cd45b",
+      "revision": "a43ccbf408bc94f1f866a651b4970bf8ae9cf895",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
         ".github/scripts/doc_paths_check.py": "85c3eaca180784b3be16f9ca350a94636861b34fe4de5e8a8576592d57f902c1",
-        "AGENTS.md": "c7ded29cf8acf98d0581cadbadee1c742f5b35c798211a97585257b5153e7f46",
+        "AGENTS.md": "957b04ae32455400fd3ed41ea9a4f766b0160ef32d92a62a7bc68f7ff5f6e96a",
         "aether_shared_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
         "docs/SELF_IMPROVEMENT_SYNC.json": "3e94cbabe90dd10117cd84e9dfc4b2897cb9d68734bde928386fd0264a122967",
         "docs/SELF_IMPROVEMENT_SYNC.md": "4168906884f9d23401b9706323d58db301417d29703bf9e711312be1ff14460b",
@@ -53,15 +53,15 @@
       }
     },
     "ecooorg/Aether-data": {
-      "revision": "d81fbc9ee62cc57ac9a9aa0a5b99f2e756cb8b07",
+      "revision": "dd42130aa8146506c3468c86464c739ab090b50e",
       "files": {
         ".github/scripts/agents-core-check.mjs": "08d585be7041558126d30dfc55ebfad321ee09839b3041a2dfa6f9f38078159e",
-        "AGENTS.md": "139d85f5c8d5762f2009b40b59e6f472b594b866895383a33068c0dc45f40405",
+        "AGENTS.md": "08405966c0cd0f0519bee1c0d5da65fe914ac9bfd7ed0846a31dd7f8962859ea",
         "aether_shared_outcomes.py": "c532a4980571278e384c552959222f068e23e778fe0e816780ac4a8471afcb2d",
         "docs/SELF_IMPROVEMENT_SYNC.json": "3e94cbabe90dd10117cd84e9dfc4b2897cb9d68734bde928386fd0264a122967",
         "docs/SELF_IMPROVEMENT_SYNC.md": "4168906884f9d23401b9706323d58db301417d29703bf9e711312be1ff14460b"
       }
     }
   },
-  "workflow_run_id": "52586647994"
+  "workflow_run_id": "52936861715"
 }
