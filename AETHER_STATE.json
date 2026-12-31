@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T09:35:35Z",
+ "changed_at": "2026-12-31T09:48:37Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T09:06:22Z",
@@ -59,14 +59,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T09:47:32Z 4e83159 Control Center: nothing folded away, only what is useful",
+   "2026-12-31T09:46:29Z 5884391 Ideas section 11: what blocks the goals, outside findings, proposed order",
    "2026-12-31T09:33:15Z 6f5cd7a Scheduler: a list of runs refused for a while asks nothing of the Owner",
    "2026-12-31T09:30:36Z c4d8ecc Control Center: the first screen shows the goals and the progress in pictures; the rest is folded away",
    "2026-12-31T09:28:43Z e23b7d8 Shared Core v10 (Owner, 31.12): Lab is the home of the agent and of its judge; results are read without being asked",
    "2026-12-31T09:20:18Z e977a14 Control Center: each goal shows the islands the agent of now holds it on",
    "2026-12-31T09:17:41Z e5a5ccf Ideas: the network is kept by its rule; older agents compared with Mizar by islands",
-   "2026-12-31T09:06:57Z d06f308 Docs: the goal is stated in one place (Goals, section 0); outdated rules, steps and links corrected (Owner, 31.12)",
-   "2026-12-31T09:02:33Z 9d51c42 Plan section 6: the base agent has a home in Lab agent/; weights learned on generated worlds may be published (Owner, 31.12)",
-   "2026-12-31T08:31:47Z 4013776 Record the night mixtures asked again on 25001-25032: level with Mizar, none takes its place; rating rebuilt"
+   "2026-12-31T09:06:57Z d06f308 Docs: the goal is stated in one place (Goals, section 0); outdated rules, steps and links corrected (Owner, 31.12)"
   ],
   "Aether_Lab": [
    "2026-12-31T09:32:28Z accecf0 Docs: the Lab is the home of the agent and of its judge (Shared Core v10)",
@@ -99,7 +99,7 @@
   {
    "title": "island gen1-screen-b",
    "started": "2026-12-31T08:07:42Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52928679272"
   },
   {
