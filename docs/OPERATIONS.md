@@ -73,24 +73,22 @@ The Owner's page, https://cc.ecooorg.workers.dev. Code: `control-center/` (page 
 
 The first screen answers one question in pictures, with as few words as possible (Owner, 31.12): how far the seven goals are reached and how that
 grows. Top: the number of goals reached; one bar per goal with the share of unseen islands on which it is met, the 90% line and the mark of the first
-agent; two column charts, agent by agent (goals reached, exam solved). Below it: what needs the Owner's decision (only when something does), and
-folded away: what runs now with the Stop button, the plan in short, the closed line of number sequences, the log. A banner above all appears only
-when the scheduler is silent.
+agent; two column charts, agent by agent (goals reached, exam solved). Below it: what needs the Owner's decision (only when something does), what runs
+now with the Stop button, and the steps under way and next. Nothing is folded away or dropped down, and nothing about finished lines of work is shown
+(Owner: an English page with only what is useful). A banner above all appears only when the scheduler is silent.
 
 | What | Single source | Reaches the page |
 | --- | --- | --- |
 | Goals and progress | `control-center/goals.json`, list `history`: one entry per agent, counted by `python -m island.progress` (Lab) on the same unseen islands | within two minutes |
 | Stages and steps | `AETHER_PROGRESS.json` | within two minutes |
 | Running work | GitHub Actions, read by the scheduler | within about a minute |
-| Closed line | `AETHER_SCOREBOARD.json`, `control-center/measurements.json` | does not change any more |
 
 The scheduler reads the files again after every commit to `main` of Aether; nothing has to be deployed for new numbers. The
 [execution register](../AETHER_EXECUTION_REGISTER.md) and `AETHER_STATE.json` are made from the same `AETHER_PROGRESS.json`: `state.yml` rebuilds both after every
 change of the plan and once an hour and fails if they do not agree with it; `checks.yml` compares the register too.
 
 A button only writes the wish; the scheduler acts on it within a minute. **Stop everything** cancels series on the islands, rounds, relays, sessions and
-comparisons, and nothing new starts. The buttons for practice sessions of the champion were taken off the page with
-the closed line.
+comparisons, and nothing new starts.
 
 The Workers share the KV namespace `AETHER_CONTROL_CENTER`: `world:control` is written by `cc` after the Owner's GitHub sign-in (same-origin requests only),
 `world:state` by the scheduler. Both are working copies. The scheduler's GitHub token is a secret of `ecooorg-scheduler` set by the Owner; the browser never
