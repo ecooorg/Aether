@@ -176,9 +176,9 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generation 0 is Mizar; generations 1, 2 and 3 had no successor",
+   "text": "Generations 1, 2 and 3 had no successor; generation 4 (changes of the open model, leaders of the rules) is being screened on 57001-57040",
    "evidence": null,
-   "how": "Choose the candidates of generation 4 (leaders of the rounds of the own proposer, changes from the open model, parts of IDEAS.md), screen them on unused islands, then `python -m island.generation compare` and enter in Lab island/generations.json. Three generations without a successor: section 7 step 2 asks for the next rung."
+   "how": "Read gen4-screen (candidates in Lab island/generations.json), `python -m island.generation compare`, enter the result, confirm any that passes. Three generations without a successor: docs/DEVELOPMENT_PLAN.md section 7 step 2 asks for the next rung (step 5.5)."
   },
   {
    "id": "5.3",
@@ -192,7 +192,7 @@
    "id": "5.5",
    "title": "The ladder: harder islands, exams and competitors made ahead, so development never stops",
    "state": "now",
-   "text": "Written into the plan 31.12; rung 2 (far island) exists; its island-by-island marks come first",
+   "text": "Written into the plan 31.12; three generations without a successor, so the step up is due; rung 2 (far island) exists, its island-by-island marks come first",
    "evidence": null,
    "how": "docs/DEVELOPMENT_PLAN.md section 7: marks of the far island counted per island, the replacement rule reading both rungs, the program that decides when to go up, the generator of rung 3, the adapter for outside competitors."
   },
