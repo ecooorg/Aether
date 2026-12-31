@@ -576,7 +576,7 @@ holds all seven goals in one agent. In the order proposed for trial:
 
 ## 11. How to move faster: what blocks, and what was found outside (31.12.2026)
 
-Asked by the Owner. **Proposals, none decided or tried.** Sources were read as abstracts and pages, not their code.
+Asked by the Owner. **Proposals.** The Owner approved 1 and the trial of 4 (below) the same day; nothing of 2 to 4 is tried yet. Sources were read as abstracts and pages, not their code.
 
 **What our own records say** (Mizar, every island it has lived with all arms; files in `Aether-data` `lab/island/`):
 
@@ -592,8 +592,9 @@ Asked by the Owner. **Proposals, none decided or tried.** Sources were read as a
 
 - **The memory mark cannot be met on 33 of 144 islands (22.9%).** It asks the agent for at least twice the share of its forgetful
   copy, and there that copy already solves more than half. The most any agent like this one could reach is about 77%, below the 90%
-  bar. Proposal (a change of the judge, so the Owner's decision): count memory only where the forgetful copy solves at most half, on
-  40 islands so that at least 24 measure it. It leaves the demand as it is wherever it can be met; verdicts given stay.
+  bar. **Decided by the Owner (31.12):** memory is counted only where the forgetful copy solves at most half, and exams are on
+  40 islands. It leaves the demand as it is wherever it can be met; verdicts given stay. A limit to watch: a much better agent may
+  make its forgetful copy solve more than half on most islands, and then memory needs a richer world (stage 2).
 - Understanding fails on relearning after a law changes (six of six failures on islands 28001-28032), never on unseen acts.
   Growth fails on a fall between days, never on catching harm.
 

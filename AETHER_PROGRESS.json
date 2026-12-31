@@ -176,7 +176,7 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generation 0 is Mizar; generation 1 is screened on islands 60001-60032",
+   "text": "Generation 0 is Mizar; no candidate of generation 1 passed the screen on islands 60001-60032",
    "evidence": null,
    "how": "docs/DEVELOPMENT_PLAN.md section 6; Lab island/generation.py and generations.json. Screen, confirm the best, replace by the rule."
   }

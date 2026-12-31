@@ -11,7 +11,7 @@ One stage follows from another; inside a stage several tracks run side by side (
 | Stage | What | Goals it moves | Done when | Needs |
 | --- | --- | --- | --- | --- |
 | 0 | The exam is checked, the first island and its judge are built | all | Planted defects are caught; floor, ceiling and bars are fixed | - |
-| 1 | **An agent that holds the goals on the first island** | 1, 3, 4, 5, 6, 7 | One frozen agent holds these six in one judged run on 32 islands it has never seen, counted as in [Goals](GOALS.md), section 0 | 0 |
+| 1 | **An agent that holds the goals on the first island** | 1, 3, 4, 5, 6, 7 | One frozen agent holds these six in one judged run on 40 islands it has never seen, counted as in [Goals](GOALS.md), section 0 | 0 |
 | 2 | **A second, richer island:** more laws than a day can teach, causes that act days later, laws hidden behind other laws | 2, 6 | Floor, ceiling and new bars fixed before any agent lives there; then goals 2 and 6 judged with controls that can fail | 0 |
 | 3 | Laws of another **form** than those of the childhood | 5, 6 | The agent does better there than the same agent without a childhood, or it is written down that the childhood does not carry over | 1, 2 |
 | 4 | Long life: thinking has a price, a week lasts seven hours in links | 2, 4, 7 | Abilities on day 7 are above day 4, no dead end, no loop, no burnt strength | 1 |
@@ -127,7 +127,8 @@ The documents of the closed programs are in private `Aether-data` under `archive
 | When | What |
 | --- | --- |
 | Before stage 6 | The start of the week without commands |
-| Stage 7 | Whether and which language model may be connected |
+| Given 31.12.2026 | An open language model on a free GPU may be tried as the agent's own proposer of changes to its code (section 6) |
+| Stage 7 | Whether and which language model may be connected for following a project and the Owner's wishes |
 | When one agent holds all goals of stages 1 to 5 | Where it lives for good; until then its home is [`agent/` of Aether_Lab](https://github.com/ecooorg/Aether_Lab/tree/main/agent) |
 
 ## 6. Evolution by generations
@@ -142,17 +143,20 @@ and `Aether-data` stay private.
 1. **Generation 0** is Mizar. Parts that other agents are better with join by the rule below, not by being mixed in on trust.
 2. **Candidates** of a generation: proposals of the program (the base with one part more or less, drawn by chance) and of the assistant (marked as
    outside work: other parts together, a new mechanism, the intuition network, the network taught again on what the base has lived).
-3. **Screen:** base and candidates live the nine lives on 32 islands never used.
-4. **Confirm:** the candidate that passes the rule of step 5 (the most marks better) lives again beside the base on 32 other unused islands.
+3. **Screen:** base and candidates live the nine lives on 40 islands never used.
+4. **Confirm:** the candidate that passes the rule of step 5 (the most marks better) lives again beside the base on 40 other unused islands.
 5. **The rule:** the candidate takes the base's place if, on the same islands, **no mark is worse beyond chance** (one-sided sign test on the
    islands that differ, below 0.05) **and at least one is better beyond chance** (below 0.01: eight marks are looked at). A mark the base has
    and the candidate has not measured forbids it. It must hold in the screen and again in the confirmation.
    An accepted successor is added to the Owner's page in the same change (`control-center/goals.json`, list `history`, counted by
    `python -m island.progress` of the Lab).
-6. **A goal is held** as [Goals](GOALS.md), section 0, says (90% of 32 islands). It replaces "on every island" for checks made from
+6. **A goal is held** as [Goals](GOALS.md), section 0, says (90% of the islands measuring it, out of 40). It replaces "on every island" for checks made from
    now on; verdicts already given stay.
 7. **Counted apart:** how many accepted successors the program proposed, and how many the assistant. The first number is the measure of
    self-improvement; a successor the assistant wrote is not it.
 8. **Stop rule:** ten generations without one accepted proposal of the program mean that it has nothing to change itself with. The work then
    goes into that (what the agent can vary), not into more generations.
+9. **A language model as the program's proposer** (Owner, 31.12.2026; a trial, not yet built). An open model on a free GPU reads the agent's code
+   and its failures on practice islands and writes a change. Its text is untrusted: only files of the agent may change, it runs in the Lab's
+   jobs without secrets, and it never sees dialogues or `Aether-data`. The same judge decides; an accepted change counts as the program's.
 
