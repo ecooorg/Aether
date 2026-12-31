@@ -197,6 +197,22 @@
    "how": "docs/DEVELOPMENT_PLAN.md section 7: marks of the far island counted per island, the replacement rule reading both rungs, the program that decides when to go up, the generator of rung 3, the adapter for outside competitors."
   },
   {
+   "id": "5.6",
+   "title": "Program worlds: islands that are small programs with hidden rules",
+   "state": "later",
+   "text": "Written into the plan 31.12 by Owner decision; not built",
+   "evidence": null,
+   "how": "docs/DEVELOPMENT_PLAN.md section 7 point 8: a generator of closed-box programs, the exam on unseen inputs, the checks of step 5; later the rung 'same outputs, faster', judged by Reverse."
+  },
+  {
+   "id": "5.7",
+   "title": "A faster agent with the same lives to the last bit",
+   "state": "now",
+   "text": "Owner decision 31.12; about a third of a life goes into counting what is not yet tried",
+   "evidence": null,
+   "how": "Make the slow parts of Aether_Lab island faster (third.py and ideas.py uncovered, ideas.py open_cells); accept only if lives are identical; measure the speed with Reverse benchmarks, interleaved."
+  },
+  {
    "id": "5.4",
    "title": "Cut off from outside: the agent goes on developing with nothing from outside",
    "state": "later",

@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T13:51:37Z",
+ "changed_at": "2026-12-31T14:09:26Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T12:23:51Z",
@@ -46,6 +46,22 @@
    "text": "Written into the plan 31.12; rung 2 (far island) exists; its island-by-island marks come first",
    "evidence": null,
    "how": "docs/DEVELOPMENT_PLAN.md section 7: marks of the far island counted per island, the replacement rule reading both rungs, the program that decides when to go up, the generator of rung 3, the adapter for outside competitors."
+  },
+  {
+   "id": "5.6",
+   "title": "Program worlds: islands that are small programs with hidden rules",
+   "state": "later",
+   "text": "Written into the plan 31.12 by Owner decision; not built",
+   "evidence": null,
+   "how": "docs/DEVELOPMENT_PLAN.md section 7 point 8: a generator of closed-box programs, the exam on unseen inputs, the checks of step 5; later the rung 'same outputs, faster', judged by Reverse."
+  },
+  {
+   "id": "5.7",
+   "title": "A faster agent with the same lives to the last bit",
+   "state": "now",
+   "text": "Owner decision 31.12; about a third of a life goes into counting what is not yet tried",
+   "evidence": null,
+   "how": "Make the slow parts of Aether_Lab island faster (third.py and ideas.py uncovered, ideas.py open_cells); accept only if lives are identical; measure the speed with Reverse benchmarks, interleaved."
   },
   {
    "id": "5.4",
@@ -103,18 +119,10 @@
    "2026-12-31T11:34:56Z 7844b7b Generation 2: no candidate passed the screen; round 2 of the own proposer"
   ],
   "Aether_Genesis": [
-   "2026-12-31T09:09:17Z 93ff2e9 Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
-   "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
-   "2026-12-29T18:05:17Z 0cf4090 The state of work has one source in ecooorg/Aether: register copy and local queue retired, documents follow",
-   "2026-12-29T17:52:27Z 949e0db Sync project execution register view from Aether",
-   "2026-12-29T17:52:12Z 45a130a Queue says that the repository is frozen; routine version bumps off"
+   "unread: HTTP Error 403: Forbidden"
   ],
   "Aether_Reverse": [
-   "2026-12-31T09:09:19Z 1016cfc Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
-   "2026-12-29T18:09:30Z fe99e24 Rules say what is frozen; documents follow the one source",
-   "2026-12-29T18:05:17Z 473830b The state of work has one source in ecooorg/Aether: register copy and local queue retired, documents follow",
-   "2026-12-29T17:52:30Z 169fe44 Sync project execution register view from Aether",
-   "2026-12-29T17:52:15Z bb66adb Queue says that the repository is frozen; routine version bumps off"
+   "unread: HTTP Error 403: Forbidden"
   ]
  },
  "island_runs": [

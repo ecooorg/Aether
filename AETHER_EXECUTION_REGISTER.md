@@ -52,6 +52,8 @@ Updated 2026-12-31T12:23:51Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **5.2** Evolution by generations: a better successor takes the base's place | **In progress (current focus)** | Generation 0 is Mizar; generations 1 and 2 had no successor; generation 3: the first half of the screen passed nobody; the second half runs on the same 55001-55040 |  |
 | **5.3** The agent's own narrow proposer: a rule language and a small network | **In progress (current focus)** | Rounds 1 to 3 done (+0.32, +0.17 on 8 islands, unconfirmed; round 3 little); round 4 running on 58025-58032 |  |
 | **5.5** The ladder: harder islands, exams and competitors made ahead, so development never stops | **In progress (current focus)** | Written into the plan 31.12; rung 2 (far island) exists; its island-by-island marks come first |  |
+| **5.6** Program worlds: islands that are small programs with hidden rules | **Not yet** | Written into the plan 31.12 by Owner decision; not built |  |
+| **5.7** A faster agent with the same lives to the last bit | **In progress (current focus)** | Owner decision 31.12; about a third of a life goes into counting what is not yet tried |  |
 | **5.4** Cut off from outside: the agent goes on developing with nothing from outside | **Not yet** | Waits for an accepted successor of the own proposer and for the loop to run without the assistant |  |
 
 ## Written ahead (passes no gate)

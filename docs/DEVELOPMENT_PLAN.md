@@ -200,14 +200,18 @@ room to prove itself.
 6. **Old rungs stay.** A successor must not be worse beyond chance on any mark of an older rung; marks and their numbers are not loosened.
 7. **New kinds of tasks,** which raising numbers cannot make, are designed ahead by the assistant (or an outside model, as outside work) and
    enter by the same checks of step 5. The Owner is told of every new rung.
-8. **Outside competitors** (Owner, 31.12): agents made by others, unchanged in what they are, live the same islands as a standing comparison.
+8. **Program worlds** (Owner, 31.12): a rung of a new kind. An island is a small program with hidden rules; the agent tries inputs, learns the
+   rules and is examined on inputs it has not seen. A generator makes the programs, so they do not run out, and answers are checked exactly.
+   Today's agent reads no code, so the first form is the closed box only. A later rung: make a program faster with the same outputs, judged for
+   speed and sameness by Reverse (`ecooorg/Aether_Reverse`, used as a tool and not changed). The checks of step 5 apply.
+9. **Outside competitors** (Owner, 31.12): agents made by others, unchanged in what they are, live the same islands as a standing comparison.
    First candidates: the training-free graph explorer of ARC-AGI-3 and PPO with memory. Their code runs without secrets; licences are checked
    before anything is copied. Only marks that do not need our exam's interface compare them. They never move a bar.
-9. **Learning from competitors** (Owner, 31.12), also where their build is too different to compete directly. Two ways: a strong
+10. **Learning from competitors** (Owner, 31.12), also where their build is too different to compete directly. Two ways: a strong
    mechanism of theirs (how it explores, remembers, plans) is made into a part of our agent; or a competitor lives the same islands, its acts
    are recorded and our agent learns from the records where it did better. Either way the result is a candidate under section 6 and counts as
    outside work, not the program's.
-10. **The agent changes none of this:** the ladder, the generator of rungs and the judge stay outside it.
+11. **The agent changes none of this:** the ladder, the generator of rungs and the judge stay outside it.
 
 To build, in order: the marks of rung 2 counted island by island; the replacement rule reading both rungs; the program that decides step 2;
-the generator of rung 3; the adapter for outside competitors.
+the generator of rung 3; the adapter for outside competitors; the generator of program worlds.

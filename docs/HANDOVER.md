@@ -37,6 +37,8 @@ Plan of 2026-12-31T12:23:51Z (UTC). Stage 1. Seven goals: one agent that holds t
 | 5.2 Evolution by generations: a better successor takes the base's place | **under way** | Generation 0 is Mizar; generations 1 and 2 had no successor; generation 3: the first half of the screen passed nobody; the second half runs on the same 55001-55040 |
 | 5.3 The agent's own narrow proposer: a rule language and a small network | **under way** | Rounds 1 to 3 done (+0.32, +0.17 on 8 islands, unconfirmed; round 3 little); round 4 running on 58025-58032 |
 | 5.5 The ladder: harder islands, exams and competitors made ahead, so development never stops | **under way** | Written into the plan 31.12; rung 2 (far island) exists; its island-by-island marks come first |
+| 5.6 Program worlds: islands that are small programs with hidden rules | later | Written into the plan 31.12 by Owner decision; not built |
+| 5.7 A faster agent with the same lives to the last bit | **under way** | Owner decision 31.12; about a third of a life goes into counting what is not yet tried |
 | 5.4 Cut off from outside: the agent goes on developing with nothing from outside | later | Waits for an accepted successor of the own proposer and for the loop to run without the assistant |
 
 How to go on with each:
@@ -45,6 +47,8 @@ How to go on with each:
 - **5.2** Read gen3-screen-b (candidates listed in Lab island/generations.json; base lives are in gen3-screen-a); then `python -m island.generation compare`, enter in generations.json, confirm any that passes.
 - **5.3** Read run rules-r4 (Aether-data lab/island/rules-r4-*/), then `python -m island.rulesmith next --kept r1 r2 r3 r4 ...`; confirm the leaders of the rounds on unused islands (gen3-screen-b). Next of IDEAS.md 13: memory cells, more decisions (rest, gather), words built from good pieces, then a workflow that runs rounds without the assistant.
 - **5.5** docs/DEVELOPMENT_PLAN.md section 7: marks of the far island counted per island, the replacement rule reading both rungs, the program that decides when to go up, the generator of rung 3, the adapter for outside competitors.
+- **5.6** docs/DEVELOPMENT_PLAN.md section 7 point 8: a generator of closed-box programs, the exam on unseen inputs, the checks of step 5; later the rung 'same outputs, faster', judged by Reverse.
+- **5.7** Make the slow parts of Aether_Lab island faster (third.py and ideas.py uncovered, ideas.py open_cells); accept only if lives are identical; measure the speed with Reverse benchmarks, interleaved.
 - **5.4** docs/GOALS.md section 0; docs/DEVELOPMENT_PLAN.md section 6 step 11.
 
 Judged once, under the older every-island rule: first learner 1, 3, 6; second learner 1, 3, 5, 6; third learner 3, 6, 7; voyager, second island 2, 6; keeper, causes days later 2.
