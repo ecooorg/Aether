@@ -49,3 +49,19 @@ export function week(book, needed, counted) {
     })),
   };
 }
+
+// What is said under one gap: whether it is a step back, and what the best changed copy did for it. The copies are judged on
+// islands of their own, not on the control islands, and it is said so.
+export function gapLines(gap, day) {
+  const out = [];
+  if (gap.proven_worse) out.push({ text: 'Worse than the version before, and not by chance.', bad: true });
+  else if (gap.was && gap.was.share - gap.held / gap.of >= STEP) out.push({ text: `It was ${Math.round(100 * gap.was.share)}% on ${day(gap.was.day)}. The drop is small enough to be chance.`, bad: false });
+  if (gap.best_copy === undefined) out.push({ text: 'No changed copy has been judged on it yet.', bad: false });
+  else if (gap.best_copy <= 0) out.push({ text: 'No changed copy of the agent has moved it up.', bad: true });
+  else {
+    const added = `The best changed copy added ${gap.best_copy} ${gap.best_copy === 1 ? 'island' : 'islands'} on its own test islands`;
+    if (gap.best_copy >= gap.short) out.push({ text: `${added}, yet did not replace the agent.`, bad: false });
+    else out.push({ text: `${added}; ${gap.short} are missing.`, bad: gap.best_copy < gap.short / 2 });
+  }
+  return out;
+}

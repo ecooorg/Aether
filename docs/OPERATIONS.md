@@ -71,8 +71,10 @@ Reports are in Russian in the chat; records in the repositories are in English. 
 The Owner's page, https://cc.ecooorg.workers.dev. Code: `control-center/` (page `ui/`, sign-in and buttons `worker.js`, scheduler `scheduler/`), deployed by
 `aether_control_center_deploy.yml` as the Workers `cc` and `ecooorg-scheduler`.
 
-The first screen answers one question in pictures, with as few words as possible (Owner, 31.12): how far the seven goals are reached and how that
-grows. Top: the number of goals reached; one bar per goal with the share of unseen islands on which it is met, the 90% line and the mark of the first
+The first screen answers, in pictures and plain words (Owner, 31.12): what to work on now, how far the seven goals are reached, and whether that
+grows. **Focus now** stands on top: the goals not reached, the largest gap first, with whether the gap is a step back beyond chance and what the best
+changed copy did for it. It is made from the measurements (Lab `island/days.py`), never written by hand, and the same list opens
+[HANDOVER.md](HANDOVER.md) for whoever works next. Then: the number of goals reached; one bar per goal with the share of unseen islands on which it is met, the 90% line and the mark of the first
 agent; two column charts, version by version (average score over the goals, exam). Every block says in one plain sentence what it shows (Owner, 31.12). **Day by day** (Owner, 31.12): the direction against
 yesterday and a week ago (progress, no change, regress: goals reached, or the mean share by 2 points and more), each goal day by day
 with what it moved, the last seven days in columns, the work of each day, and how long the agent has not changed. Work is not progress and is shown apart. Islands 62001-62040 are

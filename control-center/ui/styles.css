@@ -88,3 +88,7 @@ h3{margin-top:14px}.mark{stroke:#8da1ba;stroke-dasharray:5 5}.other{fill:#b3a4e8
 .explain{font-size:14px;color:#b9c9de;margin:6px 0 10px}
 .worktable table{max-width:640px}
 .bygoal{max-width:640px}
+.focus{border-color:#e8b64c}
+.gaps{list-style:decimal;margin:0;padding-left:20px}.gaps li{padding:8px 0;border-top:1px solid #22344b;max-width:640px}.gaps li:first-child{border-top:0}
+.gaps p{margin:3px 0;font-size:14px}.gaps p.muted{font-size:13px}.gaps p.gap{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.gaps li.first p.gap b{font-size:20px;color:#e8b64c}.gaps .bar{margin:4px 0}.gaps p.bad{color:#ff9c9c}

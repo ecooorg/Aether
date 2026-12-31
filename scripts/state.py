@@ -8,6 +8,7 @@ every change of the plan, when a run has ended and once an hour; also usable by 
 
 from __future__ import annotations
 
+import base64
 import datetime
 import json
 import os
@@ -47,8 +48,21 @@ def of_the_plan() -> dict:
     }
 
 
+def focus() -> dict | str:
+    """What to work on now, as the Owner's page shows it (Lab `island/days.json`)."""
+    try:
+        found = get("repos/ecooorg/Aether_Lab/contents/island/days.json")
+        made = json.loads(base64.b64decode(found["content"]))["focus"]
+    except (OSError, KeyError, ValueError) as error:
+        return f"unread: {error}"
+    titles = {g["number"]: g["title"] for g in read("control-center/goals.json")["goals"]}
+    for gap in made["gaps"]:
+        gap["title"] = titles[gap["goal"]]
+    return made
+
+
 def state() -> dict:
-    made = {"schema": "aether-state@2", "read_first": "docs/HANDOVER.md", **of_the_plan(), "repositories": {}}
+    made = {"schema": "aether-state@2", "read_first": "docs/HANDOVER.md", **of_the_plan(), "focus": focus(), "repositories": {}}
     for name in REPOSITORIES:
         try:
             made["repositories"][name] = [
@@ -68,12 +82,24 @@ def state() -> dict:
     return made
 
 
+def focused(made) -> list[str]:
+    if not isinstance(made, dict):
+        return []
+    return [
+        f"**Focus now** (measured {made['day']}; work goes to the first line, and every new candidate names the line it is for):", "",
+        *(f"{n}. {g['title']}: {g['short']} islands short ({g['held']} of {g['of']}); best changed copy so far: "
+          f"{g.get('best_copy', 'none judged')}." for n, g in enumerate(made["gaps"], 1)),
+        "",
+    ]
+
+
 def in_words(made: dict) -> str:
     """Where the work stands, for the first page a new conversation reads."""
     words = {"now": "**under way**", "next": "next", "later": "later"}
     runs = made["island_runs"] if isinstance(made.get("island_runs"), list) else []
     return "\n".join([
         f"Plan of {made['plan_updated']} (UTC). Stage {made['stage']}.", "",
+        *focused(made.get("focus")),
         "| Open step | State | What |", "| --- | --- | --- |",
         *(f"| {s['id']} {s['title']} | {words[s['state']]} | {s['text']} |" for s in made["steps_open"]), "",
         "How to go on with each:", "", *(f"- **{s['id']}** {s['how']}" for s in made["steps_open"] if s.get("how")), "",

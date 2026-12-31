@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T16:21:08Z",
+ "changed_at": "2026-12-31T16:33:06Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T12:23:51Z",
@@ -89,43 +89,110 @@
    2
   ]
  },
+ "focus": {
+  "day": "2026-12-31",
+  "gaps": [
+   {
+    "goal": 4,
+    "held": 26,
+    "of": 40,
+    "short": 10,
+    "proven_worse": false,
+    "was": {
+     "day": "2026-12-29",
+     "share": 0.775
+    },
+    "best_copy": 2,
+    "title": "Initiative"
+   },
+   {
+    "goal": 5,
+    "held": 32,
+    "of": 40,
+    "short": 4,
+    "proven_worse": false,
+    "best_copy": 2,
+    "title": "Understanding"
+   },
+   {
+    "goal": 1,
+    "held": 30,
+    "of": 36,
+    "short": 3,
+    "proven_worse": false,
+    "best_copy": 0,
+    "title": "Self"
+   },
+   {
+    "goal": 2,
+    "held": 19,
+    "of": 24,
+    "short": 3,
+    "proven_worse": false,
+    "was": {
+     "day": "2026-12-29",
+     "share": 0.793
+    },
+    "best_copy": 0,
+    "title": "Memory"
+   },
+   {
+    "goal": 7,
+    "held": 33,
+    "of": 40,
+    "short": 3,
+    "proven_worse": false,
+    "was": {
+     "day": "2026-12-29",
+     "share": 0.875
+    },
+    "best_copy": 4,
+    "title": "Reliable growth"
+   }
+  ],
+  "reached": [
+   3,
+   6
+  ],
+  "copies": 23,
+  "rounds": 4,
+  "replaced": 0
+ },
  "repositories": {
   "Aether": [
+   "2026-12-31T16:26:14Z a6fb028 Control Center: every block says in plain words what it shows; duplicate charts removed; average score told version by version",
    "2026-12-31T16:20:55Z d3839e6 Control Center: every goal day by day; the goals are shown on the same control islands (62001-62040)",
    "2026-12-31T15:56:08Z 823355e Plan: the control islands are closed to selection and training in code",
    "2026-12-31T15:51:41Z 1fbd45d Control Center: the page is told how many variants were tried, not their names",
    "2026-12-31T15:51:08Z 88a58e1 Control Center: the day table fits a phone; a comparison is named by what it compares with",
    "2026-12-31T15:50:42Z 6593235 Control Center: day by day — direction against yesterday and a week ago; one step under way, step texts within the limit",
    "2026-12-31T15:01:42Z e0d4837 State: generation 4 screen started; the step up the ladder is due; rating",
-   "2026-12-31T14:57:45Z 5d46fd8 State: generation 3 had no successor, round 5 running, a life is faster",
-   "2026-12-31T14:09:37Z 3306fa9 Plan: program worlds as a rung of a new kind; a faster agent judged by Reverse (Owner decisions 31.12)"
+   "2026-12-31T14:57:45Z 5d46fd8 State: generation 3 had no successor, round 5 running, a life is faster"
   ],
   "Aether_Lab": [
+   "2026-12-31T16:33:01Z 83a5dc3 island: what to work on now, made from the measurements; each generation is judged as a whole when its series end",
+   "2026-12-31T16:23:32Z 3022503 island: round 6 of the agent's own proposer",
    "2026-12-31T16:20:31Z 7dfa67a island: no speed for days measured afterwards",
    "2026-12-31T16:20:17Z 0cdbfa1 island: the agents of 29 and 30.12 on the control islands",
    "2026-12-31T16:19:36Z 2cd0cce island: the day 2026-12-31",
    "2026-12-31T16:17:47Z 8dedd17 island: the day 2026-12-31",
    "2026-12-31T16:14:41Z c43d3f4 island: generation 4 had no successor",
-   "2026-12-31T16:14:26Z d777da5 island: the day 2026-12-31",
-   "2026-12-31T15:56:05Z 746f798 island: the control islands are only shown; nothing is chosen or learned from them, and a proposed change cannot ask for the island's number",
-   "2026-12-31T15:51:43Z 625e2fb island: the work of 29-31.12, from the series kept"
+   "2026-12-31T16:14:26Z d777da5 island: the day 2026-12-31"
   ],
   "Aether_Genesis": [
-   "2026-12-31T09:09:17Z 93ff2e9 Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
-   "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
-   "2026-12-29T18:05:17Z 0cf4090 The state of work has one source in ecooorg/Aether: register copy and local queue retired, documents follow",
-   "2026-12-29T17:52:27Z 949e0db Sync project execution register view from Aether",
-   "2026-12-29T17:52:12Z 45a130a Queue says that the repository is frozen; routine version bumps off"
+   "unread: HTTP Error 403: Forbidden"
   ],
   "Aether_Reverse": [
-   "2026-12-31T09:09:19Z 1016cfc Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
-   "2026-12-29T18:09:30Z fe99e24 Rules say what is frozen; documents follow the one source",
-   "2026-12-29T18:05:17Z 473830b The state of work has one source in ecooorg/Aether: register copy and local queue retired, documents follow",
-   "2026-12-29T17:52:30Z 169fe44 Sync project execution register view from Aether",
-   "2026-12-29T17:52:15Z bb66adb Queue says that the repository is frozen; routine version bumps off"
+   "unread: HTTP Error 403: Forbidden"
   ]
  },
  "island_runs": [
+  {
+   "title": "island rules-r6",
+   "started": "2026-12-31T16:23:36Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52998937923"
+  },
   {
    "title": "island day-2026-12-31",
    "started": "2026-12-31T16:03:12Z",
@@ -179,12 +246,6 @@
    "started": "2026-12-31T11:48:20Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52959124158"
-  },
-  {
-   "title": "island gen3-screen-a",
-   "started": "2026-12-31T11:48:06Z",
-   "status": "cancelled",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52959091435"
   }
  ]
 }

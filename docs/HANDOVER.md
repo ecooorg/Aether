@@ -31,6 +31,14 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 <!-- BEGIN STATE: written by scripts/state.py -->
 Plan of 2026-12-31T12:23:51Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
 
+**Focus now** (measured 2026-12-31; work goes to the first line, and every new candidate names the line it is for):
+
+1. Initiative: 10 islands short (26 of 40); best changed copy so far: 2.
+2. Understanding: 4 islands short (32 of 40); best changed copy so far: 2.
+3. Self: 3 islands short (30 of 36); best changed copy so far: 0.
+4. Memory: 3 islands short (19 of 24); best changed copy so far: 0.
+5. Reliable growth: 3 islands short (33 of 40); best changed copy so far: 4.
+
 | Open step | State | What |
 | --- | --- | --- |
 | 1.12 A small network for intuition about laws | next | Probed on all marks: it lifts the forgetful copy too, so memory cannot be measured; not put up as a candidate as it is |
@@ -53,10 +61,10 @@ Judged once, under the older every-island rule: first learner 1, 3, 6; second le
 
 Last series on the islands:
 
+- 2026-12-31T16:23:36Z [island rules-r6](https://github.com/ecooorg/Aether_Lab/actions/runs/52998937923): in_progress
 - 2026-12-31T16:03:12Z [island day-2026-12-31](https://github.com/ecooorg/Aether_Lab/actions/runs/52995860241): success
 - 2026-12-31T15:47:41Z [island day-backfill](https://github.com/ecooorg/Aether_Lab/actions/runs/52993583211): success
 - 2026-12-31T15:01:08Z [island gen4-screen](https://github.com/ecooorg/Aether_Lab/actions/runs/52986601224): success
-- 2026-12-31T14:50:55Z [island rules-r5](https://github.com/ecooorg/Aether_Lab/actions/runs/52985121286): success
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone

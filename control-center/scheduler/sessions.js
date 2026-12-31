@@ -198,6 +198,7 @@ async function look(gh, state) {
     const register = JSON.parse((await gh.text(LAB, 'tournament/register.json')) || '{}');
     state.ideas = Object.fromEntries(Object.entries(register).filter(([, v]) => v.for).map(([name, v]) => [name, v.for]));
     state.days = JSON.parse((await gh.text(LAB, 'island/days.json')) || 'null');
+    delete state.days?.screens; // the page reads what was made from them, in `focus`
     // the page needs how many variants were tried, not their names
     for (const d of Object.values(state.days?.days || {})) if (d.work) d.work = { lives: d.work.lives, variants: d.work.candidates.length };
     state.heads.lab = lab;

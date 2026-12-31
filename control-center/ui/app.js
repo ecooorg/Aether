@@ -1,7 +1,7 @@
 // The owner's view of Aether: the goals and the progress to them, what needs a decision, what runs now, the next steps.
 // Every number is measured and arrives by itself; nothing on this page waits for somebody to write it down.
 import { SILENT, verdict } from './verdict.js';
-import { week } from './days.js';
+import { gapLines, week } from './days.js';
 
 const $ = (id) => document.getElementById(id);
 const STEPS = { prepare: 'getting ready', run: 'working', verify: 'its answers are being checked', archive: 'saving', waiting: 'waiting for a free machine' };
@@ -201,6 +201,25 @@ function renderDays() {
   put('unchanged', `Last measured ${day(made.days.at(-1).date)}. The main agent has been the same for ${made.unchanged} ${made.unchanged === 1 ? 'day' : 'days'}.`);
 }
 
+// What to work on now, the largest gap first. Made from the measurements (Lab `island/days.json`), by nobody's judgement.
+function renderFocus() {
+  const { goals } = data.state?.goals || {};
+  const made = data.state?.days?.focus;
+  $('focus').hidden = !(goals && made);
+  if (!goals || !made) return;
+  const title = (n) => goals.find((g) => g.number === n)?.title || `Goal ${n}`;
+  put('gaps', ...made.gaps.map((gap, k) => {
+    const item = el('li', null, { class: k ? '' : 'first' });
+    const head = el('p', null, { class: 'gap' });
+    head.append(el('b', title(gap.goal)), el('span', `${gap.short} short: ${gap.held} of ${gap.of} islands`));
+    item.append(head, meter(gap.held / gap.of));
+    if (!k) item.append(el('p', `Start here. It means: ${goals.find((g) => g.number === gap.goal)?.about}.`));
+    item.append(...gapLines(gap, day).map(({ text, bad }) => el('p', text, { class: bad ? 'bad' : 'muted' })));
+    return item;
+  }));
+  put('focusnote', `${made.copies} changed copies of the agent tried in ${made.rounds} ${made.rounds === 1 ? 'round' : 'rounds'}: ${made.replaced ? `${made.replaced} did better than the agent` : 'none replaced the agent'}. Already reached: ${made.reached.map(title).join(', ') || 'nothing yet'}.`);
+}
+
 function renderAttention() {
   const { state } = data;
   const nodes = [];
@@ -279,6 +298,7 @@ function row(state, title) {
 
 function render() {
   renderTop();
+  renderFocus();
   renderGoals();
   renderDays();
   renderResearch();
