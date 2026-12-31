@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T11:06:31Z",
+ "changed_at": "2026-12-31T11:23:34Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T11:05:46Z",
@@ -113,13 +113,13 @@
   {
    "title": "island rules-r1",
    "started": "2026-12-31T10:16:48Z",
-   "status": "queued",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52946511083"
   },
   {
    "title": "island gen2-screen-b",
    "started": "2026-12-31T10:01:26Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52944329612"
   },
   {
