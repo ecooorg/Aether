@@ -17,6 +17,7 @@
 | What "better" means | The seven goals of section 3, each with its own mark. They are the only numbering of goals used in work and in reports |
 | When a goal is held | Each of its marks is held on at least 90% of the islands that measure it, out of 40 never tried before, at least 24 of them measuring it. An island where the agent's forgetful copy already solves more than half does not measure memory: twice that share is more than there is (Owner, 31.12). Not on every island: a bar that grows stricter with each new island is never reached |
 | When the project has what it wants | All seven held, and successors the program proposed itself keep being accepted. As near to ideal as can be reached, not 100% |
+| Cut off from outside | The assistant, outside models and services help to build the agent and are no part of it. In the end it is cut off: no outside code, model or advice, only computers, worlds and the judge. It must go on developing from there (Owner, 31.12) |
 | Where the agent is | [`agent/` of Aether_Lab](https://github.com/ecooorg/Aether_Lab/tree/main/agent); the judge and the worlds stay outside it |
 | Where the state of work is | Only [AETHER_PROGRESS.json](../AETHER_PROGRESS.json) |
 

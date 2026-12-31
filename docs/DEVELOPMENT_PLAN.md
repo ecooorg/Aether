@@ -101,6 +101,7 @@ confirmations, then screenings.
 | 28001 to 28032 | The first, second and third learners beside Mizar on the same islands: were old results lost (series old-and-new, 31.12) |
 | 60001 to 60032 | Generation 1: screen of the base and seven candidates (31.12) |
 | 54001 to 54040 | Generation 2: screen of the base and five candidates (31.12) |
+| 58001 and up | Practice islands of the agent's own proposer, eight a round |
 | late 601 to 632 | Island of late causes: floor, ceiling, controls |
 | late 633 to 648; 649 to 664 | The switch `diary` chosen; confirmed |
 | late 6001 to 6016 | The judged islands of late causes: bar fixed and `keeper` frozen before any life there |
@@ -129,6 +130,7 @@ The documents of the closed programs are in private `Aether-data` under `archive
 | --- | --- |
 | Before stage 6 | The start of the week without commands |
 | Given 31.12.2026 | An open language model on a free GPU may be tried as the agent's own proposer of changes to its code (section 6) |
+| Given 31.12.2026 | Build the agent's own narrow proposer (a language of its behaviour and a small network), on free resources (section 6, step 10) |
 | Stage 7 | Whether and which language model may be connected for following a project and the Owner's wishes |
 | When one agent holds all goals of stages 1 to 5 | Where it lives for good; until then its home is [`agent/` of Aether_Lab](https://github.com/ecooorg/Aether_Lab/tree/main/agent) |
 
@@ -159,5 +161,13 @@ and `Aether-data` stay private.
    goes into that (what the agent can vary), not into more generations.
 9. **A language model as the program's proposer** (Owner, 31.12.2026; a trial: built in Lab `island/proposer.py`, first run started 31.12). An open model on a free GPU reads the agent's code
    and its failures on practice islands and writes a change. Its text is untrusted: only files of the agent may change, it runs in the Lab's
-   jobs without secrets, and it never sees dialogues or `Aether-data`. The same judge decides; an accepted change counts as the program's.
+   jobs without secrets, and it never sees dialogues or `Aether-data`. The same judge decides. An accepted change counts as **outside work**,
+   not the program's (Owner, 31.12: what an outside model writes is not autonomous development). It serves as a comparison for step 10.
+10. **The agent's own narrow proposer** (Owner, 31.12.2026): a language of its own behaviour (Lab `island/rules.py`) and a proposer that
+    draws new sets of rules and learns from what they did in the agent's own lives (`island/rulesmith.py`). No outside model takes part, so
+    what it proposes counts as the program's. The language is to be made as rich as it can be searched: more places of behaviour, what the
+    rules can see, memory of their own, and words the proposer builds from its own good pieces.
+11. **The cut-off** (Owner, 31.12.2026: the agent must go on developing with nothing from outside). Proposed test, which the Owner may change:
+    after the own proposer has had one successor accepted, the agent is frozen and lives ten generations with no change from outside; it
+    passes if at least one successor of its own is accepted in them. Judge, worlds and computers stay: they are its world, not a teacher.
 
