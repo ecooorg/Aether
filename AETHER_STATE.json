@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T07:57:29Z",
+ "changed_at": "2026-12-31T08:07:43Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T05:06:52Z",
@@ -67,24 +67,24 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T08:07:30Z 46c4c8b Evolution by generations: the base is replaced by a successor that is better (Owner decision 31.12)",
    "2026-12-31T07:46:44Z c03311d Intuition network step 2: the 110k weights chosen on development islands",
    "2026-12-31T07:39:05Z de71b2d Seeds of old-and-new: earlier learners beside Mizar",
    "2026-12-31T07:27:13Z c0454ba Handover: keep the dialogue by day, re-read summarized turns",
    "2026-12-31T05:46:36Z c9a13cb Ideas: who outside has met our obstacles, and what to try (31.12)",
    "2026-12-31T05:44:25Z b5ba9e8 Intuition network, step 2: criterion and islands fixed before the run",
    "2026-12-31T05:06:52Z 131b7c2 Morning after the night runs: rating, progress and the conveyors' record",
-   "2026-12-31T05:02:07Z 90eadbe Plan: islands 25001-25032 for asking the night's new mixtures again",
-   "2026-12-31T01:55:05Z 7415614 Record the leaders asked again on 48 fresh islands (21001-21048)"
+   "2026-12-31T05:02:07Z 90eadbe Plan: islands 25001-25032 for asking the night's new mixtures again"
   ],
   "Aether_Lab": [
+   "2026-12-31T08:07:32Z 6bb7f8d island: generations - the rule by which a successor takes the base's place, and generation 1",
    "2026-12-31T05:44:22Z 49ff0fe island: switch `intuit` - the agent asks the intuition network about acts it never tried",
    "2026-12-31T00:56:43Z 9945b9f island: the memory mark is not measured, not a crash, where the exam has no first-day share",
    "2026-12-30T21:15:12Z 2bb5b8e island: a doctor that tells why a task of the last exam was failed",
    "2026-12-30T20:35:14Z 273f151 island: train the intuition network in full precision",
    "2026-12-30T20:34:55Z ac26d9b island: a small network for intuition about laws, its made-up lives and its comparison with the regression (step 1.12)",
    "2026-12-30T20:12:27Z edf301e island: tell what there is to ask once per inputs; lives are the same and about a quarter shorter",
-   "2026-12-30T19:53:29Z 2c73dcd island README: link the rating, the path check failed",
-   "2026-12-30T19:19:21Z 0653ea0 report: islands held per bar, agent by agent; Mizar named"
+   "2026-12-30T19:53:29Z 2c73dcd island README: link the rating, the path check failed"
   ],
   "Aether_Genesis": [
    "2026-12-29T18:09:27Z 87ab6ea Rules say what is frozen; documents follow the one source",
@@ -102,6 +102,18 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island gen1-screen-b",
+   "started": "2026-12-31T08:07:42Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52928679272"
+  },
+  {
+   "title": "island gen1-screen-a",
+   "started": "2026-12-31T08:07:38Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52928671595"
+  },
   {
    "title": "island voyager-again",
    "started": "2026-12-31T07:46:37Z",
@@ -149,18 +161,6 @@
    "started": "2026-12-30T21:56:56Z",
    "status": "cancelled",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52848125372"
-  },
-  {
-   "title": "island conveyor-j",
-   "started": "2026-12-30T21:56:55Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52848122394"
-  },
-  {
-   "title": "island conveyor-i",
-   "started": "2026-12-30T21:56:53Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52848118266"
   }
  ]
 }
