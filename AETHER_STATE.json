@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T00:09:49Z",
+ "changed_at": "2026-12-31T00:35:45Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -153,13 +153,13 @@
   {
    "title": "island leaders-fresh-b",
    "started": "2026-12-30T20:22:43Z",
-   "status": "queued",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52832789554"
   },
   {
    "title": "island leaders-fresh-a",
    "started": "2026-12-30T20:22:42Z",
-   "status": "in_progress",
+   "status": "queued",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52832785953"
   }
  ]
