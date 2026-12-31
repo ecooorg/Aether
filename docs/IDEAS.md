@@ -573,3 +573,49 @@ holds all seven goals in one agent. In the order proposed for trial:
 | Forecasting what it will manage | [Confidence taken also from the record of past successes](https://arxiv.org/abs/2609.17708), not only from the answer at hand | Sureness corrected by its own record by depth and verb | 1 |
 | Own goals no better than chance goals | [Goals chosen by learning progress](https://arxiv.org/abs/2502.07709) win where the goals are too many to sample evenly | Goals as things to make, chosen by progress. Judgement of the assistant: on so small an island chance goals already cover nearly all, so this bar may need a larger world (Owner's decision) | 4 |
 | A property not seen (porous) | [Predicates invented while learning a causal model](https://arxiv.org/abs/2602.17217) | Named hidden properties shared across verbs | 6, 5 |
+
+## 11. How to move faster: what blocks, and what was found outside (31.12.2026)
+
+Asked by the Owner. **Proposals, none decided or tried.** Sources were read as abstracts and pages, not their code.
+
+**What our own records say** (Mizar, every island it has lived with all arms; files in `Aether-data` `lab/island/`):
+
+| Goal | Held on | Short of 90% by |
+| --- | --- | --- |
+| 1 Self: ranks / notices the body | 89.8% of 205 / 99.3% of 144 | 0.2 / none |
+| 2 Memory | 68.1% of 144; 88.3% of the 111 where the mark can be met | see below |
+| 3 Curiosity | 95.1% of 144 | none |
+| 4 Initiative | 80.6% of 144 | 9.4 |
+| 5 Understanding | 82.6% of 144 | 7.4 |
+| 6 Discovery | 100% of 144 | none |
+| 7 Growth | 84.4% of 192 | 5.6 |
+
+- **The memory mark cannot be met on 33 of 144 islands (22.9%).** It asks the agent for at least twice the share of its forgetful
+  copy, and there that copy already solves more than half. The most any agent like this one could reach is about 77%, below the 90%
+  bar. Proposal (a change of the judge, so the Owner's decision): count memory only where the forgetful copy solves at most half, on
+  40 islands so that at least 24 measure it. It leaves the demand as it is wherever it can be met; verdicts given stay.
+- Understanding fails on relearning after a law changes (six of six failures on islands 28001-28032), never on unseen acts.
+  Growth fails on a fall between days, never on catching harm.
+
+**Found outside**
+
+| Who | What they did | What we take |
+| --- | --- | --- |
+| [ARC-AGI-3 winners, 2026](https://arcprize.org/blog/arc-prize-2026-results-analysis): first place 72.56%, solutions open | A language model writes an emulator of the world and tries a plan there before acting; a paper winner keeps the whole record and searches it with code (about +18 points); another revises a program of the rules when a move breaks its forecast | The whole record kept and searched; the law refitted from the record since the change (goal 5) |
+| [AutumnBench](https://www.basis.ai/blog/autumn-platform-2025/) | Noticing that a rule changed is where models struggle most | The same weak spot as ours; needs its own mechanism |
+| [Darwin Gödel Machine](https://arxiv.org/abs/2505.22954), [ShinkaEvolve](https://github.com/SakanaAI/ShinkaEvolve) | A model writes new code; every variant stays in an archive and can be a parent | An archive of every variant with its island-by-island results, so that a local success is never lost; candidates that are new code, not a part switched on or off |
+| [The idea gap](https://arxiv.org/pdf/2612.08999) (one preprint) | Open models fail new worlds mostly for want of the key idea, and their own ideas did not help | Ideas from a stronger outside proposer are worth testing, counted apart (section 6 of the plan) |
+
+Nothing found holds all seven goals in one agent with measured marks.
+
+**Proposed order**
+
+1. The memory mark (Owner's decision).
+2. Aimed mechanisms for the three measured gaps: relearning, the fall between days, goals no better than chance ones.
+3. Several candidates of new code per generation, written by the assistant and judged in parallel; the archive of variants.
+4. A free open-weight language model on a free GPU as the program's own proposer, so that accepted successors count as
+   self-improvement (stage 7: the Owner's word).
+
+**Compute and services, as checked today:** GitHub Actions and Kaggle are in use; the Colab connector has a free tier with a T4 GPU and a
+TPU eligible, unused so far; [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) gives 10,000
+neurons a day free and its large coding models need the paid plan; GitHub Models is reported retired on 30.07.2026.
