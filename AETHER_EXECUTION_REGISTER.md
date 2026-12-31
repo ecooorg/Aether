@@ -3,7 +3,7 @@
 > Made from `AETHER_PROGRESS.json` by `scripts/render_execution_register.py`; never edited by hand. The
 > [Control Center](https://cc.ecooorg.workers.dev) shows the same file. What the stages mean: [development plan](docs/DEVELOPMENT_PLAN.md).
 
-Updated 2026-12-31T11:00:11Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
+Updated 2026-12-31T11:05:46Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
 
 ## Stages
 
@@ -33,7 +33,7 @@ Updated 2026-12-31T11:00:11Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **1.5** The guard against planted harm and changed laws | **Dropped** | Immune: no gain with harm or a changed law (goals 5 and 7 as without it on 13 and 14 of 16 islands); laid aside | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.6** The judge judged | **Finished** | Five planted defects of six caught on all 16 islands, forgetting on 11; one island is noisy | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md#7-the-judge-judged-29122026) |
 | **1.7** The breeder: a program proposes mixtures and settings | **Finished** | Mixing switches has stopped giving: six night mixtures level with Mizar; proposals go on in step 5.2 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
-| **1.12** A small network for intuition about laws | **Next** | The network forecasts new acts far better than the agent's regression; next it is built into the agent |  |
+| **1.12** A small network for intuition about laws | **Next** | Passed its second test (day-7 exam 0.99 against 0.88); not yet in the agent: being checked on all marks |  |
 | **2.1** Second island: specification, floor, ceiling, bars | **Finished** | Bars fixed 30.12 with the Owner's yes; a random agent fails all, one told the laws passes all | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md) |
 | &nbsp;&nbsp;- subtask | Finished | World, laws and a 60-task exam built in Lab island/far_*.py, with tests | |
 | &nbsp;&nbsp;- subtask | Finished | Floor (random) and ceiling (told) measured on development islands | |

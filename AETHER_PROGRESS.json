@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-31T11:00:11Z",
+ "updated": "2026-12-31T11:05:46Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -87,9 +87,9 @@
    "id": "1.12",
    "title": "A small network for intuition about laws",
    "state": "next",
-   "text": "The network forecasts new acts far better than the agent's regression; next it is built into the agent",
+   "text": "Passed its second test (day-7 exam 0.99 against 0.88); not yet in the agent: being checked on all marks",
    "evidence": null,
-   "how": "Switch intuit is built. Step 2 of its rule: Mizar with and without it on 27001-27032 (Kaggle econgo/aether-intuit-s2a..d); IDEAS.md 9."
+   "how": "Probe on all marks (Kaggle econgo/aether-intuit-p1a..p1d, development islands); if no mark falls, a generation candidate. IDEAS.md 9."
   },
   {
    "id": "2.1",
