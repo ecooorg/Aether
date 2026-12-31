@@ -468,6 +468,18 @@ day 7: base 0.919, `+lone` 0.923, all four 0.925, no difference beyond the sprea
 initiative 27, memory 15) and 0.908 (the one with `aged+births+even+habit+kin+letter+twice`, initiative 27, memory 21). No
 agent of the rating lived these islands, so neither is compared with Mizar here.
 
+**What Mizar and Sirius stand on (20001 to 20048 and 22001 to 22032, 31.12.2026).** Each agent with one switch taken out at a
+time. In Mizar (exam 0.894 on 48 islands) `kin` and `stirred` change no life at all, in any arm lived: there they are idle.
+`hindsight` changes no act, only what the agent says it will manage: ranking held on 38 of 46 islands with it, 18 without.
+Without `rested` the exam is 0.024 lower (beyond the spread), without `hunger` 0.018 (within it). In Sirius (exam 0.950 on 32
+islands) `diary`, `glance` and `silence` change no life; ranking with `hindsight` 22 of 27, without 3 of 27; without `barren` the
+exam is 0.020 lower (beyond the spread), without `stirred` 0.032 (within it). Many comparisons: single marks of the spread
+prove little.
+
+**The leaders on the far island (23001 to 23032).** Exam of day 7: Polaris 0.890, `finder.barren+diary+eclipse+hard+hindsight+`
+`hunger+out+rested+stirred` 0.888, Sirius with `tuner` 0.882, Sirius 0.877, voyager 0.876, Vega 0.750; ranking held on 29 to 31
+of 32 islands. Polaris, Sirius and voyager are not told apart here; Vega is clearly behind.
+
 ## 9. A small network for intuition about laws (Owner, 30.12.2026, step 1.12)
 
 **Idea.** Today the agent holds each verb apart and takes from its childhood only how much each feature counts. A small network grown
