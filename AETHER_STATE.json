@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T16:37:25Z",
+ "changed_at": "2026-12-31T16:56:33Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T12:23:51Z",
@@ -170,14 +170,14 @@
    "2026-12-31T15:51:08Z 88a58e1 Control Center: the day table fits a phone; a comparison is named by what it compares with"
   ],
   "Aether_Lab": [
+   "2026-12-31T16:55:47Z d093439 island: the day 2026-12-31",
    "2026-12-31T16:33:01Z 83a5dc3 island: what to work on now, made from the measurements; each generation is judged as a whole when its series end",
    "2026-12-31T16:23:32Z 3022503 island: round 6 of the agent's own proposer",
    "2026-12-31T16:20:31Z 7dfa67a island: no speed for days measured afterwards",
    "2026-12-31T16:20:17Z 0cdbfa1 island: the agents of 29 and 30.12 on the control islands",
    "2026-12-31T16:19:36Z 2cd0cce island: the day 2026-12-31",
    "2026-12-31T16:17:47Z 8dedd17 island: the day 2026-12-31",
-   "2026-12-31T16:14:41Z c43d3f4 island: generation 4 had no successor",
-   "2026-12-31T16:14:26Z d777da5 island: the day 2026-12-31"
+   "2026-12-31T16:14:41Z c43d3f4 island: generation 4 had no successor"
   ],
   "Aether_Genesis": [
    "2026-12-31T09:09:17Z 93ff2e9 Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
@@ -198,13 +198,13 @@
   {
    "title": "island probe-initiative-parts",
    "started": "2026-12-31T16:34:13Z",
-   "status": "queued",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53000529621"
   },
   {
    "title": "island rules-r6",
    "started": "2026-12-31T16:23:36Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52998937923"
   },
   {
