@@ -202,6 +202,14 @@
    "state": "written",
    "text": "Rules and tests in the Lab, made for number sequences; the idea is taken over",
    "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md"
+  },
+  {
+   "id": "5.2",
+   "title": "Evolution by generations: a better successor takes the base's place",
+   "state": "now",
+   "text": "Generation 0 is Mizar; generation 1 is screened on islands 60001-60032",
+   "evidence": null,
+   "how": "docs/DEVELOPMENT_PLAN.md section 6; Lab island/generation.py and generations.json. Screen, confirm the best, replace by the rule."
   }
  ],
  "overview": [

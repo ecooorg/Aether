@@ -19,6 +19,9 @@ One stage follows from another; inside a stage several tracks run side by side (
 | 6 | **The big experiment:** a week without a single command | all | The four questions of [Goals](GOALS.md), section 5, with pass and fail written down before | 5, the Owner's word |
 | 7 | Language: following a project, the Owner's wishes, the history of the work | 2, 4 | Planned after stage 6 | 6, the Owner's word: a language model is needed |
 
+**From 31.12.2026 the agent evolves beside the stages** (Owner decision, [section 6](#6-evolution-by-generations)): no stage has to be passed
+before a better agent takes the place of the base.
+
 **Why goal 2 moves to stage 2.** Its bar asks for twice the share of an agent that forgets every night. An agent that learns the small
 island in one day loses little by forgetting, so the faster it learns, the harder that bar becomes. The bar of the first island is
 not changed; the second island asks the question properly. Asked there on 30.12.2026 and passed once ([Results](RESULTS.md), section 8);
@@ -96,6 +99,7 @@ confirmations, then screenings.
 | 26001 to 26008 | Development of the switch `intuit`: which weights (31.12) |
 | 27001 to 27032 | Step 2 of the intuition network: Mizar with and without `intuit` (31.12) |
 | 28001 to 28032 | The first, second and third learners beside Mizar on the same islands: were old results lost (series old-and-new, 31.12) |
+| 60001 to 60032 | Generation 1: screen of the base and seven candidates (31.12) |
 | late 601 to 632 | Island of late causes: floor, ceiling, controls |
 | late 633 to 648; 649 to 664 | The switch `diary` chosen; confirmed |
 | late 6001 to 6016 | The judged islands of late causes: bar fixed and `keeper` frozen before any life there |
@@ -125,3 +129,25 @@ The documents of the closed programs are in private `Aether-data` under `archive
 | Before stage 6 | The start of the week without commands |
 | Stage 7 | Whether and which language model may be connected |
 | When one agent holds all goals of stages 1 to 5 | Where it lives for good; until then its home is the workshop in Aether_Lab |
+
+## 6. Evolution by generations
+
+**Owner decision, 31.12.2026.** Waiting for one agent that holds every goal put self-improvement behind all the other stages. Now the best
+agent is the **base** (generation 0), and it is replaced whenever a successor is better, goal by goal. Written before the first generation lived;
+the code is `island/generation.py` of the Lab, the base and its history are `island/generations.json` there.
+
+1. **Generation 0** is Mizar. Parts that other agents are better with join by the rule below, not by being mixed in on trust.
+2. **Candidates** of a generation: proposals of the program (the base with one part more or less, drawn by chance) and of the assistant (marked as
+   outside work: other parts together, a new mechanism, the intuition network, the network taught again on what the base has lived).
+3. **Screen:** base and candidates live the nine lives on 32 islands never used.
+4. **Confirm:** the candidate that passes the rule of step 5 (the most marks better) lives again beside the base on 32 other unused islands.
+5. **The rule:** the candidate takes the base's place if, on the same islands, **no mark is worse beyond chance** (one-sided sign test on the
+   islands that differ, below 0.05) **and at least one is better beyond chance** (below 0.01: eight marks are looked at). A mark the base has
+   and the candidate has not measured forbids it. It must hold in the screen and again in the confirmation.
+6. **A goal is held** when each of its marks is held on **90% of the islands that measure it** (at least 24 of 32). It replaces "on every island"
+   for checks made from now on; verdicts already given stay.
+7. **Counted apart:** how many accepted successors the program proposed, and how many the assistant. The first number is the measure of
+   self-improvement; a successor the assistant wrote is not it.
+8. **Stop rule:** ten generations without one accepted proposal of the program mean that it has nothing to change itself with. The work then
+   goes into that (what the agent can vary), not into more generations.
+

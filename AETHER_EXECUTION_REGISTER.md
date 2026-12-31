@@ -57,3 +57,4 @@ Updated 2026-12-31T05:06:52Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **4.1** Links that hand over the memory | **Written ahead** | Used in the relay of number sequences for 24 links; to be fitted to the island |  |
 | **4.2** Tests of a self: interruption, mirror, damage, stranger | **Written ahead** | Scoring rules with controls in the Lab; to be fitted to the island agent | [proof](https://github.com/ecooorg/Aether/blob/main/docs/AUTONOMY_AND_SELF.md) |
 | **5.1** Limits for own changes and scored forecasts of winning | **Written ahead** | Rules and tests in the Lab, made for number sequences; the idea is taken over | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md) |
+| **5.2** Evolution by generations: a better successor takes the base's place | **In progress (current focus)** | Generation 0 is Mizar; generation 1 is screened on islands 60001-60032 |  |
