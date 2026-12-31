@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T11:28:35Z",
+ "changed_at": "2026-12-31T11:42:27Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T11:05:46Z",
@@ -19,25 +19,25 @@
    "id": "1.12",
    "title": "A small network for intuition about laws",
    "state": "next",
-   "text": "Passed its second test (day-7 exam 0.99 against 0.88); not yet in the agent: being checked on all marks",
+   "text": "Probed on all marks: it lifts the forgetful copy too, so memory cannot be measured; not put up as a candidate as it is",
    "evidence": null,
-   "how": "Probe on all marks (Kaggle econgo/aether-intuit-p1a..p1d, development islands); if no mark falls, a generation candidate. IDEAS.md 9."
+   "how": "IDEAS.md 9. Make the help rest on what the agent itself remembers, probe again on development islands (Kaggle, Aether-data lab/island/intuition-kaggle), then a generation candidate."
   },
   {
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generation 0 is Mizar; generation 1 had no successor; generation 2 is screened on islands 54001-54040",
+   "text": "Generation 0 is Mizar; generations 1 and 2 had no successor (2 of the 10 that would end the program's proposals)",
    "evidence": null,
-   "how": "docs/DEVELOPMENT_PLAN.md section 6; Lab island/generation.py and generations.json. Screen, confirm the best, replace by the rule."
+   "how": "docs/DEVELOPMENT_PLAN.md section 6; Lab island/generation.py and generations.json. Start generation 3: `python -m island.generation propose` (two by the program, up to three by the assistant), screen on 40 unused islands, confirm the best."
   },
   {
    "id": "5.3",
    "title": "The agent's own narrow proposer: a rule language and a small network",
    "state": "now",
-   "text": "First version built, round 1 on islands 58001-58008; next a much richer language. Rounds are still started by the assistant",
+   "text": "Round 1 done (best +0.32 on 8 islands, not confirmed), round 2 on 58009-58016; next a much richer rule language",
    "evidence": null,
-   "how": "docs/DEVELOPMENT_PLAN.md section 6 step 10; IDEAS.md 13; Lab island/rules.py, rulesmith.py, rulesets/."
+   "how": "Read run rules-r2 (52957327629, Aether-data lab/island/rules-r2-*/), then `python -m island.rulesmith next --kept r1 r2 --lives <r1> <r2> --base <Mizar> --out island/rulesets/r3.json`; a set that stays ahead goes to a generation. Qwen for comparison: Kaggle econgo/aether-proposer-1, read replies, `python -m island.proposer check`, read by eye before any run. Then language v2 (IDEAS.md 13): with the default rules the agent stays the base exactly (tests/test_rules.py)."
   },
   {
    "id": "5.4",
@@ -75,24 +75,24 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T11:36:11Z 02f2c4e State before the next conversation: generation 2 had no successor, own proposer round 1, intuition probe",
    "2026-12-31T11:05:46Z 229a035 State of the intuition network brought up to date",
    "2026-12-31T11:00:22Z 0c02d4f Record the own proposer and the cut-off in the state, architecture and ideas, so a new dialogue sees them",
    "2026-12-31T10:56:50Z 2a0aa73 Aether-data: what the Owner had deleted on 31.12 (old sequence packs, ACE state, daily copies and bundles)",
    "2026-12-31T10:42:36Z a2f0dc1 Shared Core v11 (Owner, 31.12): size limits of the six repositories; once a day the assistant proposes what to delete",
    "2026-12-31T10:17:29Z efd1b1a Goals and plan: outside help is scaffolding, the agent is cut off in the end; its own narrow proposer (Owner, 31.12)",
    "2026-12-31T10:02:29Z adf08a1 Ideas: what generation 1 showed and what generation 2 tries",
-   "2026-12-31T10:01:12Z 2065625 Plan: islands 54001-54040 are used by the generation 2 screen",
-   "2026-12-31T09:56:11Z 9aba5fe Plan: the proposer is built, its first trial runs"
+   "2026-12-31T10:01:12Z 2065625 Plan: islands 54001-54040 are used by the generation 2 screen"
   ],
   "Aether_Lab": [
+   "2026-12-31T11:34:56Z 7844b7b Generation 2: no candidate passed the screen; round 2 of the own proposer",
    "2026-12-31T10:41:42Z 88d5368 Owner's size limits: Lab 500 MiB, private data 1024 MiB, 50 MiB a file; island lives are kept gzipped",
    "2026-12-31T10:17:31Z 61dac2c Changes by an outside model count as outside work (Owner, 31.12)",
    "2026-12-31T10:16:44Z 3c8b305 The agent's own proposer: a small language of its behaviour and a proposer that learns from its own lives (Owner, 31.12)",
    "2026-12-31T10:13:16Z a45f992 Proposer on Kaggle: name the CUDA driver for the build",
    "2026-12-31T10:01:13Z 234314a Generation 2: two program proposals and three assistant candidates, screen on islands 54001-54040",
    "2026-12-31T09:55:50Z a54d3c1 Proposer: the script that runs the open model on a free Kaggle GPU (writes text only)",
-   "2026-12-31T09:55:02Z 058c404 Proposer: a language model may write one change of the agent (check, prompt, loading)",
-   "2026-12-31T09:52:40Z a36713e Judge: memory is not counted where the forgetful copy solves more than half (Owner, 31.12); generation 1 screen result"
+   "2026-12-31T09:55:02Z 058c404 Proposer: a language model may write one change of the agent (check, prompt, loading)"
   ],
   "Aether_Genesis": [
    "2026-12-31T09:09:17Z 93ff2e9 Docs: tasks and the goal are stated in one place in ecooorg/Aether; outdated statements corrected (Owner, 31.12)",
@@ -110,6 +110,12 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island rules-r2",
+   "started": "2026-12-31T11:35:00Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52957327629"
+  },
   {
    "title": "island rules-r1",
    "started": "2026-12-31T10:16:48Z",
@@ -163,12 +169,6 @@
    "started": "2026-12-31T05:02:10Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52905535073"
-  },
-  {
-   "title": "island conveyor-n",
-   "started": "2026-12-30T21:56:59Z",
-   "status": "cancelled",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52848133759"
   }
  ]
 }

@@ -33,26 +33,26 @@ Plan of 2026-12-31T11:05:46Z (UTC). Stage 1. Seven goals: one agent that holds t
 
 | Open step | State | What |
 | --- | --- | --- |
-| 1.12 A small network for intuition about laws | next | Passed its second test (day-7 exam 0.99 against 0.88); not yet in the agent: being checked on all marks |
-| 5.2 Evolution by generations: a better successor takes the base's place | **under way** | Generation 0 is Mizar; generation 1 had no successor; generation 2 is screened on islands 54001-54040 |
-| 5.3 The agent's own narrow proposer: a rule language and a small network | **under way** | First version built, round 1 on islands 58001-58008; next a much richer language. Rounds are still started by the assistant |
+| 1.12 A small network for intuition about laws | next | Probed on all marks: it lifts the forgetful copy too, so memory cannot be measured; not put up as a candidate as it is |
+| 5.2 Evolution by generations: a better successor takes the base's place | **under way** | Generation 0 is Mizar; generations 1 and 2 had no successor (2 of the 10 that would end the program's proposals) |
+| 5.3 The agent's own narrow proposer: a rule language and a small network | **under way** | Round 1 done (best +0.32 on 8 islands, not confirmed), round 2 on 58009-58016; next a much richer rule language |
 | 5.4 Cut off from outside: the agent goes on developing with nothing from outside | later | Waits for an accepted successor of the own proposer and for the loop to run without the assistant |
 
 How to go on with each:
 
-- **1.12** Probe on all marks (Kaggle econgo/aether-intuit-p1a..p1d, development islands); if no mark falls, a generation candidate. IDEAS.md 9.
-- **5.2** docs/DEVELOPMENT_PLAN.md section 6; Lab island/generation.py and generations.json. Screen, confirm the best, replace by the rule.
-- **5.3** docs/DEVELOPMENT_PLAN.md section 6 step 10; IDEAS.md 13; Lab island/rules.py, rulesmith.py, rulesets/.
+- **1.12** IDEAS.md 9. Make the help rest on what the agent itself remembers, probe again on development islands (Kaggle, Aether-data lab/island/intuition-kaggle), then a generation candidate.
+- **5.2** docs/DEVELOPMENT_PLAN.md section 6; Lab island/generation.py and generations.json. Start generation 3: `python -m island.generation propose` (two by the program, up to three by the assistant), screen on 40 unused islands, confirm the best.
+- **5.3** Read run rules-r2 (52957327629, Aether-data lab/island/rules-r2-*/), then `python -m island.rulesmith next --kept r1 r2 --lives <r1> <r2> --base <Mizar> --out island/rulesets/r3.json`; a set that stays ahead goes to a generation. Qwen for comparison: Kaggle econgo/aether-proposer-1, read replies, `python -m island.proposer check`, read by eye before any run. Then language v2 (IDEAS.md 13): with the default rules the agent stays the base exactly (tests/test_rules.py).
 - **5.4** docs/GOALS.md section 0; docs/DEVELOPMENT_PLAN.md section 6 step 11.
 
 Judged once, under the older every-island rule: first learner 1, 3, 6; second learner 1, 3, 5, 6; third learner 3, 6, 7; voyager, second island 2, 6; keeper, causes days later 2.
 
 Last series on the islands:
 
+- 2026-12-31T11:35:00Z [island rules-r2](https://github.com/ecooorg/Aether_Lab/actions/runs/52957327629): in_progress
 - 2026-12-31T10:16:48Z [island rules-r1](https://github.com/ecooorg/Aether_Lab/actions/runs/52946511083): success
 - 2026-12-31T10:01:26Z [island gen2-screen-b](https://github.com/ecooorg/Aether_Lab/actions/runs/52944329612): success
 - 2026-12-31T10:01:25Z [island gen2-screen-a](https://github.com/ecooorg/Aether_Lab/actions/runs/52944326883): success
-- 2026-12-31T08:07:42Z [island gen1-screen-b](https://github.com/ecooorg/Aether_Lab/actions/runs/52928679272): success
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone
