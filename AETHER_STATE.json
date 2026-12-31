@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T07:03:47Z",
+ "changed_at": "2026-12-31T07:27:27Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T05:06:52Z",
@@ -67,14 +67,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T07:27:13Z c0454ba Handover: keep the dialogue by day, re-read summarized turns",
    "2026-12-31T05:46:36Z c9a13cb Ideas: who outside has met our obstacles, and what to try (31.12)",
    "2026-12-31T05:44:25Z b5ba9e8 Intuition network, step 2: criterion and islands fixed before the run",
    "2026-12-31T05:06:52Z 131b7c2 Morning after the night runs: rating, progress and the conveyors' record",
    "2026-12-31T05:02:07Z 90eadbe Plan: islands 25001-25032 for asking the night's new mixtures again",
    "2026-12-31T01:55:05Z 7415614 Record the leaders asked again on 48 fresh islands (21001-21048)",
    "2026-12-31T00:56:46Z cadc1a9 Record the ablations of Mizar and Sirius and the leaders on the far island",
-   "2026-12-31T00:04:41Z f33997d The intuition network passes step 1: forecasting on islands 4301-4332",
-   "2026-12-30T22:55:31Z dd73e11 Record the initiative split (4101-4132) and the fifth conveyor's leaders (4201-4232)"
+   "2026-12-31T00:04:41Z f33997d The intuition network passes step 1: forecasting on islands 4301-4332"
   ],
   "Aether_Lab": [
    "2026-12-31T05:44:22Z 49ff0fe island: switch `intuit` - the agent asks the intuition network about acts it never tried",
