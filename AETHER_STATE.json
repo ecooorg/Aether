@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T09:06:56Z",
+ "changed_at": "2026-12-31T09:07:12Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T09:06:22Z",
@@ -59,14 +59,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T09:06:57Z d06f308 Docs: the goal is stated in one place (Goals, section 0); outdated rules, steps and links corrected (Owner, 31.12)",
    "2026-12-31T09:02:33Z 9d51c42 Plan section 6: the base agent has a home in Lab agent/; weights learned on generated worlds may be published (Owner, 31.12)",
    "2026-12-31T08:31:47Z 4013776 Record the night mixtures asked again on 25001-25032: level with Mizar, none takes its place; rating rebuilt",
    "2026-12-31T08:07:30Z 46c4c8b Evolution by generations: the base is replaced by a successor that is better (Owner decision 31.12)",
    "2026-12-31T07:46:44Z c03311d Intuition network step 2: the 110k weights chosen on development islands",
    "2026-12-31T07:39:05Z de71b2d Seeds of old-and-new: earlier learners beside Mizar",
    "2026-12-31T07:27:13Z c0454ba Handover: keep the dialogue by day, re-read summarized turns",
-   "2026-12-31T05:46:36Z c9a13cb Ideas: who outside has met our obstacles, and what to try (31.12)",
-   "2026-12-31T05:44:25Z b5ba9e8 Intuition network, step 2: criterion and islands fixed before the run"
+   "2026-12-31T05:46:36Z c9a13cb Ideas: who outside has met our obstacles, and what to try (31.12)"
   ],
   "Aether_Lab": [
    "2026-12-31T09:02:29Z 334997d agent: a home for the agent that evolution by generations replaces (passport, history, memory); islands know it as 'aether' (Owner, 31.12)",
