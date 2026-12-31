@@ -1,7 +1,7 @@
 # Leading agents
 
 Written for the assistant that develops the next ones: who is nearest the seven goals, what each is made of, where it fails and what to try.
-State of 30.12.2026 evening. Places and scores over all lives are in [the rating](AGENT_RATING.md) (made by a program); every series behind the
+State of the night of 31.12.2026. Places and scores over all lives are in [the rating](AGENT_RATING.md) (made by a program); every series behind the
 numbers here is told in [Ideas](IDEAS.md), and its seeds are in [the plan](DEVELOPMENT_PLAN.md), section 3. **No agent holds all goals.**
 
 ## How an agent is built and run
@@ -29,6 +29,13 @@ an old agent is rebuilt by its string (the code of a switch may have changed sin
 | Polaris | `finder.hard+hunger+hindsight+rested+unstuck+recheck+revise+stirred+out+diary+barren` | the hand-made base every series is set beside |
 
 Also rated, no full series: Altair and Deneb (their strings are in `NAMES` and at the foot of the rating).
+
+## The leaders on 48 fresh islands (21001 to 21048, 31.12.2026)
+
+The strongest check so far; where it differs from the shorter series below, believe this one. Six agents (Sirius, Sirius with `tuner`,
+initiative best, the `eclipse` finder mixture, Polaris, Mizar) are not told apart on the exam (0.913 to 0.926); Rigel 0.871 and Vega
+0.849 are behind. Each holds two marks of eight at most: a changed body and discovery. Sirius's `diary`, `glance`, `silence` and
+Mizar's `kin`, `stirred` changed no life in their ablations (20001 and on, 22001 and on): leave them out of new mixtures.
 
 ## Islands held, bar by bar
 

@@ -480,6 +480,14 @@ prove little.
 `hunger+out+rested+stirred` 0.888, Sirius with `tuner` 0.882, Sirius 0.877, voyager 0.876, Vega 0.750; ranking held on 29 to 31
 of 32 islands. Polaris, Sirius and voyager are not told apart here; Vega is clearly behind.
 
+**The leaders asked again on 48 islands (21001 to 21048, 31.12.2026), nine arms.** Exam of day 7: Sirius with `tuner` 0.926,
+Sirius 0.919, `ideas.barren+eclipse+hard+hindsight+hunger+letter+lone+out+rested+stirred+tuner` 0.916,
+`finder.barren+diary+eclipse+hard+hindsight+hunger+out+rested+stirred` 0.915, Polaris 0.914, Mizar 0.913, Rigel 0.871, Vega 0.849.
+Against Mizar the first four are within the spread (Sirius with `tuner` +0.013, 95% -0.010 to +0.036); Rigel (-0.043) and Vega
+(-0.064) are behind. Every one of them holds only a changed body and discovery of the eight marks (Vega only discovery). Islands
+held of 48 at best: ranking Mizar 43 of 46 counted, initiative Sirius with `tuner` 41, memory Polaris 37, falls of a day's exam
+Rigel 46, learning anew Polaris 45. No mixture is near all goals: mixing switches has stopped giving.
+
 ## 9. A small network for intuition about laws (Owner, 30.12.2026, step 1.12)
 
 **Idea.** Today the agent holds each verb apart and takes from its childhood only how much each feature counts. A small network grown
