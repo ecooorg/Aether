@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-31T16:35:59Z",
+ "changed_at": "2026-12-31T16:37:25Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T12:23:51Z",
@@ -160,14 +160,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T16:36:07Z b632358 rules: every conversation starts from Focus now and works on its first line (Owner decision, 31.12.2026)",
    "2026-12-31T16:35:05Z 71ff98e docs: the islands of the initiative probe",
    "2026-12-31T16:33:35Z 2117855 Control Center: Focus now - the goals not reached, the largest gap first, made from the measurements; the handover opens with it",
    "2026-12-31T16:26:14Z a6fb028 Control Center: every block says in plain words what it shows; duplicate charts removed; average score told version by version",
    "2026-12-31T16:20:55Z d3839e6 Control Center: every goal day by day; the goals are shown on the same control islands (62001-62040)",
    "2026-12-31T15:56:08Z 823355e Plan: the control islands are closed to selection and training in code",
    "2026-12-31T15:51:41Z 1fbd45d Control Center: the page is told how many variants were tried, not their names",
-   "2026-12-31T15:51:08Z 88a58e1 Control Center: the day table fits a phone; a comparison is named by what it compares with",
-   "2026-12-31T15:50:42Z 6593235 Control Center: day by day — direction against yesterday and a week ago; one step under way, step texts within the limit"
+   "2026-12-31T15:51:08Z 88a58e1 Control Center: the day table fits a phone; a comparison is named by what it compares with"
   ],
   "Aether_Lab": [
    "2026-12-31T16:33:01Z 83a5dc3 island: what to work on now, made from the measurements; each generation is judged as a whole when its series end",
