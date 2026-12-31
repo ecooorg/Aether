@@ -34,17 +34,17 @@ This repository stores the outcomes of all lives, the full history and the archi
 | `archive/proposals-2026-12-28/`, `archive/handover-2026-12-28/`, `archive/language-ceiling-2026-12-28/` | Owner's documents and ideas for the tournament; scripts, memory and logs of the measurements of that day | Assistant, once |
 | `lab/lab-ledger/` | Task contract, hash-chained Lab evidence, reports, candidates and signed checkpoints | nobody since the research rounds were retired; kept as history |
 | `lab/twin-history/` | Finished attempts and comparisons of the closed twin stage | nobody; kept as history |
-| `lab/world-pack/` | Frozen sequence packs of the united agent with licence and manifest (CC BY-SA 4.0, OEIS); never changed after freezing | Assistant, once per version; read by Lab jobs `prepare` and comparison |
 | `lab/world-planted/` | Planted right and wrong answers that test the checker and the Critic | Assistant, once |
 | `lab/world-boards/` | Full boards of sessions | Lab `archive` job through `ops/store.py` |
 | `lab/island/` | Lives on the islands: one folder for each run, the lives gzipped | Lab `keep` job of `island.yml` through `ops/store.py` |
 | `handover/` | Note about working with the Owner, history of decisions and his works, for the next conversation | Assistant |
 | `lab/tournament/` | Outcomes of the tournament of prototypes: one folder for each round and run | Lab `judge` job of `tournament.yml` through `ops/store.py` |
-| `lab/ace-ledger/`, `lab/ace-history/` | ACE learning state and change history | nobody since ACE was retired; kept as history |
-| `reverse/`, `reverse/memory-slices/` | Reverse live memory database and daily memory slices | nobody since the workflows of the original were retired; kept as history |
+| `reverse/` | Reverse live memory database | nobody since the workflows of the original were retired; kept as history |
 | `arena/`, `diagnostics/` | Cross-arena results and token checks | Arena: nobody, retired; `diagnostics/`: `token-check.yml` of Aether_Lab |
 
 ### Rules
+
+- Removed on 31.12.2026 by the Owner's decision (they stay in git history and his backups): `lab/world-pack`, `lab/ace-ledger`, `lab/ace-history`, `reverse/memory-slices`, and the `slices/`, `days/` and branch snapshots written until then. The archive workflow, started by hand, writes new `slices/` and `days/`.
 
 - The chat is stored exactly as exported, in its original language (mostly Russian). Never translate, edit, clean or shorten records (Core C2, C6).
 - Never store secret values, API keys or login-session tokens here (Core C2). Only names of required secrets may be recorded.
