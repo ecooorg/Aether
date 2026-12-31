@@ -1,5 +1,5 @@
 {
- "changed_at": "2026-12-30T23:36:02Z",
+ "changed_at": "2026-12-31T00:09:49Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-30T08:35:12Z",
@@ -37,7 +37,7 @@
    "state": "now",
    "text": "Approved by the Owner. Stop rule written; training on generated worlds comes next",
    "evidence": null,
-   "how": "Rule: IDEAS.md section 9. Code island/intuition*.py; two sizes training on Kaggle (aether-intuition); choose on 4333-4348, judge 4301 once."
+   "how": "Forecasting passed on 4301-4332: surprise 0.38 of regression, right 0.955 vs 0.866. Next: switch intuit in the agent (IDEAS.md 9)."
   }
  ],
  "goals_held": {
@@ -67,14 +67,14 @@
  },
  "repositories": {
   "Aether": [
+   "2026-12-31T00:04:41Z f33997d The intuition network passes step 1: forecasting on islands 4301-4332",
    "2026-12-30T22:55:31Z dd73e11 Record the initiative split (4101-4132) and the fifth conveyor's leaders (4201-4232)",
    "2026-12-30T21:55:10Z 4f99ba7 Ideas, rating: Mizar asked again on 32 islands; the conveyor's sixth run",
    "2026-12-30T21:15:22Z 3da6178 Ideas: what the doctor saw in Mizar's failed tasks",
    "2026-12-30T20:35:50Z bc9b5da Night of 30.12: islands used by the overnight series; intuition network in training",
    "2026-12-30T20:19:15Z 0b3f55f 1.12: intuition network, stop rule written before training",
    "2026-12-30T19:55:20Z 346e09a 1.7: series initiative-split and conveyor-e-leaders started",
-   "2026-12-30T19:55:04Z b4b924f Memory bar looked into; seeds of initiative-split",
-   "2026-12-30T19:45:27Z d956e55 Update HANDOVER.md"
+   "2026-12-30T19:55:04Z b4b924f Memory bar looked into; seeds of initiative-split"
   ],
   "Aether_Lab": [
    "2026-12-30T21:15:12Z 2bb5b8e island: a doctor that tells why a task of the last exam was failed",
@@ -159,7 +159,7 @@
   {
    "title": "island leaders-fresh-a",
    "started": "2026-12-30T20:22:42Z",
-   "status": "queued",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52832785953"
   }
  ]
