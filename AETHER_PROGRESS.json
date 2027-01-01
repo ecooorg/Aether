@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2027-01-01T18:36:52Z",
+ "updated": "2027-01-01T19:27:01Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -178,7 +178,7 @@
    "state": "now",
    "text": "Generation 10: no successor. Generation 11 waits until quick tests show that the theorist foretells itself as well as the base",
    "evidence": null,
-   "how": "Plan, section 6, quick tests first. A third opinion from a network mends the forecast on recorded lives (docs/IDEAS.md, section 15). Next: the reader in the agent (switches reader, blend), 3 days, a week, then 72001-72080."
+   "how": "Gates in docs/IDEAS.md, end of section 15: the reader's own exam, its forgetful copy on far islands at most 0.5, 3 days and a week on used islands, then 72001-72080. Initiative and memory are read from the far island."
   },
   {
    "id": "5.8",

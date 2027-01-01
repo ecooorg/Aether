@@ -788,6 +788,25 @@ islands). This network knows our first island's make by heart; whether the reade
 far one as it is); what a life learned about the **form** of laws (how many conditions, which kinds, which experiments paid) passes to the next, and the agent's own
 proposer changes that; islands made where the agent errs or its theories differ.
 
+### What went wrong in the last days, and what now stands in its way (1.1.2027, on the Owner's word)
+
+Read again for this: the history since 29.12, sections 7 to 16 here, all ten generations.
+
+| What went wrong | How often | What stands in its way now |
+| --- | --- | --- |
+| A gain on few islands or picked from many did not come again (`recheck`, `tuner`, `curio` without `hard`, `edge`, `revise+sentry`, the conveyors' leaders) | at least eight times | No more mixtures of switches. One or two candidates, each with a cause found in failed tasks; quick tests find faults only; 80 new islands, then 80 others |
+| The strongest agent could not enter: its copy that forgets solved too much, and memory was not measured | once, and it cost the best agent we had | Memory and initiative are read from the far island. **The first thing asked of the reader there is its forgetful copy**: over 0.5, and it is not put up |
+| The network knew only the first island by number | once | The reader knows no value by number (tested), and the far island's laws are not in its training |
+| A life with the network took 33 minutes and broke the limit of a machine | twice (network; generation 9) | Measured before training: 0.5 to 0.7 ms a question, about four minutes more a life (computed, not lived) |
+| Long series started before the fault was known | generations 1 to 10 | Plan, section 6: quick tests first |
+| A mark that a good agent cannot meet (memory, ranking when all is solved, now initiative) | three times | Looked for before a generation: does the copy leave room on this island? |
+| More solved and worse foretold | generation 10 | A third opinion taught on other worlds (above); the reader must do it on **both** islands |
+| One series believed too early in a report | twice (0.88 for `check`; `revise+sentry`) | Said with the number of islands, and called offline when it is |
+
+Nothing here makes success certain. It makes a failure cheap and early: each step below is asked only if the one before it held. **Gates for the reader:** its own exam
+(section 16); forgetful copy on far islands at most 0.5 and the time of a life; 3 days, then a week, on used islands, first and far, with nothing worse than the base;
+only then 72001 to 72080. If it falls at its own exam: the weekly 30 hours of the graphics card begin again on 2.1., the training can go on from its weights.
+
 ## 16. The reader: intuition that is tied to no island (1.1.2027, outside work)
 
 **Why.** The intuition network of section 9 lifted the exam from 0.877 to 0.993 and could not enter a generation: it knows the values of the first island by number, and

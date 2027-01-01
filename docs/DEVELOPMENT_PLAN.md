@@ -166,7 +166,10 @@ and `Aether-data` stay private.
    the exam of day 7, the exam of the day after a changed law, and the three seasons of the far island. Pass or fail throws most of a life
    away: with the usual coming and going of islands, a true rise of initiative from 78 to 88 of 100 islands was noticed by the marks in about one
    case of twenty, a rise of 0.03 in the share on 80 islands is noticed in about half (computed, not lived). **Memory is read from the far island
-   alone** (`2 memory`). What the base has and the candidate has not measured forbids it; memory unmeasured always does. The bars of the
+   alone** (`2 memory`), and from generation 11 on **initiative too** (Owner, 1.1.2027, before any of its lives; the bar, half the errors of the copy
+   with chance goals, stays): a strong agent leaves that copy no errors on the first island, and there the mark cannot be met. Checked on 80 used far
+   islands first: the copy solves 0.61 (base) and 0.74 (theorist) of the three seasons against 0.90 and 0.95, the mark is held on 68 and 70 of 80, and
+   never the other way round. What the base has and the candidate has not measured forbids it; memory unmeasured always does. The bars of the
    goals are not moved by any of this. It must hold in the screen and again in the confirmation.
    An accepted successor is added to the Owner's page in the same change (`control-center/goals.json`, list `history`, counted by
    `python -m island.progress` of the Lab).
@@ -234,6 +237,6 @@ room to prove itself.
    outside work, not the program's.
 11. **The agent changes none of this:** the ladder, the generator of rungs and the judge stay outside it.
 
-Built on 1.1.2027: memory counted far island by far island, and the replacement rule reading both rungs (`island/generation.py`). To build, in
+Built on 1.1.2027: memory and initiative counted far island by far island, and the replacement rule reading both rungs (`island/generation.py`). To build, in
 order: the other marks of rung 2; the program that decides step 2;
 the generator of rung 3; the adapter for outside competitors; the generator of program worlds.
