@@ -36,7 +36,7 @@ Plan of 2027-01-01T09:56:45Z (UTC). Stage 1. Seven goals: one agent that holds t
 **Focus now** (measured 2027-01-01; work goes to the first line, and every new candidate names the line it is for):
 
 1. Initiative: 10 islands short (26 of 40); best changed copy so far: 8.
-2. Understanding: 4 islands short (32 of 40); best changed copy so far: 6.
+2. Understanding: 4 islands short (32 of 40); best changed copy so far: 8.
 3. Self: 3 islands short (30 of 36); best changed copy so far: 0.
 4. Reliable growth: 3 islands short (33 of 40); best changed copy so far: 4.
 
@@ -64,7 +64,7 @@ Judged once, under the older every-island rule: first learner 1, 3, 6; second le
 
 Last series on the islands:
 
-- 2027-01-01T10:31:44Z [island gen10-screen-b](https://github.com/ecooorg/Aether_Lab/actions/runs/53126029809): in_progress
+- 2027-01-01T10:31:44Z [island gen10-screen-b](https://github.com/ecooorg/Aether_Lab/actions/runs/53126029809): success
 - 2027-01-01T10:31:43Z [island gen10-screen-a](https://github.com/ecooorg/Aether_Lab/actions/runs/53126027773): success
 - 2027-01-01T10:31:32Z [island day-2027-01-01](https://github.com/ecooorg/Aether_Lab/actions/runs/53126007690): success
 - 2027-01-01T09:47:36Z [island day-2027-01-01](https://github.com/ecooorg/Aether_Lab/actions/runs/53121397791): success
