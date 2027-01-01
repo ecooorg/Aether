@@ -33,7 +33,7 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 <!-- BEGIN STATE: written by scripts/state.py -->
 Plan of 2026-12-31T17:35:42Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
 
-**Focus now** (measured 2026-12-31; work goes to the first line, and every new candidate names the line it is for):
+**Focus now** (measured 2027-01-01; work goes to the first line, and every new candidate names the line it is for):
 
 1. Initiative: 10 islands short (26 of 40); best changed copy so far: 8.
 2. Understanding: 4 islands short (32 of 40); best changed copy so far: 6.
@@ -63,10 +63,10 @@ Judged once, under the older every-island rule: first learner 1, 3, 6; second le
 
 Last series on the islands:
 
+- 2027-01-01T09:47:36Z [island day-2027-01-01](https://github.com/ecooorg/Aether_Lab/actions/runs/53121397791): success
 - 2027-01-01T05:31:23Z [island gen9-screen-c](https://github.com/ecooorg/Aether_Lab/actions/runs/53094890057): success
 - 2027-01-01T05:31:22Z [island gen9-screen-b](https://github.com/ecooorg/Aether_Lab/actions/runs/53094888390): success
 - 2027-01-01T03:26:13Z [island gen9-screen](https://github.com/ecooorg/Aether_Lab/actions/runs/53082057096): cancelled
-- 2027-01-01T00:15:14Z [island gen8-screen-b](https://github.com/ecooorg/Aether_Lab/actions/runs/53060740404): success
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone

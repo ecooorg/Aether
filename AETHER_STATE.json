@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-01T07:35:31Z",
+ "changed_at": "2027-01-01T09:59:29Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T17:35:42Z",
@@ -90,7 +90,7 @@
   ]
  },
  "focus": {
-  "day": "2026-12-31",
+  "day": "2027-01-01",
   "gaps": [
    {
     "goal": 4,
@@ -167,14 +167,14 @@
    "2026-12-31T16:36:07Z b632358 rules: every conversation starts from Focus now and works on its first line (Owner decision, 31.12.2026)"
   ],
   "Aether_Lab": [
+   "2027-01-01T09:59:06Z 400334d island: the day 2027-01-01",
    "2027-01-01T07:03:33Z 235eeab island: the day 2027-01-01",
    "2027-01-01T06:26:07Z 57fd19d island: the day 2027-01-01",
    "2027-01-01T05:31:19Z 9b24914 island: generation 9 lived again in two series: one of 20 machines ran out of its 90 minutes, 108 lives are missing",
    "2027-01-01T04:57:06Z b9c632f island: the day 2027-01-01",
    "2027-01-01T03:26:10Z d967e70 island: generation 8 verdict (no candidate passed) and generation 9 of the program's proposals, written down before it lives (68001-68080)",
    "2027-01-01T02:48:02Z 34f37e0 island: the day 2027-01-01",
-   "2027-01-01T01:41:24Z 8dfbd81 island: the day 2027-01-01",
-   "2027-01-01T00:15:09Z 65e03cc island: a part that tries every untried act when nothing teaches more (thorough); generation 7 verdict and generation 8 written down before it lives (67001-67080)"
+   "2027-01-01T01:41:24Z 8dfbd81 island: the day 2027-01-01"
   ],
   "Aether_Genesis": [
    "2026-12-31T19:00:14Z b0f8e1a Size limits: Genesis and Reverse 50 MiB, Aether-data 1 GiB (Owner, 2026-12-31)",
@@ -195,6 +195,12 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island day-2027-01-01",
+   "started": "2027-01-01T09:47:36Z",
+   "status": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53121397791"
+  },
   {
    "title": "island gen9-screen-c",
    "started": "2027-01-01T05:31:23Z",
@@ -248,12 +254,6 @@
    "started": "2026-12-31T19:36:50Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53026566967"
-  },
-  {
-   "title": "island gen5-screen-b",
-   "started": "2026-12-31T17:35:21Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53009511421"
   }
  ]
 }
