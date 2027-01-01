@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2027-01-01T20:16:48Z",
+ "updated": "2027-01-01T23:17:36Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -86,10 +86,10 @@
   {
    "id": "1.12",
    "title": "A small network for intuition about laws",
-   "state": "next",
-   "text": "A new network tied to no island (the reader) is being trained on Kaggle until about 22:30 UTC; judged by a rule written before",
+   "state": "now",
+   "text": "The reader, a network tied to no island, passed its exam on both islands (0.66 and 0.796 of the old surprise, bar 0.8)",
    "evidence": null,
-   "how": "Rule and islands: docs/IDEAS.md, section 16. Kernel econgo/aether-reader; then python -m island.reader_judge in the Lab; then quick tests in the agent."
+   "how": "docs/IDEAS.md, section 16. Now in the theorist (switches reader, blend): quick tests quick-reader-days and quick-reader-far, then a week, then 72001-72080."
   },
   {
    "id": "2.1",
@@ -176,7 +176,7 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generation 10: no successor. Generation 11 waits until quick tests show that the theorist foretells itself as well as the base",
+   "text": "Generation 10: no successor. For generation 11 the theorist with the reader goes through quick tests on used islands",
    "evidence": null,
    "how": "Gates in docs/IDEAS.md, end of section 15: the reader's own exam, its forgetful copy on far islands at most 0.5, 3 days and a week on used islands, then 72001-72080. Initiative and memory are read from the far island."
   },

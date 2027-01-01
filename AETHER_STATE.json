@@ -1,8 +1,8 @@
 {
- "changed_at": "2027-01-01T20:17:21Z",
+ "changed_at": "2027-01-01T23:17:38Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
- "plan_updated": "2027-01-01T20:16:48Z",
+ "plan_updated": "2027-01-01T23:17:36Z",
  "stage": "1. Seven goals: one agent that holds them on the first island",
  "stages": {
   "0": "finished",
@@ -18,16 +18,16 @@
   {
    "id": "1.12",
    "title": "A small network for intuition about laws",
-   "state": "next",
-   "text": "A new network tied to no island (the reader) is being trained on Kaggle until about 22:30 UTC; judged by a rule written before",
+   "state": "now",
+   "text": "The reader, a network tied to no island, passed its exam on both islands (0.66 and 0.796 of the old surprise, bar 0.8)",
    "evidence": null,
-   "how": "Rule and islands: docs/IDEAS.md, section 16. Kernel econgo/aether-reader; then python -m island.reader_judge in the Lab; then quick tests in the agent."
+   "how": "docs/IDEAS.md, section 16. Now in the theorist (switches reader, blend): quick tests quick-reader-days and quick-reader-far, then a week, then 72001-72080."
   },
   {
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generation 10: no successor. Generation 11 waits until quick tests show that the theorist foretells itself as well as the base",
+   "text": "Generation 10: no successor. For generation 11 the theorist with the reader goes through quick tests on used islands",
    "evidence": null,
    "how": "Gates in docs/IDEAS.md, end of section 15: the reader's own exam, its forgetful copy on far islands at most 0.5, 3 days and a week on used islands, then 72001-72080. Initiative and memory are read from the far island."
   },
@@ -164,24 +164,24 @@
  },
  "repositories": {
   "Aether": [
+   "2027-01-01T22:50:08Z fa70006 The reader: first training not put before the judge, why, and the rule of the second",
    "2027-01-01T20:17:10Z e4321bf First of all Aether improves its own code; what was taken from the outside audit, in order; Aether_Train is read only (Owner, 1.1.2027)",
    "2027-01-01T19:27:17Z 5497cc0 Initiative read from the far island; what went wrong in the last days and what stands in its way; gates for the reader",
    "2027-01-01T18:45:16Z c5c04ab One number made exact",
    "2027-01-01T18:36:55Z c19d498 Self-examination does not help, a third opinion from a network does",
    "2027-01-01T17:30:40Z 43df699 State: the reader is being trained",
    "2027-01-01T17:21:00Z b433490 The reader: why, what and the rule, before any training",
-   "2027-01-01T17:02:14Z 8c45436 Quick tests before every screen; why generation 11 waits: the theorist foretells itself worse from day 1",
-   "2027-01-01T14:33:08Z ca48465 Generation 10: no successor; what failed, and the three mends on trial; the rating recounted"
+   "2027-01-01T17:02:14Z 8c45436 Quick tests before every screen; why generation 11 waits: the theorist foretells itself worse from day 1"
   ],
   "Aether_Lab": [
+   "2027-01-01T23:16:48Z 8d36b01 The reader's weights (second training): passed its exam on both islands, 0.66 and 0.796 of the regression's surprise",
+   "2027-01-01T22:50:05Z 5b891d2 The reader goes on learning: islands grown in materials, and seasons of their own kinds",
    "2027-01-01T20:16:12Z 0b33d6a The workshop: the program rewrites one piece of its own code and tries it on recorded lives in seconds",
    "2027-01-01T19:27:15Z 94d9d6d From generation 11 on initiative is read from the far island (Owner, 1.1.2027); the bar stays",
    "2027-01-01T19:26:08Z 916b3a9 island: the day 2027-01-01",
    "2027-01-01T18:41:13Z b75098c A shorter line",
    "2027-01-01T18:36:49Z 68546c2 Series whose agents ask the reader get numpy; its weights may lie beside the code",
-   "2027-01-01T18:26:20Z 44e315a The theorist can ask the reader: switches reader (how far to believe a plan) and blend (what an act will do)",
-   "2027-01-01T17:33:28Z b28d874 README: a link that exists",
-   "2027-01-01T17:23:06Z fff1b75 The reader without torch, and the judge of its forecasts beside the regression"
+   "2027-01-01T18:26:20Z 44e315a The theorist can ask the reader: switches reader (how far to believe a plan) and blend (what an act will do)"
   ],
   "Aether_Genesis": [
    "2026-12-31T19:00:14Z b0f8e1a Size limits: Genesis and Reverse 50 MiB, Aether-data 1 GiB (Owner, 2026-12-31)",
@@ -202,6 +202,18 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island quick-reader-far",
+   "started": "2027-01-01T23:17:00Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53215042312"
+  },
+  {
+   "title": "island quick-reader-days",
+   "started": "2027-01-01T23:16:54Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53215030929"
+  },
   {
    "title": "island quick-far-initiative",
    "started": "2027-01-01T19:02:44Z",
@@ -249,18 +261,6 @@
    "started": "2027-01-01T09:47:36Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53121397791"
-  },
-  {
-   "title": "island gen9-screen-c",
-   "started": "2027-01-01T05:31:23Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53094890057"
-  },
-  {
-   "title": "island gen9-screen-b",
-   "started": "2027-01-01T05:31:22Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53094888390"
   }
  ]
 }

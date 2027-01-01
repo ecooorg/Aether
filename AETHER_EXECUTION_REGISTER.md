@@ -3,7 +3,7 @@
 > Made from `AETHER_PROGRESS.json` by `scripts/render_execution_register.py`; never edited by hand. The
 > [Control Center](https://cc.ecooorg.workers.dev) shows the same file. What the stages mean: [development plan](docs/DEVELOPMENT_PLAN.md).
 
-Updated 2027-01-01T20:16:48Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
+Updated 2027-01-01T23:17:36Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
 
 ## Stages
 
@@ -33,7 +33,7 @@ Updated 2027-01-01T20:16:48Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **1.5** The guard against planted harm and changed laws | **Dropped** | Immune: no gain with harm or a changed law (goals 5 and 7 as without it on 13 and 14 of 16 islands); laid aside | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.6** The judge judged | **Finished** | Five planted defects of six caught on all 16 islands, forgetting on 11; one island is noisy | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md#7-the-judge-judged-29122026) |
 | **1.7** The breeder: a program proposes mixtures and settings | **Finished** | Mixing switches has stopped giving: six night mixtures level with Mizar; proposals go on in step 5.2 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
-| **1.12** A small network for intuition about laws | **Next** | A new network tied to no island (the reader) is being trained on Kaggle until about 22:30 UTC; judged by a rule written before |  |
+| **1.12** A small network for intuition about laws | **In progress (current focus)** | The reader, a network tied to no island, passed its exam on both islands (0.66 and 0.796 of the old surprise, bar 0.8) |  |
 | **2.1** Second island: specification, floor, ceiling, bars | **Finished** | Bars fixed 30.12 with the Owner's yes; a random agent fails all, one told the laws passes all | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md) |
 | &nbsp;&nbsp;- subtask | Finished | World, laws and a 60-task exam built in Lab island/far_*.py, with tests | |
 | &nbsp;&nbsp;- subtask | Finished | Floor (random) and ceiling (told) measured on development islands | |
@@ -49,7 +49,7 @@ Updated 2027-01-01T20:16:48Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **2.3** Causes that act days later on the second island | **Finished** | Keeper with a diary passed the bar written beforehand: 0.91 on tasks that need the pit (bar 0.75, forgetting 0.00) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md) |
 | **2.4** Keeper stays on its feet | **Finished** | Switch barren: 1.9 collapses a week instead of 4.5 (16 fresh islands); exam not worse, pit tasks 0.89 (bar 0.75) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.11** The newest agent on all marks of the first island | **Finished** | 16 dev islands: 4 marks on 13+; initiative 3, growth 10, ranking 12, memory 12 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
-| **5.2** Evolution by generations: a better successor takes the base's place | **In progress (current focus)** | Generation 10: no successor. Generation 11 waits until quick tests show that the theorist foretells itself as well as the base |  |
+| **5.2** Evolution by generations: a better successor takes the base's place | **In progress (current focus)** | Generation 10: no successor. For generation 11 the theorist with the reader goes through quick tests on used islands |  |
 | **5.8** The theorist: short theories of the island and the experiments they ask for | **In progress (current focus)** | The theorist solves more (0.956 against 0.923) and foretells itself worse from day 1; a check by the regression closes part of it |  |
 | **5.3** The agent rewrites its own code: one piece at a time, tried on recorded lives | **In progress (current focus)** | First piece (how far to believe a step): it found the assistant's rule by itself; better than its present code on unseen islands |  |
 | **5.5** The ladder: harder islands, exams and competitors made ahead, so development never stops | **In progress (current focus)** | Memory is counted on the far island and the replacement rule reads both; the other marks of the far island are next |  |
