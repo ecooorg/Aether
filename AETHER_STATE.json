@@ -1,8 +1,8 @@
 {
- "changed_at": "2027-01-01T17:02:23Z",
+ "changed_at": "2027-01-01T17:30:39Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
- "plan_updated": "2027-01-01T17:02:11Z",
+ "plan_updated": "2027-01-01T17:30:36Z",
  "stage": "1. Seven goals: one agent that holds them on the first island",
  "stages": {
   "0": "finished",
@@ -19,9 +19,9 @@
    "id": "1.12",
    "title": "A small network for intuition about laws",
    "state": "next",
-   "text": "Strongest on the first island (0.877 to 0.993), but it reads only that island's values, so it cannot live on the far one yet",
+   "text": "A new network tied to no island (the reader) is being trained on Kaggle until about 22:30 UTC; judged by a rule written before",
    "evidence": null,
-   "how": "docs/IDEAS.md sections 9 and 15: a network that reads any values (equal or not, seen with what), trained on made-up worlds of both kinds; then as the proposer of guesses that theories check."
+   "how": "Rule and islands: docs/IDEAS.md, section 16. Kernel econgo/aether-reader; then python -m island.reader_judge in the Lab; then quick tests in the agent."
   },
   {
    "id": "5.2",
@@ -156,19 +156,20 @@
  },
  "repositories": {
   "Aether": [
+   "2027-01-01T17:21:00Z b433490 The reader: why, what and the rule, before any training",
    "2027-01-01T17:02:14Z 8c45436 Quick tests before every screen; why generation 11 waits: the theorist foretells itself worse from day 1",
    "2027-01-01T14:33:08Z ca48465 Generation 10: no successor; what failed, and the three mends on trial; the rating recounted",
    "2027-01-01T10:30:54Z 6dc7287 Plan: selection compares shares of solved tasks, memory is read from the far island (Owner, 1.1.2027); generation 9 closed, the theorist and generation 10 prepared"
   ],
   "Aether_Lab": [
+   "2027-01-01T17:23:06Z fff1b75 The reader without torch, and the judge of its forecasts beside the regression",
+   "2027-01-01T17:20:57Z 7eda16c The reader: a network of what acts do, tied to no value, act or island, and made-up worlds to learn from",
    "2027-01-01T17:02:16Z 967c1f8 Tell how the quick test is used",
    "2027-01-01T17:01:35Z cbbf035 island: the day 2027-01-01",
    "2027-01-01T16:42:58Z 1716c49 island: the day 2027-01-01",
    "2027-01-01T16:32:07Z f3fbb2e Quick test before long series; the theorist checked by the regression: check, dispute; same theories a third faster",
    "2027-01-01T14:58:27Z 2d46ce9 island: the day 2027-01-01",
-   "2027-01-01T14:33:01Z f6f8d7e Write generation 10 down; give theories their names back after a night; three switches on trial for the theorist",
-   "2027-01-01T12:44:48Z 003da1c island: the day 2027-01-01",
-   "2027-01-01T12:13:04Z 2dfd8b6 island: the day 2027-01-01"
+   "2027-01-01T14:33:01Z f6f8d7e Write generation 10 down; give theories their names back after a night; three switches on trial for the theorist"
   ],
   "Aether_Genesis": [
    "2026-12-31T19:00:14Z b0f8e1a Size limits: Genesis and Reverse 50 MiB, Aether-data 1 GiB (Owner, 2026-12-31)",
