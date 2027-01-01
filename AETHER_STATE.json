@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-01T14:58:31Z",
+ "changed_at": "2027-01-01T15:35:51Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-01T13:19:08Z",
@@ -157,8 +157,7 @@
  "repositories": {
   "Aether": [
    "2027-01-01T14:33:08Z ca48465 Generation 10: no successor; what failed, and the three mends on trial; the rating recounted",
-   "2027-01-01T10:30:54Z 6dc7287 Plan: selection compares shares of solved tasks, memory is read from the far island (Owner, 1.1.2027); generation 9 closed, the theorist and generation 10 prepared",
-   "2026-12-31T19:54:21Z a7e0b31 plan: generations are compared on 80 islands from generation 7 (Owner, 2026-12-31)"
+   "2027-01-01T10:30:54Z 6dc7287 Plan: selection compares shares of solved tasks, memory is read from the far island (Owner, 1.1.2027); generation 9 closed, the theorist and generation 10 prepared"
   ],
   "Aether_Lab": [
    "2027-01-01T14:58:27Z 2d46ce9 island: the day 2027-01-01",
