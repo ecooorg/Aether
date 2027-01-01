@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-01T23:20:35Z",
+ "changed_at": "2027-01-01T23:38:55Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-01T23:17:36Z",
@@ -205,7 +205,7 @@
   {
    "title": "island quick-reader-far",
    "started": "2027-01-01T23:17:00Z",
-   "status": "queued",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53215042312"
   },
   {
