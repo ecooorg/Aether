@@ -3,7 +3,7 @@
 > Made from `AETHER_PROGRESS.json` by `scripts/render_execution_register.py`; never edited by hand. The
 > [Control Center](https://cc.ecooorg.workers.dev) shows the same file. What the stages mean: [development plan](docs/DEVELOPMENT_PLAN.md).
 
-Updated 2027-01-01T13:19:08Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
+Updated 2027-01-01T17:02:11Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
 
 ## Stages
 
@@ -49,8 +49,8 @@ Updated 2027-01-01T13:19:08Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **2.3** Causes that act days later on the second island | **Finished** | Keeper with a diary passed the bar written beforehand: 0.91 on tasks that need the pit (bar 0.75, forgetting 0.00) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md) |
 | **2.4** Keeper stays on its feet | **Finished** | Switch barren: 1.9 collapses a week instead of 4.5 (16 fresh islands); exam not worse, pit tasks 0.89 (bar 0.75) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.11** The newest agent on all marks of the first island | **Finished** | 16 dev islands: 4 marks on 13+; initiative 3, growth 10, ranking 12, memory 12 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
-| **5.2** Evolution by generations: a better successor takes the base's place | **In progress (current focus)** | Generation 10: no successor. The theorist beats the base on all shares of solved tasks but foretells itself worse. Generation 11: mended |  |
-| **5.8** The theorist: short theories of the island and the experiments they ask for | **In progress (current focus)** | Generation 10: exam 0.924 to 0.956, after a changed law 0.802 to 0.885, far 0.900 to 0.949. Its forecast of itself is being mended |  |
+| **5.2** Evolution by generations: a better successor takes the base's place | **In progress (current focus)** | Generation 10: no successor. Generation 11 waits until quick tests show that the theorist foretells itself as well as the base |  |
+| **5.8** The theorist: short theories of the island and the experiments they ask for | **In progress (current focus)** | The theorist solves more (0.956 against 0.923) and foretells itself worse from day 1; a check by the regression closes part of it |  |
 | **5.3** The agent's own narrow proposer: a rule language and a small network | **Next** | Rounds 1 to 6 done; best on practice islands stays round 4 (2.80 of 3, unconfirmed), rounds 5 and 6 did not beat it |  |
 | **5.5** The ladder: harder islands, exams and competitors made ahead, so development never stops | **In progress (current focus)** | Memory is counted on the far island and the replacement rule reads both; the other marks of the far island are next |  |
 | **5.6** Program worlds: islands that are small programs with hidden rules | **Not yet** | Written into the plan 31.12 by Owner decision; not built |  |

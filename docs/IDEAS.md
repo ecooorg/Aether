@@ -756,7 +756,24 @@ silently; mended). The copy with `revise` and `sentry` was not better this time 
 theory: two values that it joins and that were never met together (so did 79% of the solved ones). Often one wrong corner spoils every failed task of an island,
 and all the theories are sure of it, so doubt between them cannot warn. Three mends are switches on trial (`island/theorist.py`), measured first on islands
 already used (71001 to 71040, series `dev-theorist-switches`): `corners` asks for such pairs sooner, `counsel` lowers the forecast by them, `many` thinks out twice
-as many theories at night. Whatever helps goes to generation 11 on new islands.
+as many theories at night. Result: `corners` and
+`counsel` helped nothing and are gone; `many` solved no more on the last day beyond chance (0.971 against 0.965).
+
+**Quick tests of 1.1.2027** (used islands 71001 to 71080, development only). The theorist foretells itself worse **from the first day on**, so the fault can be
+studied on lives of one day. Order of its forecasts (0.5 is a coin), and islands that hold the mark:
+
+| | Day 1 | Day 3 | Day 7 | Solved, day 7 |
+| --- | --- | --- | --- | --- |
+| Base | 0.882, 67 of 77 | 0.895, 68 of 71 | 0.910, 66 of 73 | 0.923 |
+| Theorist | 0.783, 43 of 71 | 0.803, 43 of 67 | 0.797, 29 of 49 | 0.956 |
+| with `check` | 0.850, 52 of 72 | 0.828, 49 of 69 | 0.828, 33 of 52 | 0.954 |
+| with `check+many` | 0.847, 58 of 74 | 0.844, 44 of 57 | 0.811, 26 of 44 | 0.958 |
+
+`check`: a plan is believed half as much for each step of which the regression says something else than the theories (on day 1 such a step came true in 58% of the cases,
+others in 96%). It closes two thirds of the gap on day 1 and a quarter on day 7: **not enough, and generation 11 is not started.** Tried on the records and no better: weights
+fitted to the signs of a step, a second planner's forecast, the number of cases behind a value. `dispute` (to ask where the two differ) helped nothing. Most wrong steps are
+those on which both minds agree, so the next idea is that the agent examines itself: it hides a part of its memory, thinks its theories out without it,
+and learns from what it then gets wrong how far to trust which kind of step.
 
 **Next, in this order:** the intuition network proposes and a theory checks (the network reads only the values of the first island now, so it cannot live on the
 far one as it is); what a life learned about the **form** of laws (how many conditions, which kinds, which experiments paid) passes to the next, and the agent's own

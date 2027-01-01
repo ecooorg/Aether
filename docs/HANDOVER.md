@@ -31,7 +31,7 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 ## 2. Where the work stands
 
 <!-- BEGIN STATE: written by scripts/state.py -->
-Plan of 2027-01-01T13:19:08Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
+Plan of 2027-01-01T17:02:11Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
 
 **Focus now** (measured 2027-01-01; work goes to the first line, and every new candidate names the line it is for):
 
@@ -43,8 +43,8 @@ Plan of 2027-01-01T13:19:08Z (UTC). Stage 1. Seven goals: one agent that holds t
 | Open step | State | What |
 | --- | --- | --- |
 | 1.12 A small network for intuition about laws | next | Strongest on the first island (0.877 to 0.993), but it reads only that island's values, so it cannot live on the far one yet |
-| 5.2 Evolution by generations: a better successor takes the base's place | **under way** | Generation 10: no successor. The theorist beats the base on all shares of solved tasks but foretells itself worse. Generation 11: mended |
-| 5.8 The theorist: short theories of the island and the experiments they ask for | **under way** | Generation 10: exam 0.924 to 0.956, after a changed law 0.802 to 0.885, far 0.900 to 0.949. Its forecast of itself is being mended |
+| 5.2 Evolution by generations: a better successor takes the base's place | **under way** | Generation 10: no successor. Generation 11 waits until quick tests show that the theorist foretells itself as well as the base |
+| 5.8 The theorist: short theories of the island and the experiments they ask for | **under way** | The theorist solves more (0.956 against 0.923) and foretells itself worse from day 1; a check by the regression closes part of it |
 | 5.3 The agent's own narrow proposer: a rule language and a small network | next | Rounds 1 to 6 done; best on practice islands stays round 4 (2.80 of 3, unconfirmed), rounds 5 and 6 did not beat it |
 | 5.5 The ladder: harder islands, exams and competitors made ahead, so development never stops | **under way** | Memory is counted on the far island and the replacement rule reads both; the other marks of the far island are next |
 | 5.6 Program worlds: islands that are small programs with hidden rules | later | Written into the plan 31.12 by Owner decision; not built |
@@ -53,7 +53,7 @@ Plan of 2027-01-01T13:19:08Z (UTC). Stage 1. Seven goals: one agent that holds t
 How to go on with each:
 
 - **1.12** docs/IDEAS.md sections 9 and 15: a network that reads any values (equal or not, seen with what), trained on made-up worlds of both kinds; then as the proposer of guesses that theories check.
-- **5.2** Lab island/generations.json has every screen. Generation 11 asks the mended theorist again on new islands; if it replaces, confirm on 80 others, first and far. Read docs/IDEAS.md section 15 first.
+- **5.2** Quick tests first (plan, section 6): python -m island.quick in the Lab, used islands 71001-71080. Next idea: the agent examines itself on a hidden part of its memory (docs/IDEAS.md, section 15). New islands for the screen: 72001-72080.
 - **5.8** Lab island/theory.py, island/theorist.py; docs/IDEAS.md section 15 has the numbers, what would refute it and the next steps.
 - **5.3** docs/IDEAS.md section 15: after generation 10 give it the form of theories to vary (kinds, conditions, which experiments pay) in place of the four formulas; six rounds on those gave no confirmed gain.
 - **5.5** docs/DEVELOPMENT_PLAN.md section 7: the other marks of rung 2 island by island, the program that decides when to go up, the generator of rung 3, the adapter for outside competitors.

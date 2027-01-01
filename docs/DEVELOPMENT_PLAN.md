@@ -169,6 +169,10 @@ and `Aether-data` stay private.
    goals are not moved by any of this. It must hold in the screen and again in the confirmation.
    An accepted successor is added to the Owner's page in the same change (`control-center/goals.json`, list `history`, counted by
    `python -m island.progress` of the Lab).
+   **Quick tests first** (Owner, 1.1.2027). A screen is started only when quick tests on used islands no longer show what would forbid the
+   candidate: (a) seconds to minutes: lives of one day recorded once, each idea tried on the records; (b) about 10 minutes: 80 used islands, one
+   kind of life, 3 days; (c) about 15 minutes: the same for a week. Read with `python -m island.quick` of the Lab. They find faults and never choose
+   a successor: that takes new islands and the rule above.
 6. **A goal is held** as [Goals](GOALS.md), section 0, says (90% of the islands measuring it, out of 40). It replaces "on every island" for checks made from
    now on; verdicts already given stay.
 7. **Counted apart:** how many accepted successors the program proposed, and how many the assistant. The first number is the measure of

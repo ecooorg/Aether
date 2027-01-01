@@ -1,8 +1,8 @@
 {
- "changed_at": "2027-01-01T17:01:32Z",
+ "changed_at": "2027-01-01T17:02:13Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
- "plan_updated": "2027-01-01T13:19:08Z",
+ "plan_updated": "2027-01-01T17:02:11Z",
  "stage": "1. Seven goals: one agent that holds them on the first island",
  "stages": {
   "0": "finished",
@@ -27,15 +27,15 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generation 10: no successor. The theorist beats the base on all shares of solved tasks but foretells itself worse. Generation 11: mended",
+   "text": "Generation 10: no successor. Generation 11 waits until quick tests show that the theorist foretells itself as well as the base",
    "evidence": null,
-   "how": "Lab island/generations.json has every screen. Generation 11 asks the mended theorist again on new islands; if it replaces, confirm on 80 others, first and far. Read docs/IDEAS.md section 15 first."
+   "how": "Quick tests first (plan, section 6): python -m island.quick in the Lab, used islands 71001-71080. Next idea: the agent examines itself on a hidden part of its memory (docs/IDEAS.md, section 15). New islands for the screen: 72001-72080."
   },
   {
    "id": "5.8",
    "title": "The theorist: short theories of the island and the experiments they ask for",
    "state": "now",
-   "text": "Generation 10: exam 0.924 to 0.956, after a changed law 0.802 to 0.885, far 0.900 to 0.949. Its forecast of itself is being mended",
+   "text": "The theorist solves more (0.956 against 0.923) and foretells itself worse from day 1; a check by the regression closes part of it",
    "evidence": null,
    "how": "Lab island/theory.py, island/theorist.py; docs/IDEAS.md section 15 has the numbers, what would refute it and the next steps."
   },
@@ -160,14 +160,14 @@
    "2027-01-01T10:30:54Z 6dc7287 Plan: selection compares shares of solved tasks, memory is read from the far island (Owner, 1.1.2027); generation 9 closed, the theorist and generation 10 prepared"
   ],
   "Aether_Lab": [
+   "2027-01-01T17:01:35Z cbbf035 island: the day 2027-01-01",
    "2027-01-01T16:42:58Z 1716c49 island: the day 2027-01-01",
    "2027-01-01T16:32:07Z f3fbb2e Quick test before long series; the theorist checked by the regression: check, dispute; same theories a third faster",
    "2027-01-01T14:58:27Z 2d46ce9 island: the day 2027-01-01",
    "2027-01-01T14:33:01Z f6f8d7e Write generation 10 down; give theories their names back after a night; three switches on trial for the theorist",
    "2027-01-01T12:44:48Z 003da1c island: the day 2027-01-01",
    "2027-01-01T12:13:04Z 2dfd8b6 island: the day 2027-01-01",
-   "2027-01-01T11:57:20Z c29f6a2 island: the day 2027-01-01",
-   "2027-01-01T10:30:09Z 4008057 island: the theorist (short theories and the experiments they ask for); generations read memory from the far island and compare shares of solved tasks (Owner, 1.1.2027); generation 10 opened"
+   "2027-01-01T11:57:20Z c29f6a2 island: the day 2027-01-01"
   ],
   "Aether_Genesis": [
    "2026-12-31T19:00:14Z b0f8e1a Size limits: Genesis and Reverse 50 MiB, Aether-data 1 GiB (Owner, 2026-12-31)",
