@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2026-12-31T17:35:42Z",
+ "updated": "2027-01-01T09:56:45Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -87,9 +87,9 @@
    "id": "1.12",
    "title": "A small network for intuition about laws",
    "state": "next",
-   "text": "Probed on all marks: it lifts the forgetful copy too, so memory cannot be measured; not put up as a candidate as it is",
+   "text": "Strongest on the first island (0.877 to 0.993), but it reads only that island's values, so it cannot live on the far one yet",
    "evidence": null,
-   "how": "IDEAS.md 9. Make the help rest on what the agent itself remembers, probe again on development islands (Kaggle, Aether-data lab/island/intuition-kaggle), then a generation candidate."
+   "how": "docs/IDEAS.md sections 9 and 15: a network that reads any values (equal or not, seen with what), trained on made-up worlds of both kinds; then as the proposer of guesses that theories check."
   },
   {
    "id": "2.1",
@@ -176,9 +176,17 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generations 1 to 4 had no successor. Generation 5 screens cures for initiative, the first line of Focus now, on 64001-64040",
+   "text": "No successor in 9 generations. Generation 10 is ready: the theorist, and a copy the old rule overlooked (revise and sentry)",
    "evidence": null,
-   "how": "Read gen5-screen and gen5-screen-b together (Lab island/generations.json), `python -m island.generation compare`, confirm any copy that passes on unused islands. Three and more generations had no successor: docs/DEVELOPMENT_PLAN.md section 7 asks for the next rung (step 5.5)."
+   "how": "Lab: `python -m island.generation compare --base <agent/passport.json learner> store/gen10-screen-*/lives.json.gz`. If it replaces: confirm on 72001-72080, first and far. If not: read which mark or share forbids it, mend that (docs/IDEAS.md section 15), new islands."
+  },
+  {
+   "id": "5.8",
+   "title": "The theorist: short theories of the island and the experiments they ask for",
+   "state": "now",
+   "text": "In the Lab, tested. Better after a changed law in two trials; on the unchanged island not proved. Judged in generation 10",
+   "evidence": null,
+   "how": "Lab island/theory.py, island/theorist.py; docs/IDEAS.md section 15 has the numbers, what would refute it and the next steps."
   },
   {
    "id": "5.3",
@@ -186,15 +194,15 @@
    "state": "next",
    "text": "Rounds 1 to 6 done; best on practice islands stays round 4 (2.80 of 3, unconfirmed), rounds 5 and 6 did not beat it",
    "evidence": null,
-   "how": "Next round after generation 5 is decided, on its winner as base: `python -m island.rulesmith next --kept r1 r2 r3 r4 r5 r6 ...`. The score counts relearning a changed law and never falling, the gaps of goals 5 and 7."
+   "how": "docs/IDEAS.md section 15: after generation 10 give it the form of theories to vary (kinds, conditions, which experiments pay) in place of the four formulas; six rounds on those gave no confirmed gain."
   },
   {
    "id": "5.5",
    "title": "The ladder: harder islands, exams and competitors made ahead, so development never stops",
-   "state": "next",
-   "text": "In the plan; three generations without a successor, so a step up is due. First: count the far island's marks island by island",
+   "state": "now",
+   "text": "Memory is counted on the far island and the replacement rule reads both; the other marks of the far island are next",
    "evidence": null,
-   "how": "docs/DEVELOPMENT_PLAN.md section 7: marks of the far island counted per island, the replacement rule reading both rungs, the program that decides when to go up, the generator of rung 3, the adapter for outside competitors."
+   "how": "docs/DEVELOPMENT_PLAN.md section 7: the other marks of rung 2 island by island, the program that decides when to go up, the generator of rung 3, the adapter for outside competitors."
   },
   {
    "id": "5.6",

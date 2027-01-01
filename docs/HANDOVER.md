@@ -31,7 +31,7 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 ## 2. Where the work stands
 
 <!-- BEGIN STATE: written by scripts/state.py -->
-Plan of 2026-12-31T17:35:42Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
+Plan of 2027-01-01T09:56:45Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
 
 **Focus now** (measured 2027-01-01; work goes to the first line, and every new candidate names the line it is for):
 
@@ -43,19 +43,21 @@ Plan of 2026-12-31T17:35:42Z (UTC). Stage 1. Seven goals: one agent that holds t
 
 | Open step | State | What |
 | --- | --- | --- |
-| 1.12 A small network for intuition about laws | next | Probed on all marks: it lifts the forgetful copy too, so memory cannot be measured; not put up as a candidate as it is |
-| 5.2 Evolution by generations: a better successor takes the base's place | **under way** | Generations 1 to 4 had no successor. Generation 5 screens cures for initiative, the first line of Focus now, on 64001-64040 |
+| 1.12 A small network for intuition about laws | next | Strongest on the first island (0.877 to 0.993), but it reads only that island's values, so it cannot live on the far one yet |
+| 5.2 Evolution by generations: a better successor takes the base's place | **under way** | No successor in 9 generations. Generation 10 is ready: the theorist, and a copy the old rule overlooked (revise and sentry) |
+| 5.8 The theorist: short theories of the island and the experiments they ask for | **under way** | In the Lab, tested. Better after a changed law in two trials; on the unchanged island not proved. Judged in generation 10 |
 | 5.3 The agent's own narrow proposer: a rule language and a small network | next | Rounds 1 to 6 done; best on practice islands stays round 4 (2.80 of 3, unconfirmed), rounds 5 and 6 did not beat it |
-| 5.5 The ladder: harder islands, exams and competitors made ahead, so development never stops | next | In the plan; three generations without a successor, so a step up is due. First: count the far island's marks island by island |
+| 5.5 The ladder: harder islands, exams and competitors made ahead, so development never stops | **under way** | Memory is counted on the far island and the replacement rule reads both; the other marks of the far island are next |
 | 5.6 Program worlds: islands that are small programs with hidden rules | later | Written into the plan 31.12 by Owner decision; not built |
 | 5.4 Cut off from outside: the agent goes on developing with nothing from outside | later | Waits for an accepted successor of the own proposer and for the loop to run without the assistant |
 
 How to go on with each:
 
-- **1.12** IDEAS.md 9. Make the help rest on what the agent itself remembers, probe again on development islands (Kaggle, Aether-data lab/island/intuition-kaggle), then a generation candidate.
-- **5.2** Read gen5-screen and gen5-screen-b together (Lab island/generations.json), `python -m island.generation compare`, confirm any copy that passes on unused islands. Three and more generations had no successor: docs/DEVELOPMENT_PLAN.md section 7 asks for the next rung (step 5.5).
-- **5.3** Next round after generation 5 is decided, on its winner as base: `python -m island.rulesmith next --kept r1 r2 r3 r4 r5 r6 ...`. The score counts relearning a changed law and never falling, the gaps of goals 5 and 7.
-- **5.5** docs/DEVELOPMENT_PLAN.md section 7: marks of the far island counted per island, the replacement rule reading both rungs, the program that decides when to go up, the generator of rung 3, the adapter for outside competitors.
+- **1.12** docs/IDEAS.md sections 9 and 15: a network that reads any values (equal or not, seen with what), trained on made-up worlds of both kinds; then as the proposer of guesses that theories check.
+- **5.2** Lab: `python -m island.generation compare --base <agent/passport.json learner> store/gen10-screen-*/lives.json.gz`. If it replaces: confirm on 72001-72080, first and far. If not: read which mark or share forbids it, mend that (docs/IDEAS.md section 15), new islands.
+- **5.8** Lab island/theory.py, island/theorist.py; docs/IDEAS.md section 15 has the numbers, what would refute it and the next steps.
+- **5.3** docs/IDEAS.md section 15: after generation 10 give it the form of theories to vary (kinds, conditions, which experiments pay) in place of the four formulas; six rounds on those gave no confirmed gain.
+- **5.5** docs/DEVELOPMENT_PLAN.md section 7: the other marks of rung 2 island by island, the program that decides when to go up, the generator of rung 3, the adapter for outside competitors.
 - **5.6** docs/DEVELOPMENT_PLAN.md section 7 point 8: a generator of closed-box programs, the exam on unseen inputs, the checks of step 5; later the rung 'same outputs, faster', judged by Reverse.
 - **5.4** docs/GOALS.md section 0; docs/DEVELOPMENT_PLAN.md section 6 step 11.
 

@@ -106,6 +106,10 @@ confirmations, then screenings.
 | 55001 to 55040 | Generation 3: screen of the base and the candidates (31.12) |
 | 57001 to 57040 | Generation 4: screen of the base and the candidates (31.12) |
 | 64001 to 64040 | Generation 5: cures for initiative, the first line of Focus now (31.12) |
+| 65001 to 65040; 66001 to 66080; 67001 to 67080; 68001 to 68080 | Generations 6, 7, 8 and 9 (31.12 and 1.1) |
+| 69001 to 69040 | Building the theorist (1.1.2027): the base's memories recorded, the prototype mended and looked at; worn out |
+| 71001 to 71080, first and far | Generation 10: screen of the theorist (1.1.2027) |
+| far 61001 to 61008 | Practice: whether the far island measures memory |
 | 56001 to 56024 | Development: which switches help relearning a changed law (31.12) |
 | 58001 and up | Practice islands of the agent's own proposer, eight a round |
 | late 601 to 632 | Island of late causes: floor, ceiling, controls |
@@ -152,12 +156,17 @@ and `Aether-data` stay private.
 1. **Generation 0** is Mizar. Parts that other agents are better with join by the rule below, not by being mixed in on trust.
 2. **Candidates** of a generation: proposals of the program (the base with one part more or less, drawn by chance) and of the assistant (marked as
    outside work: other parts together, a new mechanism, the intuition network, the network taught again on what the base has lived).
-3. **Screen:** base and candidates live the nine lives on 80 islands never used (Owner, 31.12.2026, from generation 7; 40 before:
+3. **Screen:** base and candidates live the nine lives, and two on the far island for memory, on 80 islands never used (Owner, 31.12.2026, from generation 7; 40 before:
    on 40 a real but moderate gain could not be told from chance).
-4. **Confirm:** the candidate that passes the rule of step 5 (the most marks better) lives again beside the base on 80 other unused islands.
-5. **The rule:** the candidate takes the base's place if, on the same islands, **no mark is worse beyond chance** (one-sided sign test on the
-   islands that differ, below 0.05) **and at least one is better beyond chance** (below 0.01: eight marks are looked at). A mark the base has
-   and the candidate has not measured forbids it. It must hold in the screen and again in the confirmation.
+4. **Confirm:** the candidate that passes the rule of step 5 (the most marks and shares better) lives again beside the base on 80 other unused islands.
+5. **The rule:** the candidate takes the base's place if, on the same islands, **nothing is worse beyond chance** (below 0.05) **and at least one
+   mark or share is better beyond chance** (below 0.01). A mark is compared by a one-sided sign test on the islands that differ. Since
+   1.1.2027 (Owner, before any life of generation 10) the **shares of solved tasks** are compared too, by a sign-flip test on the differences:
+   the exam of day 7, the exam of the day after a changed law, and the three seasons of the far island. Pass or fail throws most of a life
+   away: with the usual coming and going of islands, a true rise of initiative from 78 to 88 of 100 islands was noticed by the marks in about one
+   case of twenty, a rise of 0.03 in the share on 80 islands is noticed in about half (computed, not lived). **Memory is read from the far island
+   alone** (`2 memory`). What the base has and the candidate has not measured forbids it; memory unmeasured always does. The bars of the
+   goals are not moved by any of this. It must hold in the screen and again in the confirmation.
    An accepted successor is added to the Owner's page in the same change (`control-center/goals.json`, list `history`, counted by
    `python -m island.progress` of the Lab).
 6. **A goal is held** as [Goals](GOALS.md), section 0, says (90% of the islands measuring it, out of 40). It replaces "on every island" for checks made from
@@ -165,7 +174,9 @@ and `Aether-data` stay private.
 7. **Counted apart:** how many accepted successors the program proposed, and how many the assistant. The first number is the measure of
    self-improvement; a successor the assistant wrote is not it.
 8. **Stop rule:** ten generations without one accepted proposal of the program mean that it has nothing to change itself with. The work then
-   goes into that (what the agent can vary), not into more generations.
+   goes into that (what the agent can vary), not into more generations. In nine generations about fifty copies were lived and none of the program's
+   own was better, by the marks or by the shares (1.1.2027): generation 10 has no proposal of the program, and what it can vary next is the form of its
+   theories ([Ideas](IDEAS.md), section 15).
 9. **A language model as the program's proposer** (Owner, 31.12.2026; a trial: built in Lab `island/proposer.py`, first run started 31.12). An open model on a free GPU reads the agent's code
    and its failures on practice islands and writes a change. Its text is untrusted: only files of the agent may change, it runs in the Lab's
    jobs without secrets, and it never sees dialogues or `Aether-data`. The same judge decides. An accepted change counts as **outside work**,
@@ -218,5 +229,6 @@ room to prove itself.
    outside work, not the program's.
 11. **The agent changes none of this:** the ladder, the generator of rungs and the judge stay outside it.
 
-To build, in order: the marks of rung 2 counted island by island; the replacement rule reading both rungs; the program that decides step 2;
+Built on 1.1.2027: memory counted far island by far island, and the replacement rule reading both rungs (`island/generation.py`). To build, in
+order: the other marks of rung 2; the program that decides step 2;
 the generator of rung 3; the adapter for outside competitors; the generator of program worlds.

@@ -703,3 +703,42 @@ Agreed with the Owner to start building it. Measured first where the base loses 
   well will meet the same wall on this island, which a day is enough to learn. The judge is not changed. Open question to the Owner:
   a harder island, where one day does not teach the laws.
 
+## 15. Theories in place of weights, and the experiments they ask for (1.1.2027, step 5.8)
+
+**Why.** Over all generations (2980 sets of nine lives) memory, initiative and growth follow one quantity, how well the agent generalises from a few
+cases: where the exam is solved to 99% or more, they hold on 97 to 100% of the islands. Understanding does not follow it (about 80% at any exam): there the
+failure is learning anew after a law changed. About fifty copies with other switches moved the first not at all and
+the second once (below). Inside an island the relation is only seen, not proved.
+
+**The idea.** The agent writes short theories of its island (Lab `island/theory.py`, `island/theorist.py`): rules "when these places hold values of these
+kinds, this effect", where a kind is a named set of values shared by all acts. Several theories are kept; where they differ, or where a rule speaks about a
+thing unlike all it was tried on, an act is worth an experiment, and the things it needs are worth carrying. A theory may hold that an act changed its law at
+some moment. At night theories are begun anew and thought over for long. Nearest relatives: Bayesian program induction, predicate invention,
+active inference for rule discovery (Nature Communications, 2026). Outside work: written by the assistant; no law and no weights of other islands in it.
+
+| Asked | Islands | Base | Theorist |
+| --- | --- | --- | --- |
+| The same memories of the base, day 7 exam (with the night's thinking) | 69001 to 69032 | 0.898 | 0.930 |
+| First prototype in life, day 7 | 69003 to 69020 | 0.895 | 0.924 (difference 0.029 +- 0.061) |
+| First prototype, day 7 after a changed law | 69003 to 69020 | 0.787 | 0.890 (0.104 +- 0.047) |
+| Second prototype, day 7 | 69021 to 69032 | 0.899 | 0.953 (0.054 +- 0.076) |
+| Second prototype, day 5, the day after a changed law | 69021 to 69032 | 0.774 | 0.865 (0.092 +- 0.077) |
+| Second prototype, day 7 after a changed law | 69021 to 69032 | 0.795 | 0.886 (0.091 +- 0.081) |
+| The Lab's version (begun anew at night), day 7 | 69033 to 69040 | 0.935 | 0.983 (0.048 +- 0.041) |
+| The Lab's version, day 5, the day after a changed law | 69033 to 69040 | 0.833 | 0.894 (0.060 +- 0.053) |
+| The Lab's version, day 7 after a changed law | 69033 to 69040 | 0.831 | 0.910 (0.079 +- 0.059) |
+
+The bar written before the second prototype's run (the interval of day 7 above zero) was **not** met; learning anew after a changed law was better both times.
+Both fell more often between two days than the base. Found in the lives: the theories were mostly the true laws, and the exam was lost on one experiment the
+agent never made in a week (a soft tool on a brittle thing). Two mends followed: the theories are kept and given back together with the memory, and begun anew at night. With both, no island of eight
+fell by more than 0.05 (the base: one). On two practice far islands the last exam was 0.644 and 0.733 against 0.661 and 0.650 of the base: no gain shown there.
+
+**Found by reading the old generations with the new rule** (shares of solved tasks, plan, section 6): the base with `revise` and `sentry` was better on the day
+after a changed law twice, 0.765 to 0.801 on the 40 islands of generation 5 (chance 0.002) and 0.794 to 0.821 on the 80 of generation 7 (0.007), nothing worse; the
+marks had not shown it. Looked up afterwards among about fifty copies, so it is a candidate of generation 10 and not a successor yet; memory on the far island was never asked.
+
+**What would refute it:** generation 10 (80 new islands, first and far) under the rule of the plan, section 6.
+
+**Next, in this order:** the intuition network proposes and a theory checks (the network reads only the values of the first island now, so it cannot live on the
+far one as it is); what a life learned about the **form** of laws (how many conditions, which kinds, which experiments paid) passes to the next, and the agent's own
+proposer changes that; islands made where the agent errs or its theories differ.
