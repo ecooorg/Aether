@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2027-01-01T09:56:45Z",
+ "updated": "2027-01-01T13:19:08Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -176,15 +176,15 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "No successor in 9 generations. Generation 10 is ready: the theorist, and a copy the old rule overlooked (revise and sentry)",
+   "text": "Generation 10: no successor. The theorist beats the base on all shares of solved tasks but foretells itself worse. Generation 11: mended",
    "evidence": null,
-   "how": "Lab: `python -m island.generation compare --base <agent/passport.json learner> store/gen10-screen-*/lives.json.gz`. If it replaces: confirm on 72001-72080, first and far. If not: read which mark or share forbids it, mend that (docs/IDEAS.md section 15), new islands."
+   "how": "Lab island/generations.json has every screen. Generation 11 asks the mended theorist again on new islands; if it replaces, confirm on 80 others, first and far. Read docs/IDEAS.md section 15 first."
   },
   {
    "id": "5.8",
    "title": "The theorist: short theories of the island and the experiments they ask for",
    "state": "now",
-   "text": "In the Lab, tested. Better after a changed law in two trials; on the unchanged island not proved. Judged in generation 10",
+   "text": "Generation 10: exam 0.924 to 0.956, after a changed law 0.802 to 0.885, far 0.900 to 0.949. Its forecast of itself is being mended",
    "evidence": null,
    "how": "Lab island/theory.py, island/theorist.py; docs/IDEAS.md section 15 has the numbers, what would refute it and the next steps."
   },

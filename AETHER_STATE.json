@@ -1,8 +1,8 @@
 {
- "changed_at": "2027-01-01T12:45:31Z",
+ "changed_at": "2027-01-01T14:33:07Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
- "plan_updated": "2027-01-01T09:56:45Z",
+ "plan_updated": "2027-01-01T13:19:08Z",
  "stage": "1. Seven goals: one agent that holds them on the first island",
  "stages": {
   "0": "finished",
@@ -27,15 +27,15 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "No successor in 9 generations. Generation 10 is ready: the theorist, and a copy the old rule overlooked (revise and sentry)",
+   "text": "Generation 10: no successor. The theorist beats the base on all shares of solved tasks but foretells itself worse. Generation 11: mended",
    "evidence": null,
-   "how": "Lab: `python -m island.generation compare --base <agent/passport.json learner> store/gen10-screen-*/lives.json.gz`. If it replaces: confirm on 72001-72080, first and far. If not: read which mark or share forbids it, mend that (docs/IDEAS.md section 15), new islands."
+   "how": "Lab island/generations.json has every screen. Generation 11 asks the mended theorist again on new islands; if it replaces, confirm on 80 others, first and far. Read docs/IDEAS.md section 15 first."
   },
   {
    "id": "5.8",
    "title": "The theorist: short theories of the island and the experiments they ask for",
    "state": "now",
-   "text": "In the Lab, tested. Better after a changed law in two trials; on the unchanged island not proved. Judged in generation 10",
+   "text": "Generation 10: exam 0.924 to 0.956, after a changed law 0.802 to 0.885, far 0.900 to 0.949. Its forecast of itself is being mended",
    "evidence": null,
    "how": "Lab island/theory.py, island/theorist.py; docs/IDEAS.md section 15 has the numbers, what would refute it and the next steps."
   },
@@ -161,14 +161,14 @@
    "2026-12-31T19:00:20Z cb8895b Shared Core v12 (Owner approval, 2026-12-31): public Lab data and limits, removed ACE stores and retire-branches.yml, Genesis and Reverse are frozen; source-payload ceilings in their project rules"
   ],
   "Aether_Lab": [
+   "2027-01-01T14:33:01Z f6f8d7e Write generation 10 down; give theories their names back after a night; three switches on trial for the theorist",
    "2027-01-01T12:44:48Z 003da1c island: the day 2027-01-01",
    "2027-01-01T12:13:04Z 2dfd8b6 island: the day 2027-01-01",
    "2027-01-01T11:57:20Z c29f6a2 island: the day 2027-01-01",
    "2027-01-01T10:30:09Z 4008057 island: the theorist (short theories and the experiments they ask for); generations read memory from the far island and compare shares of solved tasks (Owner, 1.1.2027); generation 10 opened",
    "2027-01-01T09:59:06Z 400334d island: the day 2027-01-01",
    "2027-01-01T07:03:33Z 235eeab island: the day 2027-01-01",
-   "2027-01-01T06:26:07Z 57fd19d island: the day 2027-01-01",
-   "2027-01-01T05:31:19Z 9b24914 island: generation 9 lived again in two series: one of 20 machines ran out of its 90 minutes, 108 lives are missing"
+   "2027-01-01T06:26:07Z 57fd19d island: the day 2027-01-01"
   ],
   "Aether_Genesis": [
    "2026-12-31T19:00:14Z b0f8e1a Size limits: Genesis and Reverse 50 MiB, Aether-data 1 GiB (Owner, 2026-12-31)",
@@ -189,6 +189,12 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island dev-theorist-switches",
+   "started": "2027-01-01T14:33:04Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53152410892"
+  },
   {
    "title": "island gen10-screen-b",
    "started": "2027-01-01T10:31:44Z",
@@ -242,12 +248,6 @@
    "started": "2027-01-01T00:15:13Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53060738085"
-  },
-  {
-   "title": "island gen7-screen-b",
-   "started": "2026-12-31T21:21:14Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53040263976"
   }
  ]
 }

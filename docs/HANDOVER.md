@@ -31,7 +31,7 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 ## 2. Where the work stands
 
 <!-- BEGIN STATE: written by scripts/state.py -->
-Plan of 2027-01-01T09:56:45Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
+Plan of 2027-01-01T13:19:08Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
 
 **Focus now** (measured 2027-01-01; work goes to the first line, and every new candidate names the line it is for):
 
@@ -43,8 +43,8 @@ Plan of 2027-01-01T09:56:45Z (UTC). Stage 1. Seven goals: one agent that holds t
 | Open step | State | What |
 | --- | --- | --- |
 | 1.12 A small network for intuition about laws | next | Strongest on the first island (0.877 to 0.993), but it reads only that island's values, so it cannot live on the far one yet |
-| 5.2 Evolution by generations: a better successor takes the base's place | **under way** | No successor in 9 generations. Generation 10 is ready: the theorist, and a copy the old rule overlooked (revise and sentry) |
-| 5.8 The theorist: short theories of the island and the experiments they ask for | **under way** | In the Lab, tested. Better after a changed law in two trials; on the unchanged island not proved. Judged in generation 10 |
+| 5.2 Evolution by generations: a better successor takes the base's place | **under way** | Generation 10: no successor. The theorist beats the base on all shares of solved tasks but foretells itself worse. Generation 11: mended |
+| 5.8 The theorist: short theories of the island and the experiments they ask for | **under way** | Generation 10: exam 0.924 to 0.956, after a changed law 0.802 to 0.885, far 0.900 to 0.949. Its forecast of itself is being mended |
 | 5.3 The agent's own narrow proposer: a rule language and a small network | next | Rounds 1 to 6 done; best on practice islands stays round 4 (2.80 of 3, unconfirmed), rounds 5 and 6 did not beat it |
 | 5.5 The ladder: harder islands, exams and competitors made ahead, so development never stops | **under way** | Memory is counted on the far island and the replacement rule reads both; the other marks of the far island are next |
 | 5.6 Program worlds: islands that are small programs with hidden rules | later | Written into the plan 31.12 by Owner decision; not built |
@@ -53,7 +53,7 @@ Plan of 2027-01-01T09:56:45Z (UTC). Stage 1. Seven goals: one agent that holds t
 How to go on with each:
 
 - **1.12** docs/IDEAS.md sections 9 and 15: a network that reads any values (equal or not, seen with what), trained on made-up worlds of both kinds; then as the proposer of guesses that theories check.
-- **5.2** Lab: `python -m island.generation compare --base <agent/passport.json learner> store/gen10-screen-*/lives.json.gz`. If it replaces: confirm on 72001-72080, first and far. If not: read which mark or share forbids it, mend that (docs/IDEAS.md section 15), new islands.
+- **5.2** Lab island/generations.json has every screen. Generation 11 asks the mended theorist again on new islands; if it replaces, confirm on 80 others, first and far. Read docs/IDEAS.md section 15 first.
 - **5.8** Lab island/theory.py, island/theorist.py; docs/IDEAS.md section 15 has the numbers, what would refute it and the next steps.
 - **5.3** docs/IDEAS.md section 15: after generation 10 give it the form of theories to vary (kinds, conditions, which experiments pay) in place of the four formulas; six rounds on those gave no confirmed gain.
 - **5.5** docs/DEVELOPMENT_PLAN.md section 7: the other marks of rung 2 island by island, the program that decides when to go up, the generator of rung 3, the adapter for outside competitors.
@@ -64,10 +64,10 @@ Judged once, under the older every-island rule: first learner 1, 3, 6; second le
 
 Last series on the islands:
 
+- 2027-01-01T14:33:04Z [island dev-theorist-switches](https://github.com/ecooorg/Aether_Lab/actions/runs/53152410892): queued
 - 2027-01-01T10:31:44Z [island gen10-screen-b](https://github.com/ecooorg/Aether_Lab/actions/runs/53126029809): success
 - 2027-01-01T10:31:43Z [island gen10-screen-a](https://github.com/ecooorg/Aether_Lab/actions/runs/53126027773): success
 - 2027-01-01T10:31:32Z [island day-2027-01-01](https://github.com/ecooorg/Aether_Lab/actions/runs/53126007690): success
-- 2027-01-01T09:47:36Z [island day-2027-01-01](https://github.com/ecooorg/Aether_Lab/actions/runs/53121397791): success
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone

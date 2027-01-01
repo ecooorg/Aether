@@ -737,7 +737,26 @@ fell by more than 0.05 (the base: one). On two practice far islands the last exa
 after a changed law twice, 0.765 to 0.801 on the 40 islands of generation 5 (chance 0.002) and 0.794 to 0.821 on the 80 of generation 7 (0.007), nothing worse; the
 marks had not shown it. Looked up afterwards among about fifty copies, so it is a candidate of generation 10 and not a successor yet; memory on the far island was never asked.
 
-**What would refute it:** generation 10 (80 new islands, first and far) under the rule of the plan, section 6.
+**Generation 10** (71001 to 71080, first and far; rule of the plan, section 6): **no successor, and the first agent ever better than the base beyond chance.**
+
+| | Base | Theorist |
+| --- | --- | --- |
+| Exam, day 7 | 0.924 | 0.956 (chance 0.0004) |
+| Exam, the day after a changed law | 0.802 | 0.885 (below 0.0001) |
+| Three seasons, far island | 0.900 | 0.949 (below 0.0001) |
+| Understanding, islands of 79 | 64 | 72 |
+| Initiative, growth, memory, islands of 79 | 62, 66, 78 | 61, 61, 78 |
+| **Foretells what it will manage**, islands of 47 | 41 | **29: worse, which forbids it** |
+
+It solves the whole exam on 30 islands (the base on 7). Two causes found afterwards: its forecast still came from the regression it no longer uses
+(`hindsight.errors`), and theories given back after a night could reuse the name of a kind and overwrite it (one life of 880 broke on it, others were spoiled
+silently; mended). The copy with `revise` and `sentry` was not better this time (0.806 against 0.802): its two earlier gains did not come again.
+
+**What fails now:** 13 of these lives were lived again with the fault mended, and the failed tasks opened one by one. All 56 led through a *corner* of a
+theory: two values that it joins and that were never met together (so did 79% of the solved ones). Often one wrong corner spoils every failed task of an island,
+and all the theories are sure of it, so doubt between them cannot warn. Three mends are switches on trial (`island/theorist.py`), measured first on islands
+already used (71001 to 71040, series `dev-theorist-switches`): `corners` asks for such pairs sooner, `counsel` lowers the forecast by them, `many` thinks out twice
+as many theories at night. Whatever helps goes to generation 11 on new islands.
 
 **Next, in this order:** the intuition network proposes and a theory checks (the network reads only the values of the first island now, so it cannot live on the
 far one as it is); what a life learned about the **form** of laws (how many conditions, which kinds, which experiments paid) passes to the next, and the agent's own
