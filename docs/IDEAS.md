@@ -778,3 +778,21 @@ and learns from what it then gets wrong how far to trust which kind of step.
 **Next, in this order:** the intuition network proposes and a theory checks (the network reads only the values of the first island now, so it cannot live on the
 far one as it is); what a life learned about the **form** of laws (how many conditions, which kinds, which experiments paid) passes to the next, and the agent's own
 proposer changes that; islands made where the agent errs or its theories differ.
+
+## 16. The reader: intuition that is tied to no island (1.1.2027, outside work)
+
+**Why.** The intuition network of section 9 lifted the exam from 0.877 to 0.993 and could not enter a generation: it knows the values of the first island by number, and
+memory is measured on the far one. The theorist (section 15) solves more than the base and foretells itself worse, mostly where its theories and the regression are
+wrong together; a third opinion that learned from many worlds how far examples carry is the next thing to ask.
+
+**What it is** (Lab `island/reader_model.py`, `reader_worlds.py`, `reader_net.py`). Values, acts and effects are nodes without a number of their own; observations join them,
+and states pass between them for four or five turns. Changing the numbers of all values changes no answer (tested). One answer is "something not seen here yet". Worlds
+to learn from: 30% of the first island's make (other seeds), 70% drawn at random (other numbers of values, acts, hidden kinds, rules, effects, materials in seasons, a
+law that turns). **The far island's laws are not in the training**, so the far island asks whether it learned to read a world or only our first one.
+
+**Rule, written before any training (1.1.2027, 17:25 UTC).** Training: Kaggle, two T4, about 5 hours that would have expired at midnight (Owner, 1.1.2027); two sizes.
+1. *Choice* between the sizes: lives of the base on islands 73101 to 73116, first and far, used for nothing else: the smaller mean surprise over both kinds.
+2. *Forecasting alone:* one life of the base on each of islands 73001 to 73032, first and far, looked at once. From the first quarter, half and three quarters of the distinct
+   acts the rest is foretold by the chosen network and by the regression. It goes on only if, **on the first and on the far island each**, its mean surprise is at most 0.8 of
+   the regression's and its share of right forecasts is not lower.
+3. *In the agent:* quick tests on used islands first, then a generation by the rule of the plan, section 6, as any candidate. Nothing else lets it in.
