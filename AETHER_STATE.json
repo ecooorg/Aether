@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-01T19:27:03Z",
+ "changed_at": "2027-01-01T19:27:27Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-01T19:27:01Z",
@@ -156,6 +156,7 @@
  },
  "repositories": {
   "Aether": [
+   "2027-01-01T19:27:17Z 5497cc0 Initiative read from the far island; what went wrong in the last days and what stands in its way; gates for the reader",
    "2027-01-01T18:45:16Z c5c04ab One number made exact",
    "2027-01-01T18:36:55Z c19d498 Self-examination does not help, a third opinion from a network does",
    "2027-01-01T17:30:40Z 43df699 State: the reader is being trained",
@@ -165,14 +166,14 @@
    "2027-01-01T10:30:54Z 6dc7287 Plan: selection compares shares of solved tasks, memory is read from the far island (Owner, 1.1.2027); generation 9 closed, the theorist and generation 10 prepared"
   ],
   "Aether_Lab": [
+   "2027-01-01T19:27:15Z 94d9d6d From generation 11 on initiative is read from the far island (Owner, 1.1.2027); the bar stays",
    "2027-01-01T19:26:08Z 916b3a9 island: the day 2027-01-01",
    "2027-01-01T18:41:13Z b75098c A shorter line",
    "2027-01-01T18:36:49Z 68546c2 Series whose agents ask the reader get numpy; its weights may lie beside the code",
    "2027-01-01T18:26:20Z 44e315a The theorist can ask the reader: switches reader (how far to believe a plan) and blend (what an act will do)",
    "2027-01-01T17:33:28Z b28d874 README: a link that exists",
    "2027-01-01T17:23:06Z fff1b75 The reader without torch, and the judge of its forecasts beside the regression",
-   "2027-01-01T17:20:57Z 7eda16c The reader: a network of what acts do, tied to no value, act or island, and made-up worlds to learn from",
-   "2027-01-01T17:02:16Z 967c1f8 Tell how the quick test is used"
+   "2027-01-01T17:20:57Z 7eda16c The reader: a network of what acts do, tied to no value, act or island, and made-up worlds to learn from"
   ],
   "Aether_Genesis": [
    "2026-12-31T19:00:14Z b0f8e1a Size limits: Genesis and Reverse 50 MiB, Aether-data 1 GiB (Owner, 2026-12-31)",
