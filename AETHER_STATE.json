@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-01T16:37:14Z",
+ "changed_at": "2027-01-01T16:43:50Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-01T13:19:08Z",
@@ -160,14 +160,14 @@
    "2027-01-01T10:30:54Z 6dc7287 Plan: selection compares shares of solved tasks, memory is read from the far island (Owner, 1.1.2027); generation 9 closed, the theorist and generation 10 prepared"
   ],
   "Aether_Lab": [
+   "2027-01-01T16:42:58Z 1716c49 island: the day 2027-01-01",
    "2027-01-01T16:32:07Z f3fbb2e Quick test before long series; the theorist checked by the regression: check, dispute; same theories a third faster",
    "2027-01-01T14:58:27Z 2d46ce9 island: the day 2027-01-01",
    "2027-01-01T14:33:01Z f6f8d7e Write generation 10 down; give theories their names back after a night; three switches on trial for the theorist",
    "2027-01-01T12:44:48Z 003da1c island: the day 2027-01-01",
    "2027-01-01T12:13:04Z 2dfd8b6 island: the day 2027-01-01",
    "2027-01-01T11:57:20Z c29f6a2 island: the day 2027-01-01",
-   "2027-01-01T10:30:09Z 4008057 island: the theorist (short theories and the experiments they ask for); generations read memory from the far island and compare shares of solved tasks (Owner, 1.1.2027); generation 10 opened",
-   "2027-01-01T09:59:06Z 400334d island: the day 2027-01-01"
+   "2027-01-01T10:30:09Z 4008057 island: the theorist (short theories and the experiments they ask for); generations read memory from the far island and compare shares of solved tasks (Owner, 1.1.2027); generation 10 opened"
   ],
   "Aether_Genesis": [
    "2026-12-31T19:00:14Z b0f8e1a Size limits: Genesis and Reverse 50 MiB, Aether-data 1 GiB (Owner, 2026-12-31)",
@@ -191,7 +191,7 @@
   {
    "title": "island quick-dispute",
    "started": "2027-01-01T16:32:11Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53166478253"
   },
   {
