@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-01T14:33:07Z",
+ "changed_at": "2027-01-01T14:36:02Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-01T13:19:08Z",
@@ -156,9 +156,9 @@
  },
  "repositories": {
   "Aether": [
+   "2027-01-01T14:33:08Z ca48465 Generation 10: no successor; what failed, and the three mends on trial; the rating recounted",
    "2027-01-01T10:30:54Z 6dc7287 Plan: selection compares shares of solved tasks, memory is read from the far island (Owner, 1.1.2027); generation 9 closed, the theorist and generation 10 prepared",
-   "2026-12-31T19:54:21Z a7e0b31 plan: generations are compared on 80 islands from generation 7 (Owner, 2026-12-31)",
-   "2026-12-31T19:00:20Z cb8895b Shared Core v12 (Owner approval, 2026-12-31): public Lab data and limits, removed ACE stores and retire-branches.yml, Genesis and Reverse are frozen; source-payload ceilings in their project rules"
+   "2026-12-31T19:54:21Z a7e0b31 plan: generations are compared on 80 islands from generation 7 (Owner, 2026-12-31)"
   ],
   "Aether_Lab": [
    "2027-01-01T14:33:01Z f6f8d7e Write generation 10 down; give theories their names back after a night; three switches on trial for the theorist",
