@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-01T10:37:25Z",
+ "changed_at": "2027-01-01T11:40:14Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-01T09:56:45Z",
@@ -171,8 +171,7 @@
    "2027-01-01T10:30:54Z 6dc7287 Plan: selection compares shares of solved tasks, memory is read from the far island (Owner, 1.1.2027); generation 9 closed, the theorist and generation 10 prepared",
    "2026-12-31T19:54:21Z a7e0b31 plan: generations are compared on 80 islands from generation 7 (Owner, 2026-12-31)",
    "2026-12-31T19:00:20Z cb8895b Shared Core v12 (Owner approval, 2026-12-31): public Lab data and limits, removed ACE stores and retire-branches.yml, Genesis and Reverse are frozen; source-payload ceilings in their project rules",
-   "2026-12-31T18:23:02Z 8153c49 Docs: match plan, map, operations and project rules to what was run and removed up to 31.12",
-   "2026-12-31T17:35:46Z da1ef66 Plan: generation 4 had no successor, rules rounds 5 and 6 done, generation 5 screens cures for initiative; rating of agents remade"
+   "2026-12-31T18:23:02Z 8153c49 Docs: match plan, map, operations and project rules to what was run and removed up to 31.12"
   ],
   "Aether_Lab": [
    "2027-01-01T10:30:09Z 4008057 island: the theorist (short theories and the experiments they ask for); generations read memory from the far island and compare shares of solved tasks (Owner, 1.1.2027); generation 10 opened",
@@ -212,13 +211,13 @@
   {
    "title": "island gen10-screen-a",
    "started": "2027-01-01T10:31:43Z",
-   "status": "queued",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53126027773"
   },
   {
    "title": "island day-2027-01-01",
    "started": "2027-01-01T10:31:32Z",
-   "status": "in_progress",
+   "status": "queued",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53126007690"
   },
   {
