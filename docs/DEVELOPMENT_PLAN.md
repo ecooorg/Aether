@@ -199,6 +199,23 @@ and `Aether-data` stay private.
     passes if at least one successor of its own is accepted in them. Judge, worlds and computers stay: they are its world, not a teacher.
 
 
+### What was taken from the outside audit (Owner, 1.1.2027)
+
+An outside audit of the project was read against the code and discussed with the Owner; what he agreed to goes in here **beside what runs, not in its place**.
+The one task now is that Aether improves its own code ([Goals](GOALS.md), section 0). In this order:
+
+| | What | How, without breaking what runs | It is refuted if |
+| --- | --- | --- | --- |
+| 1 | **It knows where it errs.** A mark of its own, not a side effect | Already under way: the reader as a third opinion ([Ideas](IDEAS.md), sections 15 and 16) | The gates there |
+| 2 | **It rewrites its own code.** Find what limits it, write another mechanism, try it, compare, keep | The workshop (Lab `island/workshop.py`): one piece of the agent at a time as a formula, thousands tried on recorded lives in a minute, no outside model. First place: how far to believe a step. Next places: what an act is worth as an experiment, how theories are changed and voted on. Then pieces made of several formulas with memory of their own | What it keeps is not better on islands it did not grow on, or three places in a row give nothing |
+| 3 | **Experience passes from life to life** | Not the laws of an island, they are new each time, but how to learn: which experiments paid, where it erred. First form: the reader taught further on the agent's own lives; kept in `agent/memory/` with where each record comes from and how sure it is, and lost by the copy that forgets | The heir is not better in its first days than the same agent without the inheritance, on 40 unused islands |
+| 4 | **The loop runs by itself** | Steps 10 and 11 of section 6; the first successor of its own is the proof | - |
+
+An error must never be inherited as knowledge: a record enters only with its evidence, and the heir is judged like any candidate. The judge, the worlds, the bars and
+the unseen islands stay out of its reach. **Not taken now:** a core of twelve subsystems at once (nobody could tell which of them helped), a team of seven agents, all
+eight levels of worlds; each may come singly when a cause asks for it. **Another agent, Train,** is built by the author of the audit in `ecooorg/Aether_Train`, on his
+own. We read it, do not touch it, and compare later on the same unseen islands and by the same judge; what proves better there may be taken over as a candidate.
+
 ## 7. The ladder: development must not stop
 
 **Owner decision, 31.12.2026.** Everything the successors need in order to go on developing (harder islands, new exams, new comparisons) is

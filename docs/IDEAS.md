@@ -807,6 +807,20 @@ Nothing here makes success certain. It makes a failure cheap and early: each ste
 (section 16); forgetful copy on far islands at most 0.5 and the time of a life; 3 days, then a week, on used islands, first and far, with nothing worse than the base;
 only then 72001 to 72080. If it falls at its own exam: the weekly 30 hours of the graphics card begin again on 2.1., the training can go on from its weights.
 
+### The program rewrites a piece of itself (1.1.2027, Lab `island/workshop.py`)
+
+Until now each round of the agent's own proposer cost hundreds of lives, and six rounds gave nothing confirmed. How far to believe a step of a plan changes no act, so
+recorded exams answer for any number of formulas: 156 exams of 92 islands, dealt by island into a half to grow on, a quarter to choose on and a quarter for one look.
+
+- Begun from the present piece (`hindsight`) and formulas drawn by chance, the prototype kept, in 22 seconds, `hindsight * max(0.5, ..., agree)`: believe half as much
+  where theories and regression differ. That is the rule the assistant had written by hand (`check`), which was **not** among what it was given. On the islands for
+  the last look 0.757 to 0.836 (gain 0.079 +- 0.036), level with the rule by hand (+0.004 +- 0.013).
+- The version in the Lab, with other dice, kept another formula around the same sign: 0.757 to 0.822 (gain 0.065 +- 0.031). About two standard errors, so a first sign
+  and not a proof; the last quarter has now been looked at several times and is used up.
+- **What is its own and what is not.** The signs it may look at, among them whether the two minds agree, were written by the assistant; what to make of them it found
+  itself. It changes a formula, not yet a mechanism.
+- It is not enough for a generation: with `check` the theorist still foretells itself worse than the base.
+
 ## 16. The reader: intuition that is tied to no island (1.1.2027, outside work)
 
 **Why.** The intuition network of section 9 lifted the exam from 0.877 to 0.993 and could not enter a generation: it knows the values of the first island by number, and

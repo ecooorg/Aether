@@ -3,7 +3,7 @@
 > Made from `AETHER_PROGRESS.json` by `scripts/render_execution_register.py`; never edited by hand. The
 > [Control Center](https://cc.ecooorg.workers.dev) shows the same file. What the stages mean: [development plan](docs/DEVELOPMENT_PLAN.md).
 
-Updated 2027-01-01T19:27:01Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
+Updated 2027-01-01T20:16:48Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
 
 ## Stages
 
@@ -51,10 +51,11 @@ Updated 2027-01-01T19:27:01Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **1.11** The newest agent on all marks of the first island | **Finished** | 16 dev islands: 4 marks on 13+; initiative 3, growth 10, ranking 12, memory 12 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **5.2** Evolution by generations: a better successor takes the base's place | **In progress (current focus)** | Generation 10: no successor. Generation 11 waits until quick tests show that the theorist foretells itself as well as the base |  |
 | **5.8** The theorist: short theories of the island and the experiments they ask for | **In progress (current focus)** | The theorist solves more (0.956 against 0.923) and foretells itself worse from day 1; a check by the regression closes part of it |  |
-| **5.3** The agent's own narrow proposer: a rule language and a small network | **Next** | Rounds 1 to 6 done; best on practice islands stays round 4 (2.80 of 3, unconfirmed), rounds 5 and 6 did not beat it |  |
+| **5.3** The agent rewrites its own code: one piece at a time, tried on recorded lives | **In progress (current focus)** | First piece (how far to believe a step): it found the assistant's rule by itself; better than its present code on unseen islands |  |
 | **5.5** The ladder: harder islands, exams and competitors made ahead, so development never stops | **In progress (current focus)** | Memory is counted on the far island and the replacement rule reads both; the other marks of the far island are next |  |
 | **5.6** Program worlds: islands that are small programs with hidden rules | **Not yet** | Written into the plan 31.12 by Owner decision; not built |  |
 | **5.7** A faster agent with the same lives to the last bit | **Finished** | 31.12: a life about 30% shorter (Reverse, 5+5 runs on island 2001, median 39 s to 28 s); same actions and results on 8 lives | [proof](https://github.com/ecooorg/Aether_Lab/commit/cdb7bf2) |
+| **5.9** Experience passes from one life to the next | **Next** | Agreed with the Owner 1.1.2027. First form: the reader taught further on the agent's own lives; begins after its exam |  |
 | **5.4** Cut off from outside: the agent goes on developing with nothing from outside | **Not yet** | Waits for an accepted successor of the own proposer and for the loop to run without the assistant |  |
 
 ## Written ahead (passes no gate)

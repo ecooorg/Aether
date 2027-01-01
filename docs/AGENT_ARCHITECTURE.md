@@ -59,4 +59,4 @@ islands of the judge drawn after freezing, planted defects, and controls that ca
 | `Aether_Lab` | The home of the agent (`agent/`), the islands, the judge and the workshop in which it grows; private stores through `ops/store.py` | World and tournament of number sequences (code kept, checked when it changes) |
 | `Aether_Genesis`, `Aether_Reverse` | Frozen: the originals of the earlier agents and the champion of number sequences | Two halves that are developed further |
 | `Aether-data` (private) | Outcomes of all lives, boards, archive, handover between conversations | - |
-| `Aether_Train` | Closed: programs and records of three trials of networks; their weights were removed on 30.12.2026 | Training runs |
+| `Aether_Train` | From 1.1.2027 the place of an independent experiment: another agent, Train, built by the author of an outside audit by his own plan (Owner). We read it and change nothing there. It also holds the records of three closed trials of networks | Training runs of ours |

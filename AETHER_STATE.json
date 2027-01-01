@@ -1,8 +1,8 @@
 {
- "changed_at": "2027-01-01T19:27:27Z",
+ "changed_at": "2027-01-01T20:16:51Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
- "plan_updated": "2027-01-01T19:27:01Z",
+ "plan_updated": "2027-01-01T20:16:48Z",
  "stage": "1. Seven goals: one agent that holds them on the first island",
  "stages": {
   "0": "finished",
@@ -41,11 +41,11 @@
   },
   {
    "id": "5.3",
-   "title": "The agent's own narrow proposer: a rule language and a small network",
-   "state": "next",
-   "text": "Rounds 1 to 6 done; best on practice islands stays round 4 (2.80 of 3, unconfirmed), rounds 5 and 6 did not beat it",
+   "title": "The agent rewrites its own code: one piece at a time, tried on recorded lives",
+   "state": "now",
+   "text": "First piece (how far to believe a step): it found the assistant's rule by itself; better than its present code on unseen islands",
    "evidence": null,
-   "how": "docs/IDEAS.md section 15: after generation 10 give it the form of theories to vary (kinds, conditions, which experiments pay) in place of the four formulas; six rounds on those gave no confirmed gain."
+   "how": "docs/DEVELOPMENT_PLAN.md, end of section 6, line 2; docs/IDEAS.md section 15. python -m island.workshop in the Lab, records in Aether-data lab/workshop. Next places: what an act is worth as an experiment, how theories change and vote. Earlier: six rounds of rulesmith, nothing confirmed."
   },
   {
    "id": "5.5",
@@ -62,6 +62,14 @@
    "text": "Written into the plan 31.12 by Owner decision; not built",
    "evidence": null,
    "how": "docs/DEVELOPMENT_PLAN.md section 7 point 8: a generator of closed-box programs, the exam on unseen inputs, the checks of step 5; later the rung 'same outputs, faster', judged by Reverse."
+  },
+  {
+   "id": "5.9",
+   "title": "Experience passes from one life to the next",
+   "state": "next",
+   "text": "Agreed with the Owner 1.1.2027. First form: the reader taught further on the agent's own lives; begins after its exam",
+   "evidence": null,
+   "how": "docs/DEVELOPMENT_PLAN.md, end of section 6, line 3: what is passed on, where it is kept (agent/memory/ of the Lab) and what would refute it."
   },
   {
    "id": "5.4",
@@ -166,14 +174,14 @@
    "2027-01-01T10:30:54Z 6dc7287 Plan: selection compares shares of solved tasks, memory is read from the far island (Owner, 1.1.2027); generation 9 closed, the theorist and generation 10 prepared"
   ],
   "Aether_Lab": [
+   "2027-01-01T20:16:12Z 0b33d6a The workshop: the program rewrites one piece of its own code and tries it on recorded lives in seconds",
    "2027-01-01T19:27:15Z 94d9d6d From generation 11 on initiative is read from the far island (Owner, 1.1.2027); the bar stays",
    "2027-01-01T19:26:08Z 916b3a9 island: the day 2027-01-01",
    "2027-01-01T18:41:13Z b75098c A shorter line",
    "2027-01-01T18:36:49Z 68546c2 Series whose agents ask the reader get numpy; its weights may lie beside the code",
    "2027-01-01T18:26:20Z 44e315a The theorist can ask the reader: switches reader (how far to believe a plan) and blend (what an act will do)",
    "2027-01-01T17:33:28Z b28d874 README: a link that exists",
-   "2027-01-01T17:23:06Z fff1b75 The reader without torch, and the judge of its forecasts beside the regression",
-   "2027-01-01T17:20:57Z 7eda16c The reader: a network of what acts do, tied to no value, act or island, and made-up worlds to learn from"
+   "2027-01-01T17:23:06Z fff1b75 The reader without torch, and the judge of its forecasts beside the regression"
   ],
   "Aether_Genesis": [
    "2026-12-31T19:00:14Z b0f8e1a Size limits: Genesis and Reverse 50 MiB, Aether-data 1 GiB (Owner, 2026-12-31)",
