@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-01T02:48:30Z",
+ "changed_at": "2027-01-01T04:13:34Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T17:35:42Z",
@@ -170,14 +170,14 @@
    "2026-12-31T16:26:14Z a6fb028 Control Center: every block says in plain words what it shows; duplicate charts removed; average score told version by version"
   ],
   "Aether_Lab": [
+   "2027-01-01T03:26:10Z d967e70 island: generation 8 verdict (no candidate passed) and generation 9 of the program's proposals, written down before it lives (68001-68080)",
    "2027-01-01T02:48:02Z 34f37e0 island: the day 2027-01-01",
    "2027-01-01T01:41:24Z 8dfbd81 island: the day 2027-01-01",
    "2027-01-01T00:15:09Z 65e03cc island: a part that tries every untried act when nothing teaches more (thorough); generation 7 verdict and generation 8 written down before it lives (67001-67080)",
    "2026-12-31T23:37:54Z 55117a0 island: the day 2027-01-01",
    "2026-12-31T22:42:55Z 50d3dfa island: the day 2026-12-31",
    "2026-12-31T21:21:10Z 15d32f0 island: generation 6 verdict (no candidate passed) and generation 7 written down before it lives (66001-66080)",
-   "2026-12-31T20:58:45Z 0a36580 island: the day 2026-12-31",
-   "2026-12-31T20:25:01Z 5ee8464 island: the day 2026-12-31"
+   "2026-12-31T20:58:45Z 0a36580 island: the day 2026-12-31"
   ],
   "Aether_Genesis": [
    "2026-12-31T19:00:14Z b0f8e1a Size limits: Genesis and Reverse 50 MiB, Aether-data 1 GiB (Owner, 2026-12-31)",
@@ -198,6 +198,12 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island gen9-screen",
+   "started": "2027-01-01T03:26:13Z",
+   "status": "in_progress",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53082057096"
+  },
   {
    "title": "island gen8-screen-b",
    "started": "2027-01-01T00:15:14Z",
@@ -251,12 +257,6 @@
    "started": "2026-12-31T16:34:13Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53000529621"
-  },
-  {
-   "title": "island rules-r6",
-   "started": "2026-12-31T16:23:36Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/52998937923"
   }
  ]
 }
