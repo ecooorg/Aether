@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2027-01-01T17:30:36Z",
+ "updated": "2027-01-01T18:36:52Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -178,7 +178,7 @@
    "state": "now",
    "text": "Generation 10: no successor. Generation 11 waits until quick tests show that the theorist foretells itself as well as the base",
    "evidence": null,
-   "how": "Quick tests first (plan, section 6): python -m island.quick in the Lab, used islands 71001-71080. Next idea: the agent examines itself on a hidden part of its memory (docs/IDEAS.md, section 15). New islands for the screen: 72001-72080."
+   "how": "Plan, section 6, quick tests first. A third opinion from a network mends the forecast on recorded lives (docs/IDEAS.md, section 15). Next: the reader in the agent (switches reader, blend), 3 days, a week, then 72001-72080."
   },
   {
    "id": "5.8",

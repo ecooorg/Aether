@@ -31,7 +31,7 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 ## 2. Where the work stands
 
 <!-- BEGIN STATE: written by scripts/state.py -->
-Plan of 2027-01-01T17:30:36Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
+Plan of 2027-01-01T18:36:52Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
 
 **Focus now** (measured 2027-01-01; work goes to the first line, and every new candidate names the line it is for):
 
@@ -53,7 +53,7 @@ Plan of 2027-01-01T17:30:36Z (UTC). Stage 1. Seven goals: one agent that holds t
 How to go on with each:
 
 - **1.12** Rule and islands: docs/IDEAS.md, section 16. Kernel econgo/aether-reader; then python -m island.reader_judge in the Lab; then quick tests in the agent.
-- **5.2** Quick tests first (plan, section 6): python -m island.quick in the Lab, used islands 71001-71080. Next idea: the agent examines itself on a hidden part of its memory (docs/IDEAS.md, section 15). New islands for the screen: 72001-72080.
+- **5.2** Plan, section 6, quick tests first. A third opinion from a network mends the forecast on recorded lives (docs/IDEAS.md, section 15). Next: the reader in the agent (switches reader, blend), 3 days, a week, then 72001-72080.
 - **5.8** Lab island/theory.py, island/theorist.py; docs/IDEAS.md section 15 has the numbers, what would refute it and the next steps.
 - **5.3** docs/IDEAS.md section 15: after generation 10 give it the form of theories to vary (kinds, conditions, which experiments pay) in place of the four formulas; six rounds on those gave no confirmed gain.
 - **5.5** docs/DEVELOPMENT_PLAN.md section 7: the other marks of rung 2 island by island, the program that decides when to go up, the generator of rung 3, the adapter for outside competitors.

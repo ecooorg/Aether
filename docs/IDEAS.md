@@ -775,6 +775,15 @@ fitted to the signs of a step, a second planner's forecast, the number of cases 
 those on which both minds agree, so the next idea is that the agent examines itself: it hides a part of its memory, thinks its theories out without it,
 and learns from what it then gets wrong how far to trust which kind of step.
 
+**Self-examination: tried on 60 recorded lives of one day, no help.** Five sets of theories, each thought out without a fifth of the memory, agree with one another also
+where all are wrong (4199 steps on which all five agreed: 95.4% right). Forecasts with their votes or with the error rates they found: 0.77 to 0.84 against 0.86 for `check` alone.
+What is missing does not seem to be in the memory of one life.
+
+**A third opinion taught on other worlds does help** (the old network of section 9, first island, the same 60 recorded lives; nothing chosen for an agent): with its belief in
+each guessed step the order of forecasts rises from 0.862 to **0.948**, the mark held on 51 of 53 islands (base on its own lives: 51 of 58). Of 237 steps that it gave less than
+0.1, none came true; of 5171 that it gave more than 0.9, all did. Where theories and network share the say (`blend`), the exam of day 1 is solved 0.98 against 0.845 (16
+islands). This network knows our first island's make by heart; whether the reader (section 16), which is tied to none, can do the same is asked tonight.
+
 **Next, in this order:** the intuition network proposes and a theory checks (the network reads only the values of the first island now, so it cannot live on the
 far one as it is); what a life learned about the **form** of laws (how many conditions, which kinds, which experiments paid) passes to the next, and the agent's own
 proposer changes that; islands made where the agent errs or its theories differ.
