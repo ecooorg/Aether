@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-01T07:03:50Z",
+ "changed_at": "2027-01-01T07:35:31Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2026-12-31T17:35:42Z",
@@ -164,8 +164,7 @@
    "2026-12-31T19:00:20Z cb8895b Shared Core v12 (Owner approval, 2026-12-31): public Lab data and limits, removed ACE stores and retire-branches.yml, Genesis and Reverse are frozen; source-payload ceilings in their project rules",
    "2026-12-31T18:23:02Z 8153c49 Docs: match plan, map, operations and project rules to what was run and removed up to 31.12",
    "2026-12-31T17:35:46Z da1ef66 Plan: generation 4 had no successor, rules rounds 5 and 6 done, generation 5 screens cures for initiative; rating of agents remade",
-   "2026-12-31T16:36:07Z b632358 rules: every conversation starts from Focus now and works on its first line (Owner decision, 31.12.2026)",
-   "2026-12-31T16:35:05Z 71ff98e docs: the islands of the initiative probe"
+   "2026-12-31T16:36:07Z b632358 rules: every conversation starts from Focus now and works on its first line (Owner decision, 31.12.2026)"
   ],
   "Aether_Lab": [
    "2027-01-01T07:03:33Z 235eeab island: the day 2027-01-01",
