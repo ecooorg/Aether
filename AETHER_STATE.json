@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-01T11:40:14Z",
+ "changed_at": "2027-01-01T11:57:33Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-01T09:56:45Z",
@@ -132,19 +132,6 @@
     "title": "Self"
    },
    {
-    "goal": 2,
-    "held": 19,
-    "of": 24,
-    "short": 3,
-    "proven_worse": false,
-    "was": {
-     "day": "2026-12-29",
-     "share": 0.793
-    },
-    "best_copy": 4,
-    "title": "Memory"
-   },
-   {
     "goal": 7,
     "held": 33,
     "of": 40,
@@ -159,6 +146,7 @@
    }
   ],
   "reached": [
+   2,
    3,
    6
   ],
@@ -174,14 +162,14 @@
    "2026-12-31T18:23:02Z 8153c49 Docs: match plan, map, operations and project rules to what was run and removed up to 31.12"
   ],
   "Aether_Lab": [
+   "2027-01-01T11:57:20Z c29f6a2 island: the day 2027-01-01",
    "2027-01-01T10:30:09Z 4008057 island: the theorist (short theories and the experiments they ask for); generations read memory from the far island and compare shares of solved tasks (Owner, 1.1.2027); generation 10 opened",
    "2027-01-01T09:59:06Z 400334d island: the day 2027-01-01",
    "2027-01-01T07:03:33Z 235eeab island: the day 2027-01-01",
    "2027-01-01T06:26:07Z 57fd19d island: the day 2027-01-01",
    "2027-01-01T05:31:19Z 9b24914 island: generation 9 lived again in two series: one of 20 machines ran out of its 90 minutes, 108 lives are missing",
    "2027-01-01T04:57:06Z b9c632f island: the day 2027-01-01",
-   "2027-01-01T03:26:10Z d967e70 island: generation 8 verdict (no candidate passed) and generation 9 of the program's proposals, written down before it lives (68001-68080)",
-   "2027-01-01T02:48:02Z 34f37e0 island: the day 2027-01-01"
+   "2027-01-01T03:26:10Z d967e70 island: generation 8 verdict (no candidate passed) and generation 9 of the program's proposals, written down before it lives (68001-68080)"
   ],
   "Aether_Genesis": [
    "2026-12-31T19:00:14Z b0f8e1a Size limits: Genesis and Reverse 50 MiB, Aether-data 1 GiB (Owner, 2026-12-31)",
@@ -205,7 +193,7 @@
   {
    "title": "island gen10-screen-b",
    "started": "2027-01-01T10:31:44Z",
-   "status": "queued",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53126029809"
   },
   {
@@ -217,7 +205,7 @@
   {
    "title": "island day-2027-01-01",
    "started": "2027-01-01T10:31:32Z",
-   "status": "queued",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53126007690"
   },
   {
