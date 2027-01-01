@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-01T14:36:02Z",
+ "changed_at": "2027-01-01T14:44:02Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-01T13:19:08Z",
@@ -192,7 +192,7 @@
   {
    "title": "island dev-theorist-switches",
    "started": "2027-01-01T14:33:04Z",
-   "status": "queued",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53152410892"
   },
   {
