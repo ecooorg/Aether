@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-01T23:17:38Z",
+ "changed_at": "2027-01-01T23:20:35Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-01T23:17:36Z",
@@ -164,14 +164,14 @@
  },
  "repositories": {
   "Aether": [
+   "2027-01-01T23:17:38Z 37a1f5b The reader passed its exam on both islands",
    "2027-01-01T22:50:08Z fa70006 The reader: first training not put before the judge, why, and the rule of the second",
    "2027-01-01T20:17:10Z e4321bf First of all Aether improves its own code; what was taken from the outside audit, in order; Aether_Train is read only (Owner, 1.1.2027)",
    "2027-01-01T19:27:17Z 5497cc0 Initiative read from the far island; what went wrong in the last days and what stands in its way; gates for the reader",
    "2027-01-01T18:45:16Z c5c04ab One number made exact",
    "2027-01-01T18:36:55Z c19d498 Self-examination does not help, a third opinion from a network does",
    "2027-01-01T17:30:40Z 43df699 State: the reader is being trained",
-   "2027-01-01T17:21:00Z b433490 The reader: why, what and the rule, before any training",
-   "2027-01-01T17:02:14Z 8c45436 Quick tests before every screen; why generation 11 waits: the theorist foretells itself worse from day 1"
+   "2027-01-01T17:21:00Z b433490 The reader: why, what and the rule, before any training"
   ],
   "Aether_Lab": [
    "2027-01-01T23:16:48Z 8d36b01 The reader's weights (second training): passed its exam on both islands, 0.66 and 0.796 of the regression's surprise",
@@ -211,7 +211,7 @@
   {
    "title": "island quick-reader-days",
    "started": "2027-01-01T23:16:54Z",
-   "status": "queued",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53215030929"
   },
   {

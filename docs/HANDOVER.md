@@ -68,7 +68,7 @@ Judged once, under the older every-island rule: first learner 1, 3, 6; second le
 Last series on the islands:
 
 - 2027-01-01T23:17:00Z [island quick-reader-far](https://github.com/ecooorg/Aether_Lab/actions/runs/53215042312): queued
-- 2027-01-01T23:16:54Z [island quick-reader-days](https://github.com/ecooorg/Aether_Lab/actions/runs/53215030929): queued
+- 2027-01-01T23:16:54Z [island quick-reader-days](https://github.com/ecooorg/Aether_Lab/actions/runs/53215030929): in_progress
 - 2027-01-01T19:02:44Z [island quick-far-initiative](https://github.com/ecooorg/Aether_Lab/actions/runs/53184808208): success
 - 2027-01-01T16:45:41Z [island quick-check-week](https://github.com/ecooorg/Aether_Lab/actions/runs/53168103939): success
 <!-- END STATE -->
