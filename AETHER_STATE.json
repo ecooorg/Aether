@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-01T16:43:50Z",
+ "changed_at": "2027-01-01T17:01:32Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-01T13:19:08Z",
@@ -189,6 +189,12 @@
  },
  "island_runs": [
   {
+   "title": "island quick-check-week",
+   "started": "2027-01-01T16:45:41Z",
+   "status": "success",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53168103939"
+  },
+  {
    "title": "island quick-dispute",
    "started": "2027-01-01T16:32:11Z",
    "status": "success",
@@ -241,12 +247,6 @@
    "started": "2027-01-01T03:26:13Z",
    "status": "cancelled",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53082057096"
-  },
-  {
-   "title": "island gen8-screen-b",
-   "started": "2027-01-01T00:15:14Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53060740404"
   }
  ]
 }
