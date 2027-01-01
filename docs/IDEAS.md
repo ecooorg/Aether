@@ -838,3 +838,19 @@ law that turns). **The far island's laws are not in the training**, so the far i
    acts the rest is foretold by the chosen network and by the regression. It goes on only if, **on the first and on the far island each**, its mean surprise is at most 0.8 of
    the regression's and its share of right forecasts is not lower.
 3. *In the agent:* quick tests on used islands first, then a generation by the rule of the plan, section 6, as any candidate. Nothing else lets it in.
+
+**First training (1.1.2027, 302 minutes): chosen by rule 1 the larger one (192; mean surprise over both kinds 0.644 against 0.666), and not put before the judge.** On the
+islands for choosing it does better than the regression on the first island (surprise 0.423 against 0.547, 0.77 of it; right 0.881 against 0.838) and worse on the far one
+(0.864 against 0.736, 1.17 of it; right 0.763 against 0.751). With that it cannot pass rule 2, so its one look at 73001 to 73032 was not spent.
+
+**Why.** On the far island 71% of the questions hold a material never met, because seasons bring new ones. There the network says "nothing happens" with 0.94 to 0.99 where it
+is true in about 0.75. Where all materials are known it is much better than the regression (0.274 against 0.409). The same fault shows, smaller, on made-up islands of the first
+make with more materials and seasons: said 0.80, true 0.66. Such islands were not among those it learned from.
+
+**Second training, rule written before it (1.1.2027, 22:55 UTC).** It goes on from both sets of weights on a new mixture: 15% first islands, 35% first islands *grown* (any number
+of materials, by seasons), 50% drawn at random, half of these with seasons of their own kinds. **Said openly:** no law of the far island was copied, but that it has more
+materials and seasons is now in the training; it asks less than before whether the network can read a world of another make. First with the 18 minutes of graphics card left
+today, then, if that is the right way and not enough, with new hours.
+1. *Choice and gate:* islands 73201 to 73216, first and far, used for nothing else. The smaller mean surprise is chosen; it goes to the judge only if there, on each of the two
+   kinds, its surprise is at most 0.8 of the regression's and its share of right forecasts is not lower. If not, the look is not spent.
+2. *Judge:* rule 2 above, unchanged, on 73001 to 73032, once.
