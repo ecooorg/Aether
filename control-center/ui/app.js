@@ -2,6 +2,7 @@
 // Every number is measured and arrives by itself; nothing on this page waits for somebody to write it down.
 import { SILENT, verdict } from './verdict.js';
 import { gapLines, week } from './days.js';
+import { agentOn, nameOf, standing, versions } from './agent.js';
 
 const $ = (id) => document.getElementById(id);
 const STEPS = { prepare: 'getting ready', run: 'working', verify: 'its answers are being checked', archive: 'saving', waiting: 'waiting for a free machine' };
@@ -66,14 +67,16 @@ const busy = () => !!data.state?.series && !data.state.series.over && !data.stat
 
 const roundName = (label) => label.replace('-', ' ');
 
-// A banner stands at the top only when something is wrong.
+// A banner stands at the top only when what is shown may be wrong: the scheduler is silent, or it could not read a source.
 function renderTop() {
   const silent = judged().state === 'silent';
-  $('top').hidden = !silent;
-  if (!silent) return;
+  const trouble = data.state?.trouble;
+  $('top').hidden = !silent && !trouble;
+  if (!silent && !trouble) return;
   $('top').dataset.state = 'silent';
-  put('word', WORDS.silent);
-  put('verdict', `The scheduler has been silent since ${when(data.state.tick_at)}; what you see may be old`);
+  put('word', silent ? WORDS.silent : '⚠ OLD DATA');
+  put('verdict', silent ? `The scheduler has been silent since ${when(data.state.tick_at)}; what you see may be old`
+    : 'A source could not be read, so a part of this page may be old. It is tried again every minute');
 }
 
 const title = (name) => board().titles?.[name] || name;
@@ -124,37 +127,62 @@ function columns(heading, history, value, most, told) {
   return box;
 }
 
-const islandsOf = (seeds) => { const [a, b] = seeds.split('-').map(Number); return b - a + 1; };
-
-function renderGoals() {
-  const { goals, history, candidate, measured } = data.state?.goals || {};
-  if (!history?.length) return put('hero', el('span', 'No agent has been judged yet.'));
-  // the agent of now is the latest day's measurement, when there is one: it arrives by itself
-  const latest = Object.values(Object.fromEntries(Object.entries(data.state?.days?.days || {}).sort())).map((d) => d.result).filter(Boolean).at(-1);
-  const [first, now] = [history[0], latest || history.at(-1)];
-  const count = (agent) => goals.filter((g) => reached(agent, g.number)).length;
-  put('hero', el('b', String(count(now))), el('span', `of ${goals.length} goals reached`),
-    el('em', `average score ${percent(score(now, goals))}; the first version had ${percent(score(first, goals))}`));
-  put('goals', ...goals.map((g) => {
-    const [share, was, done] = [shareOf(now, g.number), shareOf(first, g.number), reached(now, g.number)];
-    const item = el('li', null, { class: done ? 'done' : '', title: g.about });
-    const track = el('div', null, { class: 'track', role: 'img', 'aria-label': `${percent(share)}, was ${percent(was)}, needs ${percent(NEEDED)}` });
-    const fill = el('i');
-    fill.style.width = percent(share);
+// one goal, or one exam: a bar for the agent of today, a diamond for the one before it on the same islands, what it moved
+function measure(name, share, was, { done = false, line = true, about = '' } = {}) {
+  const item = el('li', null, { class: done ? 'done' : '', title: about });
+  const track = el('div', null, { class: 'track', role: 'img', 'aria-label': `${percent(share)}${was === undefined ? '' : `, was ${percent(was)}`}${line ? `, needs ${percent(NEEDED)}` : ''}` });
+  const fill = el('i');
+  fill.style.width = percent(share);
+  track.append(fill);
+  if (was !== undefined) {
     const before = el('s');
     before.style.left = percent(was);
+    track.append(before);
+  }
+  if (line) {
     const bar = el('u');
     bar.style.left = percent(NEEDED);
-    track.append(fill, before, bar);
-    item.append(el('span', `${done ? '✓ ' : ''}${g.title}`), track, el('b', percent(share)));
-    return item;
-  }));
-  put('charts',
-    columns('Average score over the 7 goals', history, (agent) => score(agent, goals), 1, percent),
-    columns('Exam: tasks solved', history, (agent) => agent.exam, 1, percent));
-  put('candidate', candidate ? `Being tested, not part of the agent yet: ${candidate.name}. In a separate test the exam went from ${percent(candidate.from)} to ${percent(candidate.to)}.` : '');
-  put('measured', measured ? `All versions took the same test: ${islandsOf(measured.seeds)} islands never used for practice.` : '');
+    track.append(bar);
+  }
+  const moved = was === undefined ? null : Math.round(100 * share) - Math.round(100 * was);
+  item.append(el('span', `${done ? '✓ ' : ''}${name}`), track, el('b', percent(share)),
+    el('em', moved === null ? '' : moved ? `${moved > 0 ? '▲' : '▼'} ${Math.abs(moved)}` : '=', { class: moved > 0 ? 'progress' : moved < 0 ? 'regress' : 'same' }));
+  return item;
 }
+
+const EXAMS = { 'exam, day 7': 'Exam after a week', 'after a changed law, day 5': 'After a law changed', 'three seasons, far island': 'Harder island' };
+
+function renderGoals() {
+  const { goals, early } = data.state?.goals || {};
+  const agent = standing(data.state?.days, data.state?.agent, NEEDED, COUNTED);
+  if (!goals || !agent) return put('hero', el('span', 'No data yet.'));
+  put('agent', `Main agent: ${agent.name}`);
+  const was = agent.before;
+  $('exams').hidden = !agent.known || !Object.keys(agent.shares).length;
+  $('goalkey').hidden = !agent.known;
+  if (!agent.known) {
+    put('hero', el('span', `${agent.name}, generation ${agent.generation}, is the main agent now. Its numbers are being counted; those of the agent before it are not shown in their place.`));
+    put('goals');
+    put('source', '');
+  } else {
+    put('hero', el('b', String(agent.held)), el('span', `of ${goals.length} goals reached`),
+      el('em', `average ${percent(agent.mean)}${was ? `; ${was.name} before it: ${was.held} goals, ${percent(was.mean)}` : ''}`));
+    put('goals', ...goals.map((g) => measure(g.title, agent.by[g.number], was?.by[g.number], { done: reached(data.state.days.now, g.number), about: g.about })));
+    put('examlist', ...Object.entries(agent.shares).map(([name, [old, now]]) => measure(EXAMS[name] || name, now, old, { line: false })));
+    put('wasname', was ? was.name : 'agent before');
+    put('source', agent.from === 'daily'
+      ? `Generation ${agent.generation}, main agent since ${day(agent.since)}. Goals measured on the ${agent.of} daily islands, ${day(agent.day)}${was ? `; ${was.name} on the same ones` : ''}.`
+      : `Generation ${agent.generation}, main agent since ${day(agent.since)}. Measured on ${agent.of} new islands on which it won its place, ${was.name} on the same ones. The test on the daily islands is not finished yet.`);
+  }
+  const all = versions(early, data.state?.days);
+  put('charts',
+    columns('Average score over the 7 goals', all, (one) => score(one, goals), 1, percent),
+    columns('Exam: tasks solved', all, (one) => one.exam, 1, percent));
+  const won = all.filter((one) => one.won);
+  put('measured', `All versions took the same test: ${islandCount(data.state?.days?.seeds)} islands never used for practice${won.length ? `; ${won.map((one) => `${one.name} so far ${one.won} other new islands`).join(', ')}` : ''}. ${data.state.goals.note || ''}`);
+}
+
+const islandCount = (seeds = '1-40') => { const [a, b] = seeds.split('-').map(Number); return b - a + 1; };
 
 const WAYS = { progress: '▲ Better', regress: '▼ Worse', same: '● No change', mixed: '◆ Better in one, worse in another' };
 const signed = (n, unit = '') => `${n > 0 ? '+' : n < 0 ? '−' : '±'}${Math.abs(n)}${unit}`;
@@ -165,12 +193,21 @@ function renderDays() {
   const made = goals && week(data.state?.days, NEEDED, COUNTED);
   $('days').hidden = !made;
   if (!made) return;
+  const agent = standing(data.state.days, data.state.agent, NEEDED, COUNTED);
   const lines = made.compared.map(({ name, way, held, mean }) => {
     const line = el('p', null, { class: `way ${way}` });
     line.append(el('b', WAYS[way]), el('span', ` than ${name === 'yesterday' ? 'yesterday' : name === 'a week ago' ? 'a week ago' : 'on the first day'}: goals reached ${signed(held)}, average score ${signed(Math.round(100 * mean), ' points')}`));
     return line;
   });
-  put('verdicts', ...(lines.length ? lines : [el('p', 'First measured day. A direction appears tomorrow.', { class: 'muted' })]));
+  // the columns below are still those of the agent before: say so, and what the new one did against it
+  if (agent?.known && agent.from !== 'daily' && agent.before) {
+    const line = el('p', null, { class: 'way progress' });
+    line.append(el('b', '▲ Replaced'), el('span', ` on ${day(agent.since)}: ${agent.name} in place of ${agent.before.name}, goals reached ${signed(agent.held - agent.before.held)}, average score ${signed(Math.round(100 * (agent.mean - agent.before.mean)), ' points')} on the same ${agent.of} new islands`));
+    lines.splice(0, lines.length, line, el('p', `${agent.name} joins the columns when its test on the daily islands is finished.`, { class: 'muted' }));
+  }
+  if (agent && !agent.known) lines.length = 0;
+  put('verdicts', ...(lines.length ? lines : [el('p', agent && !agent.known ? `${agent.name} has not been tested on these islands yet; the columns are those of the agents before it.` : 'First measured day.', { class: 'muted' })]));
+  put('bygoalhead', `Each goal: ${nameOf(made.days.at(-1).agent, data.state.days)}, ${day(made.days.at(-1).date)}`);
   put('bygoal', ...goals.map((g) => {
     const { shares, moved } = made.goals[g.number];
     const share = shares.at(-1);
@@ -186,19 +223,19 @@ function renderDays() {
     item.append(el('span', g.title), bars, el('b', percent(share)), el('em', change, { class: way }));
     return item;
   }));
-  const history = made.days.map((d) => ({ ...d, name: day(d.date) }));
+  const history = made.days.map((d) => ({ ...d, name: `${day(d.date)} ${nameOf(d.agent, data.state.days)}` }));
   put('daycharts', columns('Average score over the 7 goals', history, (d) => d.mean, 1, percent));
   const table = el('table');
   const head = el('tr');
   head.append(...['Day', 'Test runs', 'Changed copies tried', 'Main agent'].map((t) => el('th', t)));
   table.append(head, ...made.work.slice().reverse().map((w) => {
     const row = el('tr');
-    row.append(...[day(w.date), w.lives.toLocaleString('en-GB'), w.variants.toLocaleString('en-GB'), w.changed ? 'replaced' : 'same']
+    row.append(...[day(w.date), w.lives.toLocaleString('en-GB'), w.variants.toLocaleString('en-GB'), `${agentOn(w.date, data.state.days).name}${agentOn(w.date, data.state.days).isNew ? ' (new)' : ''}`]
       .map((t) => el('td', t)));
     return row;
   }));
   put('work', table);
-  put('unchanged', `Last measured ${day(made.days.at(-1).date)}. The main agent has been the same for ${made.unchanged} ${made.unchanged === 1 ? 'day' : 'days'}.`);
+  put('unchanged', `Last test on the daily islands: ${day(made.days.at(-1).lived || made.days.at(-1).date)}. It is repeated only when the agent or the exam has changed, because the same agent repeats its life exactly.`);
 }
 
 // What to work on now, the largest gap first. Made from the measurements (Lab `island/days.json`), by nobody's judgement.
@@ -217,7 +254,18 @@ function renderFocus() {
     item.append(...gapLines(gap, day).map(({ text, bad }) => el('p', text, { class: bad ? 'bad' : 'muted' })));
     return item;
   }));
-  put('focusnote', `${made.copies} changed copies of the agent tried in ${made.rounds} ${made.rounds === 1 ? 'round' : 'rounds'}: ${made.replaced ? `${made.replaced} did better than the agent` : 'none replaced the agent'}. Already reached: ${made.reached.map(title).join(', ') || 'nothing yet'}.`);
+  const passport = data.state?.agent;
+  if (!made.gaps.length) {
+    // every goal is held: what comes next is the step of the plan that is under way
+    const step = data.state?.progress?.steps?.find((one) => one.state === 'now');
+    const item = el('li', null, { class: 'first plain' });
+    item.append(el('p', `${made.agent} reaches all ${goals.length} goals on the first island.`), ...(step ? [el('p', `Next: ${step.title}`), el('p', step.text, { class: 'muted' })] : []));
+    put('gaps', item);
+  }
+  put('focuswhat', made.gaps.length ? `What keeps ${made.agent} from its goals, the largest gap first.` : 'No goal is missing. What the work goes to now:');
+  $('focus').hidden = !!passport && passport.name !== made.agent;
+  const tried = made.copies ? `${made.copies} changed copies of ${made.agent} tried in ${made.rounds} ${made.rounds === 1 ? 'round' : 'rounds'}: ${made.replaced ? `${made.replaced} did better` : 'none did better'}.` : `No changed copy of ${made.agent} has been tried against it on new islands yet.`;
+  put('focusnote', `${tried}${made.gaps.length ? ` Already reached: ${made.reached.map(title).join(', ') || 'nothing yet'}.` : ''}`);
 }
 
 function renderAttention() {
@@ -265,7 +313,7 @@ function renderState() {
   put('buttons', stop);
   const old = state?.tick_at && Date.parse(data.now) - Date.parse(state.tick_at) > SILENT;
   $('report').className = old ? 'stale' : 'muted';
-  put('report', state?.tick_at ? `Data from ${ago(state.tick_at).replace(/^0 min ago/, 'just now')}.` : 'Waiting for the first report');
+  put('report', state?.tick_at ? `Data from ${ago(state.tick_at).replace(/^0 min ago/, 'just now')}${state.sources?.lab ? `, from commits ${state.sources.aether?.slice(0, 7)} (plan) and ${state.sources.lab.slice(0, 7)} (agent)` : ''}.` : 'Waiting for the first report');
 }
 
 // The plan in short: what is under way and what comes next. The whole plan is in the register.
@@ -319,7 +367,10 @@ async function load() {
     if (!data) $('verdict').textContent = 'No connection. Trying again…';
     return;
   }
-  data = await r.json();
+  const told = await r.json();
+  // a page left open would go on with the code of an older version
+  if (data?.build && told.build && data.build !== told.build) return location.reload();
+  data = told;
   $('signin').hidden = true;
   $('panel').hidden = false;
   render();

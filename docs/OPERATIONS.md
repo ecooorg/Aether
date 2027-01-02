@@ -7,7 +7,7 @@
 | What | Workflow | Started by | How often |
 | --- | --- | --- | --- |
 | Lives on the islands: up to 20 machines, 90 minutes each | `island.yml` in Aether_Lab | the assistant | one or two series at a time |
-| The agent on the control islands, and the count of each finished series ([section 7](#7-control-center)) | `day.yml` in Aether_Lab | the clock and each finished series | every night |
+| The agent on the control islands, and the count of each finished series ([section 7](#7-control-center)) | `day.yml` in Aether_Lab | a new agent, each finished series, the scheduler at 00:35 UTC | lives only when the agent or the exam has changed |
 | Judging a frozen learner | the same workflow with the judge's seeds | the assistant, once per learner | when a learner is frozen |
 | Publication of shared rules | `publish-mirrors.yml` in Aether | a change of a file that is copied | by itself |
 | Live state for a new conversation: `AETHER_STATE.json` and the state in [Handover](HANDOVER.md) | `state.yml` in Aether | a change of the plan file or a push of the scheduler | at once and hourly |
@@ -73,26 +73,37 @@ The Owner's page, https://cc.ecooorg.workers.dev. Code: `control-center/` (page 
 `aether_control_center_deploy.yml` as the Workers `cc` and `ecooorg-scheduler`.
 
 The first screen answers, in pictures and plain words (Owner, 31.12): what to work on now, how far the seven goals are reached, and whether that
-grows. **Focus now** stands on top: the goals not reached, the largest gap first, with whether the gap is a step back beyond chance and what the best
-changed copy did for it. It is made from the measurements (Lab `island/days.py`), never written by hand, and the same list opens
-[HANDOVER.md](HANDOVER.md) for whoever works next. Then: the number of goals reached; one bar per goal with the share of unseen islands on which it is met, the 90% line and the mark of the first
-agent; two column charts, version by version (average score over the goals, exam). Every block says in one plain sentence what it shows (Owner, 31.12). **Day by day** (Owner, 31.12): the direction against
-yesterday and a week ago (progress, no change, regress: goals reached, or the mean share by 2 points and more), each goal day by day
-with what it moved, the last seven days in columns, the work of each day, and how long the agent has not changed. Work is not progress and is shown apart. Islands 62001-62040 are
-only shown: no successor is chosen and nothing is trained on them. Below it: what needs the Owner's decision (only when something does), what runs
+grows. **Focus now** stands on top: the goals not reached, the largest gap first, with what the best changed copy did for each; when none is missing, the step of
+the plan that is under way. The same list opens [HANDOVER.md](HANDOVER.md). Then **the main agent by name**: the goals it reaches, each beside the agent
+before it on the same islands, and its exams. Then every version, **day by day** the measurements on the islands 62001-62040, and the work of each day (effort,
+shown apart). These islands are only shown: no successor is chosen and nothing is trained on them. Every block says in one plain sentence what it shows
+(Owner, 31.12). Below it: what needs the Owner's decision (only when something does), what runs
 now with the Stop button, and the steps under way and next. Nothing is folded away or dropped down, and nothing about finished lines of work is shown
 (Owner: an English page with only what is useful). A banner above all appears only when the scheduler is silent.
 
-| What | Single source | Reaches the page |
-| --- | --- | --- |
-| Goals and progress | `control-center/goals.json`, list `history`: one entry per agent, counted by `python -m island.progress` (Lab) on the same unseen islands | within two minutes |
-| Day by day | Lab `island/days.json`, written by `day.yml`: every night the agent lives on islands 62001-62040 (the same every night), and every finished island series is counted as work | within two minutes |
-| Stages and steps | `AETHER_PROGRESS.json` | within two minutes |
-| Running work | GitHub Actions, read by the scheduler | within about a minute |
+**One source, no copies (Owner, 2.1.2027).** Nothing on the page is written for the page. Who the agent is comes from its passport; its numbers from its lives.
 
-The scheduler reads the files again after every commit to `main` of Aether; nothing has to be deployed for new numbers. The
-[execution register](../AETHER_EXECUTION_REGISTER.md) and `AETHER_STATE.json` are made from the same `AETHER_PROGRESS.json`: `state.yml` rebuilds both after every
-change of the plan and once an hour and fails if they do not agree with it; `checks.yml` compares the register too.
+| What | Single source | Made by |
+| --- | --- | --- |
+| Who the main agent is | Lab `agent/passport.json`, `agent/history.json` | The rule of generations |
+| Its goals and exams beside those of the agent before it; focus; days; work | Lab `island/days.json` (`now`, `agents`, `focus`, `days`) | `island/days.py` through `day.yml`, never by hand |
+| Stages and steps | `AETHER_PROGRESS.json` | The assistant |
+| Running work | GitHub Actions | GitHub |
+| Titles of the goals, the three agents from before the generations | `control-center/goals.json` | Past: it does not change |
+
+How it stays true, each point against a way in which it was wrong before:
+
+1. **A new agent is shown at once.** A replacement changes the passport; a test of the Lab refuses the commit unless `python -m island.days refresh` was run in it.
+   Its numbers are those of the series in which it won, until its lives on the daily islands are finished.
+2. **Numbers of one agent are never shown as another's.** The page compares the agent of the passport with the one the numbers belong to and says so if they differ.
+3. **A lost run loses nothing.** Every run of `day.yml` counts all series that are not counted yet. A measurement is started at once for a new agent, and at night (00:35 UTC,
+   by the scheduler) if the agent's code or the exam has changed; an unchanged agent repeats its lives exactly and keeps its numbers.
+4. **The page reads again** within a minute of a commit to Aether or the Lab, from exactly that commit, after a deployment, and once an hour in any case. A page left open
+   loads itself anew when its code has changed.
+5. **It is checked from outside.** `scripts/page_check.py` (job `page` of `state.yml`, every hour) asks `/health` which agent and which commits the page shows and compares them
+   with the repositories. When they differ the run is red. A banner stands on the page itself when the scheduler is silent or a source cannot be read.
+
+The [execution register](../AETHER_EXECUTION_REGISTER.md) and `AETHER_STATE.json` are made from `AETHER_PROGRESS.json` by `state.yml`, which fails if they do not agree with it.
 
 A button only writes the wish; the scheduler acts on it within a minute. **Stop everything** cancels series on the islands, rounds, relays, sessions and
 comparisons, and nothing new starts.

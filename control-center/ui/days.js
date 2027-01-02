@@ -24,7 +24,7 @@ const before = (date, days) => new Date(Date.parse(date) - days * 86400e3).toISO
 // The last week of measured days, oldest first, and what today is compared with.
 export function week(book, needed, counted) {
   const all = Object.entries(book?.days || {}).sort(([a], [b]) => a.localeCompare(b));
-  const measured = all.filter(([, d]) => d.result).map(([date, d]) => ({ date, agent: d.result.agent, ...told(d.result, needed, counted) }));
+  const measured = all.filter(([, d]) => d.result).map(([date, d]) => ({ date, agent: d.result.agent, lived: d.result.lived, ...told(d.result, needed, counted) }));
   if (!measured.length) return null;
   const now = measured.at(-1);
   const at = (days) => measured.filter((d) => d.date <= before(now.date, days)).at(-1);

@@ -85,8 +85,11 @@ def state() -> dict:
 def focused(made) -> list[str]:
     if not isinstance(made, dict):
         return []
+    agent = made.get("agent", "the agent")
+    if not made["gaps"]:
+        return [f"**Focus now:** {agent} holds all seven goals on the first island (measured {made['day']}), so the work goes to the step under way.", ""]
     return [
-        f"**Focus now** (measured {made['day']}; work goes to the first line, and every new candidate names the line it is for):", "",
+        f"**Focus now** ({agent}, measured {made['day']}; work goes to the first line, and every new candidate names the line it is for):", "",
         *(f"{n}. {g['title']}: {g['short']} islands short ({g['held']} of {g['of']}); best changed copy so far: "
           f"{g.get('best_copy', 'none judged')}." for n, g in enumerate(made["gaps"], 1)),
         "",

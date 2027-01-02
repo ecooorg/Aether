@@ -12,6 +12,7 @@ const EVERY_10 = [0, 10, 20, 30, 40, 50];
 export const PLAN = [
   // [minutes, hours (null = every hour), repository, workflow, inputs]
   // The old processes of Aether_Genesis, Aether_Reverse and Aether_Lab are retired (owner decisions 2026-12-25 and 26).
+  [[35], [0], 'Aether_Lab', 'day.yml', { night: 'true' }], // the agent is measured again if its code or the exam has changed
   [[33], null, 'Aether', 'state.yml', null], // the live state for a new conversation, in case the call after a run was lost
   [[50], [5], 'JobSprache', 'monitor.yml', null],
   // Mosaic (public repository, no Actions-minutes cost). Its own GitHub cron fired about once in five hours (2026-12-19).
@@ -45,7 +46,7 @@ export async function runLoop(env, now, gh = github(env.GITHUB_TOKEN)) {
   const control = (await read(env, 'world:control')) || defaultControl();
   const saved = await read(env, 'world:state');
   const before = JSON.stringify({ ...newState(), ...saved, tick_at: null });
-  const state = await tick(gh, control, saved || newState(), now);
+  const state = await tick(gh, control, saved || newState(), now, env.GIT_SHA || null);
   if (JSON.stringify({ ...state, tick_at: null }) !== before || now - Date.parse(state.tick_at || 0) >= 15 * 60e3) {
     state.tick_at = new Date(now).toISOString();
     await env.AETHER_CC.put('world:state', JSON.stringify(state));

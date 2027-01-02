@@ -13,9 +13,9 @@ export function github(token, fetcher = fetch) {
   const get = async (path) => (await need(await call('GET', path, 'application/vnd.github+json'), path)).json();
   return {
     get,
-    // the text of a file on main, or null when it does not exist
-    text: async (repo, file) => {
-      const path = `${repo}/contents/${file}`;
+    // the text of a file on main, or of exactly the commit `ref`, or null when it does not exist
+    text: async (repo, file, ref) => {
+      const path = `${repo}/contents/${file}${ref ? `?ref=${ref}` : ''}`;
       const response = await call('GET', path, 'application/vnd.github.raw+json');
       return response.status === 404 ? null : (await need(response, path)).text();
     },

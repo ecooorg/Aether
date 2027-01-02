@@ -172,8 +172,8 @@ and `Aether-data` stay private.
    islands first: the copy solves 0.61 (base) and 0.74 (theorist) of the three seasons against 0.90 and 0.95, the mark is held on 68 and 70 of 80, and
    never the other way round. What the base has and the candidate has not measured forbids it; memory unmeasured always does. The bars of the
    goals are not moved by any of this. It must hold in the screen and again in the confirmation.
-   An accepted successor is added to the Owner's page in the same change (`control-center/goals.json`, list `history`, counted by
-   `python -m island.progress` of the Lab).
+   An accepted successor is written into `agent/passport.json` and `agent/history.json` of the Lab; `python -m island.days refresh` in the same commit puts it on the
+   Owner's page (a test refuses the commit without it), with the numbers of both series beside those of the base.
    **The forecast of itself** is read from the last exam of the week in which something failed (Owner, 2.1.2027, before generation 11 was opened; bars
    unchanged): a strong agent solves all on day 7, and then there is no order to foretell.
    **Quick tests first** (Owner, 1.1.2027). A screen is started only when quick tests on used islands no longer show what would forbid the

@@ -22,7 +22,8 @@ export const newState = () => ({
   rounded: null, // the last press of that button that was dealt with
   next: null, scoreboard: null,
   running: [], ideas: {}, goals: null, // what is being examined now, what each idea is for, and the marks of the goals
-  comparing: null, heads: {}, halves: {}, sessions: [], findings: [], solved: 0, comparisons: [], progress: null, events: [], tick_at: null,
+  sources: null, // the commits this state was made from, and who the agent is by its passport
+  comparing: null, heads: {}, agent: null, halves: {}, sessions: [], findings: [], solved: 0, comparisons: [], progress: null, events: [], tick_at: null,
 });
 
 const ended = (run) => run.status === 'completed';
@@ -182,25 +183,32 @@ async function drive(gh, state, control, now) {
 
 const lines = (text) => (text || '').split('\n').filter(Boolean).map((line) => JSON.parse(line));
 
-// What the repositories say. Read only after a new commit.
-async function look(gh, state) {
+// What the repositories say. Read after a new commit, after a deployment (a new page may need what the old one did not
+// keep) and once an hour in any case, so that nothing stays wrong because a change was missed.
+async function look(gh, state, now, build) {
+  const hour = Math.floor(now / 3600e3);
+  if (state.sources?.build !== build || state.sources?.hour !== hour) state.heads = {};
   const main = (await gh.get('Aether/commits/main')).sha;
   if (state.heads.aether !== main || !state.scoreboard || !state.goals) {
-    state.progress = JSON.parse(await gh.text('Aether', 'AETHER_PROGRESS.json'));
-    state.scoreboard = JSON.parse((await gh.text('Aether', 'AETHER_SCOREBOARD.json')) || 'null');
-    state.goals = JSON.parse((await gh.text('Aether', 'control-center/goals.json')) || 'null');
+    state.progress = JSON.parse(await gh.text('Aether', 'AETHER_PROGRESS.json', main));
+    state.scoreboard = JSON.parse((await gh.text('Aether', 'AETHER_SCOREBOARD.json', main)) || 'null');
+    state.goals = JSON.parse((await gh.text('Aether', 'control-center/goals.json', main)) || 'null');
     state.heads.aether = main;
+    state.sources = { ...state.sources, aether: main, build, hour };
   }
   const lab = (await gh.get(`${LAB}/commits/main`)).sha;
   if (state.heads.lab !== lab) {
-    const plan = JSON.parse((await gh.text(LAB, 'tournament/next-round.json')) || 'null');
+    const plan = JSON.parse((await gh.text(LAB, 'tournament/next-round.json', lab)) || 'null');
     state.next = plan && { label: plan.label, title: plan.title, why: plan.why, lives: plan.lives.length, hours: plan.hours };
-    const register = JSON.parse((await gh.text(LAB, 'tournament/register.json')) || '{}');
+    const register = JSON.parse((await gh.text(LAB, 'tournament/register.json', lab)) || '{}');
     state.ideas = Object.fromEntries(Object.entries(register).filter(([, v]) => v.for).map(([name, v]) => [name, v.for]));
-    state.days = JSON.parse((await gh.text(LAB, 'island/days.json')) || 'null');
+    state.days = JSON.parse((await gh.text(LAB, 'island/days.json', lab)) || 'null');
     delete state.days?.screens; // the page reads what was made from them, in `focus`
     // the page needs how many variants were tried, not their names
     for (const d of Object.values(state.days?.days || {})) if (d.work) d.work = { lives: d.work.lives, variants: d.work.candidates.length };
+    state.agent = JSON.parse((await gh.text(LAB, 'agent/passport.json', lab)) || 'null');
+    state.agent &&= { name: state.agent.core, generation: state.agent.generation, learner: state.agent.learner };
+    state.sources = { ...state.sources, lab };
     state.heads.lab = lab;
   }
   for (const [half, repo] of Object.entries(HALVES)) {
@@ -238,7 +246,7 @@ async function look(gh, state) {
 // (403 is also how GitHub limits the rate).
 const passing = (text) => /: 5\d\d$|: 429$|fetch|network|\/runs\?\S*: 403$/i.test(text);
 
-export async function tick(gh, control, saved, now) {
+export async function tick(gh, control, saved, now, build = null) {
   const state = structuredClone({ ...newState(), ...saved });
   const asked = `${control.series?.at}|${control.stop}|${control.round?.at}`;
   const failed = state.error?.asked === asked && !passing(state.error.text) ? state.error : null;
@@ -253,7 +261,7 @@ export async function tick(gh, control, saved, now) {
     await examined(gh, state, now);
     const compare = (await gh.runs(LAB, 'world-compare.yml', 1))[0];
     state.comparing = compare && !ended(compare) ? await progress(gh, compare) : null;
-    await look(gh, state);
+    await look(gh, state, now, build);
   } catch (error) {
     const text = String(error.message || error).slice(0, 200);
     if (passing(text)) state.trouble = text; // GitHub is not reachable: try again next minute

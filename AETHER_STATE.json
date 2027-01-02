@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-02T09:57:30Z",
+ "changed_at": "2027-01-02T09:58:56Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-02T09:18:03Z",
@@ -113,8 +113,7 @@
    "2027-01-02T08:54:48Z d094108 Alcor takes Mizar's place, confirmed on 160 new islands; the pathfinder is next",
    "2027-01-02T05:33:57Z 5b4c8fa Generation 11 passes the screen with all eight marks; confirmation runs; the forecast of itself read from the last exam with an error",
    "2027-01-02T00:46:49Z 2cfe0fc The theorist with the reader passes the quick tests; generation 11 started",
-   "2027-01-01T23:17:38Z 37a1f5b The reader passed its exam on both islands",
-   "2027-01-01T22:50:08Z fa70006 The reader: first training not put before the judge, why, and the rule of the second"
+   "2027-01-01T23:17:38Z 37a1f5b The reader passed its exam on both islands"
   ],
   "Aether_Lab": [
    "2027-01-02T09:57:18Z a603172 The daily record made whole again after a merge",
@@ -146,7 +145,7 @@
  },
  "island_runs": [
   {
-   "title": "Island",
+   "title": "island day-2027-01-02-cd6bc87b",
    "started": "2027-01-02T09:57:30Z",
    "status": "queued",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53281441221"

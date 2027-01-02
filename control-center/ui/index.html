@@ -24,27 +24,32 @@
 <div id="panel" hidden>
   <section class="focus" id="focus" hidden>
     <h2>Focus now</h2>
-    <p class="explain">What keeps the agent from its goals, the largest gap first.</p>
+    <p class="explain" id="focuswhat"></p>
     <ol id="gaps" class="gaps"></ol>
     <p id="focusnote" class="muted"></p>
   </section>
 
   <section class="dash">
-    <h2>Goals</h2>
+    <h2 id="agent">Goals</h2>
     <p class="explain">An island is a small world with hidden laws. The agent lives there for a week, then takes an exam. A goal is reached when the agent meets it on 90% of the test islands.</p>
     <div id="hero" class="hero"></div>
     <ul id="goals" class="meters"></ul>
-    <p class="key"><i class="k-fill"></i> islands where met <i class="k-need"></i> needed, 90% <i class="k-was"></i> first agent</p>
+    <p class="key" id="goalkey"><i class="k-fill"></i> islands where met <i class="k-need"></i> needed, 90% <i class="k-was"></i> <span id="wasname"></span></p>
+    <div id="exams" hidden>
+      <h3>Exams: tasks solved</h3>
+      <ul id="examlist" class="meters"></ul>
+    </div>
+    <p id="source" class="muted"></p>
   </section>
 
   <section class="dash" id="days" hidden>
     <h2>Day by day</h2>
-    <p class="explain">The same test every night. Is the agent getting better?</p>
+    <p class="explain">The same islands for every agent. Is it getting better?</p>
     <div id="verdicts"></div>
     <div id="daycharts" class="charts"></div>
-    <h3>Each goal</h3>
+    <h3 id="bygoalhead">Each goal</h3>
     <ul id="bygoal" class="bygoal"></ul>
-    <p class="muted">One bar is one day, green means reached. On the right: today, and the change since yesterday.</p>
+    <p class="muted">One bar is one day, green means reached. On the right: the last measured day, and the change since the day before.</p>
     <h3>Work done (effort, not progress)</h3>
     <div id="work" class="scroll worktable"></div>
     <p class="muted">A test run is one week of an agent on one island. A changed copy is tried in the hope of finding a better agent.</p>
@@ -55,7 +60,6 @@
     <h2>Versions of the agent, oldest to newest</h2>
     <p class="explain">Has the agent grown since it was first built? Higher is better.</p>
     <div id="charts" class="charts"></div>
-    <p id="candidate" class="muted"></p>
     <p id="measured" class="muted"></p>
   </section>
 

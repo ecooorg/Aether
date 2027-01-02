@@ -23,7 +23,7 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
      than 10 minutes;
    - every 60 minutes, read the results of the finished series and tasks and correct the course where needed (a `send_later` check keeps this up);
     set it at the start of every conversation (`send_later`, 60 minutes, and again after each), with this message: "Hourly check of Aether: read the
-    finished series, check red runs in Aether, Aether_Lab and Aether-data, correct the course, keep the work on the first line of Focus now, try every idea in quick tests on used islands and
+    finished series, check red runs in Aether (job `page` of Live state: the Control Center is wrong), Aether_Lab and Aether-data, correct the course, keep the work on the first line of Focus now, try every idea in quick tests on used islands and
     give new islands only to what shows no fault there (plan, section 6), only read Aether_Train, update docs/AGENT_RATING.md, report in one short plain Russian message, set the next check". Check with `list_triggers` that none of an
     earlier conversation is left; the Mosaic (ImmoGR) tasks belong to another project;
    - once a day (Owner, 31.12.2026), look into what the largest repositories hold, folder by folder, and propose to him with buttons what is long outdated or left
@@ -35,8 +35,7 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 <!-- BEGIN STATE: written by scripts/state.py -->
 Plan of 2027-01-02T09:18:03Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
 
-**Focus now** (measured 2027-01-02; work goes to the first line, and every new candidate names the line it is for):
-
+**Focus now:** Alcor holds all seven goals on the first island (measured 2027-01-02), so the work goes to the step under way.
 
 | Open step | State | What |
 | --- | --- | --- |
@@ -60,7 +59,7 @@ Judged once, under the older every-island rule: first learner 1, 3, 6; second le
 
 Last series on the islands:
 
-- 2027-01-02T09:57:30Z [Island](https://github.com/ecooorg/Aether_Lab/actions/runs/53281441221): queued
+- 2027-01-02T09:57:30Z [island day-2027-01-02-cd6bc87b](https://github.com/ecooorg/Aether_Lab/actions/runs/53281441221): queued
 - 2027-01-02T09:14:24Z [island day-2027-01-02](https://github.com/ecooorg/Aether_Lab/actions/runs/53277007394): cancelled
 - 2027-01-02T08:53:48Z [island quick-path-week](https://github.com/ecooorg/Aether_Lab/actions/runs/53274864464): in_progress
 - 2027-01-02T08:53:43Z [island quick-path-far](https://github.com/ecooorg/Aether_Lab/actions/runs/53274855574): success
@@ -73,7 +72,8 @@ After each finished piece of work, in the same turn:
 | What changed | Where, and only there |
 | --- | --- |
 | State of a step, a new step, how to go on with it | `AETHER_PROGRESS.json` (`state`, `text` up to 140 characters, `how`); then `python scripts/render_execution_register.py` and `node --test control-center/tests/*.test.mjs` (only one step may be `now`; otherwise the page is not published) |
-| Numbers of an idea; a judged agent | [Ideas](IDEAS.md); [Results](RESULTS.md) and `control-center/goals.json` |
+| Numbers of an idea; a judged agent | [Ideas](IDEAS.md); [Results](RESULTS.md) |
+| A new base agent | Lab `agent/passport.json` and `history.json`, then `python -m island.days refresh` in the same commit. The Control Center follows by itself and is never edited by hand ([Operations](OPERATIONS.md), section 7) |
 | A decision of the Owner or a turn of the work, with its reason | private `handover/HISTORY.md`, one line |
 | A lesson for working, a new wish of the Owner about how to work | private `handover/NOTE.md` |
 | The Owner's messages, verbatim, and short reports | private `chat/assistant/<date>.md` (Aether-data) |

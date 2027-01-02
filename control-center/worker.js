@@ -32,7 +32,11 @@ async function getSession(request,env){const check=await inspectSession(request,
 async function recordAuthEvent(env,event,details={}){try{if(!env.AETHER_CC)return;const key="auth:events",current=JSON.parse(await env.AETHER_CC.get(key)||"[]");current.unshift({at:new Date().toISOString(),event,...details});await env.AETHER_CC.put(key,JSON.stringify(current.slice(0,20)),{expirationTtl:604800})}catch(error){console.error(JSON.stringify({event:"auth_diagnostics_write_failed",message:String(error?.message||error)}))}}
 async function route(request,env){
  const url=new URL(request.url);
- if(url.pathname==="/health")return json({ok:true,service:"aether-control-center",commit:env.GIT_SHA||null});
+ if(url.pathname==="/health"){
+  // what the page is made from, all of it public; scripts/page_check.py compares it with the repositories
+  const made=JSON.parse(await env.AETHER_CC?.get("world:state")||"null");
+  return json({ok:true,service:"aether-control-center",commit:env.GIT_SHA||null,sources:made?.sources||null,agent:made?.agent||null,shown:made?.days?.now?{learner:made.days.now.learner,name:made.days.now.name,from:made.days.now.from||null}:null,tick_at:made?.tick_at||null,trouble:made?.trouble||made?.error?.text||null});
+ }
  if(url.pathname==="/"||url.pathname==="/diagnostics"||url.pathname==="/diagnostics.html")url.pathname="/index.html";
  if(url.pathname==="/auth/login"&&request.method==="GET"){
   await recordAuthEvent(env,"login_started",{host:url.host,client_id_configured:!!env.GITHUB_APP_CLIENT_ID,client_secret_configured:!!env.GITHUB_APP_CLIENT_SECRET});
@@ -60,7 +64,7 @@ async function route(request,env){
  if(url.pathname==="/api/world"){
   const stored=await env.AETHER_CC.get("world:control");
   const control=stored?JSON.parse(stored):defaultControl();
-  if(request.method==="GET")return json({control,state:JSON.parse(await env.AETHER_CC.get("world:state")||"null"),now:new Date().toISOString()});
+  if(request.method==="GET")return json({control,state:JSON.parse(await env.AETHER_CC.get("world:state")||"null"),now:new Date().toISOString(),build:env.GIT_SHA||null});
   if(request.method==="POST"){
    let next;try{next=applyAction(control,await boundedJson(request),Date.now())}catch(error){return json({error:String(error.message||error)},400)}
    await env.AETHER_CC.put("world:control",JSON.stringify(next));

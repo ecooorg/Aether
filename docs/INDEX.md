@@ -13,7 +13,7 @@ private `Aether-data` under `archive/`.
 | The agent itself: generation, core, code, history | [`agent/` of Aether_Lab](https://github.com/ecooorg/Aether_Lab/tree/main/agent) | - |
 | Stages, their order, tracks, how an idea gets in | [Development plan](DEVELOPMENT_PLAN.md) | - |
 | **State** of every stage and step | [AETHER_PROGRESS.json](../AETHER_PROGRESS.json) | [Execution register](../AETHER_EXECUTION_REGISTER.md), [AETHER_STATE.json](../AETHER_STATE.json), [Control Center](https://cc.ecooorg.workers.dev) |
-| Marks of the judged agents | [Results](RESULTS.md) for people, [goals.json](../control-center/goals.json) for the page | Control Center |
+| Marks of the judged agents | [Results](RESULTS.md) for people, [days.json](https://github.com/ecooorg/Aether_Lab/blob/main/island/days.json) of the Lab for the page | Control Center |
 | Ideas, their numbers, methods of others | [Ideas](IDEAS.md) | - |
 | Rating of every agent that lived on the island, and the leaders' names | [Agent rating](AGENT_RATING.md), made by the Lab's `island/rating.py` | - |
 | The leading agents: what each is made of, strong and weak, what to try next | [Leading agents](AGENT_LEADERS.md) | - |

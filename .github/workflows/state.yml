@@ -3,8 +3,11 @@ name: Live state
 # Rebuilds what is made from AETHER_PROGRESS.json: the register for reading, AETHER_STATE.json
 # and the state in docs/HANDOVER.md. Started by a change of the plan, and by
 # the scheduler (Worker ecooorg-scheduler) when a run has ended and once an hour; commits only when something changed.
+# Then the Owner's page is asked from outside whether it shows what the repositories say (scripts/page_check.py).
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "47 */3 * * *" # a second clock, in case the scheduler itself is silent
   push:
     branches: [main]
     paths:
@@ -46,3 +49,18 @@ jobs:
             git fetch -q origin main && git reset -q --hard origin/main
           done
           exit 1
+
+  page:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+      - name: The page shows what the repositories say
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/page_check.py

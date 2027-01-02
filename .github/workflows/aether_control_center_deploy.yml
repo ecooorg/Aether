@@ -103,6 +103,8 @@ jobs:
           workers_dev = false
           [triggers]
           crons = ["* * * * *"]
+          [vars]
+          GIT_SHA = "${GITHUB_SHA}"
           [observability]
           enabled = true
           [[kv_namespaces]]
