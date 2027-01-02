@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2027-01-01T23:17:36Z",
+ "updated": "2027-01-02T00:46:47Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -86,9 +86,9 @@
   {
    "id": "1.12",
    "title": "A small network for intuition about laws",
-   "state": "now",
+   "state": "done",
    "text": "The reader, a network tied to no island, passed its exam on both islands (0.66 and 0.796 of the old surprise, bar 0.8)",
-   "evidence": null,
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md",
    "how": "docs/IDEAS.md, section 16. Now in the theorist (switches reader, blend): quick tests quick-reader-days and quick-reader-far, then a week, then 72001-72080."
   },
   {
@@ -176,15 +176,15 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generation 10: no successor. For generation 11 the theorist with the reader goes through quick tests on used islands",
+   "text": "Generation 11 runs on 80 new islands: the theorist with the reader. On used islands it solved 0.997 and held all measured marks",
    "evidence": null,
-   "how": "Gates in docs/IDEAS.md, end of section 15: the reader's own exam, its forgetful copy on far islands at most 0.5, 3 days and a week on used islands, then 72001-72080. Initiative and memory are read from the far island."
+   "how": "Lab island/generations.json; docs/IDEAS.md section 16. Not read before the Owner says how to read the forecast of itself when the agent hardly errs. If it replaces: 74001-74080."
   },
   {
    "id": "5.8",
    "title": "The theorist: short theories of the island and the experiments they ask for",
    "state": "now",
-   "text": "The theorist solves more (0.956 against 0.923) and foretells itself worse from day 1; a check by the regression closes part of it",
+   "text": "Alone it foretold itself worse; with the reader it solves 0.997 on day 7 (40 used islands) and stands in generation 11",
    "evidence": null,
    "how": "Lab island/theory.py, island/theorist.py; docs/IDEAS.md section 15 has the numbers, what would refute it and the next steps."
   },

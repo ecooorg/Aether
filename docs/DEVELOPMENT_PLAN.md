@@ -109,6 +109,7 @@ confirmations, then screenings.
 | 65001 to 65040; 66001 to 66080; 67001 to 67080; 68001 to 68080 | Generations 6, 7, 8 and 9 (31.12 and 1.1) |
 | 69001 to 69040 | Building the theorist (1.1.2027): the base's memories recorded, the prototype mended and looked at; worn out |
 | 71001 to 71080, first and far | Generation 10: screen of the theorist (1.1.2027) |
+| 72001 to 72080; 74001 to 74080, first and far | Generation 11: screen of the theorist with the reader (2.1.2027); kept for its confirmation |
 | 73001 to 73032; 73101 to 73116; 73201 to 73216, first and far | The reader: judged once; choice of the first and of the second training (Ideas, section 16) |
 | far 61001 to 61008 | Practice: whether the far island measures memory |
 | 56001 to 56024 | Development: which switches help relearning a changed law (31.12) |

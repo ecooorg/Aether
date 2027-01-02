@@ -867,3 +867,24 @@ today, then, if that is the right way and not enough, with new hours.
 The larger one was chosen (0.444 against 0.449 over both kinds). It is surprised less than the regression on 31 and 32 of the 32 islands. On the far island it passed by a
 hair of the mean, though on every single island. This is forecasting only; what it does in an agent is asked by rule 3 and the gates at the end of section 15.
 The weights are `island/reader.npz` of the Lab.
+
+**In the agent: quick tests on used islands (2.1.2027).** The theorist with `reader` (how far to believe a plan) and `blend` (theories and reader share the say of what an act will do).
+
+| | Base | Theorist | Theorist with the reader |
+| --- | --- | --- | --- |
+| Exam, day 1 (80 islands) | 0.830 | 0.832 | **0.960** |
+| Exam, day 3 (80) | 0.895 | 0.902 | **0.979** |
+| Exam, day 7 (40) | 0.928 | | **0.997** |
+| The day after a changed law (40) | 0.799 | | **0.930** |
+| Three seasons, far island (40) | 0.904 | | **0.988** |
+| Its forgetful copy there (gate: at most 0.5) | 0.18 | | 0.19, highest 0.39 |
+| Body, memory, curiosity, discovery, islands of 40 | 40, 40, 38, 40 | | 40, 40, 40, 40 |
+| Initiative (far), understanding, growth, of 40 | 34, 30, 36 | | 38, 39, 38 |
+| A week of life, seconds | 60 | 310 | 570 |
+
+With `reader` alone the acts stay those of the theorist and the order of its forecasts rises on day 1 from 0.783 to 0.927 (base 0.882), held on 62 of 72 islands.
+All gates at the end of section 15 are passed but one question: **it errs so seldom that its forecast of itself can be read on day 7 on 3 islands of 40**, and the rule asks for 24.
+The far island does not help: there every agent holds that mark on every island, the theorist that foretells badly too. Put to the Owner: read it from the last exam of the
+week in which something failed, bars unchanged. On these islands: base 36 of 39, theorist 25 of 39, with the reader 16 of 16.
+
+These islands were used before, so this chooses nothing. Generation 11 (72001 to 72080, this one candidate) was started at 00:50 UTC and is not read before his answer.

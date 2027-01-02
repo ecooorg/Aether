@@ -32,7 +32,7 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 ## 2. Where the work stands
 
 <!-- BEGIN STATE: written by scripts/state.py -->
-Plan of 2027-01-01T23:17:36Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
+Plan of 2027-01-02T00:46:47Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
 
 **Focus now** (measured 2027-01-01; work goes to the first line, and every new candidate names the line it is for):
 
@@ -43,9 +43,8 @@ Plan of 2027-01-01T23:17:36Z (UTC). Stage 1. Seven goals: one agent that holds t
 
 | Open step | State | What |
 | --- | --- | --- |
-| 1.12 A small network for intuition about laws | **under way** | The reader, a network tied to no island, passed its exam on both islands (0.66 and 0.796 of the old surprise, bar 0.8) |
-| 5.2 Evolution by generations: a better successor takes the base's place | **under way** | Generation 10: no successor. For generation 11 the theorist with the reader goes through quick tests on used islands |
-| 5.8 The theorist: short theories of the island and the experiments they ask for | **under way** | The theorist solves more (0.956 against 0.923) and foretells itself worse from day 1; a check by the regression closes part of it |
+| 5.2 Evolution by generations: a better successor takes the base's place | **under way** | Generation 11 runs on 80 new islands: the theorist with the reader. On used islands it solved 0.997 and held all measured marks |
+| 5.8 The theorist: short theories of the island and the experiments they ask for | **under way** | Alone it foretold itself worse; with the reader it solves 0.997 on day 7 (40 used islands) and stands in generation 11 |
 | 5.3 The agent rewrites its own code: one piece at a time, tried on recorded lives | **under way** | First piece (how far to believe a step): it found the assistant's rule by itself; better than its present code on unseen islands |
 | 5.5 The ladder: harder islands, exams and competitors made ahead, so development never stops | **under way** | Memory is counted on the far island and the replacement rule reads both; the other marks of the far island are next |
 | 5.6 Program worlds: islands that are small programs with hidden rules | later | Written into the plan 31.12 by Owner decision; not built |
@@ -54,8 +53,7 @@ Plan of 2027-01-01T23:17:36Z (UTC). Stage 1. Seven goals: one agent that holds t
 
 How to go on with each:
 
-- **1.12** docs/IDEAS.md, section 16. Now in the theorist (switches reader, blend): quick tests quick-reader-days and quick-reader-far, then a week, then 72001-72080.
-- **5.2** Gates in docs/IDEAS.md, end of section 15: the reader's own exam, its forgetful copy on far islands at most 0.5, 3 days and a week on used islands, then 72001-72080. Initiative and memory are read from the far island.
+- **5.2** Lab island/generations.json; docs/IDEAS.md section 16. Not read before the Owner says how to read the forecast of itself when the agent hardly errs. If it replaces: 74001-74080.
 - **5.8** Lab island/theory.py, island/theorist.py; docs/IDEAS.md section 15 has the numbers, what would refute it and the next steps.
 - **5.3** docs/DEVELOPMENT_PLAN.md, end of section 6, line 2; docs/IDEAS.md section 15. python -m island.workshop in the Lab, records in Aether-data lab/workshop. Next places: what an act is worth as an experiment, how theories change and vote. Earlier: six rounds of rulesmith, nothing confirmed.
 - **5.5** docs/DEVELOPMENT_PLAN.md section 7: the other marks of rung 2 island by island, the program that decides when to go up, the generator of rung 3, the adapter for outside competitors.
@@ -67,10 +65,10 @@ Judged once, under the older every-island rule: first learner 1, 3, 6; second le
 
 Last series on the islands:
 
-- 2027-01-01T23:39:22Z [island quick-reader-week](https://github.com/ecooorg/Aether_Lab/actions/runs/53217579274): success
-- 2027-01-01T23:17:00Z [island quick-reader-far](https://github.com/ecooorg/Aether_Lab/actions/runs/53215042312): success
-- 2027-01-01T23:16:54Z [island quick-reader-days](https://github.com/ecooorg/Aether_Lab/actions/runs/53215030929): success
-- 2027-01-01T19:02:44Z [island quick-far-initiative](https://github.com/ecooorg/Aether_Lab/actions/runs/53184808208): success
+- 2027-01-02T00:46:27Z [island gen11-screen-d](https://github.com/ecooorg/Aether_Lab/actions/runs/53225002671): queued
+- 2027-01-02T00:46:23Z [island gen11-screen-c](https://github.com/ecooorg/Aether_Lab/actions/runs/53224995693): queued
+- 2027-01-02T00:46:19Z [island gen11-screen-b](https://github.com/ecooorg/Aether_Lab/actions/runs/53224988619): queued
+- 2027-01-02T00:46:15Z [island gen11-screen-a](https://github.com/ecooorg/Aether_Lab/actions/runs/53224980824): queued
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone
