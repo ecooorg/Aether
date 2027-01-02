@@ -967,4 +967,5 @@ on day 7. Learning anew is the one place where the first island still measures s
 
 **It is refuted if** after 20 rounds (about 260 rewritings) none holds a gain of three standard errors on 96 islands, or if the first that does is not better on new islands by the rule of generations.
 
-**Not yet closed:** a rewriting that is `ready` is still put up as a candidate by the assistant.
+4. A rewriting that is ready is put up, judged by the rule of generations on new islands and accepted or refused with nobody asked (`succession.py`). Tested on made-up results only; no rewriting
+   has come that far yet.
