@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-02T08:54:18Z",
+ "changed_at": "2027-01-02T09:06:21Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-02T08:54:06Z",
@@ -148,14 +148,14 @@
  },
  "repositories": {
   "Aether": [
+   "2027-01-02T08:54:48Z d094108 Alcor takes Mizar's place, confirmed on 160 new islands; the pathfinder is next",
    "2027-01-02T05:33:57Z 5b4c8fa Generation 11 passes the screen with all eight marks; confirmation runs; the forecast of itself read from the last exam with an error",
    "2027-01-02T00:46:49Z 2cfe0fc The theorist with the reader passes the quick tests; generation 11 started",
    "2027-01-01T23:17:38Z 37a1f5b The reader passed its exam on both islands",
    "2027-01-01T22:50:08Z fa70006 The reader: first training not put before the judge, why, and the rule of the second",
    "2027-01-01T20:17:10Z e4321bf First of all Aether improves its own code; what was taken from the outside audit, in order; Aether_Train is read only (Owner, 1.1.2027)",
    "2027-01-01T19:27:17Z 5497cc0 Initiative read from the far island; what went wrong in the last days and what stands in its way; gates for the reader",
-   "2027-01-01T18:45:16Z c5c04ab One number made exact",
-   "2027-01-01T18:36:55Z c19d498 Self-examination does not help, a third opinion from a network does"
+   "2027-01-01T18:45:16Z c5c04ab One number made exact"
   ],
   "Aether_Lab": [
    "2027-01-02T08:53:40Z d9f7583 Generation 11 confirmed: Alcor, the theorist with the reader, takes Mizar's place as the Aether agent",
@@ -195,7 +195,7 @@
   {
    "title": "island quick-path-far",
    "started": "2027-01-02T08:53:43Z",
-   "status": "queued",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53274855574"
   },
   {
