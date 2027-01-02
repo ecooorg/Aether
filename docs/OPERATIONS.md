@@ -6,7 +6,7 @@
 
 | What | Workflow | Started by | How often |
 | --- | --- | --- | --- |
-| Lives on the islands: up to 20 machines, 90 minutes each | `island.yml` in Aether_Lab | the assistant | one or two series at a time |
+| Lives on the islands: up to 16 machines, 180 minutes each | `island.yml` in Aether_Lab | the assistant | one or two series at a time |
 | The agent on the control islands, and the count of each finished series ([section 7](#7-control-center)) | `day.yml` in Aether_Lab | a new agent, each finished series, the scheduler at 00:35 UTC | lives only when the agent or the exam has changed |
 | Judging a frozen learner | the same workflow with the judge's seeds | the assistant, once per learner | when a learner is frozen |
 | Publication of shared rules | `publish-mirrors.yml` in Aether | a change of a file that is copied | by itself |
@@ -15,8 +15,9 @@
 | Archive check | `data-archive-integrity.yml` in Aether | the clock | daily |
 | State of the page | Worker `ecooorg-scheduler` | the clock | every minute |
 
-A series of lives: start `island.yml` with `label`, `plan` (the arguments of `python -m island.trial`) and `parts`. A series takes all 20 machines by default; they are shared
-with the checks of all repositories, so give it `parts=14` when a check or a keeping job must not wait. Outcomes go to `lab/island/<name>-<run>/lives.json.gz` in `Aether-data`. A failed life is reported, never silently left out.
+A series of lives: start `island.yml` with `label`, `plan` (the arguments of `python -m island.trial`) and `parts`. GitHub gives all repositories 20 machines
+together. Lives take 16 lanes at most, all series together (`island.yml`, `queue: max`); a further series waits its turn, and four machines stay free for checks, counting
+and the publication of the Owner's page. Outcomes go to `lab/island/<name>-<run>/lives.json.gz` in `Aether-data`. A failed life is reported, never silently left out.
 
 Not started any more: rounds of the tournament, relays, practice sessions and comparisons of the champion. Their workflows stay, but the private data pack they read was removed on 31.12.2026 (Owner), so they run only after it is restored from the history of `Aether-data`.
 
@@ -102,6 +103,7 @@ How it stays true, each point against a way in which it was wrong before:
    loads itself anew when its code has changed.
 5. **It is checked from outside.** `scripts/page_check.py` (job `page` of `state.yml`, every hour) asks `/health` which agent and which commits the page shows and compares them
    with the repositories. When they differ the run is red. A banner stands on the page itself when the scheduler is silent or a source cannot be read.
+6. **It does not wait for the islands.** Four machines stay free of lives, so counting and a new version of the page start at once.
 
 The [execution register](../AETHER_EXECUTION_REGISTER.md) and `AETHER_STATE.json` are made from `AETHER_PROGRESS.json` by `state.yml`, which fails if they do not agree with it.
 
