@@ -950,3 +950,21 @@ island by island, before generation 12 on new ones.
 So it is **not ready for generation 12**: the rule forbids a successor that is worse at the three seasons. Two things are in the way. The errands probably take time from the laws of the seasons (a guess, to be checked on the worst lives: 71028, 71015, 71010). And
 the copy with chance goals gains from the finder's ways too (0.81 against 0.79), so the pathfinder's own 0.03 of errors no longer makes half of its. Next, on recorded and used lives: errands
 only when the laws of the present season are known, and theories and reader thinking of the acts met here; then the same series again.
+
+## 18. The agent rewrites what it believes and does (2.1.2027, step 5.3)
+
+**Where there is room on the first island.** Alcor on 160 islands of generation 11: 0.994 of the exam on day 5 of a usual life, but 0.886 on the day its law changes, 0.924 the day after and 0.960
+on day 7. Learning anew is the one place where the first island still measures something.
+
+**What was missing.** The formula of section 15 changes no act and no answer. To rewrite more, each try had to live a week, which cost hundreds of lives a round; six rounds gave nothing.
+
+**What is built** (Lab `island/pieces.py`, `moments.py`, `evolve.py`, `evolve.yml`):
+
+1. Five places of the theorist's code as formulas: `share`, `shown`, `trust` change what it answers; `ask`, `again` change what it does. The signs they may look at were written by the assistant
+   (how stale a case is, how fresh the last surprise, whether theories and reader agree, ...); what is made of them the program finds.
+2. A life is kept in a file just before its law changes, and every rewriting goes on from there: a day or two in place of a week, and nothing differs but the code.
+3. A round draws its rewritings by chance from those that did best, tries them on 24 practice islands nobody used, adds up the gains and starts the next round by itself.
+
+**It is refuted if** after 20 rounds (about 260 rewritings) none holds a gain of three standard errors on 96 islands, or if the first that does is not better on new islands by the rule of generations.
+
+**Not yet closed:** a rewriting that is `ready` is still put up as a candidate by the assistant.

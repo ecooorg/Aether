@@ -8,6 +8,7 @@
 | --- | --- | --- | --- |
 | Lives on the islands: up to 12 machines, 180 minutes each | `island.yml` in Aether_Lab | the assistant | one or two series at a time |
 | The agent on the control islands, and the count of each finished series ([section 7](#7-control-center)) | `day.yml` in Aether_Lab | a new agent, each finished series, the scheduler at 00:35 UTC | lives only when the agent or the exam has changed |
+| The agent's own evolution: rewritten pieces of its code tried on practice islands | `evolve.yml` in Aether_Lab | itself: each round starts the next; `"paused": true` in `island/evolution.json` stops it | always, on 6 of the 12 lanes |
 | Judging a frozen learner | the same workflow with the judge's seeds | the assistant, once per learner | when a learner is frozen |
 | Publication of shared rules | `publish-mirrors.yml` in Aether | a change of a file that is copied | by itself |
 | Live state for a new conversation: `AETHER_STATE.json` and the state in [Handover](HANDOVER.md) | `state.yml` in Aether | a change of the plan file or a push of the scheduler | at once and hourly |

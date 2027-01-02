@@ -115,6 +115,7 @@ confirmations, then screenings.
 | 72001 to 72080; 74001 to 74080, first and far | Generation 11: screen of the theorist with the reader, and its confirmation (2.1.2027) |
 | 73001 to 73032; 73101 to 73116; 73201 to 73216, first and far | The reader: judged once; choice of the first and of the second training (Ideas, section 16) |
 | far 61001 to 61008 | Practice: whether the far island measures memory |
+| 300001 and up | Practice of the agent's own evolution (Lab `island/evolve.py`), 24 a round, never used for anything else |
 | 56001 to 56024 | Development: which switches help relearning a changed law (31.12) |
 | 58001 and up | Practice islands of the agent's own proposer, eight a round |
 | late 601 to 632 | Island of late causes: floor, ceiling, controls |
@@ -213,7 +214,7 @@ The one task now is that Aether improves its own code ([Goals](GOALS.md), sectio
 | | What | How, without breaking what runs | It is refuted if |
 | --- | --- | --- | --- |
 | 1 | **It knows where it errs.** A mark of its own, not a side effect | Already under way: the reader as a third opinion ([Ideas](IDEAS.md), sections 15 and 16) | The gates there |
-| 2 | **It rewrites its own code.** Find what limits it, write another mechanism, try it, compare, keep | The workshop (Lab `island/workshop.py`): one piece of the agent at a time as a formula, thousands tried on recorded lives in a minute, no outside model. First place: how far to believe a step. Next places: what an act is worth as an experiment, how theories are changed and voted on. Then pieces made of several formulas with memory of their own | What it keeps is not better on islands it did not grow on, or three places in a row give nothing |
+| 2 | **It rewrites its own code.** Find what limits it, write another mechanism, try it, compare, keep | The workshop (Lab `island/workshop.py`): one piece of the agent at a time as a formula, thousands tried on recorded lives in a minute, no outside model. First place: how far to believe a step. Since 2.1.2027 five places, three that change what it answers and two that change what it does (Lab `island/pieces.py`), tried in lives taken up again from a saved moment; rounds start each other (`island/evolve.py`). Later: how theories are changed, the errands of the pathfinder, pieces made of several formulas with memory of their own | What it keeps is not better on islands it did not grow on, or three places in a row give nothing |
 | 3 | **Experience passes from life to life** | Not the laws of an island, they are new each time, but how to learn: which experiments paid, where it erred. First form: the reader taught further on the agent's own lives; kept in `agent/memory/` with where each record comes from and how sure it is, and lost by the copy that forgets | The heir is not better in its first days than the same agent without the inheritance, on 40 unused islands |
 | 4 | **The loop runs by itself** | Steps 10 and 11 of section 6; the first successor of its own is the proof | - |
 
