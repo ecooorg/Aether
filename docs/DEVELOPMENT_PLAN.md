@@ -118,7 +118,8 @@ confirmations, then screenings.
 | 300001 and up | Practice of the agent's own evolution (Lab `island/evolve.py`), 24 a round, never used for anything else |
 | far 400001 and up | Practice of the line that rewrites the pathfinder, 24 a round |
 | 250001 and up, first and far | Candidates of that line |
-| 200001 and up, first and far | Candidates that the agent's own evolution puts up (Lab `island/succession.py`): 80 for the screen, 80 others for the confirmation |
+| 200001 to 200032 | Mizar and Train compared by the author of Train (`Aether_Train`, 1.1.2027) |
+| 210001 and up, first and far | Candidates that the agent's own evolution puts up (Lab `island/succession.py`): 80 for the screen, 80 others for the confirmation |
 | 56001 to 56024 | Development: which switches help relearning a changed law (31.12) |
 | 58001 and up | Practice islands of the agent's own proposer, eight a round |
 | late 601 to 632 | Island of late causes: floor, ceiling, controls |
