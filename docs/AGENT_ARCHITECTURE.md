@@ -32,7 +32,11 @@ and the files of the code.
 | Guard | Finds planted false memories, tells a rotten memory from a changed world; the kept copy | 7, 1 | Kept copy built, the rest on trial |
 | Own ways | Changes its habits beside the old ones and keeps only a winner | 7 | On trial |
 | Body sense | Notices that a direction tires or a place in the bag no longer holds | 1 | Built, knows only these two kinds of change |
-| Intuition network | A small network forecasts what an act never tried will do | 5, 2 | Built as a switch, not yet in the agent |
+| Theories | Short rules over kinds of values that all acts share; several are held side by side, thought out anew each night; where they differ there is something to ask | 5, 2, 3 | Built, in the base since 2.1.2027 |
+| The reader | A small network, taught outside on made-up worlds, says what an act never tried will do and how sure that is; it knows no value by number. Half the say beside the theories, and how far to believe a plan | 5, 1, 2 | Built, in the base since 2.1.2027 |
+| Pathfinding | Lays things at unknown places, takes up the acts they offer, comes back for what it left | 6, 2 | On trial (`Pathfinder`) |
+| Workshop of its own code | Rewrites one formula of the agent and tries thousands on recorded lives | 7 | First piece; not yet a part of a life |
+| Intuition network | The reader's forerunner: knew the first island's values by number | 5 | Superseded by the reader, kept for comparison |
 | Own proposer | Writes new rules of the agent's behaviour in its own small language; a small network picks which to try | 7, 6 | First version; the assistant still starts its rounds |
 
 An organ is a switch until it is shown that the agent is worse without it. State and numbers of each: [Ideas](IDEAS.md).
@@ -45,7 +49,8 @@ An organ is a switch until it is shown that the agent is worse without it. State
 | Judge | Read laws, lives and forecasts; take and give back the kept copy | Learn from the agent's forecasts or change bars after a run |
 | Assistant | Write worlds, judges and learners, marked as outside work | Open judged islands before the learner is frozen |
 
-World and judge are `physics.py`, `world.py`, `bench.py`, `judge.py`; the agent is `agents.py`, `model.py`, `second.py`, `third.py`, `ideas.py`.
+World and judge are `physics.py`, `world.py`, `bench.py`, `judge.py`; the agent is `agents.py`, `model.py`, `second.py`, `third.py`, `ideas.py`, `hindsight.py`,
+`theory.py`, `theorist.py`, `reader.py` with `reader.npz`, and `finder.py` of the pathfinder; what the base is made of exactly is in `agent/passport.json`.
 `run.py` and `trial.py` let them meet. A test keeps the learners from importing the laws, the judge and the exam.
 
 **A known weakness:** world, judge and learner are written by the same assistant. What stands against it: laws drawn from a seed,

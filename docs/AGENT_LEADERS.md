@@ -40,7 +40,7 @@ Mizar's `kin`, `stirred` changed no life in their ablations (20001 and on, 22001
 
 ## Since 31.12.2026: a base and its successors
 
-The Owner chose evolution by generations ([plan](DEVELOPMENT_PLAN.md), section 6): **Mizar is the base (generation 0)**, a successor takes its
+The Owner chose evolution by generations ([plan](DEVELOPMENT_PLAN.md), section 6): **Mizar was the first base (generation 0, until 2.1.2027)**, a successor takes its
 place when no mark is worse and one is better beyond chance, and a goal counts as held on 90% of the islands that measure it ([Goals](GOALS.md), section 0), not on every island. The
 series below were read under the older rule. Six new mixtures of the night asked again on 25001 to 25032 are level with Mizar on the exam
 (within 0.004) and none would take its place.

@@ -3,7 +3,7 @@
 > Made from `AETHER_PROGRESS.json` by `scripts/render_execution_register.py`; never edited by hand. The
 > [Control Center](https://cc.ecooorg.workers.dev) shows the same file. What the stages mean: [development plan](docs/DEVELOPMENT_PLAN.md).
 
-Updated 2027-01-02T08:54:06Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
+Updated 2027-01-02T09:18:03Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
 
 ## Stages
 
@@ -51,11 +51,11 @@ Updated 2027-01-02T08:54:06Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **1.11** The newest agent on all marks of the first island | **Finished** | 16 dev islands: 4 marks on 13+; initiative 3, growth 10, ranking 12, memory 12 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **5.2** Evolution by generations: a better successor takes the base's place | **In progress (current focus)** | First successor: Alcor (generation 11) took Mizar's place, confirmed on 160 new islands. Generation 12 is in quick tests |  |
 | **5.8** The theorist: short theories of the island and the experiments they ask for | **Finished** | It is the base now, together with the reader: Alcor, generation 11 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
-| **5.3** The agent rewrites its own code: one piece at a time, tried on recorded lives | **In progress (current focus)** | First piece (how far to believe a step): it found the assistant's rule by itself; better than its present code on unseen islands |  |
-| **5.5** The ladder: harder islands, exams and competitors made ahead, so development never stops | **In progress (current focus)** | Memory is counted on the far island and the replacement rule reads both; the other marks of the far island are next |  |
+| **5.3** The agent rewrites its own code: one piece at a time, tried on recorded lives | **Next** | First piece (how far to believe a step): it found the assistant's rule by itself; better than its present code on unseen islands |  |
+| **5.5** The ladder: harder islands, exams and competitors made ahead, so development never stops | **Next** | Memory and initiative are counted on the far island. Next: causes (bog) and discovery (kiln) island by island, for the pathfinder |  |
 | **5.6** Program worlds: islands that are small programs with hidden rules | **Not yet** | Written into the plan 31.12 by Owner decision; not built |  |
 | **5.7** A faster agent with the same lives to the last bit | **Finished** | 31.12: a life about 30% shorter (Reverse, 5+5 runs on island 2001, median 39 s to 28 s); same actions and results on 8 lives | [proof](https://github.com/ecooorg/Aether_Lab/commit/cdb7bf2) |
-| **5.9** Experience passes from one life to the next | **Next** | Agreed with the Owner 1.1.2027. First form: the reader taught further on the agent's own lives; begins after its exam |  |
+| **5.9** Experience passes from one life to the next | **Next** | Agreed with the Owner 1.1.2027. First form: the reader taught further on the agent's own lives; the reader is ready, not begun |  |
 | **5.4** Cut off from outside: the agent goes on developing with nothing from outside | **Not yet** | Waits for an accepted successor of the own proposer and for the loop to run without the assistant |  |
 
 ## Written ahead (passes no gate)

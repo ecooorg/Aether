@@ -27,7 +27,7 @@ parts `a` and `b`; `ruled.<round>-<n>.` before it is a set of rules of the own p
 | **Candidates: the program's** | The base with one part changed; rule sets of its own proposer | Yes; an accepted one counts as self-improvement | Lab `generations.json`, `rulesets/` |
 | **Candidates: outside work** | What the assistant or an outside model made or changed, and whatever is learned from competitors | Yes; counted apart | Lab `generations.json`, `proposed/` |
 | **Controls** (they test the judge, they are not rivals) | `random`, `told` (knows the laws), `forgetful`, `aimless`, `rote`, `unkept`, planted defects and clean copies | No | Lab `run.py`, `planted.py` |
-| **Outside competitors** | Agents made by others, unchanged in what they are. None yet. First: the graph explorer of ARC-AGI-3, PPO with memory | No | Here, when the first arrives: name, source, licence |
+| **Outside competitors** | Agents made by others, unchanged in what they are. **Train**, the agent of the outside audit's author, is built in `Aether_Train` on his own (read only for us, 1.1.2027); his first comparison on islands 200001 to 200032: exam 0.14, no mark held yet. Others: none yet. First: the graph explorer of ARC-AGI-3, PPO with memory | No | Here, when the first arrives: name, source, licence |
 | **Earlier learners** (history) | First, second, third, Voyager, Keeper | No | Lab specification, "The learners"; [Results](RESULTS.md) |
 | Rating names (Sirius, Vega, ...) | Names of mixtures of parts that did well in development | Only as a candidate | [Agent rating](AGENT_RATING.md), [Leading agents](AGENT_LEADERS.md) |
 
@@ -45,12 +45,12 @@ parts `a` and `b`; `ruled.<round>-<n>.` before it is a set of rules of the own p
 ## 4. Island numbers already used
 
 A judged series and a generation take numbers found in no row below and in no document. Made by `python -m island.seeds` of the Lab
-from every series kept, 31.12.2026; run it again rather than trusting an old table.
+from every series kept, 2.1.2027; run it again rather than trusting an old table.
 
 | Island | Numbers lived on (every series kept) |
 | --- | --- |
-| first | 21-176, 301-316, 413-476, 481-496, 501-520, 541-556, 561-592, 601-604, 801-860, 1201-1248, 1301-1360, 1401-1424, 1501-1524, 1601-1616, 1701-1760, 1801-1832, 1901-1924, 2001-2060, 2101-2132, 2301-2360, 3001-3005, 4101-4132, 4201-4232, 20001-20048, 21001-21048, 22001-22032, 25001-25032, 28001-28032, 30000-30083, 33000-33083, 36000-36083, 39000-39083, 54001-54040, 55001-55040, 56001-56024, 57001-57040, 58001-58048, 60000-60032, 62001-62040, 63001-63040, 70000-70011, 80000-80011, 90000-90015, 100000-100011 |
-| far | 301-460, 465-480, 5001-5016, 23001-23032 |
+| first | 21-176, 301-316, 413-476, 481-496, 501-520, 541-556, 561-592, 601-604, 801-860, 1201-1248, 1301-1360, 1401-1424, 1501-1524, 1601-1616, 1701-1760, 1801-1832, 1901-1924, 2001-2060, 2101-2132, 2301-2360, 3001-3005, 4101-4132, 4201-4232, 20001-20048, 21001-21048, 22001-22032, 25001-25032, 28001-28032, 30000-30083, 33000-33083, 36000-36083, 39000-39083, 54001-54040, 55001-55040, 56001-56024, 57001-57040, 58001-58048, 60000-60032, 62001-62040, 63001-63040, 64001-64040, 65001-65040, 66001-66080, 67001-67080, 68001-68080, 70000-70011, 71001-71080, 72001-72080, 74001-74080, 80000-80011, 90000-90015, 100000-100011 |
+| far | 301-460, 465-480, 5001-5016, 23001-23032, 62001-62040, 71001-71080, 72001-72080, 74001-74080 |
 | late | 601-712, 6001-6016 |
 
 Also taken, lived outside the kept series or still running: first 101-124 (childhood), 1001-1005 (first learner), 64001-64040 (generation 5);

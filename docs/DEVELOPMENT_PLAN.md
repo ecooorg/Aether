@@ -149,7 +149,7 @@ The documents of the closed programs are in private `Aether-data` under `archive
 ## 6. Evolution by generations
 
 **Owner decision, 31.12.2026.** Waiting for one agent that holds every goal put self-improvement behind all the other stages. Now the best
-agent is the **base** (generation 0), and it is replaced whenever a successor is better, goal by goal. Written before the first generation lived;
+agent is the **base** (at first generation 0), and it is replaced whenever a successor is better, goal by goal. Written before the first generation lived;
 the code is `island/generation.py` of the Lab, the screens are in `island/generations.json` there, and the base has a home of its own,
 [`agent/`](https://github.com/ecooorg/Aether_Lab/tree/main/agent): its generation, core, settings and history (Owner, 31.12). The judge and
 the worlds stay outside it. The Owner also holds that this is open research: weights learned on generated worlds may be published; dialogues
@@ -223,7 +223,7 @@ own. We read it, do not touch it, and compare later on the same unseen islands a
 
 **Owner decision, 31.12.2026.** Everything the successors need in order to go on developing (harder islands, new exams, new comparisons) is
 planned ahead and made automatically; reaching a point and then standing still is the worst failure of this project. The numbers below are the
-assistant's choice under that decision. Nothing of it is built yet except the second island.
+assistant's choice under that decision. Built so far: the second island, and memory and initiative read from it (end of this section).
 
 **Why it stood.** To be better beyond chance (section 6, step 5) a candidate has to gain at least 7 islands on a mark without losing one
 (0.5 to the power 7 is 0.008; six islands give 0.016). On the screen of generation 2 the base missed, of 40: understanding 8, initiative 6,

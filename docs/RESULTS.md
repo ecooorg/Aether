@@ -14,6 +14,7 @@ These verdicts were given under the rule of every judged island and stay. How a 
 | Second | 2001 to 2005 | 0.82 | 1, 3, 5, 6 | 2, 4, 7 |
 | Third | 3001 to 3005 | 0.71 | 3, 6, 7 | 1, 2, 4, 5 |
 | Voyager, second island (only goals 2 and 6 asked, section 8) | far 5001 to 5016 | 0.89 | 2, 6 | - |
+| **Alcor**, by the rule of generations (section 10) | 72001 to 72080; 74001 to 74080 | 0.995; 0.992 | all; all but 1 (forecast, 28 of 32) | -; 1 by a hair |
 
 Each lived in other worlds, so the exam numbers of two learners cannot be compared directly. Goal 6 is a weak bar: any purposeful agent reaches more than
 a random one; it counts fully only after a harder control. Floor: a random agent solves 0.03 to 0.07. Ceiling: an agent told the laws solves 1.00.
@@ -206,3 +207,25 @@ What this does **not** show:
 - Planted defects on the learner's side are only two: no diary (voyager, 0.01 on development islands) and forgetting (0.00).
 - Keeper collapses more often than voyager: 4.6 times a week here, forgetting 3.6; voyager about 1.8 on development islands.
 
+## 10. The first successor by generations: Alcor in Mizar's place (2.1.2027)
+
+Generation 11 of the evolution ([plan](DEVELOPMENT_PLAN.md), section 6): one candidate, written down before its lives, two times 80 islands nobody had used, first and far, 3840 lives,
+none broken. Rule and bars were fixed before; two readings were changed by the Owner before the series were opened: initiative from the far island, and the forecast of itself from
+the last exam of the week in which something failed. Every screen of every generation with its result: Lab `island/generations.json`.
+
+| Islands held of those measured | 72001 to 72080: Mizar, Alcor | 74001 to 74080: Mizar, Alcor |
+| --- | --- | --- |
+| 1 Self, forecast | 69 of 80, 31 of 32 | 68 of 80, 28 of 32 |
+| 1 Self, changed body | 80, 80 | 78, 80 |
+| 2 Memory (far) | 78, 79 | 77, 76 |
+| 3 Curiosity | 79, 80 | 75, 79 |
+| 4 Initiative (far) | 67, 75 | 71 of 80, 76 of 79 |
+| 5 Understanding | 61, 77 | 68, 77 |
+| 6 Discovery | 80, 80 | 80, 80 |
+| 7 Growth | 68, 79 | 69, 79 |
+| Exam of day 7 | 0.916, **0.995** | 0.905, **0.992** |
+| The day after a changed law | 0.780, **0.921** | 0.789, **0.927** |
+| Three seasons, far island | 0.899, **0.990** | 0.908, **0.980** |
+
+Nothing was worse beyond chance in either half. Alcor holds all eight marks on nine islands in ten in the first half; in the second its forecast of itself is at 28 of 32, a little
+under (59 of 64 over both). Kiln and bog of the far island: 0.00 for both agents. Theories and network were made by the assistant: outside work, not the agent's own improvement.
