@@ -935,3 +935,18 @@ the reader is tied to no act by its making.
 **First look, four old development islands (301 to 304):** the whole far exam 0.95, 0.87, 0.90, 0.90; kiln 0.50 to 1.00, bog 0.75 to 1.00. On two of them the third season was learned
 less well (0.58 and 0.75, the others 1.00): the new errands cost time. Next: quick tests quick-path-far and quick-path-week on used islands, with the marks of causes and discovery read
 island by island, before generation 12 on new ones.
+
+**Quick test on 40 used far islands** (71001 to 71040, series quick-path-far, 2.1.2027; beside Alcor on the same islands, quick-reader-far; a diagnosis, not a judgement):
+
+| | Alcor | Pathfinder |
+| --- | --- | --- |
+| Whole far exam, day 7 | 0.719 | **0.954** (better on all 40) |
+| Kiln; bog | 0.00; 0.00 | 0.92; 0.93 |
+| Three seasons | **0.988** | 0.967 (worse on 18, better on 4: beyond chance) |
+| Forgetful copy, three seasons | 0.19 | 0.14 (memory held on 40 of 40) |
+| Initiative held (half the errors of the copy with chance goals) | 38 of 40 | 28 of 37 measured |
+| Seconds of a life | 861 | 931 |
+
+So it is **not ready for generation 12**: the rule forbids a successor that is worse at the three seasons. Two things are in the way. The errands probably take time from the laws of the seasons (a guess, to be checked on the worst lives: 71028, 71015, 71010). And
+the copy with chance goals gains from the finder's ways too (0.81 against 0.79), so the pathfinder's own 0.03 of errors no longer makes half of its. Next, on recorded and used lives: errands
+only when the laws of the present season are known, and theories and reader thinking of the acts met here; then the same series again.

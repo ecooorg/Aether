@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-02T09:35:53Z",
+ "changed_at": "2027-01-02T09:37:25Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-02T09:18:03Z",
@@ -19,9 +19,9 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "First successor: Alcor (generation 11) took Mizar's place, confirmed on 160 new islands. Generation 12 is in quick tests",
+   "text": "Alcor (generation 11) took Mizar's place. The pathfinder solves kiln and bog (0.92) but loses a little on the seasons: to mend",
    "evidence": null,
-   "how": "Lab agent/passport.json, island/generations.json. Next candidate: the pathfinder (docs/IDEAS.md, section 17). Read quick-path-far and quick-path-week (used islands 71001-71040) beside Alcor (quick-reader-far, quick-reader-week) and mend what is worse; let theories and reader think of acts met at a place; then generation 12 on new islands. Open for the Owner: whether stage 1 counts as reached (docs/RESULTS.md, last section)."
+   "how": "Lab agent/passport.json, island/generations.json. The pathfinder (docs/IDEAS.md, section 17, last table): mend the seasons (0.967 against 0.988) and initiative (28 of 37) first, read quick-path-week (first island, 71001-71040) beside quick-reader-week, let theories and reader think of acts met at a place; only then generation 12 on new islands. Open for the Owner: whether stage 1 counts as reached (docs/RESULTS.md, section 10)."
   },
   {
    "id": "5.3",
@@ -154,8 +154,7 @@
    "2027-01-02T00:46:49Z 2cfe0fc The theorist with the reader passes the quick tests; generation 11 started",
    "2027-01-01T23:17:38Z 37a1f5b The reader passed its exam on both islands",
    "2027-01-01T22:50:08Z fa70006 The reader: first training not put before the judge, why, and the rule of the second",
-   "2027-01-01T20:17:10Z e4321bf First of all Aether improves its own code; what was taken from the outside audit, in order; Aether_Train is read only (Owner, 1.1.2027)",
-   "2027-01-01T19:27:17Z 5497cc0 Initiative read from the far island; what went wrong in the last days and what stands in its way; gates for the reader"
+   "2027-01-01T20:17:10Z e4321bf First of all Aether improves its own code; what was taken from the outside audit, in order; Aether_Train is read only (Owner, 1.1.2027)"
   ],
   "Aether_Lab": [
    "2027-01-02T09:22:19Z 64beab1 Island specification: Alcor is the base, the pathfinder on trial",

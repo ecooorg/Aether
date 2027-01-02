@@ -44,7 +44,7 @@ Plan of 2027-01-02T09:18:03Z (UTC). Stage 1. Seven goals: one agent that holds t
 
 | Open step | State | What |
 | --- | --- | --- |
-| 5.2 Evolution by generations: a better successor takes the base's place | **under way** | First successor: Alcor (generation 11) took Mizar's place, confirmed on 160 new islands. Generation 12 is in quick tests |
+| 5.2 Evolution by generations: a better successor takes the base's place | **under way** | Alcor (generation 11) took Mizar's place. The pathfinder solves kiln and bog (0.92) but loses a little on the seasons: to mend |
 | 5.3 The agent rewrites its own code: one piece at a time, tried on recorded lives | next | First piece (how far to believe a step): it found the assistant's rule by itself; better than its present code on unseen islands |
 | 5.5 The ladder: harder islands, exams and competitors made ahead, so development never stops | next | Memory and initiative are counted on the far island. Next: causes (bog) and discovery (kiln) island by island, for the pathfinder |
 | 5.6 Program worlds: islands that are small programs with hidden rules | later | Written into the plan 31.12 by Owner decision; not built |
@@ -53,7 +53,7 @@ Plan of 2027-01-02T09:18:03Z (UTC). Stage 1. Seven goals: one agent that holds t
 
 How to go on with each:
 
-- **5.2** Lab agent/passport.json, island/generations.json. Next candidate: the pathfinder (docs/IDEAS.md, section 17). Read quick-path-far and quick-path-week (used islands 71001-71040) beside Alcor (quick-reader-far, quick-reader-week) and mend what is worse; let theories and reader think of acts met at a place; then generation 12 on new islands. Open for the Owner: whether stage 1 counts as reached (docs/RESULTS.md, last section).
+- **5.2** Lab agent/passport.json, island/generations.json. The pathfinder (docs/IDEAS.md, section 17, last table): mend the seasons (0.967 against 0.988) and initiative (28 of 37) first, read quick-path-week (first island, 71001-71040) beside quick-reader-week, let theories and reader think of acts met at a place; only then generation 12 on new islands. Open for the Owner: whether stage 1 counts as reached (docs/RESULTS.md, section 10).
 - **5.3** docs/DEVELOPMENT_PLAN.md, end of section 6, line 2; docs/IDEAS.md section 15. python -m island.workshop in the Lab, records in Aether-data lab/workshop. Next places: what an act is worth as an experiment, how theories change and vote. Earlier: six rounds of rulesmith, nothing confirmed.
 - **5.5** docs/DEVELOPMENT_PLAN.md section 7. First the two marks of the far island with the bars of far_judge.py, checked on used islands (random agent fails, the told one passes); a changed rule goes to the Owner before new islands are read. Then the program that decides when to go up, rung 3, the adapter for outside competitors. The first island is used up as a measure: Alcor solves the whole exam on 71 of 80.
 - **5.6** docs/DEVELOPMENT_PLAN.md section 7 point 8: a generator of closed-box programs, the exam on unseen inputs, the checks of step 5; later the rung 'same outputs, faster', judged by Reverse.
