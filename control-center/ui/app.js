@@ -182,6 +182,27 @@ function renderGoals() {
   put('measured', `All versions took the same test: ${islandCount(data.state?.days?.seeds)} islands never used for practice${won.length ? `; ${won.map((one) => `${one.name} so far ${one.won} other new islands`).join(', ')}` : ''}. ${data.state.goals.note || ''}`);
 }
 
+// The agent's own evolution: how far its best change has come on the way into the agent, and its gain round by round.
+const PROOF = 96; // practice islands on which a change has to hold its gain (Lab island/evolve.py)
+function renderOwn() {
+  const own = data.state?.evolution;
+  $('own').hidden = !own;
+  if (!own) return;
+  const best = own.rounds.at(-1)?.best;
+  const gain = best && best.gain > 0 ? best : null;
+  put('ownhero', el('b', String(own.tried)), el('span', `changes of its own code tried in ${own.round} rounds${own.paused ? ', stopped for now' : ''}`));
+  const stage = own.up ? (own.up.stage === 'screen' ? 2 : 3) : own.ready ? 2 : gain ? 1 : 0;
+  put('ownsteps', ...[
+    'Invents changes and tries them',
+    gain ? `Best change holds its gain: ${Math.min(PROOF, gain.islands)} of ${PROOF} practice islands` : 'A change that helps',
+    'First test against the agent, 80 new islands',
+    'Second test, 80 other new islands; then it becomes the agent',
+  ].map((text, k) => row(k < stage ? 'done' : k === stage ? 'now' : 'later', text)));
+  const rounds = own.rounds.filter((r) => r.best);
+  put('owncharts', ...(rounds.length ? [columns('Gain of its best change after a law changed', rounds.map((r) => ({ name: String(r.round), value: Math.max(0, r.best.gain) })), (r) => r.value, 0.1, (v) => `+${(100 * v).toFixed(1)}%`)] : []));
+  put('ownnote', rounds.length ? 'More exam tasks solved than by the present agent on the same islands. One column is one round. A lucky change loses its gain when it is tried again.' : 'The first round is being lived.');
+}
+
 const islandCount = (seeds = '1-40') => { const [a, b] = seeds.split('-').map(Number); return b - a + 1; };
 
 const WAYS = { progress: '▲ Better', regress: '▼ Worse', same: '● No change', mixed: '◆ Better in one, worse in another' };
@@ -348,6 +369,7 @@ function render() {
   renderTop();
   renderFocus();
   renderGoals();
+  renderOwn();
   renderDays();
   renderResearch();
   renderAttention();

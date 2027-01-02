@@ -89,6 +89,7 @@ now with the Stop button, and the steps under way and next. Nothing is folded aw
 | --- | --- | --- |
 | Who the main agent is | Lab `agent/passport.json`, `agent/history.json` | The rule of generations |
 | Its goals and exams beside those of the agent before it; focus; days; work | Lab `island/days.json` (`now`, `agents`, `focus`, `days`) | `island/days.py` through `day.yml`, never by hand |
+| How the agent's own evolution goes | Lab `island/evolution.json` | `evolve.yml`, after every round |
 | Stages and steps | `AETHER_PROGRESS.json` | The assistant |
 | Running work | GitHub Actions | GitHub |
 | Titles of the goals, the three agents from before the generations | `control-center/goals.json` | Past: it does not change |

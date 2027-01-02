@@ -183,6 +183,14 @@ async function drive(gh, state, control, now) {
 
 const lines = (text) => (text || '').split('\n').filter(Boolean).map((line) => JSON.parse(line));
 
+// How the agent's own evolution goes (Lab island/evolution.json), without the changes themselves.
+export function evolution(made) {
+  if (!made) return null;
+  const rounds = (made.rounds || []).filter((r) => r.base === made.base);
+  const up = made.up && { stage: made.up.stage, generation: made.up.generation, islands: made.up.islands };
+  return { round: made.round, tried: made.sets.length, ready: rounds.at(-1)?.ready || 0, rounds: rounds.slice(-30).map(({ round, day, best }) => ({ round, day, best })), up, paused: !!made.paused };
+}
+
 // What the repositories say. Read after a new commit, after a deployment (a new page may need what the old one did not
 // keep) and once an hour in any case, so that nothing stays wrong because a change was missed.
 async function look(gh, state, now, build) {
@@ -208,6 +216,7 @@ async function look(gh, state, now, build) {
     for (const d of Object.values(state.days?.days || {})) if (d.work) d.work = { lives: d.work.lives, variants: d.work.candidates.length };
     state.agent = JSON.parse((await gh.text(LAB, 'agent/passport.json', lab)) || 'null');
     state.agent &&= { name: state.agent.core, generation: state.agent.generation, learner: state.agent.learner };
+    state.evolution = evolution(JSON.parse((await gh.text(LAB, 'island/evolution.json', lab)) || 'null'));
     state.sources = { ...state.sources, lab };
     state.heads.lab = lab;
   }

@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { agentOn, nameOf, standing, versions } from '../ui/agent.js';
 import { defaultControl } from '../control.js';
-import { newState, tick } from '../scheduler/sessions.js';
+import { evolution, newState, tick } from '../scheduler/sessions.js';
 
 const marks = (held, of) => ({ 1: [[held, of], [of, of]], 2: [[of, of]] });
 const won = { islands: 160, before: { exam: 0.9, islands: marks(100, 160) }, after: { exam: 1, islands: marks(158, 160) }, shares: { 'exam, day 7': [0.9, 1] } };
@@ -91,4 +91,15 @@ test('everything is read again after a deployment and once an hour, even without
   assert.equal(read(), 1);
   state = await tick(gh, defaultControl(), state, now + 3600e3, 'b2');
   assert.equal(read(), 1);
+});
+
+test("the agent's own evolution is told without the changes themselves, and only for the agent of today", () => {
+  const best = { id: '1-3', gain: 0.03, islands: 48, errors: 2.1 };
+  const made = { round: 3, base: 'new', sets: [{ id: '1-3', pieces: { ask: ['f', 'own'] } }, { id: '2-4' }], up: { stage: 'screen', generation: 12, islands: [1, 80], series: ['x'] },
+    rounds: [{ round: 1, day: '2027-01-01', base: 'old', best, ready: 1 }, { round: 2, day: '2027-01-02', base: 'new', best, ready: 0 }, { round: 3, day: '2027-01-02', base: 'new', best, ready: 1 }] };
+  const told = evolution(made);
+  assert.deepEqual([told.round, told.tried, told.ready, told.rounds.length, told.up.stage], [3, 2, 1, 2, 'screen']);
+  assert.ok(!JSON.stringify(told).includes('own'));
+  assert.equal(evolution(null), null);
+  assert.equal(evolution({ round: 0, base: 'new', sets: [] }).tried, 0);
 });
