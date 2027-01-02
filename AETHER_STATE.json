@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-02T12:28:30Z",
+ "changed_at": "2027-01-02T12:44:32Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-02T10:44:31Z",
@@ -164,13 +164,13 @@
   {
    "title": "island quick-pairs-near",
    "started": "2027-01-02T11:45:22Z",
-   "status": "pending",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53292763122"
   },
   {
    "title": "island quick-pairs-far",
    "started": "2027-01-02T11:45:21Z",
-   "status": "in_progress",
+   "status": "failure",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53292760991"
   },
   {
