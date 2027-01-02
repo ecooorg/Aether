@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-02T13:40:41Z",
+ "changed_at": "2027-01-02T14:35:33Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-02T13:40:30Z",
@@ -123,24 +123,24 @@
  },
  "repositories": {
   "Aether": [
+   "2027-01-02T14:13:55Z 5c56ebb Rating names Alcor",
+   "2027-01-02T14:01:22Z e8c4061 Rating with the daily lives of Alcor",
    "2027-01-02T13:40:31Z f851802 Kiln and bog in the replacement rule (Owner); first round of the agent's own evolution",
    "2027-01-02T12:16:08Z 35197d8 Ideas, section 18: two causes found, one cure that was none, a second line of evolution",
    "2027-01-02T11:58:16Z f2c1c12 Control Center: how the agent changes its own code, round by round",
    "2027-01-02T11:54:55Z 7429303 Plan and ideas: the loop of the agent's own evolution is closed, not yet proven",
    "2027-01-02T11:33:12Z 514e3b7 Ideas, section 18: the agent rewrites what it believes and does; plan and operations follow",
-   "2027-01-02T10:44:59Z 3b4251d Stage 1 reached; the main line is the agent rewriting its own code (Owner, 2.1.2027)",
-   "2027-01-02T10:28:58Z 2ef19a6 Step 5.2: first see that the daily numbers arrive by themselves",
-   "2027-01-02T10:20:22Z 6569e0d Operations: twelve machines for lives, eight for everything else"
+   "2027-01-02T10:44:59Z 3b4251d Stage 1 reached; the main line is the agent rewriting its own code (Owner, 2.1.2027)"
   ],
   "Aether_Lab": [
+   "2027-01-02T14:31:45Z 5f9a0b5 Round 1 names the agent it was lived beside",
+   "2027-01-02T14:13:52Z 2c9e5f1 Alcor by its name in the rating",
+   "2027-01-02T14:01:20Z 3db7a1b A successor never gets a name already given; Alcor has its name in the rating",
+   "2027-01-02T13:42:14Z 5551559 A gain is put up when the rule can see it; the switch pairs is out",
    "2027-01-02T13:40:26Z 7388452 The replacement rule sees the bog and the kiln of the far island (Owner, 2.1.2027, before generation 12)",
    "2027-01-02T13:11:10Z e23b843 Evolution: signs of what is due to be tested again, a place for what is carried, two waves a round, places learned",
    "2027-01-02T13:01:41Z 3483e6c island: round 1 of the agent's own evolution",
-   "2027-01-02T13:00:05Z 58c5e17 Lives are kept on machines without numpy again",
-   "2027-01-02T12:27:59Z 11b7dbb island: the day 2027-01-02",
-   "2027-01-02T12:16:03Z 67513d0 A second line of evolution: the program rewrites the pathfinder, on the first days of the far island",
-   "2027-01-02T12:12:10Z 738ca5e island: the day 2027-01-02",
-   "2027-01-02T11:57:41Z f5881ff One line for each round of the agent's own evolution"
+   "2027-01-02T13:00:05Z 58c5e17 Lives are kept on machines without numpy again"
   ],
   "Aether_Genesis": [
    "2026-12-31T19:00:14Z b0f8e1a Size limits: Genesis and Reverse 50 MiB, Aether-data 1 GiB (Owner, 2026-12-31)",
