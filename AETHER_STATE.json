@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-02T15:05:57Z",
+ "changed_at": "2027-01-02T15:35:31Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-02T15:05:45Z",
@@ -123,24 +123,24 @@
  },
  "repositories": {
   "Aether": [
+   "2027-01-02T15:23:59Z 3a1e409 Islands used by the comparison of Aether_Train are not for our candidates",
    "2027-01-02T15:05:46Z bfa92fd Step 5.3: two rounds counted",
    "2027-01-02T14:13:55Z 5c56ebb Rating names Alcor",
    "2027-01-02T14:01:22Z e8c4061 Rating with the daily lives of Alcor",
    "2027-01-02T13:40:31Z f851802 Kiln and bog in the replacement rule (Owner); first round of the agent's own evolution",
    "2027-01-02T12:16:08Z 35197d8 Ideas, section 18: two causes found, one cure that was none, a second line of evolution",
    "2027-01-02T11:58:16Z f2c1c12 Control Center: how the agent changes its own code, round by round",
-   "2027-01-02T11:54:55Z 7429303 Plan and ideas: the loop of the agent's own evolution is closed, not yet proven",
-   "2027-01-02T11:33:12Z 514e3b7 Ideas, section 18: the agent rewrites what it believes and does; plan and operations follow"
+   "2027-01-02T11:54:55Z 7429303 Plan and ideas: the loop of the agent's own evolution is closed, not yet proven"
   ],
   "Aether_Lab": [
+   "2027-01-02T15:23:56Z 949c0b5 Own candidates are judged on 210001 and up: 200001 to 200032 were lived on by Aether_Train's comparison",
    "2027-01-02T15:05:42Z 0bd0c08 A practice life that takes three times as long as the present agent's is broken off",
    "2027-01-02T15:02:04Z b7dd607 Fewer tries a round on the far island, where each takes twice as long",
    "2027-01-02T14:45:30Z 45c4f75 island: round 2 of evolution",
    "2027-01-02T14:31:45Z 5f9a0b5 Round 1 names the agent it was lived beside",
    "2027-01-02T14:13:52Z 2c9e5f1 Alcor by its name in the rating",
    "2027-01-02T14:01:20Z 3db7a1b A successor never gets a name already given; Alcor has its name in the rating",
-   "2027-01-02T13:42:14Z 5551559 A gain is put up when the rule can see it; the switch pairs is out",
-   "2027-01-02T13:40:26Z 7388452 The replacement rule sees the bog and the kiln of the far island (Owner, 2.1.2027, before generation 12)"
+   "2027-01-02T13:42:14Z 5551559 A gain is put up when the rule can see it; the switch pairs is out"
   ],
   "Aether_Genesis": [
    "2026-12-31T19:00:14Z b0f8e1a Size limits: Genesis and Reverse 50 MiB, Aether-data 1 GiB (Owner, 2026-12-31)",
