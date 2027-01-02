@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-02T12:44:32Z",
+ "changed_at": "2027-01-02T13:07:31Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-02T10:44:31Z",
@@ -133,14 +133,14 @@
    "2027-01-02T10:12:31Z 7f2a453 Operations: how the page stays true, and the machines kept free for it"
   ],
   "Aether_Lab": [
+   "2027-01-02T13:01:41Z 3483e6c island: round 1 of the agent's own evolution",
+   "2027-01-02T13:00:05Z 58c5e17 Lives are kept on machines without numpy again",
    "2027-01-02T12:27:59Z 11b7dbb island: the day 2027-01-02",
    "2027-01-02T12:16:03Z 67513d0 A second line of evolution: the program rewrites the pathfinder, on the first days of the far island",
    "2027-01-02T12:12:10Z 738ca5e island: the day 2027-01-02",
    "2027-01-02T11:57:41Z f5881ff One line for each round of the agent's own evolution",
    "2027-01-02T11:54:52Z 107007a From a rewriting that holds its gain to the agent's successor, by the rule and with nobody asked",
-   "2027-01-02T11:47:16Z 398e7b6 Tests follow the lanes and the switch pairs",
-   "2027-01-02T11:45:17Z 873276c Switch pairs: two values never met in vain are a question; short series live beside the agent's own evolution",
-   "2027-01-02T11:33:09Z e0f32fb The agent's own evolution: five places of its code to rewrite, lives taken up from a saved moment, rounds that start each other"
+   "2027-01-02T11:47:16Z 398e7b6 Tests follow the lanes and the switch pairs"
   ],
   "Aether_Genesis": [
    "2026-12-31T19:00:14Z b0f8e1a Size limits: Genesis and Reverse 50 MiB, Aether-data 1 GiB (Owner, 2026-12-31)",
@@ -164,7 +164,7 @@
   {
    "title": "island quick-pairs-near",
    "started": "2027-01-02T11:45:22Z",
-   "status": "in_progress",
+   "status": "failure",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53292763122"
   },
   {
