@@ -987,3 +987,14 @@ little to give there; what can help is `ask`, `again` and `want`, with signs tha
 **Round 1** (24 practice islands, 20 rewritings, none broke a life). Best: an untried act is worth 0.5 more, +0.018 of the tasks after a changed law (1.8 standard errors), found by the program
 itself and in line with the above: Alcor stops experimenting too early. Three of 20 changed nothing in any life; most do harm. Round 2 started by itself. From round 3 on a set that is plainly worse on a
 machine's first islands is not lived on its next, so that more are tried, and the program learns in which places changes helped.
+
+## 19. What the agent of Aether_Train can give (2.1.2027, asked by the Owner)
+
+Looked at after its red tests were mended. **Nothing in it is better than Alcor where both were measured.**
+
+- *Acting.* On four used islands (71001, 71002, 71004, 71008) its present version makes 60 to 130 acts in the first 800 steps and then only rests (all steps read: nine days on the first, three on the others). Its exam stays at 0.03 to 0.23 all week on the lives read.
+- *Learning from the same observations* (ten used islands; exam acts never seen): after 12 random trials of each act it is right in 0.557, Alcor in 0.943; after 50 in 0.846 against 1.000. After 50 there is no case where it is right and Alcor wrong; after 12 in 1.6 of 100.
+- *Older version against Mizar* (comparison of 1.1.2027, no change of law): near 0.136 to 0.923, far 0.103 to 0.620, late 0.091 to 0.645. It never collapses (Mizar 0.09 near, about 1.5 far and late); the present version rests nearly all its time, so this is not taken for skill.
+- *Noticing that the world changed.* It reports a change in 21 of 32 lives in which nothing changed, Mizar in none. Its measure of a shifted distribution is therefore not taken as a sign for changed laws.
+
+Worth keeping as a thought, not yet measured: a skill passes to another life only when it held in at least two kinds of world, with the record of where it was seen, and contrary evidence stops it. That is the rule step 5.9 needs for the memory between lives; the code is not taken over.
