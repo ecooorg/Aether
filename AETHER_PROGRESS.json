@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2027-01-02T13:40:30Z",
+ "updated": "2027-01-02T15:05:45Z",
  "question": null,
  "phase": 5,
  "title": "The agent changes its own ways: it rewrites its own code and the loop runs by itself",
@@ -192,7 +192,7 @@
    "id": "5.3",
    "title": "The agent rewrites its own code, and the loop runs without the assistant",
    "state": "now",
-   "text": "Rounds run by themselves since 2.1.2027: 20 changes tried, best so far +1.8% after a changed law, not yet proven (24 islands)",
+   "text": "Two rounds done, the third began by itself: 38 changes tried, none proven; the best of round 1 kept half its gain when asked again",
    "evidence": null,
    "how": "Lab island/evolve.py, succession.py, evolve.yml; python -m island.evolve report. Look at each round: does a change hold its gain when asked again; which places help; failed lives. What limits Alcor after a changed law is missing experiments, not wrong thinking (Ideas, section 18). Stop rule: 20 rounds without one ready. Next: more places that change acts, then how theories change."
   },
