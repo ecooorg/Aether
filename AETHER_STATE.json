@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-02T09:25:01Z",
+ "changed_at": "2027-01-02T09:35:53Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-02T09:18:03Z",
@@ -195,13 +195,13 @@
   {
    "title": "island quick-path-week",
    "started": "2027-01-02T08:53:48Z",
-   "status": "queued",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53274864464"
   },
   {
    "title": "island quick-path-far",
    "started": "2027-01-02T08:53:43Z",
-   "status": "in_progress",
+   "status": "queued",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53274855574"
   },
   {
