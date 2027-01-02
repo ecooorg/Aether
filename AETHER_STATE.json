@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-02T09:47:59Z",
+ "changed_at": "2027-01-02T09:57:30Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-02T09:18:03Z",
@@ -90,61 +90,21 @@
   ]
  },
  "focus": {
-  "day": "2027-01-01",
-  "gaps": [
-   {
-    "goal": 4,
-    "held": 26,
-    "of": 40,
-    "short": 10,
-    "proven_worse": false,
-    "was": {
-     "day": "2026-12-29",
-     "share": 0.775
-    },
-    "best_copy": 14,
-    "title": "Initiative"
-   },
-   {
-    "goal": 5,
-    "held": 32,
-    "of": 40,
-    "short": 4,
-    "proven_worse": false,
-    "best_copy": 25,
-    "title": "Understanding"
-   },
-   {
-    "goal": 1,
-    "held": 30,
-    "of": 36,
-    "short": 3,
-    "proven_worse": false,
-    "best_copy": 2,
-    "title": "Self"
-   },
-   {
-    "goal": 7,
-    "held": 33,
-    "of": 40,
-    "short": 3,
-    "proven_worse": false,
-    "was": {
-     "day": "2026-12-29",
-     "share": 0.875
-    },
-    "best_copy": 21,
-    "title": "Reliable growth"
-   }
-  ],
+  "day": "2027-01-02",
+  "agent": "Alcor",
+  "gaps": [],
   "reached": [
+   1,
    2,
    3,
-   6
+   4,
+   5,
+   6,
+   7
   ],
-  "copies": 56,
-  "rounds": 11,
-  "replaced": 1
+  "copies": 0,
+  "rounds": 0,
+  "replaced": 0
  },
  "repositories": {
   "Aether": [
@@ -157,14 +117,14 @@
    "2027-01-01T22:50:08Z fa70006 The reader: first training not put before the judge, why, and the rule of the second"
   ],
   "Aether_Lab": [
+   "2027-01-02T09:57:18Z a603172 The daily record made whole again after a merge",
+   "2027-01-02T09:57:00Z e29a972 The Owner's page follows the passport: a new agent beside the one before it, no series lost, an unchanged agent not lived again",
+   "2027-01-02T09:52:24Z c40d9e3 island: the day 2027-01-02",
    "2027-01-02T09:22:19Z 64beab1 Island specification: Alcor is the base, the pathfinder on trial",
    "2027-01-02T08:53:40Z d9f7583 Generation 11 confirmed: Alcor, the theorist with the reader, takes Mizar's place as the Aether agent",
    "2027-01-02T08:52:54Z 92e4d89 island: the day 2027-01-02",
    "2027-01-02T08:13:25Z 175e10c island: the day 2027-01-02",
-   "2027-01-02T08:11:04Z 275422d island: the day 2027-01-02",
-   "2027-01-02T08:08:14Z 6033156 island: the day 2027-01-02",
-   "2027-01-02T07:32:11Z 9f08dd4 The pathfinder: the theorist with the finder's ways (kiln and bog of the far island), for generation 12",
-   "2027-01-02T05:32:47Z 155cf77 Generation 11: the theorist with the reader replaces the base if 74001-74080 say the same"
+   "2027-01-02T08:11:04Z 275422d island: the day 2027-01-02"
   ],
   "Aether_Genesis": [
    "2026-12-31T19:00:14Z b0f8e1a Size limits: Genesis and Reverse 50 MiB, Aether-data 1 GiB (Owner, 2026-12-31)",
@@ -186,9 +146,15 @@
  },
  "island_runs": [
   {
+   "title": "Island",
+   "started": "2027-01-02T09:57:30Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53281441221"
+  },
+  {
    "title": "island day-2027-01-02",
    "started": "2027-01-02T09:14:24Z",
-   "status": "queued",
+   "status": "cancelled",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53277007394"
   },
   {
@@ -238,12 +204,6 @@
    "started": "2027-01-02T00:46:23Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53224995693"
-  },
-  {
-   "title": "island gen11-screen-b",
-   "started": "2027-01-02T00:46:19Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53224988619"
   }
  ]
 }

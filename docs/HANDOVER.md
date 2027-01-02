@@ -35,12 +35,8 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 <!-- BEGIN STATE: written by scripts/state.py -->
 Plan of 2027-01-02T09:18:03Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
 
-**Focus now** (measured 2027-01-01; work goes to the first line, and every new candidate names the line it is for):
+**Focus now** (measured 2027-01-02; work goes to the first line, and every new candidate names the line it is for):
 
-1. Initiative: 10 islands short (26 of 40); best changed copy so far: 14.
-2. Understanding: 4 islands short (32 of 40); best changed copy so far: 25.
-3. Self: 3 islands short (30 of 36); best changed copy so far: 2.
-4. Reliable growth: 3 islands short (33 of 40); best changed copy so far: 21.
 
 | Open step | State | What |
 | --- | --- | --- |
@@ -64,10 +60,10 @@ Judged once, under the older every-island rule: first learner 1, 3, 6; second le
 
 Last series on the islands:
 
-- 2027-01-02T09:14:24Z [island day-2027-01-02](https://github.com/ecooorg/Aether_Lab/actions/runs/53277007394): queued
+- 2027-01-02T09:57:30Z [Island](https://github.com/ecooorg/Aether_Lab/actions/runs/53281441221): queued
+- 2027-01-02T09:14:24Z [island day-2027-01-02](https://github.com/ecooorg/Aether_Lab/actions/runs/53277007394): cancelled
 - 2027-01-02T08:53:48Z [island quick-path-week](https://github.com/ecooorg/Aether_Lab/actions/runs/53274864464): in_progress
 - 2027-01-02T08:53:43Z [island quick-path-far](https://github.com/ecooorg/Aether_Lab/actions/runs/53274855574): success
-- 2027-01-02T05:33:02Z [island gen11-confirm-d](https://github.com/ecooorg/Aether_Lab/actions/runs/53254706318): success
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone
