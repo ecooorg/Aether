@@ -35,7 +35,10 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 <!-- BEGIN STATE: written by scripts/state.py -->
 Plan of 2027-01-02T10:44:31Z (UTC). Stage 5. The agent changes its own ways: it rewrites its own code and the loop runs by itself.
 
-**Focus now:** Alcor holds all seven goals on the first island (measured 2027-01-02), so the work goes to the step under way.
+**Focus now** (Alcor, measured 2027-01-02; work goes to the first line, and every new candidate names the line it is for):
+
+1. Self: 2 islands short (20 of 24); best changed copy so far: none judged.
+2. Initiative: 2 islands short (34 of 39); best changed copy so far: none judged.
 
 | Open step | State | What |
 | --- | --- | --- |
@@ -59,10 +62,10 @@ Judged once, under the older every-island rule: first learner 1, 3, 6; second le
 
 Last series on the islands:
 
-- 2027-01-02T10:09:09Z [island day-2027-01-01](https://github.com/ecooorg/Aether_Lab/actions/runs/53282665296): pending
-- 2027-01-02T10:08:40Z [island day-2027-01-02-cd6bc87b](https://github.com/ecooorg/Aether_Lab/actions/runs/53282615146): in_progress
-- 2027-01-02T09:58:59Z [island day-2027-01-01](https://github.com/ecooorg/Aether_Lab/actions/runs/53281580062): cancelled
-- 2027-01-02T09:57:30Z [island day-2027-01-02-cd6bc87b](https://github.com/ecooorg/Aether_Lab/actions/runs/53281441221): cancelled
+- 2027-01-02T11:45:22Z [island quick-pairs-near](https://github.com/ecooorg/Aether_Lab/actions/runs/53292763122): pending
+- 2027-01-02T11:45:21Z [island quick-pairs-far](https://github.com/ecooorg/Aether_Lab/actions/runs/53292760991): pending
+- 2027-01-02T10:09:09Z [island day-2027-01-01](https://github.com/ecooorg/Aether_Lab/actions/runs/53282665296): in_progress
+- 2027-01-02T10:08:40Z [island day-2027-01-02-cd6bc87b](https://github.com/ecooorg/Aether_Lab/actions/runs/53282615146): success
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone

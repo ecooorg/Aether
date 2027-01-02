@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-02T11:35:32Z",
+ "changed_at": "2027-01-02T12:12:32Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-02T10:44:31Z",
@@ -92,12 +92,27 @@
  "focus": {
   "day": "2027-01-02",
   "agent": "Alcor",
-  "gaps": [],
+  "gaps": [
+   {
+    "goal": 1,
+    "held": 20,
+    "of": 24,
+    "short": 2,
+    "proven_worse": false,
+    "title": "Self"
+   },
+   {
+    "goal": 4,
+    "held": 34,
+    "of": 39,
+    "short": 2,
+    "proven_worse": false,
+    "title": "Initiative"
+   }
+  ],
   "reached": [
-   1,
    2,
    3,
-   4,
    5,
    6,
    7
@@ -108,24 +123,24 @@
  },
  "repositories": {
   "Aether": [
+   "2027-01-02T11:58:16Z f2c1c12 Control Center: how the agent changes its own code, round by round",
+   "2027-01-02T11:54:55Z 7429303 Plan and ideas: the loop of the agent's own evolution is closed, not yet proven",
    "2027-01-02T11:33:12Z 514e3b7 Ideas, section 18: the agent rewrites what it believes and does; plan and operations follow",
    "2027-01-02T10:44:59Z 3b4251d Stage 1 reached; the main line is the agent rewriting its own code (Owner, 2.1.2027)",
    "2027-01-02T10:28:58Z 2ef19a6 Step 5.2: first see that the daily numbers arrive by themselves",
    "2027-01-02T10:20:22Z 6569e0d Operations: twelve machines for lives, eight for everything else",
    "2027-01-02T10:12:31Z 7f2a453 Operations: how the page stays true, and the machines kept free for it",
-   "2027-01-02T09:58:56Z 08f1818 Control Center made from the passport and the lives alone, read by commit, checked from outside every hour",
-   "2027-01-02T09:37:26Z 05b8c26 The pathfinder in quick tests: kiln and bog solved, seasons and initiative to mend before generation 12",
-   "2027-01-02T09:22:21Z baa2440 All documents brought up to date: Alcor in Results, architecture, map and handover; one step under way"
+   "2027-01-02T09:58:56Z 08f1818 Control Center made from the passport and the lives alone, read by commit, checked from outside every hour"
   ],
   "Aether_Lab": [
+   "2027-01-02T12:12:10Z 738ca5e island: the day 2027-01-02",
+   "2027-01-02T11:57:41Z f5881ff One line for each round of the agent's own evolution",
+   "2027-01-02T11:54:52Z 107007a From a rewriting that holds its gain to the agent's successor, by the rule and with nobody asked",
+   "2027-01-02T11:47:16Z 398e7b6 Tests follow the lanes and the switch pairs",
+   "2027-01-02T11:45:17Z 873276c Switch pairs: two values never met in vain are a question; short series live beside the agent's own evolution",
    "2027-01-02T11:33:09Z e0f32fb The agent's own evolution: five places of its code to rewrite, lives taken up from a saved moment, rounds that start each other",
    "2027-01-02T10:20:17Z 0c0f8f1 Lives take 12 machines at most: Aether_Train shares the twenty",
-   "2027-01-02T10:12:26Z ec307df A shorter line",
-   "2027-01-02T10:07:57Z 0f3d8b2 Lives take 16 machines at most, all series together: checks and the Owner's page never wait for them",
-   "2027-01-02T09:57:18Z a603172 The daily record made whole again after a merge",
-   "2027-01-02T09:57:00Z e29a972 The Owner's page follows the passport: a new agent beside the one before it, no series lost, an unchanged agent not lived again",
-   "2027-01-02T09:52:24Z c40d9e3 island: the day 2027-01-02",
-   "2027-01-02T09:22:19Z 64beab1 Island specification: Alcor is the base, the pathfinder on trial"
+   "2027-01-02T10:12:26Z ec307df A shorter line"
   ],
   "Aether_Genesis": [
    "2026-12-31T19:00:14Z b0f8e1a Size limits: Genesis and Reverse 50 MiB, Aether-data 1 GiB (Owner, 2026-12-31)",
@@ -147,15 +162,27 @@
  },
  "island_runs": [
   {
+   "title": "island quick-pairs-near",
+   "started": "2027-01-02T11:45:22Z",
+   "status": "pending",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53292763122"
+  },
+  {
+   "title": "island quick-pairs-far",
+   "started": "2027-01-02T11:45:21Z",
+   "status": "pending",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53292760991"
+  },
+  {
    "title": "island day-2027-01-01",
    "started": "2027-01-02T10:09:09Z",
-   "status": "pending",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53282665296"
   },
   {
    "title": "island day-2027-01-02-cd6bc87b",
    "started": "2027-01-02T10:08:40Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53282615146"
   },
   {
@@ -193,18 +220,6 @@
    "started": "2027-01-02T05:33:02Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53254706318"
-  },
-  {
-   "title": "island gen11-confirm-c",
-   "started": "2027-01-02T05:32:58Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53254699401"
-  },
-  {
-   "title": "island gen11-confirm-b",
-   "started": "2027-01-02T05:32:54Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53254692916"
   }
  ]
 }
