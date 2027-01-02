@@ -33,7 +33,7 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 ## 2. Where the work stands
 
 <!-- BEGIN STATE: written by scripts/state.py -->
-Plan of 2027-01-02T13:40:30Z (UTC). Stage 5. The agent changes its own ways: it rewrites its own code and the loop runs by itself.
+Plan of 2027-01-02T15:05:45Z (UTC). Stage 5. The agent changes its own ways: it rewrites its own code and the loop runs by itself.
 
 **Focus now** (Alcor, measured 2027-01-02; work goes to the first line, and every new candidate names the line it is for):
 
@@ -43,7 +43,7 @@ Plan of 2027-01-02T13:40:30Z (UTC). Stage 5. The agent changes its own ways: it 
 | Open step | State | What |
 | --- | --- | --- |
 | 5.2 Evolution by generations: a better successor takes the base's place | next | Alcor is the base. The pathfinder solves kiln and bog but loses a little on the seasons: the program rewrites it (second line) |
-| 5.3 The agent rewrites its own code, and the loop runs without the assistant | **under way** | Rounds run by themselves since 2.1.2027: 20 changes tried, best so far +1.8% after a changed law, not yet proven (24 islands) |
+| 5.3 The agent rewrites its own code, and the loop runs without the assistant | **under way** | Two rounds done, the third began by itself: 38 changes tried, none proven; the best of round 1 kept half its gain when asked again |
 | 5.5 The ladder: harder islands, exams and competitors made ahead, so development never stops | next | Kiln and bog count in the replacement rule since 2.1.2027 (Owner). Next: the program that decides when to go up, and rung 3 |
 | 5.6 Program worlds: islands that are small programs with hidden rules | later | Written into the plan 31.12 by Owner decision; not built |
 | 5.9 Experience passes from one life to the next | next | Agreed with the Owner 1.1.2027. First form: the reader taught further on the agent's own lives; the reader is ready, not begun |
