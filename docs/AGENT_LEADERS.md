@@ -1,7 +1,8 @@
 # Leading agents
 
 Written for the assistant that develops the next ones: who is nearest the seven goals, what each is made of, where it fails and what to try.
-State of the night of 31.12.2026. Places and scores over all lives are in [the rating](AGENT_RATING.md) (made by a program); every series behind the
+**Since 2.1.2027 the base is Alcor**, the theorist with the reader ([Ideas](IDEAS.md), section 16): on 160 unused islands it holds all eight marks on nine islands in ten, and
+what follows is the state before it, the night of 31.12.2026. Places and scores over all lives are in [the rating](AGENT_RATING.md) (made by a program); every series behind the
 numbers here is told in [Ideas](IDEAS.md), and its seeds are in [the plan](DEVELOPMENT_PLAN.md), section 3. **No agent holds all goals.**
 
 ## How an agent is built and run

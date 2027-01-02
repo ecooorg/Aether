@@ -23,7 +23,7 @@ parts `a` and `b`; `ruled.<round>-<n>.` before it is a set of rules of the own p
 
 | Group | Who | May it take the base's place? | Where listed |
 | --- | --- | --- | --- |
-| **The base** (our agent) | Generation 0, Mizar | It is the one to be replaced | [`agent/passport.json`](https://github.com/ecooorg/Aether_Lab/blob/main/agent/passport.json) |
+| **The base** (our agent) | From 2.1.2027 **Alcor**, generation 11: the theorist with the reader (before it Mizar) | It is the one to be replaced | [`agent/passport.json`](https://github.com/ecooorg/Aether_Lab/blob/main/agent/passport.json) |
 | **Candidates: the program's** | The base with one part changed; rule sets of its own proposer | Yes; an accepted one counts as self-improvement | Lab `generations.json`, `rulesets/` |
 | **Candidates: outside work** | What the assistant or an outside model made or changed, and whatever is learned from competitors | Yes; counted apart | Lab `generations.json`, `proposed/` |
 | **Controls** (they test the judge, they are not rivals) | `random`, `told` (knows the laws), `forgetful`, `aimless`, `rote`, `unkept`, planted defects and clean copies | No | Lab `run.py`, `planted.py` |
@@ -55,4 +55,5 @@ from every series kept, 31.12.2026; run it again rather than trusting an old tab
 
 Also taken, lived outside the kept series or still running: first 101-124 (childhood), 1001-1005 (first learner), 64001-64040 (generation 5);
 far 61001-61008 (development); first 4301-4348 (intuition network, on Kaggle);
+first and far 73001-73032, 73101-73116, 73201-73216 (the reader); first 200001-200032 (the other agent, in Aether_Train). Later series: [the plan](DEVELOPMENT_PLAN.md), section 3;
 made-up worlds from 10 000 000.

@@ -155,7 +155,7 @@ the code is `island/generation.py` of the Lab, the screens are in `island/genera
 the worlds stay outside it. The Owner also holds that this is open research: weights learned on generated worlds may be published; dialogues
 and `Aether-data` stay private.
 
-1. **Generation 0** is Mizar. Parts that other agents are better with join by the rule below, not by being mixed in on trust.
+1. **Generation 0** was Mizar; **since 2.1.2027 the base is Alcor** (generation 11, the first successor; [Ideas](IDEAS.md), section 16). Parts that other agents are better with join by the rule below, not by being mixed in on trust.
 2. **Candidates** of a generation: proposals of the program (the base with one part more or less, drawn by chance) and of the assistant (marked as
    outside work: other parts together, a new mechanism, the intuition network, the network taught again on what the base has lived).
 3. **Screen:** base and candidates live the nine lives, and two on the far island for memory, on 80 islands never used (Owner, 31.12.2026, from generation 7; 40 before:

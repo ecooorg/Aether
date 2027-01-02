@@ -906,3 +906,32 @@ These islands were used before, so this chooses nothing. Generation 11 (72001 to
 Nothing is worse and nothing is unmeasured. For the first time an agent holds **all eight marks** on at least nine unused islands in ten; the base holds four. The same rule is now
 asked on 74001 to 74080; the base stays until then. **What this does not say:** the reader was made and taught outside the agent, by the assistant; the agent did not
 improve itself here. And the first island is used up as a measure: it solves the whole exam on 71 of 80, so the next step up the ladder is due.
+
+**Confirmation on 80 other islands (74001 to 74080, 1920 lives, none broken): it replaces the base.** Alcor, generation 11, the first successor since the evolution by
+generations began.
+
+| | Mizar | Alcor |
+| --- | --- | --- |
+| Exam, day 7 | 0.905 | **0.992**, better |
+| The day after a changed law | 0.789 | **0.927**, better |
+| Three seasons, far island | 0.908 | **0.980**, better |
+| Growth, islands of 80 | 69 | **79**, better |
+| Understanding, initiative | 68, 71 | 77, 76 of 79 |
+| Memory, curiosity, body, discovery | 77, 75, 78, 80 | 76, 79, 80, 80 |
+| Foretells itself, of those measured | 68 of 80 | 28 of 32 |
+
+Nothing is worse beyond chance. Its forecast of itself is a little under nine in ten here (59 of 64 over both halves), and memory was lost on 4 islands and won on 3: these two
+are where the next one can fall behind, so they are looked at first.
+
+## 17. The pathfinder: acts that exist only at a place (2.1.2027, outside work)
+
+**What the new base cannot do at all:** the kiln and the bog of the far island. On 80 islands it solved 0.00 of their tasks (0.72 of the whole far exam). Two marks with all the
+room there is, so they are the next rung. The finder of 29.12 could do it, but thought with the old regression.
+
+**What it is** (Lab `island/theorist.py`, `Pathfinder`): the theorist with the reader and with the finder's ways. It lays things at places it does not know, takes up the acts they
+offer and comes back for what it left. Of an act it met here it still thinks by the regression; theories and reader know only the four acts of its childhood. That is the next step:
+the reader is tied to no act by its making.
+
+**First look, four old development islands (301 to 304):** the whole far exam 0.95, 0.87, 0.90, 0.90; kiln 0.50 to 1.00, bog 0.75 to 1.00. On two of them the third season was learned
+less well (0.58 and 0.75, the others 1.00): the new errands cost time. Next: quick tests quick-path-far and quick-path-week on used islands, with the marks of causes and discovery read
+island by island, before generation 12 on new ones.

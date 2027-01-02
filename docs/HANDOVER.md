@@ -32,7 +32,7 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 ## 2. Where the work stands
 
 <!-- BEGIN STATE: written by scripts/state.py -->
-Plan of 2027-01-02T05:33:55Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
+Plan of 2027-01-02T08:54:06Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
 
 **Focus now** (measured 2027-01-01; work goes to the first line, and every new candidate names the line it is for):
 
@@ -43,8 +43,7 @@ Plan of 2027-01-02T05:33:55Z (UTC). Stage 1. Seven goals: one agent that holds t
 
 | Open step | State | What |
 | --- | --- | --- |
-| 5.2 Evolution by generations: a better successor takes the base's place | **under way** | Generation 11 replaces the base if confirmed: nothing worse, all eight marks held on 80 new islands. 80 others run now |
-| 5.8 The theorist: short theories of the island and the experiments they ask for | **under way** | With the reader it is the candidate of generation 11: exam 0.995 against 0.916 on 80 new islands, all eight marks held |
+| 5.2 Evolution by generations: a better successor takes the base's place | **under way** | First successor: Alcor (generation 11) took Mizar's place, confirmed on 160 new islands. Generation 12 is in quick tests |
 | 5.3 The agent rewrites its own code: one piece at a time, tried on recorded lives | **under way** | First piece (how far to believe a step): it found the assistant's rule by itself; better than its present code on unseen islands |
 | 5.5 The ladder: harder islands, exams and competitors made ahead, so development never stops | **under way** | Memory is counted on the far island and the replacement rule reads both; the other marks of the far island are next |
 | 5.6 Program worlds: islands that are small programs with hidden rules | later | Written into the plan 31.12 by Owner decision; not built |
@@ -53,8 +52,7 @@ Plan of 2027-01-02T05:33:55Z (UTC). Stage 1. Seven goals: one agent that holds t
 
 How to go on with each:
 
-- **5.2** Lab island/generations.json, docs/IDEAS.md section 16. Confirmation: series gen11-confirm-a to -d, 74001-74080. If it passes: agent/passport.json, history.json, README of the Lab's agent, by the rule.
-- **5.8** Lab island/theory.py, island/theorist.py; docs/IDEAS.md section 15 has the numbers, what would refute it and the next steps.
+- **5.2** Lab agent/passport.json, island/generations.json. Next candidate: the pathfinder (docs/IDEAS.md, section 17): quick-path-far, quick-path-week, then new islands. Its marks of causes and discovery must be read island by island first.
 - **5.3** docs/DEVELOPMENT_PLAN.md, end of section 6, line 2; docs/IDEAS.md section 15. python -m island.workshop in the Lab, records in Aether-data lab/workshop. Next places: what an act is worth as an experiment, how theories change and vote. Earlier: six rounds of rulesmith, nothing confirmed.
 - **5.5** docs/DEVELOPMENT_PLAN.md section 7: the other marks of rung 2 island by island, the program that decides when to go up, the generator of rung 3, the adapter for outside competitors.
 - **5.6** docs/DEVELOPMENT_PLAN.md section 7 point 8: a generator of closed-box programs, the exam on unseen inputs, the checks of step 5; later the rung 'same outputs, faster', judged by Reverse.
@@ -65,10 +63,10 @@ Judged once, under the older every-island rule: first learner 1, 3, 6; second le
 
 Last series on the islands:
 
+- 2027-01-02T08:53:48Z [island quick-path-week](https://github.com/ecooorg/Aether_Lab/actions/runs/53274864464): queued
+- 2027-01-02T08:53:43Z [island quick-path-far](https://github.com/ecooorg/Aether_Lab/actions/runs/53274855574): queued
 - 2027-01-02T05:33:02Z [island gen11-confirm-d](https://github.com/ecooorg/Aether_Lab/actions/runs/53254706318): success
 - 2027-01-02T05:32:58Z [island gen11-confirm-c](https://github.com/ecooorg/Aether_Lab/actions/runs/53254699401): success
-- 2027-01-02T05:32:54Z [island gen11-confirm-b](https://github.com/ecooorg/Aether_Lab/actions/runs/53254692916): success
-- 2027-01-02T05:32:50Z [island gen11-confirm-a](https://github.com/ecooorg/Aether_Lab/actions/runs/53254686338): success
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone

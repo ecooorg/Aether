@@ -3,7 +3,7 @@
 > Made from `AETHER_PROGRESS.json` by `scripts/render_execution_register.py`; never edited by hand. The
 > [Control Center](https://cc.ecooorg.workers.dev) shows the same file. What the stages mean: [development plan](docs/DEVELOPMENT_PLAN.md).
 
-Updated 2027-01-02T05:33:55Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
+Updated 2027-01-02T08:54:06Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
 
 ## Stages
 
@@ -49,8 +49,8 @@ Updated 2027-01-02T05:33:55Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **2.3** Causes that act days later on the second island | **Finished** | Keeper with a diary passed the bar written beforehand: 0.91 on tasks that need the pit (bar 0.75, forgetting 0.00) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md) |
 | **2.4** Keeper stays on its feet | **Finished** | Switch barren: 1.9 collapses a week instead of 4.5 (16 fresh islands); exam not worse, pit tasks 0.89 (bar 0.75) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.11** The newest agent on all marks of the first island | **Finished** | 16 dev islands: 4 marks on 13+; initiative 3, growth 10, ranking 12, memory 12 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
-| **5.2** Evolution by generations: a better successor takes the base's place | **In progress (current focus)** | Generation 11 replaces the base if confirmed: nothing worse, all eight marks held on 80 new islands. 80 others run now |  |
-| **5.8** The theorist: short theories of the island and the experiments they ask for | **In progress (current focus)** | With the reader it is the candidate of generation 11: exam 0.995 against 0.916 on 80 new islands, all eight marks held |  |
+| **5.2** Evolution by generations: a better successor takes the base's place | **In progress (current focus)** | First successor: Alcor (generation 11) took Mizar's place, confirmed on 160 new islands. Generation 12 is in quick tests |  |
+| **5.8** The theorist: short theories of the island and the experiments they ask for | **Finished** | It is the base now, together with the reader: Alcor, generation 11 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **5.3** The agent rewrites its own code: one piece at a time, tried on recorded lives | **In progress (current focus)** | First piece (how far to believe a step): it found the assistant's rule by itself; better than its present code on unseen islands |  |
 | **5.5** The ladder: harder islands, exams and competitors made ahead, so development never stops | **In progress (current focus)** | Memory is counted on the far island and the replacement rule reads both; the other marks of the far island are next |  |
 | **5.6** Program worlds: islands that are small programs with hidden rules | **Not yet** | Written into the plan 31.12 by Owner decision; not built |  |

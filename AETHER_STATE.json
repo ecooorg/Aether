@@ -1,8 +1,8 @@
 {
- "changed_at": "2027-01-02T08:53:29Z",
+ "changed_at": "2027-01-02T08:54:18Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
- "plan_updated": "2027-01-02T05:33:55Z",
+ "plan_updated": "2027-01-02T08:54:06Z",
  "stage": "1. Seven goals: one agent that holds them on the first island",
  "stages": {
   "0": "finished",
@@ -19,17 +19,9 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generation 11 replaces the base if confirmed: nothing worse, all eight marks held on 80 new islands. 80 others run now",
+   "text": "First successor: Alcor (generation 11) took Mizar's place, confirmed on 160 new islands. Generation 12 is in quick tests",
    "evidence": null,
-   "how": "Lab island/generations.json, docs/IDEAS.md section 16. Confirmation: series gen11-confirm-a to -d, 74001-74080. If it passes: agent/passport.json, history.json, README of the Lab's agent, by the rule."
-  },
-  {
-   "id": "5.8",
-   "title": "The theorist: short theories of the island and the experiments they ask for",
-   "state": "now",
-   "text": "With the reader it is the candidate of generation 11: exam 0.995 against 0.916 on 80 new islands, all eight marks held",
-   "evidence": null,
-   "how": "Lab island/theory.py, island/theorist.py; docs/IDEAS.md section 15 has the numbers, what would refute it and the next steps."
+   "how": "Lab agent/passport.json, island/generations.json. Next candidate: the pathfinder (docs/IDEAS.md, section 17): quick-path-far, quick-path-week, then new islands. Its marks of causes and discovery must be read island by island first."
   },
   {
    "id": "5.3",
@@ -166,14 +158,14 @@
    "2027-01-01T18:36:55Z c19d498 Self-examination does not help, a third opinion from a network does"
   ],
   "Aether_Lab": [
+   "2027-01-02T08:53:40Z d9f7583 Generation 11 confirmed: Alcor, the theorist with the reader, takes Mizar's place as the Aether agent",
    "2027-01-02T08:52:54Z 92e4d89 island: the day 2027-01-02",
    "2027-01-02T08:13:25Z 175e10c island: the day 2027-01-02",
    "2027-01-02T08:11:04Z 275422d island: the day 2027-01-02",
    "2027-01-02T08:08:14Z 6033156 island: the day 2027-01-02",
    "2027-01-02T07:32:11Z 9f08dd4 The pathfinder: the theorist with the finder's ways (kiln and bog of the far island), for generation 12",
    "2027-01-02T05:32:47Z 155cf77 Generation 11: the theorist with the reader replaces the base if 74001-74080 say the same",
-   "2027-01-02T05:32:30Z b589067 The forecast of itself is read from the last exam of the week in which something failed (Owner, 2.1.2027); bars unchanged",
-   "2027-01-02T03:46:41Z c51eb8b island: the day 2027-01-02"
+   "2027-01-02T05:32:30Z b589067 The forecast of itself is read from the last exam of the week in which something failed (Owner, 2.1.2027); bars unchanged"
   ],
   "Aether_Genesis": [
    "2026-12-31T19:00:14Z b0f8e1a Size limits: Genesis and Reverse 50 MiB, Aether-data 1 GiB (Owner, 2026-12-31)",
@@ -194,6 +186,18 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island quick-path-week",
+   "started": "2027-01-02T08:53:48Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53274864464"
+  },
+  {
+   "title": "island quick-path-far",
+   "started": "2027-01-02T08:53:43Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53274855574"
+  },
   {
    "title": "island gen11-confirm-d",
    "started": "2027-01-02T05:33:02Z",
@@ -241,18 +245,6 @@
    "started": "2027-01-02T00:46:15Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53224980824"
-  },
-  {
-   "title": "island quick-reader-week",
-   "started": "2027-01-01T23:39:22Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53217579274"
-  },
-  {
-   "title": "island quick-reader-far",
-   "started": "2027-01-01T23:17:00Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53215042312"
   }
  ]
 }

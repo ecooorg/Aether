@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2027-01-02T05:33:55Z",
+ "updated": "2027-01-02T08:54:06Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -176,16 +176,16 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generation 11 replaces the base if confirmed: nothing worse, all eight marks held on 80 new islands. 80 others run now",
+   "text": "First successor: Alcor (generation 11) took Mizar's place, confirmed on 160 new islands. Generation 12 is in quick tests",
    "evidence": null,
-   "how": "Lab island/generations.json, docs/IDEAS.md section 16. Confirmation: series gen11-confirm-a to -d, 74001-74080. If it passes: agent/passport.json, history.json, README of the Lab's agent, by the rule."
+   "how": "Lab agent/passport.json, island/generations.json. Next candidate: the pathfinder (docs/IDEAS.md, section 17): quick-path-far, quick-path-week, then new islands. Its marks of causes and discovery must be read island by island first."
   },
   {
    "id": "5.8",
    "title": "The theorist: short theories of the island and the experiments they ask for",
-   "state": "now",
-   "text": "With the reader it is the candidate of generation 11: exam 0.995 against 0.916 on 80 new islands, all eight marks held",
-   "evidence": null,
+   "state": "done",
+   "text": "It is the base now, together with the reader: Alcor, generation 11",
+   "evidence": "https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md",
    "how": "Lab island/theory.py, island/theorist.py; docs/IDEAS.md section 15 has the numbers, what would refute it and the next steps."
   },
   {
