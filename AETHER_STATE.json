@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-02T07:27:15Z",
+ "changed_at": "2027-01-02T08:05:53Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-02T05:33:55Z",
@@ -166,14 +166,14 @@
    "2027-01-01T18:36:55Z c19d498 Self-examination does not help, a third opinion from a network does"
   ],
   "Aether_Lab": [
+   "2027-01-02T07:32:11Z 9f08dd4 The pathfinder: the theorist with the finder's ways (kiln and bog of the far island), for generation 12",
    "2027-01-02T05:32:47Z 155cf77 Generation 11: the theorist with the reader replaces the base if 74001-74080 say the same",
    "2027-01-02T05:32:30Z b589067 The forecast of itself is read from the last exam of the week in which something failed (Owner, 2.1.2027); bars unchanged",
    "2027-01-02T03:46:41Z c51eb8b island: the day 2027-01-02",
    "2027-01-02T03:06:52Z f876dc1 island: the day 2027-01-02",
    "2027-01-02T03:06:28Z 2738198 island: the day 2027-01-02",
    "2027-01-02T00:46:12Z cd75a3e Generation 11 opened: one candidate, the theorist with the reader, on islands never used",
-   "2027-01-02T00:45:25Z 245bb70 island: the day 2027-01-02",
-   "2027-01-02T00:10:30Z eb9040e island: the day 2027-01-02"
+   "2027-01-02T00:45:25Z 245bb70 island: the day 2027-01-02"
   ],
   "Aether_Genesis": [
    "2026-12-31T19:00:14Z b0f8e1a Size limits: Genesis and Reverse 50 MiB, Aether-data 1 GiB (Owner, 2026-12-31)",
@@ -197,7 +197,7 @@
   {
    "title": "island gen11-confirm-d",
    "started": "2027-01-02T05:33:02Z",
-   "status": "queued",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53254706318"
   },
   {
@@ -209,13 +209,13 @@
   {
    "title": "island gen11-confirm-b",
    "started": "2027-01-02T05:32:54Z",
-   "status": "in_progress",
+   "status": "queued",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53254692916"
   },
   {
    "title": "island gen11-confirm-a",
    "started": "2027-01-02T05:32:50Z",
-   "status": "queued",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53254686338"
   },
   {
