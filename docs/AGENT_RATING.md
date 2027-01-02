@@ -14,7 +14,7 @@ Lives counted: 86474. Agents on the first island: 1625, of them rated: 144.
 
 | # | Agent | Score | Exam | ranking | noise | no fall | anew | initiative | Islands |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | A1 | 0.965 | 0.993 | 26/27 99% (-0.240) | 239/240 99% (-0.001) | 232/240 99% (-0.029) | 231/240 99% (-0.051) | 180/200 91% (-0.033) | 240 |
+| 1 | Alcor | 0.965 | 0.993 | 26/27 99% (-0.240) | 239/240 99% (-0.001) | 232/240 99% (-0.029) | 231/240 99% (-0.051) | 180/200 91% (-0.033) | 240 |
 | 2 | A2 | 0.927 | 0.921 | 85/92 99% (-0.091) | 99/104 98% (-0.008) | 95/104 99% (-0.026) | 95/104 99% (-0.052) | 80/104 92% (-0.060) | 104 |
 | 3 | A3 | 0.920 | 0.914 | 32/38 99% (-0.050) | 39/40 99% (-0.000) | 35/40 99% (-0.061) | 35/40 98% (-0.102) | 37/40 97% (-0.088) | 40 |
 | 4 | A4 | 0.919 | 0.949 | 29/31 99% (-0.009) | 34/36 99% (-0.001) | 30/36 99% (-0.020) | 31/36 98% (-0.059) | 31/36 95% (-0.057) | 36 |
@@ -131,7 +131,7 @@ Islands held of islands lived, and the mean way to the bar. The five bars above 
 | A96 | 32/32 100% | 18/32 89% | 32/32 100% | 32/32 100% | 32/32 100% | 32 |
 | Vega | 61/64 95% | 46/64 93% | 64/64 100% | 64/64 100% | 64/64 100% | 64 |
 | A21 | 102/104 98% | 65/104 91% | 103/104 99% | 104/104 100% | 104/104 100% | 104 |
-| A1 | 200/200 100% | 108/200 88% | 199/200 99% | 200/200 100% | 200/200 100% | 200 |
+| Alcor | 200/200 100% | 108/200 88% | 199/200 99% | 200/200 100% | 200/200 100% | 200 |
 | A25 | 40/40 100% | 18/40 88% | 40/40 100% | 40/40 100% | 40/40 100% | 40 |
 | A98 | 40/40 100% | 21/40 87% | 40/40 100% | 40/40 100% | 40/40 100% | 40 |
 | A99 | 32/32 100% | 17/32 87% | 32/32 100% | 32/32 100% | 32/32 100% | 32 |
@@ -186,7 +186,7 @@ Islands held of islands lived, and the mean way to the bar. The five bars above 
 
 ## Who is who
 
-- **A1**: `theorist.barren+blend+hard+hindsight+hunger+kin+letter+out+reader+rested+stirred`
+- **Alcor**: `theorist.barren+blend+hard+hindsight+hunger+kin+letter+out+reader+rested+stirred`
 - **A2**: `finder.barren+diary+eclipse+hard+hindsight+hunger+out+rested+stirred`
 - **A3**: `ideas.barren+curio+hard+hindsight+hunger+kin+letter+out+rested+revise+sentry+stirred`
 - **A4**: `finder.barren+diary+eclipse+hard+hindsight+hunger+inquest+letgo+lone+out+recheck+rested+revise+stirred+unstuck`
