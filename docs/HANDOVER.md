@@ -67,8 +67,8 @@ Last series on the islands:
 
 - 2027-01-02T00:46:27Z [island gen11-screen-d](https://github.com/ecooorg/Aether_Lab/actions/runs/53225002671): queued
 - 2027-01-02T00:46:23Z [island gen11-screen-c](https://github.com/ecooorg/Aether_Lab/actions/runs/53224995693): queued
-- 2027-01-02T00:46:19Z [island gen11-screen-b](https://github.com/ecooorg/Aether_Lab/actions/runs/53224988619): queued
-- 2027-01-02T00:46:15Z [island gen11-screen-a](https://github.com/ecooorg/Aether_Lab/actions/runs/53224980824): queued
+- 2027-01-02T00:46:19Z [island gen11-screen-b](https://github.com/ecooorg/Aether_Lab/actions/runs/53224988619): in_progress
+- 2027-01-02T00:46:15Z [island gen11-screen-a](https://github.com/ecooorg/Aether_Lab/actions/runs/53224980824): in_progress
 <!-- END STATE -->
 
 ## 3. Leaving no trace undone
