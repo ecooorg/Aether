@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-02T12:12:32Z",
+ "changed_at": "2027-01-02T12:28:30Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-02T10:44:31Z",
@@ -123,24 +123,24 @@
  },
  "repositories": {
   "Aether": [
+   "2027-01-02T12:16:08Z 35197d8 Ideas, section 18: two causes found, one cure that was none, a second line of evolution",
    "2027-01-02T11:58:16Z f2c1c12 Control Center: how the agent changes its own code, round by round",
    "2027-01-02T11:54:55Z 7429303 Plan and ideas: the loop of the agent's own evolution is closed, not yet proven",
    "2027-01-02T11:33:12Z 514e3b7 Ideas, section 18: the agent rewrites what it believes and does; plan and operations follow",
    "2027-01-02T10:44:59Z 3b4251d Stage 1 reached; the main line is the agent rewriting its own code (Owner, 2.1.2027)",
    "2027-01-02T10:28:58Z 2ef19a6 Step 5.2: first see that the daily numbers arrive by themselves",
    "2027-01-02T10:20:22Z 6569e0d Operations: twelve machines for lives, eight for everything else",
-   "2027-01-02T10:12:31Z 7f2a453 Operations: how the page stays true, and the machines kept free for it",
-   "2027-01-02T09:58:56Z 08f1818 Control Center made from the passport and the lives alone, read by commit, checked from outside every hour"
+   "2027-01-02T10:12:31Z 7f2a453 Operations: how the page stays true, and the machines kept free for it"
   ],
   "Aether_Lab": [
+   "2027-01-02T12:27:59Z 11b7dbb island: the day 2027-01-02",
+   "2027-01-02T12:16:03Z 67513d0 A second line of evolution: the program rewrites the pathfinder, on the first days of the far island",
    "2027-01-02T12:12:10Z 738ca5e island: the day 2027-01-02",
    "2027-01-02T11:57:41Z f5881ff One line for each round of the agent's own evolution",
    "2027-01-02T11:54:52Z 107007a From a rewriting that holds its gain to the agent's successor, by the rule and with nobody asked",
    "2027-01-02T11:47:16Z 398e7b6 Tests follow the lanes and the switch pairs",
    "2027-01-02T11:45:17Z 873276c Switch pairs: two values never met in vain are a question; short series live beside the agent's own evolution",
-   "2027-01-02T11:33:09Z e0f32fb The agent's own evolution: five places of its code to rewrite, lives taken up from a saved moment, rounds that start each other",
-   "2027-01-02T10:20:17Z 0c0f8f1 Lives take 12 machines at most: Aether_Train shares the twenty",
-   "2027-01-02T10:12:26Z ec307df A shorter line"
+   "2027-01-02T11:33:09Z e0f32fb The agent's own evolution: five places of its code to rewrite, lives taken up from a saved moment, rounds that start each other"
   ],
   "Aether_Genesis": [
    "2026-12-31T19:00:14Z b0f8e1a Size limits: Genesis and Reverse 50 MiB, Aether-data 1 GiB (Owner, 2026-12-31)",
@@ -170,13 +170,13 @@
   {
    "title": "island quick-pairs-far",
    "started": "2027-01-02T11:45:21Z",
-   "status": "pending",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53292760991"
   },
   {
    "title": "island day-2027-01-01",
    "started": "2027-01-02T10:09:09Z",
-   "status": "in_progress",
+   "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53282665296"
   },
   {
