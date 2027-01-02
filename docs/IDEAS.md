@@ -979,3 +979,11 @@ never joined a shard to a sticky thing, and both minds were 0.97 sure that nothi
 on the four worst islands (0.67 to 0.75 became 0.92 to 1.00 after one day) and was none: on the first 19 and 21 of 40 islands nothing is better and day 3 is a little worse (pathfinder 0.630 to 0.589 of the whole
 exam, 1.8 standard errors; theorist level). The worst islands get better with any change; they are not to be used to tell a cure. So the pathfinder is not mended by hand any more: a second line of the
 program's evolution rewrites it (`evolution-path.json`), with two places of its own, when its errands are worth their time.
+
+**Better answers would not help** (six used islands, the minds of day 4 and 5 after a changed law kept and examined again). Whoever always took the right one of what the theories and the reader say would solve 0.899, as
+Alcor does (0.900); with any outcome that one of its theories holds at all, 0.912. So what is missing is not in the memory: the experiment was not made. `share`, `shown` and `trust` have
+little to give there; what can help is `ask`, `again` and `want`, with signs that tell which values an act was not shown since the last surprise (`untested`, `waited`).
+
+**Round 1** (24 practice islands, 20 rewritings, none broke a life). Best: an untried act is worth 0.5 more, +0.018 of the tasks after a changed law (1.8 standard errors), found by the program
+itself and in line with the above: Alcor stops experimenting too early. Three of 20 changed nothing in any life; most do harm. Round 2 started by itself. From round 3 on a set that is plainly worse on a
+machine's first islands is not lived on its next, so that more are tried, and the program learns in which places changes helped.

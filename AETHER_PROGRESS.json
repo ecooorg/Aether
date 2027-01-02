@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2027-01-02T10:44:31Z",
+ "updated": "2027-01-02T13:40:30Z",
  "question": null,
  "phase": 5,
  "title": "The agent changes its own ways: it rewrites its own code and the loop runs by itself",
@@ -176,9 +176,9 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "next",
-   "text": "Alcor (generation 11) took Mizar's place. The pathfinder solves kiln and bog (0.92) but loses a little on the seasons: to mend",
+   "text": "Alcor is the base. The pathfinder solves kiln and bog but loses a little on the seasons: the program rewrites it (second line)",
    "evidence": null,
-   "how": "First see that both measurements on the daily islands arrived by themselves (Lab island/days.json: now.from is daily; series day-2027-01-02-cd6bc87b of Alcor, day-2027-01-01 of Mizar): it is the first pass of the new chain island.yml, day.yml, Control Center. Then: Lab agent/passport.json, island/generations.json. The pathfinder (docs/IDEAS.md, section 17, last table): mend the seasons (0.967 against 0.988) and initiative (28 of 37) first, read quick-path-week (first island, 71001-71040) beside quick-reader-week, let theories and reader think of acts met at a place; only then generation 12 on new islands. Runs beside 5.3 (Owner, 2.1.2027)."
+   "how": "Lab island/evolution-path.json (python -m island.evolve report --state island/evolution-path.json): rounds run by themselves and put up their own candidate by the rule, which sees kiln and bog since 2.1.2027. By hand: nothing more; pairs was no cure (Ideas, section 18). Later: theories and reader thinking of acts met at a place."
   },
   {
    "id": "5.8",
@@ -192,17 +192,17 @@
    "id": "5.3",
    "title": "The agent rewrites its own code, and the loop runs without the assistant",
    "state": "now",
-   "text": "Main line (Owner, 2.1.2027). One piece so far, which changes no act; next, pieces that change what it answers and does",
+   "text": "Rounds run by themselves since 2.1.2027: 20 changes tried, best so far +1.8% after a changed law, not yet proven (24 islands)",
    "evidence": null,
-   "how": "Order: (1) the record of a memory at each exam, so that answers can be given again offline; (2) a place that changes answers (how theories and reader vote); (3) places that change acts, tried in short lives; (4) one program for propose, quick test, new islands, rule, keep or drop. docs/DEVELOPMENT_PLAN.md, end of section 6, line 2; docs/IDEAS.md section 15. python -m island.workshop in the Lab, records in Aether-data lab/workshop. Next places: what an act is worth as an experiment, how theories change and vote. Earlier: six rounds of rulesmith, nothing confirmed."
+   "how": "Lab island/evolve.py, succession.py, evolve.yml; python -m island.evolve report. Look at each round: does a change hold its gain when asked again; which places help; failed lives. What limits Alcor after a changed law is missing experiments, not wrong thinking (Ideas, section 18). Stop rule: 20 rounds without one ready. Next: more places that change acts, then how theories change."
   },
   {
    "id": "5.5",
    "title": "The ladder: harder islands, exams and competitors made ahead, so development never stops",
    "state": "next",
-   "text": "Memory and initiative are counted on the far island. Next: causes (bog) and discovery (kiln) island by island, for the pathfinder",
+   "text": "Kiln and bog count in the replacement rule since 2.1.2027 (Owner). Next: the program that decides when to go up, and rung 3",
    "evidence": null,
-   "how": "docs/DEVELOPMENT_PLAN.md section 7. First the two marks of the far island with the bars of far_judge.py, checked on used islands (random agent fails, the told one passes); a changed rule goes to the Owner before new islands are read. Then the program that decides when to go up, rung 3, the adapter for outside competitors. The first island is used up as a measure: Alcor solves the whole exam on 71 of 80."
+   "how": "docs/DEVELOPMENT_PLAN.md section 7. Then the program that decides when to go up, rung 3, the adapter for outside competitors. The first island is used up as a measure: Alcor solves the whole exam on 71 of 80."
   },
   {
    "id": "5.6",

@@ -150,7 +150,7 @@ function measure(name, share, was, { done = false, line = true, about = '' } = {
   return item;
 }
 
-const EXAMS = { 'exam, day 7': 'Exam after a week', 'after a changed law, day 5': 'After a law changed', 'three seasons, far island': 'Harder island' };
+const EXAMS = { 'exam, day 7': 'Exam after a week', 'after a changed law, day 5': 'After a law changed', 'three seasons, far island': 'Harder island', 'bog and kiln, far island': 'Harder island: kiln and bog' };
 
 function renderGoals() {
   const { goals, early } = data.state?.goals || {};

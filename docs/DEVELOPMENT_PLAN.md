@@ -177,7 +177,10 @@ and `Aether-data` stay private.
    alone** (`2 memory`), and from generation 11 on **initiative too** (Owner, 1.1.2027, before any of its lives; the bar, half the errors of the copy
    with chance goals, stays): a strong agent leaves that copy no errors on the first island, and there the mark cannot be met. Checked on 80 used far
    islands first: the copy solves 0.61 (base) and 0.74 (theorist) of the three seasons against 0.90 and 0.95, the mark is held on 68 and 70 of 80, and
-   never the other way round. What the base has and the candidate has not measured forbids it; memory unmeasured always does. The bars of the
+   never the other way round. What the base has and the candidate has not measured forbids it; memory unmeasured always does. **From generation 12 on the bog and the kiln of the
+   far island count too** (Owner, 2.1.2027, before any of its lives): two marks with the bars of the judge of 30.12 read island by island (half of the tasks that need the bog; the kiln lit, the bog learned from and
+   half of the kiln's tasks) and the share of both. Checked on kept lives first: a random agent passes neither on 32 islands, one told the laws both on 32, Alcor neither on 320, the pathfinder both
+   on 40. They count for the replacement; how many goals are held is told as before. The bars of the
    goals are not moved by any of this. It must hold in the screen and again in the confirmation.
    An accepted successor is written into `agent/passport.json` and `agent/history.json` of the Lab; `python -m island.days refresh` in the same commit puts it on the
    Owner's page (a test refuses the commit without it), with the numbers of both series beside those of the base.

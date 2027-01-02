@@ -3,7 +3,7 @@
 > Made from `AETHER_PROGRESS.json` by `scripts/render_execution_register.py`; never edited by hand. The
 > [Control Center](https://cc.ecooorg.workers.dev) shows the same file. What the stages mean: [development plan](docs/DEVELOPMENT_PLAN.md).
 
-Updated 2027-01-02T10:44:31Z (UTC). Now: **stage 5. The agent changes its own ways: it rewrites its own code and the loop runs by itself**
+Updated 2027-01-02T13:40:30Z (UTC). Now: **stage 5. The agent changes its own ways: it rewrites its own code and the loop runs by itself**
 
 ## Stages
 
@@ -49,10 +49,10 @@ Updated 2027-01-02T10:44:31Z (UTC). Now: **stage 5. The agent changes its own wa
 | **2.3** Causes that act days later on the second island | **Finished** | Keeper with a diary passed the bar written beforehand: 0.91 on tasks that need the pit (bar 0.75, forgetting 0.00) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md) |
 | **2.4** Keeper stays on its feet | **Finished** | Switch barren: 1.9 collapses a week instead of 4.5 (16 fresh islands); exam not worse, pit tasks 0.89 (bar 0.75) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.11** The newest agent on all marks of the first island | **Finished** | 16 dev islands: 4 marks on 13+; initiative 3, growth 10, ranking 12, memory 12 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
-| **5.2** Evolution by generations: a better successor takes the base's place | **Next** | Alcor (generation 11) took Mizar's place. The pathfinder solves kiln and bog (0.92) but loses a little on the seasons: to mend |  |
+| **5.2** Evolution by generations: a better successor takes the base's place | **Next** | Alcor is the base. The pathfinder solves kiln and bog but loses a little on the seasons: the program rewrites it (second line) |  |
 | **5.8** The theorist: short theories of the island and the experiments they ask for | **Finished** | It is the base now, together with the reader: Alcor, generation 11 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
-| **5.3** The agent rewrites its own code, and the loop runs without the assistant | **In progress (current focus)** | Main line (Owner, 2.1.2027). One piece so far, which changes no act; next, pieces that change what it answers and does |  |
-| **5.5** The ladder: harder islands, exams and competitors made ahead, so development never stops | **Next** | Memory and initiative are counted on the far island. Next: causes (bog) and discovery (kiln) island by island, for the pathfinder |  |
+| **5.3** The agent rewrites its own code, and the loop runs without the assistant | **In progress (current focus)** | Rounds run by themselves since 2.1.2027: 20 changes tried, best so far +1.8% after a changed law, not yet proven (24 islands) |  |
+| **5.5** The ladder: harder islands, exams and competitors made ahead, so development never stops | **Next** | Kiln and bog count in the replacement rule since 2.1.2027 (Owner). Next: the program that decides when to go up, and rung 3 |  |
 | **5.6** Program worlds: islands that are small programs with hidden rules | **Not yet** | Written into the plan 31.12 by Owner decision; not built |  |
 | **5.7** A faster agent with the same lives to the last bit | **Finished** | 31.12: a life about 30% shorter (Reverse, 5+5 runs on island 2001, median 39 s to 28 s); same actions and results on 8 lives | [proof](https://github.com/ecooorg/Aether_Lab/commit/cdb7bf2) |
 | **5.9** Experience passes from one life to the next | **Next** | Agreed with the Owner 1.1.2027. First form: the reader taught further on the agent's own lives; the reader is ready, not begun |  |
