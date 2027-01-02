@@ -229,3 +229,5 @@ the last exam of the week in which something failed. Every screen of every gener
 
 Nothing was worse beyond chance in either half. Alcor holds all eight marks on nine islands in ten in the first half; in the second its forecast of itself is at 28 of 32, a little
 under (59 of 64 over both). Kiln and bog of the far island: 0.00 for both agents. Theories and network were made by the assistant: outside work, not the agent's own improvement.
+
+**Stage 1 counts as reached** (Owner, 2.1.2027): the first half fulfils the written rule in one judged run on islands never seen, and over both halves the forecast is held on 92%.

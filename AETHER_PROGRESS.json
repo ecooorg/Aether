@@ -1,9 +1,9 @@
 {
  "schema": "aether-progress@1",
- "updated": "2027-01-02T10:28:55Z",
+ "updated": "2027-01-02T10:44:31Z",
  "question": null,
- "phase": 1,
- "title": "Seven goals: one agent that holds them on the first island",
+ "phase": 5,
+ "title": "The agent changes its own ways: it rewrites its own code and the loop runs by itself",
  "steps": [
   {
    "id": "1.0",
@@ -175,10 +175,10 @@
   {
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
-   "state": "now",
+   "state": "next",
    "text": "Alcor (generation 11) took Mizar's place. The pathfinder solves kiln and bog (0.92) but loses a little on the seasons: to mend",
    "evidence": null,
-   "how": "First see that both measurements on the daily islands arrived by themselves (Lab island/days.json: now.from is daily; series day-2027-01-02-cd6bc87b of Alcor, day-2027-01-01 of Mizar): it is the first pass of the new chain island.yml, day.yml, Control Center. Then: Lab agent/passport.json, island/generations.json. The pathfinder (docs/IDEAS.md, section 17, last table): mend the seasons (0.967 against 0.988) and initiative (28 of 37) first, read quick-path-week (first island, 71001-71040) beside quick-reader-week, let theories and reader think of acts met at a place; only then generation 12 on new islands. Open for the Owner: whether stage 1 counts as reached (docs/RESULTS.md, section 10)."
+   "how": "First see that both measurements on the daily islands arrived by themselves (Lab island/days.json: now.from is daily; series day-2027-01-02-cd6bc87b of Alcor, day-2027-01-01 of Mizar): it is the first pass of the new chain island.yml, day.yml, Control Center. Then: Lab agent/passport.json, island/generations.json. The pathfinder (docs/IDEAS.md, section 17, last table): mend the seasons (0.967 against 0.988) and initiative (28 of 37) first, read quick-path-week (first island, 71001-71040) beside quick-reader-week, let theories and reader think of acts met at a place; only then generation 12 on new islands. Runs beside 5.3 (Owner, 2.1.2027)."
   },
   {
    "id": "5.8",
@@ -190,11 +190,11 @@
   },
   {
    "id": "5.3",
-   "title": "The agent rewrites its own code: one piece at a time, tried on recorded lives",
-   "state": "next",
-   "text": "First piece (how far to believe a step): it found the assistant's rule by itself; better than its present code on unseen islands",
+   "title": "The agent rewrites its own code, and the loop runs without the assistant",
+   "state": "now",
+   "text": "Main line (Owner, 2.1.2027). One piece so far, which changes no act; next, pieces that change what it answers and does",
    "evidence": null,
-   "how": "docs/DEVELOPMENT_PLAN.md, end of section 6, line 2; docs/IDEAS.md section 15. python -m island.workshop in the Lab, records in Aether-data lab/workshop. Next places: what an act is worth as an experiment, how theories change and vote. Earlier: six rounds of rulesmith, nothing confirmed."
+   "how": "Order: (1) the record of a memory at each exam, so that answers can be given again offline; (2) a place that changes answers (how theories and reader vote); (3) places that change acts, tried in short lives; (4) one program for propose, quick test, new islands, rule, keep or drop. docs/DEVELOPMENT_PLAN.md, end of section 6, line 2; docs/IDEAS.md section 15. python -m island.workshop in the Lab, records in Aether-data lab/workshop. Next places: what an act is worth as an experiment, how theories change and vote. Earlier: six rounds of rulesmith, nothing confirmed."
   },
   {
    "id": "5.5",
@@ -276,8 +276,8 @@
   {
    "phase": 1,
    "title": "An agent that holds the goals on the first island",
-   "state": "progress",
-   "text": "The base (Mizar) evolves by generations; no agent holds all six goals yet"
+   "state": "finished",
+   "text": "Alcor held all seven goals on 80 new islands (2.1.2027); counted as reached by the Owner"
   },
   {
    "phase": 2,
@@ -300,8 +300,8 @@
   {
    "phase": 5,
    "title": "The agent changes its own ways, ten cycles",
-   "state": "ahead",
-   "text": "Not begun as a stage; evolution by generations (5.2) runs beside the stages"
+   "state": "progress",
+   "text": "The main work since 2.1.2027 (Owner): more of its code open to the agent, and the loop closed without the assistant"
   },
   {
    "phase": 6,

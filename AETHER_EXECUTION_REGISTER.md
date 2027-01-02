@@ -3,18 +3,18 @@
 > Made from `AETHER_PROGRESS.json` by `scripts/render_execution_register.py`; never edited by hand. The
 > [Control Center](https://cc.ecooorg.workers.dev) shows the same file. What the stages mean: [development plan](docs/DEVELOPMENT_PLAN.md).
 
-Updated 2027-01-02T10:28:55Z (UTC). Now: **stage 1. Seven goals: one agent that holds them on the first island**
+Updated 2027-01-02T10:44:31Z (UTC). Now: **stage 5. The agent changes its own ways: it rewrites its own code and the loop runs by itself**
 
 ## Stages
 
 | Stage | State | Note |
 |---|---|---|
 | 0. The exam and the first island | **Finished** | Built, checked, bars fixed |
-| 1. An agent that holds the goals on the first island | **In progress** | The base (Mizar) evolves by generations; no agent holds all six goals yet |
+| 1. An agent that holds the goals on the first island | **Finished** | Alcor held all seven goals on 80 new islands (2.1.2027); counted as reached by the Owner |
 | 2. A richer island for memory and discovery | **In progress** | Goals 2 and 6 passed once; causes acting days later passed too |
 | 3. Laws of another form | **Not started** | Does what it learned in childhood carry over? |
 | 4. Long life with a price of thinking | **Parts written ahead** | Links and tests of a self exist from the earlier line |
-| 5. The agent changes its own ways, ten cycles | **Parts written ahead** | Not begun as a stage; evolution by generations (5.2) runs beside the stages |
+| 5. The agent changes its own ways, ten cycles | **In progress** | The main work since 2.1.2027 (Owner): more of its code open to the agent, and the loop closed without the assistant |
 | 6. The big experiment: a week without a command | **Not started** | Needs stage 5 and the Owner's word |
 | 7. Language | **Not started** | Needs stage 6 and the Owner's word |
 
@@ -49,9 +49,9 @@ Updated 2027-01-02T10:28:55Z (UTC). Now: **stage 1. Seven goals: one agent that 
 | **2.3** Causes that act days later on the second island | **Finished** | Keeper with a diary passed the bar written beforehand: 0.91 on tasks that need the pit (bar 0.75, forgetting 0.00) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/RESULTS.md) |
 | **2.4** Keeper stays on its feet | **Finished** | Switch barren: 1.9 collapses a week instead of 4.5 (16 fresh islands); exam not worse, pit tasks 0.89 (bar 0.75) | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
 | **1.11** The newest agent on all marks of the first island | **Finished** | 16 dev islands: 4 marks on 13+; initiative 3, growth 10, ranking 12, memory 12 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
-| **5.2** Evolution by generations: a better successor takes the base's place | **In progress (current focus)** | Alcor (generation 11) took Mizar's place. The pathfinder solves kiln and bog (0.92) but loses a little on the seasons: to mend |  |
+| **5.2** Evolution by generations: a better successor takes the base's place | **Next** | Alcor (generation 11) took Mizar's place. The pathfinder solves kiln and bog (0.92) but loses a little on the seasons: to mend |  |
 | **5.8** The theorist: short theories of the island and the experiments they ask for | **Finished** | It is the base now, together with the reader: Alcor, generation 11 | [proof](https://github.com/ecooorg/Aether/blob/main/docs/IDEAS.md) |
-| **5.3** The agent rewrites its own code: one piece at a time, tried on recorded lives | **Next** | First piece (how far to believe a step): it found the assistant's rule by itself; better than its present code on unseen islands |  |
+| **5.3** The agent rewrites its own code, and the loop runs without the assistant | **In progress (current focus)** | Main line (Owner, 2.1.2027). One piece so far, which changes no act; next, pieces that change what it answers and does |  |
 | **5.5** The ladder: harder islands, exams and competitors made ahead, so development never stops | **Next** | Memory and initiative are counted on the far island. Next: causes (bog) and discovery (kiln) island by island, for the pathfinder |  |
 | **5.6** Program worlds: islands that are small programs with hidden rules | **Not yet** | Written into the plan 31.12 by Owner decision; not built |  |
 | **5.7** A faster agent with the same lives to the last bit | **Finished** | 31.12: a life about 30% shorter (Reverse, 5+5 runs on island 2001, median 39 s to 28 s); same actions and results on 8 lives | [proof](https://github.com/ecooorg/Aether_Lab/commit/cdb7bf2) |

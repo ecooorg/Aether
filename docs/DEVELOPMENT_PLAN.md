@@ -22,6 +22,9 @@ One stage follows from another; inside a stage several tracks run side by side (
 **From 31.12.2026 the agent evolves beside the stages** (Owner decision, [section 6](#6-evolution-by-generations)): no stage has to be passed
 before a better agent takes the place of the base.
 
+**From 2.1.2027 the main line is stage 5** (Owner decision): the agent gets more of its own code to rewrite and the loop is closed without the assistant
+(section 6, steps 10 and 11, and the table at its end, lines 2 and 4). New candidates of the assistant, first the pathfinder, go on beside it because they make room to grow.
+
 **Why goal 2 moves to stage 2.** Its bar asks for twice the share of an agent that forgets every night. An agent that learns the small
 island in one day loses little by forgetting, so the faster it learns, the harder that bar becomes. The bar of the first island is
 not changed; the second island asks the question properly. Asked there on 30.12.2026 and passed once ([Results](RESULTS.md), section 8);
