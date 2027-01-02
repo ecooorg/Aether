@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-02T00:10:32Z",
+ "changed_at": "2027-01-02T00:35:32Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-01T23:17:36Z",
@@ -174,14 +174,14 @@
    "2027-01-01T17:21:00Z b433490 The reader: why, what and the rule, before any training"
   ],
   "Aether_Lab": [
+   "2027-01-02T00:10:30Z eb9040e island: the day 2027-01-02",
    "2027-01-01T23:39:20Z e7f8e40 island: the day 2027-01-02",
    "2027-01-01T23:16:48Z 8d36b01 The reader's weights (second training): passed its exam on both islands, 0.66 and 0.796 of the regression's surprise",
    "2027-01-01T22:50:05Z 5b891d2 The reader goes on learning: islands grown in materials, and seasons of their own kinds",
    "2027-01-01T20:16:12Z 0b33d6a The workshop: the program rewrites one piece of its own code and tries it on recorded lives in seconds",
    "2027-01-01T19:27:15Z 94d9d6d From generation 11 on initiative is read from the far island (Owner, 1.1.2027); the bar stays",
    "2027-01-01T19:26:08Z 916b3a9 island: the day 2027-01-01",
-   "2027-01-01T18:41:13Z b75098c A shorter line",
-   "2027-01-01T18:36:49Z 68546c2 Series whose agents ask the reader get numpy; its weights may lie beside the code"
+   "2027-01-01T18:41:13Z b75098c A shorter line"
   ],
   "Aether_Genesis": [
    "2026-12-31T19:00:14Z b0f8e1a Size limits: Genesis and Reverse 50 MiB, Aether-data 1 GiB (Owner, 2026-12-31)",
