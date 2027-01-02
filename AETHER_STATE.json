@@ -1,5 +1,5 @@
 {
- "changed_at": "2027-01-02T05:33:57Z",
+ "changed_at": "2027-01-02T06:01:45Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
  "plan_updated": "2027-01-02T05:33:55Z",
@@ -156,14 +156,14 @@
  },
  "repositories": {
   "Aether": [
+   "2027-01-02T05:33:57Z 5b4c8fa Generation 11 passes the screen with all eight marks; confirmation runs; the forecast of itself read from the last exam with an error",
    "2027-01-02T00:46:49Z 2cfe0fc The theorist with the reader passes the quick tests; generation 11 started",
    "2027-01-01T23:17:38Z 37a1f5b The reader passed its exam on both islands",
    "2027-01-01T22:50:08Z fa70006 The reader: first training not put before the judge, why, and the rule of the second",
    "2027-01-01T20:17:10Z e4321bf First of all Aether improves its own code; what was taken from the outside audit, in order; Aether_Train is read only (Owner, 1.1.2027)",
    "2027-01-01T19:27:17Z 5497cc0 Initiative read from the far island; what went wrong in the last days and what stands in its way; gates for the reader",
    "2027-01-01T18:45:16Z c5c04ab One number made exact",
-   "2027-01-01T18:36:55Z c19d498 Self-examination does not help, a third opinion from a network does",
-   "2027-01-01T17:30:40Z 43df699 State: the reader is being trained"
+   "2027-01-01T18:36:55Z c19d498 Self-examination does not help, a third opinion from a network does"
   ],
   "Aether_Lab": [
    "2027-01-02T05:32:47Z 155cf77 Generation 11: the theorist with the reader replaces the base if 74001-74080 say the same",
@@ -215,7 +215,7 @@
   {
    "title": "island gen11-confirm-a",
    "started": "2027-01-02T05:32:50Z",
-   "status": "queued",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53254686338"
   },
   {
