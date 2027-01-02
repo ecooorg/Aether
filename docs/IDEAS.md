@@ -887,4 +887,22 @@ All gates at the end of section 15 are passed but one question: **it errs so sel
 The far island does not help: there every agent holds that mark on every island, the theorist that foretells badly too. Put to the Owner: read it from the last exam of the
 week in which something failed, bars unchanged. On these islands: base 36 of 39, theorist 25 of 39, with the reader 16 of 16.
 
-These islands were used before, so this chooses nothing. Generation 11 (72001 to 72080, this one candidate) was started at 00:50 UTC and is not read before his answer.
+These islands were used before, so this chooses nothing. Generation 11 (72001 to 72080, this one candidate) was started at 00:50 UTC and was not read before his answer (yes, 2.1.2027).
+
+**Generation 11, screen on 80 new islands (72001 to 72080, first and far, 1920 lives, none broken): it replaces, if confirmed.** Opened after the rule was published.
+
+| | Base | Theorist with the reader | |
+| --- | --- | --- | --- |
+| Exam, day 1, day 7 | 0.822, 0.916 | 0.956, **0.995** | day 7 better beyond chance |
+| The day after a changed law | 0.780 | **0.921** | better |
+| Three seasons, far island | 0.899 | **0.990** | better |
+| Understanding, islands of 80 | 61 | **77** | better |
+| Growth | 68 | **79** | better |
+| Initiative (far) | 67 | 75 | within the bar of chance for "better" |
+| Memory (far), curiosity | 78, 79 | 79, 80 | |
+| Body, discovery | 80, 80 | 80, 80 | |
+| Foretells itself, of those measured | 69 of 80 | 31 of 32 | on the 32 shared: 27 against 31 |
+
+Nothing is worse and nothing is unmeasured. For the first time an agent holds **all eight marks** on at least nine unused islands in ten; the base holds four. The same rule is now
+asked on 74001 to 74080; the base stays until then. **What this does not say:** the reader was made and taught outside the agent, by the assistant; the agent did not
+improve itself here. And the first island is used up as a measure: it solves the whole exam on 71 of 80, so the next step up the ladder is due.

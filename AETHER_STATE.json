@@ -1,8 +1,8 @@
 {
- "changed_at": "2027-01-02T03:47:32Z",
+ "changed_at": "2027-01-02T05:33:57Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
- "plan_updated": "2027-01-02T00:46:47Z",
+ "plan_updated": "2027-01-02T05:33:55Z",
  "stage": "1. Seven goals: one agent that holds them on the first island",
  "stages": {
   "0": "finished",
@@ -19,15 +19,15 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generation 11 runs on 80 new islands: the theorist with the reader. On used islands it solved 0.997 and held all measured marks",
+   "text": "Generation 11 replaces the base if confirmed: nothing worse, all eight marks held on 80 new islands. 80 others run now",
    "evidence": null,
-   "how": "Lab island/generations.json; docs/IDEAS.md section 16. Not read before the Owner says how to read the forecast of itself when the agent hardly errs. If it replaces: 74001-74080."
+   "how": "Lab island/generations.json, docs/IDEAS.md section 16. Confirmation: series gen11-confirm-a to -d, 74001-74080. If it passes: agent/passport.json, history.json, README of the Lab's agent, by the rule."
   },
   {
    "id": "5.8",
    "title": "The theorist: short theories of the island and the experiments they ask for",
    "state": "now",
-   "text": "Alone it foretold itself worse; with the reader it solves 0.997 on day 7 (40 used islands) and stands in generation 11",
+   "text": "With the reader it is the candidate of generation 11: exam 0.995 against 0.916 on 80 new islands, all eight marks held",
    "evidence": null,
    "how": "Lab island/theory.py, island/theorist.py; docs/IDEAS.md section 15 has the numbers, what would refute it and the next steps."
   },
@@ -166,14 +166,14 @@
    "2027-01-01T17:30:40Z 43df699 State: the reader is being trained"
   ],
   "Aether_Lab": [
+   "2027-01-02T05:32:47Z 155cf77 Generation 11: the theorist with the reader replaces the base if 74001-74080 say the same",
+   "2027-01-02T05:32:30Z b589067 The forecast of itself is read from the last exam of the week in which something failed (Owner, 2.1.2027); bars unchanged",
    "2027-01-02T03:46:41Z c51eb8b island: the day 2027-01-02",
    "2027-01-02T03:06:52Z f876dc1 island: the day 2027-01-02",
    "2027-01-02T03:06:28Z 2738198 island: the day 2027-01-02",
    "2027-01-02T00:46:12Z cd75a3e Generation 11 opened: one candidate, the theorist with the reader, on islands never used",
    "2027-01-02T00:45:25Z 245bb70 island: the day 2027-01-02",
-   "2027-01-02T00:10:30Z eb9040e island: the day 2027-01-02",
-   "2027-01-01T23:39:20Z e7f8e40 island: the day 2027-01-02",
-   "2027-01-01T23:16:48Z 8d36b01 The reader's weights (second training): passed its exam on both islands, 0.66 and 0.796 of the regression's surprise"
+   "2027-01-02T00:10:30Z eb9040e island: the day 2027-01-02"
   ],
   "Aether_Genesis": [
    "2026-12-31T19:00:14Z b0f8e1a Size limits: Genesis and Reverse 50 MiB, Aether-data 1 GiB (Owner, 2026-12-31)",
@@ -194,6 +194,30 @@
   ]
  },
  "island_runs": [
+  {
+   "title": "island gen11-confirm-d",
+   "started": "2027-01-02T05:33:02Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53254706318"
+  },
+  {
+   "title": "island gen11-confirm-c",
+   "started": "2027-01-02T05:32:58Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53254699401"
+  },
+  {
+   "title": "island gen11-confirm-b",
+   "started": "2027-01-02T05:32:54Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53254692916"
+  },
+  {
+   "title": "island gen11-confirm-a",
+   "started": "2027-01-02T05:32:50Z",
+   "status": "queued",
+   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53254686338"
+  },
   {
    "title": "island gen11-screen-d",
    "started": "2027-01-02T00:46:27Z",
@@ -229,30 +253,6 @@
    "started": "2027-01-01T23:17:00Z",
    "status": "success",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53215042312"
-  },
-  {
-   "title": "island quick-reader-days",
-   "started": "2027-01-01T23:16:54Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53215030929"
-  },
-  {
-   "title": "island quick-far-initiative",
-   "started": "2027-01-01T19:02:44Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53184808208"
-  },
-  {
-   "title": "island quick-check-week",
-   "started": "2027-01-01T16:45:41Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53168103939"
-  },
-  {
-   "title": "island quick-dispute",
-   "started": "2027-01-01T16:32:11Z",
-   "status": "success",
-   "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53166478253"
   }
  ]
 }

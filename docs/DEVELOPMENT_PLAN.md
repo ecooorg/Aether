@@ -109,7 +109,7 @@ confirmations, then screenings.
 | 65001 to 65040; 66001 to 66080; 67001 to 67080; 68001 to 68080 | Generations 6, 7, 8 and 9 (31.12 and 1.1) |
 | 69001 to 69040 | Building the theorist (1.1.2027): the base's memories recorded, the prototype mended and looked at; worn out |
 | 71001 to 71080, first and far | Generation 10: screen of the theorist (1.1.2027) |
-| 72001 to 72080; 74001 to 74080, first and far | Generation 11: screen of the theorist with the reader (2.1.2027); kept for its confirmation |
+| 72001 to 72080; 74001 to 74080, first and far | Generation 11: screen of the theorist with the reader, and its confirmation (2.1.2027) |
 | 73001 to 73032; 73101 to 73116; 73201 to 73216, first and far | The reader: judged once; choice of the first and of the second training (Ideas, section 16) |
 | far 61001 to 61008 | Practice: whether the far island measures memory |
 | 56001 to 56024 | Development: which switches help relearning a changed law (31.12) |
@@ -174,6 +174,8 @@ and `Aether-data` stay private.
    goals are not moved by any of this. It must hold in the screen and again in the confirmation.
    An accepted successor is added to the Owner's page in the same change (`control-center/goals.json`, list `history`, counted by
    `python -m island.progress` of the Lab).
+   **The forecast of itself** is read from the last exam of the week in which something failed (Owner, 2.1.2027, before generation 11 was opened; bars
+   unchanged): a strong agent solves all on day 7, and then there is no order to foretell.
    **Quick tests first** (Owner, 1.1.2027). A screen is started only when quick tests on used islands no longer show what would forbid the
    candidate: (a) seconds to minutes: lives of one day recorded once, each idea tried on the records; (b) about 10 minutes: 80 used islands, one
    kind of life, 3 days; (c) about 15 minutes: the same for a week. Read with `python -m island.quick` of the Lab. They find faults and never choose

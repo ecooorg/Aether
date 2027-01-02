@@ -1,6 +1,6 @@
 {
  "schema": "aether-progress@1",
- "updated": "2027-01-02T00:46:47Z",
+ "updated": "2027-01-02T05:33:55Z",
  "question": null,
  "phase": 1,
  "title": "Seven goals: one agent that holds them on the first island",
@@ -176,15 +176,15 @@
    "id": "5.2",
    "title": "Evolution by generations: a better successor takes the base's place",
    "state": "now",
-   "text": "Generation 11 runs on 80 new islands: the theorist with the reader. On used islands it solved 0.997 and held all measured marks",
+   "text": "Generation 11 replaces the base if confirmed: nothing worse, all eight marks held on 80 new islands. 80 others run now",
    "evidence": null,
-   "how": "Lab island/generations.json; docs/IDEAS.md section 16. Not read before the Owner says how to read the forecast of itself when the agent hardly errs. If it replaces: 74001-74080."
+   "how": "Lab island/generations.json, docs/IDEAS.md section 16. Confirmation: series gen11-confirm-a to -d, 74001-74080. If it passes: agent/passport.json, history.json, README of the Lab's agent, by the rule."
   },
   {
    "id": "5.8",
    "title": "The theorist: short theories of the island and the experiments they ask for",
    "state": "now",
-   "text": "Alone it foretold itself worse; with the reader it solves 0.997 on day 7 (40 used islands) and stands in generation 11",
+   "text": "With the reader it is the candidate of generation 11: exam 0.995 against 0.916 on 80 new islands, all eight marks held",
    "evidence": null,
    "how": "Lab island/theory.py, island/theorist.py; docs/IDEAS.md section 15 has the numbers, what would refute it and the next steps."
   },
