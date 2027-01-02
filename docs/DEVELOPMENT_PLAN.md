@@ -111,11 +111,13 @@ confirmations, then screenings.
 | 64001 to 64040 | Generation 5: cures for initiative, the first line of Focus now (31.12) |
 | 65001 to 65040; 66001 to 66080; 67001 to 67080; 68001 to 68080 | Generations 6, 7, 8 and 9 (31.12 and 1.1) |
 | 69001 to 69040 | Building the theorist (1.1.2027): the base's memories recorded, the prototype mended and looked at; worn out |
-| 71001 to 71080, first and far | Generation 10: screen of the theorist (1.1.2027) |
+| 71001 to 71080, first and far | Generation 10: screen of the theorist (1.1.2027); since then quick tests (readers, pathfinder, `pairs`) and saved moments; worn out |
 | 72001 to 72080; 74001 to 74080, first and far | Generation 11: screen of the theorist with the reader, and its confirmation (2.1.2027) |
 | 73001 to 73032; 73101 to 73116; 73201 to 73216, first and far | The reader: judged once; choice of the first and of the second training (Ideas, section 16) |
 | far 61001 to 61008 | Practice: whether the far island measures memory |
 | 300001 and up | Practice of the agent's own evolution (Lab `island/evolve.py`), 24 a round, never used for anything else |
+| far 400001 and up | Practice of the line that rewrites the pathfinder, 24 a round |
+| 250001 and up, first and far | Candidates of that line |
 | 200001 and up, first and far | Candidates that the agent's own evolution puts up (Lab `island/succession.py`): 80 for the screen, 80 others for the confirmation |
 | 56001 to 56024 | Development: which switches help relearning a changed law (31.12) |
 | 58001 and up | Practice islands of the agent's own proposer, eight a round |

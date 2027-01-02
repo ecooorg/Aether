@@ -969,3 +969,13 @@ on day 7. Learning anew is the one place where the first island still measures s
 
 4. A rewriting that is ready is put up, judged by the rule of generations on new islands and accepted or refused with nobody asked (`succession.py`). Tested on made-up results only; no rewriting
    has come that far yet.
+
+**What Alcor does wrong after a law changed** (six used islands, 71001 to 71006, the rest of day 4): on four of them it made five experiments with fire or fewer after the change, in two none, so
+it does not know that anything changed; on the other two it noticed, and then most wrong answers are about things never tried, where the reader, which is still shown the cases from before the
+change, or the theories hold on to the old law. Both can be reached by the five places.
+
+**The pathfinder's first season.** On six of 40 used islands it does not know a law by the evening of day 2 that Alcor knows on all (0.67 to 0.75 of the tasks of that season). Followed on two: it
+never joined a shard to a sticky thing, and both minds were 0.97 sure that nothing would come of it. A switch `pairs`, which asks for two values that never stood together in vain, looked like the cure
+on the four worst islands (0.67 to 0.75 became 0.92 to 1.00 after one day) and was none: on the first 19 and 21 of 40 islands nothing is better and day 3 is a little worse (pathfinder 0.630 to 0.589 of the whole
+exam, 1.8 standard errors; theorist level). The worst islands get better with any change; they are not to be used to tell a cure. So the pathfinder is not mended by hand any more: a second line of the
+program's evolution rewrites it (`evolution-path.json`), with two places of its own, when its errands are worth their time.
