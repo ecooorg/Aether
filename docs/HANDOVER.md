@@ -36,10 +36,10 @@ Plan of 2027-01-02T05:33:55Z (UTC). Stage 1. Seven goals: one agent that holds t
 
 **Focus now** (measured 2027-01-01; work goes to the first line, and every new candidate names the line it is for):
 
-1. Initiative: 10 islands short (26 of 40); best changed copy so far: 9.
-2. Understanding: 4 islands short (32 of 40); best changed copy so far: 23.
-3. Self: 3 islands short (30 of 36); best changed copy so far: 1.
-4. Reliable growth: 3 islands short (33 of 40); best changed copy so far: 16.
+1. Initiative: 10 islands short (26 of 40); best changed copy so far: 13.
+2. Understanding: 4 islands short (32 of 40); best changed copy so far: 24.
+3. Self: 3 islands short (30 of 36); best changed copy so far: 2.
+4. Reliable growth: 3 islands short (33 of 40); best changed copy so far: 18.
 
 | Open step | State | What |
 | --- | --- | --- |
