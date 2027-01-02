@@ -33,7 +33,7 @@ work stands" is written by `scripts/state.py` (workflow `state.yml`) after every
 ## 2. Where the work stands
 
 <!-- BEGIN STATE: written by scripts/state.py -->
-Plan of 2027-01-02T09:18:03Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
+Plan of 2027-01-02T10:28:55Z (UTC). Stage 1. Seven goals: one agent that holds them on the first island.
 
 **Focus now:** Alcor holds all seven goals on the first island (measured 2027-01-02), so the work goes to the step under way.
 
@@ -48,7 +48,7 @@ Plan of 2027-01-02T09:18:03Z (UTC). Stage 1. Seven goals: one agent that holds t
 
 How to go on with each:
 
-- **5.2** Lab agent/passport.json, island/generations.json. The pathfinder (docs/IDEAS.md, section 17, last table): mend the seasons (0.967 against 0.988) and initiative (28 of 37) first, read quick-path-week (first island, 71001-71040) beside quick-reader-week, let theories and reader think of acts met at a place; only then generation 12 on new islands. Open for the Owner: whether stage 1 counts as reached (docs/RESULTS.md, section 10).
+- **5.2** First see that both measurements on the daily islands arrived by themselves (Lab island/days.json: now.from is daily; series day-2027-01-02-cd6bc87b of Alcor, day-2027-01-01 of Mizar): it is the first pass of the new chain island.yml, day.yml, Control Center. Then: Lab agent/passport.json, island/generations.json. The pathfinder (docs/IDEAS.md, section 17, last table): mend the seasons (0.967 against 0.988) and initiative (28 of 37) first, read quick-path-week (first island, 71001-71040) beside quick-reader-week, let theories and reader think of acts met at a place; only then generation 12 on new islands. Open for the Owner: whether stage 1 counts as reached (docs/RESULTS.md, section 10).
 - **5.3** docs/DEVELOPMENT_PLAN.md, end of section 6, line 2; docs/IDEAS.md section 15. python -m island.workshop in the Lab, records in Aether-data lab/workshop. Next places: what an act is worth as an experiment, how theories change and vote. Earlier: six rounds of rulesmith, nothing confirmed.
 - **5.5** docs/DEVELOPMENT_PLAN.md section 7. First the two marks of the far island with the bars of far_judge.py, checked on used islands (random agent fails, the told one passes); a changed rule goes to the Owner before new islands are read. Then the program that decides when to go up, rung 3, the adapter for outside competitors. The first island is used up as a measure: Alcor solves the whole exam on 71 of 80.
 - **5.6** docs/DEVELOPMENT_PLAN.md section 7 point 8: a generator of closed-box programs, the exam on unseen inputs, the checks of step 5; later the rung 'same outputs, faster', judged by Reverse.
@@ -59,8 +59,8 @@ Judged once, under the older every-island rule: first learner 1, 3, 6; second le
 
 Last series on the islands:
 
-- 2027-01-02T10:09:09Z [island day-2027-01-01](https://github.com/ecooorg/Aether_Lab/actions/runs/53282665296): queued
-- 2027-01-02T10:08:40Z [island day-2027-01-02-cd6bc87b](https://github.com/ecooorg/Aether_Lab/actions/runs/53282615146): queued
+- 2027-01-02T10:09:09Z [island day-2027-01-01](https://github.com/ecooorg/Aether_Lab/actions/runs/53282665296): pending
+- 2027-01-02T10:08:40Z [island day-2027-01-02-cd6bc87b](https://github.com/ecooorg/Aether_Lab/actions/runs/53282615146): in_progress
 - 2027-01-02T09:58:59Z [island day-2027-01-01](https://github.com/ecooorg/Aether_Lab/actions/runs/53281580062): cancelled
 - 2027-01-02T09:57:30Z [island day-2027-01-02-cd6bc87b](https://github.com/ecooorg/Aether_Lab/actions/runs/53281441221): cancelled
 <!-- END STATE -->

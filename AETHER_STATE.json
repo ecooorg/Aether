@@ -1,8 +1,8 @@
 {
- "changed_at": "2027-01-02T10:21:09Z",
+ "changed_at": "2027-01-02T10:28:57Z",
  "schema": "aether-state@2",
  "read_first": "docs/HANDOVER.md",
- "plan_updated": "2027-01-02T09:18:03Z",
+ "plan_updated": "2027-01-02T10:28:55Z",
  "stage": "1. Seven goals: one agent that holds them on the first island",
  "stages": {
   "0": "finished",
@@ -21,7 +21,7 @@
    "state": "now",
    "text": "Alcor (generation 11) took Mizar's place. The pathfinder solves kiln and bog (0.92) but loses a little on the seasons: to mend",
    "evidence": null,
-   "how": "Lab agent/passport.json, island/generations.json. The pathfinder (docs/IDEAS.md, section 17, last table): mend the seasons (0.967 against 0.988) and initiative (28 of 37) first, read quick-path-week (first island, 71001-71040) beside quick-reader-week, let theories and reader think of acts met at a place; only then generation 12 on new islands. Open for the Owner: whether stage 1 counts as reached (docs/RESULTS.md, section 10)."
+   "how": "First see that both measurements on the daily islands arrived by themselves (Lab island/days.json: now.from is daily; series day-2027-01-02-cd6bc87b of Alcor, day-2027-01-01 of Mizar): it is the first pass of the new chain island.yml, day.yml, Control Center. Then: Lab agent/passport.json, island/generations.json. The pathfinder (docs/IDEAS.md, section 17, last table): mend the seasons (0.967 against 0.988) and initiative (28 of 37) first, read quick-path-week (first island, 71001-71040) beside quick-reader-week, let theories and reader think of acts met at a place; only then generation 12 on new islands. Open for the Owner: whether stage 1 counts as reached (docs/RESULTS.md, section 10)."
   },
   {
    "id": "5.3",
@@ -149,13 +149,13 @@
   {
    "title": "island day-2027-01-01",
    "started": "2027-01-02T10:09:09Z",
-   "status": "queued",
+   "status": "pending",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53282665296"
   },
   {
    "title": "island day-2027-01-02-cd6bc87b",
    "started": "2027-01-02T10:08:40Z",
-   "status": "queued",
+   "status": "in_progress",
    "url": "https://github.com/ecooorg/Aether_Lab/actions/runs/53282615146"
   },
   {
